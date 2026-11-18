@@ -82,7 +82,7 @@
   const RES = {
     allow: ['Se ejecuta sin preguntar', 'text-ok', 'border-ok/40'],
     ask: ['Te pregunta', 'text-piloto', 'border-piloto/40'],
-    deny: ['Bloqueado', 'text-[#F08A8A]', 'border-[#F08A8A]/40'],
+    deny: ['Bloqueado', 'text-[#B91C1C]', 'border-[#B91C1C]/40'],
     modo: ['Sin regla: decide el modo', 'text-tenue', 'border-borde'],
   };
 
@@ -139,11 +139,11 @@
           ${[
             ['allow', 'Sin preguntar', 'Lo rutinario: pruebas, compilar, editar el código.', 'text-ok'],
             ['ask', 'Pregunta antes', 'Lo arriesgado pero necesario: publicar, subir a git.', 'text-piloto'],
-            ['deny', 'Nunca', 'Lo prohibido: secretos, datos originales, borrados.', 'text-[#F08A8A]'],
+            ['deny', 'Nunca', 'Lo prohibido: secretos, datos originales, borrados.', 'text-[#B91C1C]'],
           ].map(([k, t, d, c]) => `<div class="rounded-lg border border-borde bg-panel p-4"><p class="font-mono text-[13px] ${c}">${k}</p><p class="mt-1 font-display text-lg font-semibold text-white">${t}</p><p class="mt-1 text-sm leading-relaxed text-tenue">${d}</p></div>`).join('')}
         </div>
         ${caja('El orden que lo decide todo', `
-          <p>Claude Code mira primero <span class="text-[#F08A8A]">deny</span>, después <span class="text-piloto">ask</span> y por último <span class="text-ok">allow</span>. Gana la primera coincidencia, y lo específico de una regla no cambia el orden. Por eso <span class="text-white">un allow nunca abre una excepción en un deny</span>: si prohíbes ${codigo('Bash(aws *)')}, permitir ${codigo('Bash(aws s3 ls)')} no sirve de nada.</p>
+          <p>Claude Code mira primero <span class="text-[#B91C1C]">deny</span>, después <span class="text-piloto">ask</span> y por último <span class="text-ok">allow</span>. Gana la primera coincidencia, y lo específico de una regla no cambia el orden. Por eso <span class="text-white">un allow nunca abre una excepción en un deny</span>: si prohíbes ${codigo('Bash(aws *)')}, permitir ${codigo('Bash(aws s3 ls)')} no sirve de nada.</p>
         `)}
         ${porQueCuando(
           'Una política bien hecha reduce las preguntas a las que importan. Así cada aviso se lee, y lo que nunca debe ocurrir no depende de que alguien esté atento.',
@@ -156,12 +156,12 @@
         <p class="max-w-[62ch] leading-relaxed text-tenue">Esta es la política del equipo de nóminas. Mira cómo decide Claude Code cada acción y qué regla gana. Después cambia las reglas y observa qué pasa.</p>
         <div class="rounded-lg border border-piloto/40 bg-panel">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
-            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#F2B84B]"></span>Política de permisos</p>
+            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#7C3AED]"></span>Política de permisos</p>
             <button id="pol-reset" class="text-sm text-tenue underline underline-offset-4 hover:text-white">Volver a la política inicial</button>
           </div>
           <div class="grid lg:grid-cols-[19rem_minmax(0,1fr)]">
             <div class="min-w-0 space-y-3 p-5 text-sm">
-              ${[['deny', 'text-[#F08A8A]'], ['ask', 'text-piloto'], ['allow', 'text-ok']].map(([k, c]) => `
+              ${[['deny', 'text-[#B91C1C]'], ['ask', 'text-piloto'], ['allow', 'text-ok']].map(([k, c]) => `
                 <label class="block"><span class="font-mono ${c}">${k}</span> <span class="text-tenue">(una regla por línea)</span>
                   <textarea id="r-${k}" rows="${k === 'ask' ? 2 : 4}" class="${campo}" spellcheck="false"></textarea></label>`).join('')}
               <details class="text-tenue"><summary class="cursor-pointer hover:text-white">Ver como settings.json</summary>
@@ -288,10 +288,10 @@
         const t = TRAMPAS[+li.dataset.t];
         li.querySelectorAll('.tr-op').forEach(b => (b.onclick = () => {
           const bien = +b.dataset.j === t.ok;
-          li.querySelectorAll('.tr-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.tr-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.tr-exp');
-          e.className = `tr-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `tr-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = (bien ? 'Correcto. ' : 'No. ') + t.por;
         }));
       });
@@ -308,11 +308,11 @@
         const m = ESCENARIOS_MODO[+li.dataset.m];
         li.querySelectorAll('.mo-op').forEach(b => (b.onclick = () => {
           const bien = b.dataset.o === m.ok;
-          li.querySelectorAll('.mo-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.mo-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.mo-exp');
           const fila = MODOS.find(x => x[0].startsWith(m.ok));
-          e.className = `mo-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `mo-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = bien ? `Correcto. ${fila[1]}` : `Mejor: ${m.ok}. ${fila[1]} Ideal para: ${fila[2].toLowerCase()}`;
         }));
       });

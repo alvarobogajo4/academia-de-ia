@@ -48,7 +48,7 @@
     if (!r.some(([k]) => k === 'error')) r.unshift(['ok', 'Descripción bien acotada: dice qué hace y cuándo usarla.']);
     return r;
   }
-  const COLOR = { ok: 'text-ok', error: 'text-[#F08A8A]', consejo: 'text-tenue' };
+  const COLOR = { ok: 'text-ok', error: 'text-[#B91C1C]', consejo: 'text-tenue' };
 
   const btn = 'rounded-md border border-borde px-3 py-1.5 text-left text-sm text-tinta/90 hover:border-tenue/60';
   const campo = 'mt-1 w-full rounded-md border border-borde bg-black/30 px-3 py-2 text-white outline-none focus:border-senal';
@@ -138,11 +138,11 @@
         let bien = 0, vacias = 0;
         raiz.querySelectorAll('[data-m]').forEach(li => {
           const p = PIEZAS[+li.dataset.m], sel = li.querySelector('.mon-sel'), exp = li.querySelector('.mon-exp');
-          if (!sel.value) { vacias++; exp.className = 'mon-exp hidden'; sel.classList.remove('border-ok', 'border-[#F08A8A]'); return; }
+          if (!sel.value) { vacias++; exp.className = 'mon-exp hidden'; sel.classList.remove('border-ok', 'border-[#B91C1C]'); return; }
           const ok = sel.value === p.ok; if (ok) bien++;
-          sel.classList.remove('border-ok', 'border-[#F08A8A]');
-          sel.classList.add(ok ? 'border-ok' : 'border-[#F08A8A]');
-          exp.className = `mon-exp text-sm leading-relaxed sm:col-span-2 ${ok ? 'text-ok' : 'text-[#F08A8A]'}`;
+          sel.classList.remove('border-ok', 'border-[#B91C1C]');
+          sel.classList.add(ok ? 'border-ok' : 'border-[#B91C1C]');
+          exp.className = `mon-exp text-sm leading-relaxed sm:col-span-2 ${ok ? 'text-ok' : 'text-[#B91C1C]'}`;
           exp.textContent = ok ? p.por : `Mejor: ${DESTINOS.find(d => d.id === p.ok).t}. ${p.por}`;
         });
         $('#mon-resultado').innerHTML = vacias
@@ -172,10 +172,10 @@
         const l = LIBERTAD[+li.dataset.l];
         li.querySelectorAll('.lib-op').forEach(b => (b.onclick = () => {
           const bien = b.dataset.k === l.ok;
-          li.querySelectorAll('.lib-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.lib-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.lib-exp');
-          e.className = `lib-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `lib-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = (bien ? 'Correcto. ' : `Mejor: ${NOMBRE_LIB[l.ok].toLowerCase()}. `) + l.por;
         }));
       });

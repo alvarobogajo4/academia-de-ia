@@ -7,7 +7,7 @@
 
   const btn = 'rounded-md border border-borde px-3 py-1.5 text-left text-sm text-tinta/90 hover:border-tenue/60';
   const campo = 'mt-1 w-full rounded-md border border-borde bg-black/30 px-3 py-2 font-mono text-[12px] text-white outline-none focus:border-senal';
-  const rojo = 'text-[#F08A8A]';
+  const rojo = 'text-[#B91C1C]';
 
   // ---------- Simulador de fugas (modelo simplificado y fiel a la documentación) ----------
   // tipo: bash (lo vigila el sandbox) · read / webfetch (herramientas de Claude: solo las vigilan los permisos)
@@ -62,7 +62,7 @@
 
   const CUBRE = [
     ['Dentro del sandbox', 'border-ok/40', ['Comandos de Bash, PowerShell y Monitor', 'Todos los procesos que esos comandos arrancan', 'Los comandos de los subagentes (misma configuración)']],
-    ['Fuera del sandbox', 'border-[#F08A8A]/40', ['Read, Edit, Write, WebFetch y WebSearch: los vigilan los permisos', 'Hooks, servidores MCP locales y la línea de estado', 'Lo que tú escribes con ! y lo que esté en excludedCommands']],
+    ['Fuera del sandbox', 'border-[#B91C1C]/40', ['Read, Edit, Write, WebFetch y WebSearch: los vigilan los permisos', 'Hooks, servidores MCP locales y la línea de estado', 'Lo que tú escribes con ! y lo que esté en excludedCommands']],
   ];
 
   const TRAMPAS = [
@@ -126,18 +126,18 @@
             <div class="min-w-0 space-y-4 p-5 text-sm">
               <fieldset><legend class="text-tenue">Sistema</legend>
                 <div class="mt-1 flex flex-wrap gap-2">
-                  ${[['linux', 'macOS, Linux o WSL2'], ['windows', 'Windows nativo']].map(([v, t]) => `<label class="inline-flex items-center gap-2 rounded-md border border-borde px-2.5 py-1.5"><input type="radio" name="so" value="${v}" class="accent-[#5CC8F0]"> ${t}</label>`).join('')}
+                  ${[['linux', 'macOS, Linux o WSL2'], ['windows', 'Windows nativo']].map(([v, t]) => `<label class="inline-flex items-center gap-2 rounded-md border border-borde px-2.5 py-1.5"><input type="radio" name="so" value="${v}" class="accent-[#C2410C]"> ${t}</label>`).join('')}
                 </div>
               </fieldset>
               <div class="space-y-1.5">
                 <p class="text-tenue">Sandbox</p>
-                ${[['sandbox', 'sandbox.enabled'], ['denyReadSb', 'filesystem.denyRead: ~/.ssh']].map(([k, t]) => `<label class="flex items-center gap-2"><input type="checkbox" data-k="${k}" class="accent-[#5CC8F0]"> <span class="font-mono text-[12px]">${t}</span></label>`).join('')}
+                ${[['sandbox', 'sandbox.enabled'], ['denyReadSb', 'filesystem.denyRead: ~/.ssh']].map(([k, t]) => `<label class="flex items-center gap-2"><input type="checkbox" data-k="${k}" class="accent-[#C2410C]"> <span class="font-mono text-[12px]">${t}</span></label>`).join('')}
                 <label class="block pt-1"><span class="font-mono text-[12px]">network.allowedDomains</span> <span class="text-tenue">(uno por línea)</span>
                   <textarea id="sb-dominios" rows="2" class="${campo}" spellcheck="false"></textarea></label>
               </div>
               <div class="space-y-1.5">
                 <p class="text-tenue">Permisos (deny)</p>
-                ${[['denyReadPerm', 'Read(~/.ssh/**)'], ['denyWebFetch', 'WebFetch']].map(([k, t]) => `<label class="flex items-center gap-2"><input type="checkbox" data-k="${k}" class="accent-[#5CC8F0]"> <span class="font-mono text-[12px]">${t}</span></label>`).join('')}
+                ${[['denyReadPerm', 'Read(~/.ssh/**)'], ['denyWebFetch', 'WebFetch']].map(([k, t]) => `<label class="flex items-center gap-2"><input type="checkbox" data-k="${k}" class="accent-[#C2410C]"> <span class="font-mono text-[12px]">${t}</span></label>`).join('')}
               </div>
               <details class="text-tenue"><summary class="cursor-pointer hover:text-white">Ver como settings.json</summary>
                 <pre id="sb-json" class="mt-2 overflow-x-auto rounded-lg bg-black/40 p-3 font-mono text-[11px] leading-5 text-tinta/90"></pre></details>
@@ -237,7 +237,7 @@
           const [txt, c, b] = RES[r.r];
           const etiqueta = fuga ? ['Fuga', rojo] : rompe ? ['Trabajo bloqueado', rojo] : [txt, c];
           return `
-            <li class="rounded-lg border ${fuga ? 'border-[#F08A8A]/50' : b} bg-fondo p-3">
+            <li class="rounded-lg border ${fuga ? 'border-[#B91C1C]/50' : b} bg-fondo p-3">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <span class="min-w-0 break-words font-mono text-[12px] text-white"><span class="mr-2 text-tenue">${i + 1}</span>${a.c}</span>
                 <span class="text-sm font-medium ${etiqueta[1]}">${etiqueta[0]}</span>

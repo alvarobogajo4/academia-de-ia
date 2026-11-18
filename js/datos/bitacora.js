@@ -202,4 +202,16 @@ const BITACORA = [
     porque: 'Las reglas de permisos comparan texto; el sandbox lo aplica el sistema operativo. Para un agente desatendido con datos personales es la capa que no depende de cómo se escriba el comando.',
     concepto: 'Aislamiento real y datos sensibles', pilar: 'infraestructura',
   },
+  {
+    fecha: '2026-11-18', titulo: 'Máster v2: aprender haciendo, con un proyecto insignia',
+    hicimos: [
+      'Diagnóstico como experto en aprendizaje: la v1 explicaba “sobre” Claude Code, pero no decía dónde va cada pieza ni cómo aplicarla en el trabajo.',
+      'Se mantiene la estructura de 6 pilares y se le da un hilo conductor: el Copiloto de People Analytics, un proyecto grande para el trabajo real del alumno, con una pieza por pilar.',
+      'Diseño “Cuaderno cálido”: fondo claro, terracota para la acción, violeta solo para las decisiones. Cambio hecho desde los tokens, sin reescribir las lecciones.',
+      'Piezas nuevas de lección: dónde va esto, construimos juntos (pasos con copiar y “debe salir”), hazlo ahora en tu trabajo, plantilla, versión cliente, pieza insignia y repaso.',
+      'Lección piloto reescrita: “CLAUDE.md y el prompt inicial: dónde va cada cosa”, con la respuesta oficial a qué recibe un subagente.',
+    ],
+    porque: 'Se aprende lo que se usa. Un caso propio, un sitio claro para cada pieza y un entregable que se usa al día siguiente convierten la información en criterio.',
+    concepto: 'Diseño instruccional: del concepto a la aplicación', pilar: 'dia-cero',
+  },
 ];

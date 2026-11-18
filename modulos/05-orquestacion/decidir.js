@@ -134,7 +134,7 @@
         <p class="max-w-[62ch] leading-relaxed text-tenue">Las ocho necesidades del sistema de los lunes. Asigna cada una a su pieza. Cuando las aciertes todas, verás el plano de arquitectura.</p>
         <div class="rounded-lg border border-piloto/40 bg-panel">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
-            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#F2B84B]"></span>Diseño de sistema</p>
+            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#7C3AED]"></span>Diseño de sistema</p>
             <p id="sis-marcador" class="text-sm tabular-nums text-tenue"></p>
           </div>
           <ol id="sis" class="divide-y divide-borde"></ol>
@@ -260,10 +260,10 @@
         li.querySelectorAll('.sis-op').forEach(b => (b.onclick = () => {
           resp[i] = b.dataset.k;
           const bien = b.dataset.k === n.ok;
-          li.querySelectorAll('.sis-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.sis-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.sis-exp');
-          e.className = `sis-exp mt-2 pl-6 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `sis-exp mt-2 pl-6 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = (bien ? 'Correcto. ' : `Mejor: ${PIEZA[n.ok].t}. `) + n.por;
           pintarPlano();
         }));

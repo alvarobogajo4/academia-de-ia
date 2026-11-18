@@ -159,9 +159,9 @@
           const t = TRAZA[pos], bien = b.dataset.f === t.fase;
           if (bien) { if (primera) aciertos++; pos++; pintar(); return; }
           primera = false;
-          b.classList.add('border-[#F08A8A]');
+          b.classList.add('border-[#B91C1C]');
           const e = actual.querySelector('.tr-exp');
-          e.className = 'tr-exp mt-2 pl-6 text-sm text-[#F08A8A]';
+          e.className = 'tr-exp mt-2 pl-6 text-sm text-[#B91C1C]';
           e.textContent = 'No es esa fase. Piensa: ¿está entendiendo, cambiando algo o comprobando?';
         }));
       };
@@ -180,10 +180,10 @@
         const c = CHAT_O_AGENTE[+li.dataset.c];
         li.querySelectorAll('.coa-op').forEach(b => (b.onclick = () => {
           const bien = b.dataset.k === c.ok;
-          li.querySelectorAll('.coa-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.coa-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.coa-exp');
-          e.className = `coa-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `coa-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = (bien ? 'Correcto. ' : `Mejor: ${OPC[c.ok].toLowerCase()}. `) + c.por;
         }));
       });

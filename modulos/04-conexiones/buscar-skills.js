@@ -128,7 +128,7 @@
                   ${FICHA.usar.map(([n, t]) => `
                     <li class="grid grid-cols-[9.5rem_1fr_4rem] items-center gap-3 text-sm">
                       <span class="truncate text-tinta/90">${n}</span>
-                      <span class="h-1.5 rounded-sm bg-borde/60"><span class="block h-1.5 rounded-sm ${t > 5000 ? 'bg-[#F08A8A]' : 'bg-senal'}" style="width:${(t / 11700) * 100}%"></span></span>
+                      <span class="h-1.5 rounded-sm bg-borde/60"><span class="block h-1.5 rounded-sm ${t > 5000 ? 'bg-[#B91C1C]' : 'bg-senal'}" style="width:${(t / 11700) * 100}%"></span></span>
                       <span class="text-right tabular-nums text-tenue">~${fmt(t)}</span>
                     </li>`).join('')}
                 </ul>
@@ -206,10 +206,10 @@
         const q = PREGUNTAS_FICHA[+bl.dataset.f];
         bl.querySelectorAll('.ficha-op').forEach(b => (b.onclick = () => {
           const bien = +b.dataset.j === q.ok;
-          bl.querySelectorAll('.ficha-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          bl.querySelectorAll('.ficha-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = bl.querySelector('.ficha-exp');
-          e.className = `ficha-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `ficha-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = (bien ? 'Correcto. ' : 'No. ') + q.por;
         }));
       });
@@ -225,10 +225,10 @@
         const a = AMBITOS[+li.dataset.a];
         li.querySelectorAll('.amb-op').forEach(b => (b.onclick = () => {
           const bien = b.dataset.k === a.ok;
-          li.querySelectorAll('.amb-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.amb-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.amb-exp');
-          e.className = `amb-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `amb-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = (bien ? 'Correcto. ' : `Mejor: ${NOMBRE_AMBITO[a.ok]}. `) + a.por;
         }));
       });

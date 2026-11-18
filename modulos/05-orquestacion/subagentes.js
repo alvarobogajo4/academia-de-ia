@@ -97,7 +97,7 @@ No modifiques ningún archivo.`;
         ${practica('Analizar empresas: todo en la conversación o con subagentes', `
           <div class="space-y-5 p-5">
             <label class="block max-w-sm text-sm"><span class="text-tenue">Empresas analizadas: <span id="n-emp" class="tabular-nums text-white"></span></span>
-              <input id="emp" type="range" min="5" max="60" step="5" value="40" class="mt-2 w-full accent-[#5CC8F0]"></label>
+              <input id="emp" type="range" min="5" max="60" step="5" value="40" class="mt-2 w-full accent-[#C2410C]"></label>
             <div class="space-y-4">
               ${['sin', 'con'].map(k => `
                 <div>
@@ -107,7 +107,7 @@ No modifiques ningún archivo.`;
                   </div>
                   <div class="relative mt-1.5 h-3 rounded-sm bg-borde/60">
                     <div id="b-${k}" class="h-3 rounded-sm transition-[width] duration-300"></div>
-                    <span class="absolute inset-y-[-4px] right-0 w-px bg-[#F08A8A]" aria-hidden="true"></span>
+                    <span class="absolute inset-y-[-4px] right-0 w-px bg-[#B91C1C]" aria-hidden="true"></span>
                   </div>
                 </div>`).join('')}
             </div>
@@ -122,7 +122,7 @@ No modifiques ningún archivo.`;
         <ul class="grid gap-2 sm:grid-cols-2">
           ${RECIBE.map(([t, d, si]) => `
             <li class="flex gap-3 rounded-lg border border-borde bg-panel p-3">
-              <span class="${si ? 'text-ok' : 'text-[#F08A8A]'}" aria-label="${si ? 'Sí' : 'No'}">${si ? '✓' : '✕'}</span>
+              <span class="${si ? 'text-ok' : 'text-[#B91C1C]'}" aria-label="${si ? 'Sí' : 'No'}">${si ? '✓' : '✕'}</span>
               <span><span class="text-white">${t}</span><span class="block text-sm text-tenue">${d}</span></span>
             </li>`).join('')}
         </ul>
@@ -192,12 +192,12 @@ No modifiques ningún archivo.`;
         [['sin', sin], ['con', con]].forEach(([k, v]) => {
           const pct = Math.min(100, (v / VENTANA) * 100);
           $(`#b-${k}`).style.width = pct + '%';
-          $(`#b-${k}`).className = `h-3 rounded-sm transition-[width] duration-300 ${v > VENTANA ? 'bg-[#F08A8A]' : 'bg-senal'}`;
+          $(`#b-${k}`).className = `h-3 rounded-sm transition-[width] duration-300 ${v > VENTANA ? 'bg-[#B91C1C]' : 'bg-senal'}`;
           $(`#v-${k}`).textContent = `${fmt(v)} tokens`;
         });
         const lleno = Math.ceil((VENTANA - BASE) / POR_EMPRESA);
         $('#ctx-nota').innerHTML = sin > VENTANA
-          ? `<span class="text-[#F08A8A]">Sin subagentes, la ventana se llena hacia la empresa ${lleno}.</span> A partir de ahí Claude compacta la conversación y los criterios del principio pueden perderse. Con subagentes, tu conversación sigue al ${Math.round((con / VENTANA) * 100)} %.`
+          ? `<span class="text-[#B91C1C]">Sin subagentes, la ventana se llena hacia la empresa ${lleno}.</span> A partir de ahí Claude compacta la conversación y los criterios del principio pueden perderse. Con subagentes, tu conversación sigue al ${Math.round((con / VENTANA) * 100)} %.`
           : `Con ${n} empresas aún cabe, pero tu conversación ya está al ${Math.round((sin / VENTANA) * 100)} % sin subagentes, frente al ${Math.round((con / VENTANA) * 100)} % con ellos.`;
       };
       $('#emp').oninput = actualizar;
@@ -207,7 +207,7 @@ No modifiques ningún archivo.`;
       const ta = $('#enc');
       const diag = () => {
         $('#enc-diag').innerHTML = revisarEncargo(ta.value).map(([k, m]) =>
-          `<li class="${k === 'ok' ? 'text-ok' : k === 'error' ? 'text-[#F08A8A]' : 'text-tenue'}">${m}</li>`).join('');
+          `<li class="${k === 'ok' ? 'text-ok' : k === 'error' ? 'text-[#B91C1C]' : 'text-tenue'}">${m}</li>`).join('');
       };
       ta.oninput = diag;
       raiz.querySelectorAll('.enc-ej').forEach(b => (b.onclick = () => { ta.value = b.dataset.ej; diag(); }));
@@ -225,10 +225,10 @@ No modifiques ningún archivo.`;
         const c = CUANDO[+li.dataset.c];
         li.querySelectorAll('.cu-op').forEach(b => (b.onclick = () => {
           const bien = b.dataset.k === c.ok;
-          li.querySelectorAll('.cu-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.cu-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.cu-exp');
-          e.className = `cu-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `cu-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = (bien ? 'Correcto. ' : `Mejor: ${OPC[c.ok].toLowerCase()}. `) + c.por;
         }));
       });

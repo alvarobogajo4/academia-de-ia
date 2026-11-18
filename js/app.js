@@ -57,14 +57,14 @@ const TEXTO_ESTADO = { hecho: 'Completado', listo: 'Disponible', pendiente: 'En 
 // ---------- Piezas visuales de la app ----------
 function piloto(est, tam = 'h-2.5 w-2.5') {
   const estilo = {
-    hecho: 'bg-ok shadow-[0_0_8px_#5DD39E]',
-    listo: 'bg-senal shadow-[0_0_8px_#5CC8F0]',
+    hecho: 'bg-ok shadow-[0_0_8px_#15803D]',
+    listo: 'bg-senal shadow-[0_0_8px_#C2410C]',
     pendiente: 'border border-tenue/50',
   }[est];
   return `<span class="inline-block shrink-0 rounded-full ${tam} ${estilo}" aria-hidden="true"></span>`;
 }
 const pilotoDecision = (tam = 'h-1.5 w-1.5') =>
-  `<span class="inline-block shrink-0 rounded-full bg-piloto shadow-[0_0_6px_#F2B84B] ${tam}" aria-hidden="true"></span>`;
+  `<span class="inline-block shrink-0 rounded-full bg-piloto shadow-[0_0_6px_#7C3AED] ${tam}" aria-hidden="true"></span>`;
 
 function medidorNivel(nivel) {
   const n = NIVELES.indexOf(nivel) + 1;
@@ -217,13 +217,29 @@ function vistaInicio() {
       <header class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <h1 class="font-display text-4xl font-bold leading-[1.05] text-white sm:text-5xl">Diseña sistemas de IA,<br class="hidden sm:block"> no solo prompts</h1>
-          <p class="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-tenue">Un máster práctico para pasar de usar Claude a decidir cómo se monta un proyecto con IA: estructura, coste, prompts, conexiones, agentes y seguridad. Cada lección resuelve un caso real de negocio, recursos humanos o finanzas.</p>
+          <p class="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-tenue">Un máster práctico para convertirte en el referente de IA de tu empresa: aprender haciendo, lección a lección, mientras construyes un proyecto grande y real. Cada lección te dice dónde va cada pieza, la montamos juntos y la aplicas en tu trabajo.</p>
         </div>
         <dl class="flex gap-8 border-l border-borde pl-6 text-sm">
           <div><dt class="text-tenue">Lecciones completadas</dt><dd class="mt-1 font-display text-3xl font-semibold tabular-nums text-white">${hechas}<span class="text-lg text-tenue"> de ${todas.length}</span></dd></div>
           <div><dt class="text-tenue">Lecciones listas</dt><dd class="mt-1 font-display text-3xl font-semibold tabular-nums text-white">${listas}<span class="text-lg text-tenue"> de ${todas.length}</span></dd></div>
         </dl>
       </header>
+
+      <section aria-labelledby="t-insignia" class="rounded-lg border border-ok/40 bg-panel p-6 sm:p-8">
+        <p class="text-sm font-medium text-ok">Tu proyecto insignia</p>
+        <h2 id="t-insignia" class="mt-1 font-display text-3xl font-semibold text-white">${INSIGNIA.titulo}</h2>
+        <p class="mt-2 max-w-[68ch] leading-relaxed text-tinta">${INSIGNIA.frase}</p>
+        <p class="mt-2 max-w-[68ch] text-sm leading-relaxed text-tenue">${INSIGNIA.porque}</p>
+        <ol class="mt-6 grid gap-x-8 gap-y-3 md:grid-cols-2">
+          ${PILARES.map(p => {
+            const hecho = estado(p) === 'hecho';
+            return `<li class="flex gap-3"><span class="mt-1 font-display text-sm tabular-nums ${hecho ? 'text-ok' : 'text-tenue'}">${p.num}</span>
+              <a href="#${p.id}" class="group min-w-0"><span class="block font-medium text-white group-hover:text-senal">${p.titulo}</span>
+              <span class="block text-sm leading-snug text-tenue">${INSIGNIA.piezas[p.id] || ''}</span></a></li>`;
+          }).join('')}
+        </ol>
+        <p class="mt-6 text-sm text-tenue">${INSIGNIA.cliente}</p>
+      </section>
 
       <section aria-labelledby="t-mapa">
         <h2 id="t-mapa" class="font-display text-2xl font-semibold text-white">Mapa del sistema</h2>
@@ -304,6 +320,8 @@ function vistaPilar(p) {
 
       ${p.encargo ? window.Piezas.encargo(p.encargo) : `<p class="max-w-[62ch] leading-relaxed text-tinta/90"><span class="text-tenue">Caso real del pilar:</span> ${p.caso}</p>`}
 
+      ${INSIGNIA.piezas[p.id] ? window.Piezas.piezaInsignia(`<span class="text-white">${INSIGNIA.titulo}.</span> En este pilar construyes: ${INSIGNIA.piezas[p.id]}`) : ''}
+
       ${siguiente ? `<a href="#${p.id}/${siguiente.id}" class="inline-block rounded-md bg-senal px-5 py-2.5 font-medium text-fondo hover:bg-white">${p.lecciones.some(l => completada(`${p.id}/${l.id}`)) ? 'Continuar' : 'Empezar'}: ${siguiente.t}</a>` : ''}
 
       <section>
@@ -375,6 +393,7 @@ function vistaLeccion(p, l) {
       </article>`,
     init(raiz) {
       if (modulo && modulo.init) modulo.init(raiz, ctx);
+      window.Piezas.activar(raiz, clave);   // copiar y pasos marcables (piezas v2)
       const btn = raiz.querySelector('#marcar');
       if (btn) btn.onclick = () => { (completada(clave) ? descompletar : completar)(clave); mostrar(); };
     },

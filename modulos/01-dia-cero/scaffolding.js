@@ -44,7 +44,7 @@ paths:
       const lista = raiz.querySelector('#pasos');
       lista.innerHTML = PASOS.map(([t, d], i) => `
         <li><label class="flex cursor-pointer gap-3 rounded-lg border border-borde bg-fondo p-3 hover:border-tenue/50">
-          <input type="checkbox" class="peer mt-1 accent-[#5DD39E]">
+          <input type="checkbox" class="peer mt-1 accent-[#15803D]">
           <span class="mt-0.5 w-5 text-sm tabular-nums text-tenue">${i + 1}</span>
           <span class="peer-checked:opacity-50"><span class="text-white">${t}</span><span class="block text-sm text-tenue">${d}</span></span>
         </label></li>`).join('');

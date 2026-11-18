@@ -95,7 +95,7 @@
   }
 
   const campo = 'mt-1 w-full rounded-md border border-borde bg-black/30 px-3 py-2 text-white outline-none focus:border-senal';
-  const COLOR_AVISO = { error: 'text-[#F08A8A]', consejo: 'text-tenue', decision: 'text-piloto' };
+  const COLOR_AVISO = { error: 'text-[#B91C1C]', consejo: 'text-tenue', decision: 'text-piloto' };
 
   window.LECCIONES['conexiones/comandos'] = {
     html: () => `
@@ -119,7 +119,7 @@
         <p class="max-w-[62ch] leading-relaxed text-tenue">No todo lo que se repite es un comando. Elige la mejor pieza para cada situación. Un arquitecto se distingue por saber elegir, también cuándo no construir nada.</p>
         <div class="rounded-lg border border-piloto/40 bg-panel">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
-            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#F2B84B]"></span>Simulador de decisiones</p>
+            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#7C3AED]"></span>Simulador de decisiones</p>
             <p id="sim-marcador" class="text-sm tabular-nums text-tenue"></p>
           </div>
           <ol id="sim" class="divide-y divide-borde"></ol>
@@ -139,8 +139,8 @@
               <thead class="text-tenue"><tr><th class="py-2 pr-4 font-medium">En el archivo</th><th class="py-2 pr-4 font-medium">Tú</th><th class="py-2 pr-4 font-medium">Claude por su cuenta</th><th class="py-2 font-medium">Úsalo para</th></tr></thead>
               <tbody class="text-tinta/90">
                 <tr class="border-t border-borde"><td class="py-2 pr-4">Nada (por defecto)</td><td class="pr-4 text-ok">Sí</td><td class="pr-4 text-ok">Sí</td><td>Flujos útiles y sin riesgo</td></tr>
-                <tr class="border-t border-borde"><td class="py-2 pr-4">${codigo('disable-model-invocation: true')}</td><td class="pr-4 text-ok">Sí</td><td class="pr-4 text-[#F08A8A]">No</td><td>Enviar, publicar, borrar</td></tr>
-                <tr class="border-t border-borde"><td class="py-2 pr-4">${codigo('user-invocable: false')}</td><td class="pr-4 text-[#F08A8A]">No</td><td class="pr-4 text-ok">Sí</td><td>Conocimiento de fondo</td></tr>
+                <tr class="border-t border-borde"><td class="py-2 pr-4">${codigo('disable-model-invocation: true')}</td><td class="pr-4 text-ok">Sí</td><td class="pr-4 text-[#B91C1C]">No</td><td>Enviar, publicar, borrar</td></tr>
+                <tr class="border-t border-borde"><td class="py-2 pr-4">${codigo('user-invocable: false')}</td><td class="pr-4 text-[#B91C1C]">No</td><td class="pr-4 text-ok">Sí</td><td>Conocimiento de fondo</td></tr>
               </tbody>
             </table>
           </div>
@@ -161,7 +161,7 @@
               <legend class="text-tenue">¿Quién puede lanzarlo?</legend>
               <div class="mt-2 space-y-1.5">
                 ${[['ambos', 'Tú y Claude'], ['yo', 'Solo tú'], ['claude', 'Solo Claude (conocimiento de fondo)']].map(([v, t]) =>
-                  `<label class="flex items-center gap-2 text-tinta/90"><input type="radio" name="quien" value="${v}" ${v === 'yo' ? 'checked' : ''} class="accent-[#5CC8F0]"> ${t}</label>`).join('')}
+                  `<label class="flex items-center gap-2 text-tinta/90"><input type="radio" name="quien" value="${v}" ${v === 'yo' ? 'checked' : ''} class="accent-[#C2410C]"> ${t}</label>`).join('')}
               </div>
             </fieldset>
             <label class="block"><span class="text-tenue">Pasos (uno por línea)</span>
@@ -220,12 +220,12 @@ Envía el informe por email a la directora</textarea></label>
           const elegida = b.dataset.o, bien = elegida === s.ok;
           respuestas[i] = elegida;
           li.querySelectorAll('.sim-op').forEach(x => {
-            x.classList.remove('border-ok', 'border-[#F08A8A]', 'text-white');
-            if (x.dataset.o === elegida) x.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]', 'text-white');
+            x.classList.remove('border-ok', 'border-[#B91C1C]', 'text-white');
+            if (x.dataset.o === elegida) x.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]', 'text-white');
           });
           const exp = li.querySelector('.sim-exp');
           const mejor = OPCIONES.find(o => o.id === s.ok).t;
-          exp.className = `sim-exp mt-3 max-w-[70ch] text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          exp.className = `sim-exp mt-3 max-w-[70ch] text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           exp.innerHTML = bien ? `Bien elegido. ${s.por}` : `${s.otras[elegida]} <span class="text-tinta/90">Mejor opción: ${mejor}. ${s.por}</span>`;
           pintarMarcador();
         }));

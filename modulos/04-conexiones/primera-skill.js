@@ -189,10 +189,10 @@ consulta metodo-completo.md.`;
         li.querySelectorAll('.act-op').forEach(b => (b.onclick = () => {
           const r = b.dataset.r === '1', bien = r === p.si;
           resp[i] = r;
-          li.querySelectorAll('.act-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]', 'text-white'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]', 'text-white');
+          li.querySelectorAll('.act-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]', 'text-white'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]', 'text-white');
           const exp = li.querySelector('.act-exp');
-          exp.className = `act-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          exp.className = `act-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           exp.textContent = `${bien ? 'Correcto.' : (p.si ? 'Sí se activaría.' : 'No se activaría.')} ${p.por}`;
           marcador();
         }));

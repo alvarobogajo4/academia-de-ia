@@ -158,7 +158,7 @@ Cita la fecha de los datos usados</textarea></label>
         if (vagos.length) av.push(['error', `No se puede comprobar: “${vagos[0]}”. Cambia “bien” o “correctamente” por algo verificable (qué dato, qué sección, qué formato).`]);
         if (si.length >= 3 && new Set(si.map(s => s.split(' ')[0].toLowerCase())).size === 1) av.push(['consejo', 'Todas las pruebas empiezan igual. Varía la forma de pedir: así es como habla la gente real.']);
         $('#ev-avisos').innerHTML = av.length
-          ? av.map(([k, m]) => `<li class="${k === 'error' ? 'text-[#F08A8A]' : 'text-tenue'}">${m}</li>`).join('')
+          ? av.map(([k, m]) => `<li class="${k === 'error' ? 'text-[#B91C1C]' : 'text-tenue'}">${m}</li>`).join('')
           : `<li class="text-ok">Batería bien diseñada: ${evals.length} pruebas, positivas y negativas, con comportamientos comprobables.</li>`;
       };
       form.oninput = actualizar;
@@ -175,10 +175,10 @@ Cita la fecha de los datos usados</textarea></label>
         const h = HALLAZGOS[+li.dataset.h];
         li.querySelectorAll('.hall-op').forEach(b => (b.onclick = () => {
           const bien = +b.dataset.j === h.ok;
-          li.querySelectorAll('.hall-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.hall-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.hall-exp');
-          e.className = `hall-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `hall-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = (bien ? 'Correcto. ' : `Mejor: ${h.o[h.ok].toLowerCase()}. `) + h.por;
         }));
       });

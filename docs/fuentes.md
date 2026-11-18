@@ -145,3 +145,10 @@
   - Fuera del sandbox: Read, Edit, Write, WebFetch, WebSearch (los rigen los permisos; denyRead no frena Read y allowedDomains no limita WebFetch), hooks, MCP locales, línea de estado, comandos con `!`, excludedCommands.
   - Limitaciones: dominios amplios como github.com permiten exfiltrar (domain fronting); sockets Unix (docker.sock); escritura en $PATH o .bashrc; se necesitan los dos muros (archivos y red). Para todo el proceso: contenedor, dev container o VM.
 - Hallazgo en el equipo del alumno: Windows 11 nativo → la academia trabaja sin sandbox; capas activas: permisos, hook y git.
+
+## v2 · Lección piloto "CLAUDE.md y el prompt inicial" (consultado 2026-11-18)
+- https://code.claude.com/docs/en/sub-agents ("What loads at startup")
+  - Un subagente propio recibe: su prompt (cuerpo del .md o campo `prompt`), el encargo que escribe Claude, toda la jerarquía de CLAUDE.md (salvo `omitClaudeMd: true`, v2.1.271+), git status y las skills del campo `skills` completas.
+  - No recibe: la conversación (salvo fork), la memoria automática ni el estilo de salida. Explore y Plan arrancan sin CLAUDE.md.
+  - Recomendación oficial: si una regla debe llegar al subagente, repetirla en el encargo.
+- Claude Academy / Anthropic Academy (anthropic.skilljar.com): itinerarios AI Fluency, Claude Code 101 / in Action, skills, subagentes, API y MCP. Referencia para el temario v2.

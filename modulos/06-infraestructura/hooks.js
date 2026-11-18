@@ -59,7 +59,7 @@
       1: ['aviso', 'Error no bloqueante: el aviso te llega a ti, no a Claude. Por eso verificar-js usa el código 2 y no el 1.'],
     },
   };
-  const COLOR_SALIDA = { ok: 'text-ok', bloquea: 'text-[#F08A8A]', informa: 'text-piloto', aviso: 'text-tenue' };
+  const COLOR_SALIDA = { ok: 'text-ok', bloquea: 'text-[#B91C1C]', informa: 'text-piloto', aviso: 'text-tenue' };
 
   // ---------- Diseña el hook ----------
   const DISENO = [
@@ -158,7 +158,7 @@ process.stdin.on('end', () => {
         </div>
         ${caja('La prueba de extremo a extremo, tal como ocurrió', `
           <p>Para comprobarlo de verdad, se escribió a propósito un archivo roto dentro del proyecto. Sin que nadie lo lanzara, Claude recibió esto:</p>
-          <pre class="overflow-x-auto whitespace-pre-wrap rounded-lg bg-black/40 p-3 font-mono text-[12px] leading-5 text-[#F08A8A]">PostToolUse:Write hook blocking error:
+          <pre class="overflow-x-auto whitespace-pre-wrap rounded-lg bg-black/40 p-3 font-mono text-[12px] leading-5 text-[#B91C1C]">PostToolUse:Write hook blocking error:
 Hook verificar-js: el archivo tiene un error de sintaxis y la web dejaría de funcionar.
 Archivo: …\\APP_IA\\_prueba-hook.js
 _prueba-hook.js:4
@@ -193,8 +193,8 @@ Corrígelo antes de seguir.</pre>
             <p class="font-display text-lg font-semibold text-white">Falla abierta</p>
             <p class="mt-1 leading-relaxed text-tenue">Ante la duda, deja pasar. Es lo que hace verificar-js: si recibe algo raro, termina con 0. Una comprobación de sintaxis nunca debe bloquear tu trabajo por un fallo propio.</p>
           </div>
-          <div class="rounded-lg border border-[#F08A8A]/40 bg-panel p-4">
-            <p class="font-display text-lg font-semibold text-[#F08A8A]">Falla cerrada</p>
+          <div class="rounded-lg border border-[#B91C1C]/40 bg-panel p-4">
+            <p class="font-display text-lg font-semibold text-[#B91C1C]">Falla cerrada</p>
             <p class="mt-1 leading-relaxed text-tenue">Ante la duda, bloquea. Es lo correcto para una barrera de seguridad: si el hook que protege las nóminas no puede leer la petición, mejor bloquear que dejar pasar. La documentación ofrece además ${codigo('onFailure: "block"')} para estos casos.</p>
           </div>
         </div>
@@ -294,7 +294,7 @@ nominas_originales.xlsx</textarea></label>
         $('#evento-detalle').innerHTML = `
           <p class="font-mono text-[13px] text-senal">${e.id}</p>
           <p class="mt-2 text-white">${e.cuando}</p>
-          <p class="mt-3 text-sm ${e.bloquea ? 'text-[#F08A8A]' : 'text-tenue'}">${e.bloquea ? 'Puede bloquear o redirigir lo que ocurre.' : 'No bloquea: observa, informa o añade contexto.'}</p>
+          <p class="mt-3 text-sm ${e.bloquea ? 'text-[#B91C1C]' : 'text-tenue'}">${e.bloquea ? 'Puede bloquear o redirigir lo que ocurre.' : 'No bloquea: observa, informa o añade contexto.'}</p>
           <p class="mt-3 rounded-lg bg-black/30 p-3 text-sm text-tinta/90">Ejemplo: ${e.ej}</p>`;
       };
       $('#eventos').innerHTML = EVENTOS.map((e, i) => `<li><button class="ev" data-i="${i}"><span class="tabular-nums text-tenue">${i + 1}</span>${e.id}</button></li>`).join('');
@@ -347,10 +347,10 @@ nominas_originales.xlsx</textarea></label>
         const d = DISENO[+li.dataset.d];
         li.querySelectorAll('.dis-op').forEach(b => (b.onclick = () => {
           const bien = b.dataset.o === d.ok;
-          li.querySelectorAll('.dis-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.dis-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.dis-exp');
-          e.className = `dis-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `dis-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = (bien ? 'Correcto. ' : `Mejor: ${d.ok}. `) + d.por;
         }));
       });
@@ -362,7 +362,7 @@ nominas_originales.xlsx</textarea></label>
         $('#prot-settings').textContent = r.settings;
         $('#prot-script').textContent = r.script;
         $('#prot-avisos').innerHTML = r.avisos.length
-          ? r.avisos.map(([k, m]) => `<li class="${k === 'error' ? 'text-[#F08A8A]' : 'text-tenue'}">${m}</li>`).join('')
+          ? r.avisos.map(([k, m]) => `<li class="${k === 'error' ? 'text-[#B91C1C]' : 'text-tenue'}">${m}</li>`).join('')
           : '<li class="text-ok">Lista bien acotada. Copia los dos archivos en tu proyecto y pruébalo.</li>';
       };
       ta.oninput = generar;

@@ -15,7 +15,7 @@ const PILARES = [
     proyecto: 'Deja montado el esqueleto de tu propio proyecto: carpetas, CLAUDE.md de menos de 50 líneas y primer commit.',
     lecciones: [
       { id: 'carpetas', t: 'Carpetas: un sitio para cada cosa' },
-      { id: 'claude-md', t: 'CLAUDE.md: las reglas que no hay que repetir' },
+      { id: 'claude-md', t: 'CLAUDE.md y el prompt inicial: dónde va cada cosa' },
       { id: 'scaffolding', t: 'Scaffolding: el esqueleto antes que los músculos' },
       { id: 'test', t: 'Test del pilar', test: true },
     ],
@@ -155,6 +155,22 @@ const PILARES = [
     ],
   },
 ];
+
+// Proyecto insignia: el hilo conductor del máster. Cada pilar construye una pieza.
+const INSIGNIA = {
+  titulo: 'Copiloto de People Analytics',
+  frase: 'Un sistema de IA que prepara el cierre mensual de RR. HH.: limpia la exportación del HRIS, calcula los KPI, analiza los comentarios de las encuestas y redacta el informe para dirección, con los datos personales protegidos.',
+  porque: 'Es el tipo de proyecto que da continuidad y visibilidad: ahorra horas cada mes, lo usa dirección y te convierte en la persona que sabe montar IA en RR. HH.',
+  cliente: 'Versión cliente: “cierre mensual de RR. HH. como servicio” para pymes sin equipo de People Analytics.',
+  piezas: {
+    'dia-cero': 'El repositorio del proyecto: carpetas, datos ficticios con la forma de tu HRIS, CLAUDE.md con tus definiciones de KPI y primer commit.',
+    'economia': 'El presupuesto: cuánto cuesta analizar 3.000 comentarios, qué se criba con Python y qué modelo usar en cada paso.',
+    'prompting': 'Los prompts del analista: el informe mensual con formato verificable y la clasificación de comentarios con ejemplos.',
+    'conexiones': 'La skill /cierre-mensual, la conexión con tus fuentes de datos (MCP) y el plugin para que tu equipo lo use igual.',
+    'orquestacion': 'El equipo de agentes: limpiador de datos, analista de KPI y redactor, coordinados por un orquestador.',
+    'infraestructura': 'Listo para producción: memoria del proyecto, permisos, hook de protección de datos personales y entorno aislado.',
+  },
+};
 
 const LAB = { id: 'laboratorio', num: 'LAB', titulo: 'Construyendo desde 0', tema: 'Describe tu proyecto y obtén su arquitectura IA', nivel: 'Simulador', lecciones: [] };
 

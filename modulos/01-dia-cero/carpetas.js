@@ -28,7 +28,7 @@
         └── datos.md     ← regla solo para /datos`;
 
   const NOTAS = {
-    caos: '<p class="font-medium text-[#F08A8A]">Problemas</p><p class="mt-2">¿Cuál es el Excel bueno? ¿Se puede borrar <em>prueba2.html</em>? Claude tendrá que abrirlo todo para entenderlo, y nada le dice que hay datos confidenciales.</p>',
+    caos: '<p class="font-medium text-[#B91C1C]">Problemas</p><p class="mt-2">¿Cuál es el Excel bueno? ¿Se puede borrar <em>prueba2.html</em>? Claude tendrá que abrirlo todo para entenderlo, y nada le dice que hay datos confidenciales.</p>',
     orden: '<p class="font-medium text-ok">Ventajas</p><p class="mt-2">Cada carpeta dice su función. Los datos originales están separados y protegidos, y las reglas viven en <span class="text-white">CLAUDE.md</span>, a la vista de Claude desde el primer minuto.</p>',
   };
 

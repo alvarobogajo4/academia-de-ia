@@ -78,10 +78,10 @@ window.Piezas = (function () {
         bloque.querySelectorAll('.opcion').forEach(btn => {
           btn.onclick = () => {
             const bien = +btn.dataset.j === q.ok;
-            bloque.querySelectorAll('.opcion').forEach(b => b.classList.remove('border-ok', 'border-[#F08A8A]'));
-            btn.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+            bloque.querySelectorAll('.opcion').forEach(b => b.classList.remove('border-ok', 'border-[#B91C1C]'));
+            btn.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
             const ex = bloque.querySelector('.explica');
-            ex.className = `explica mt-3 text-sm ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+            ex.className = `explica mt-3 text-sm ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
             ex.textContent = (bien ? 'Correcto. ' : 'No exactamente. ') + q.porque;
             bien ? aciertos.add(q) : aciertos.delete(q);
             if (aciertos.size === preguntas.length) alAprobar(raiz.querySelector('.test-resultado'));
@@ -91,7 +91,146 @@ window.Piezas = (function () {
     },
   };
 
-  return { codigo, encargo, porQueCuando, caja, apartado, practica, reto, fuente, test };
+  // ================= Piezas v2: aprender haciendo =================
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // Bloque de texto copiable (prompt, comando o plantilla)
+  const copiable = (texto, etiqueta = 'Copiar') => `
+    <div class="relative min-w-0">
+      <pre class="overflow-x-auto whitespace-pre-wrap rounded-lg border border-borde bg-black/40 p-4 pr-20 font-mono text-[12.5px] leading-6 text-white">${esc(texto)}</pre>
+      <button type="button" data-copiar class="absolute right-2 top-2 rounded-md border border-borde bg-panel px-2.5 py-1 text-xs text-tenue hover:border-senal hover:text-senal">${etiqueta}</button>
+    </div>`;
+
+  // "Dónde va esto": todos los sitios posibles, con el de esta lección resaltado
+  // lugares: [{ id, donde, ruta, quien, cuando }] · foco: id o lista de ids
+  const dondeVa = (lugares, foco, nota = '') => {
+    const f = [].concat(foco);
+    return `
+    <section class="rounded-lg border border-[#E9D9A6] bg-[#FEF7E0] p-5">
+      <p class="text-sm font-medium text-[#8A5A00]">Dónde va esto</p>
+      <ol class="mt-3 space-y-2">
+        ${lugares.map(l => {
+          const on = f.includes(l.id);
+          return `
+          <li class="grid gap-x-4 gap-y-1 rounded-md border ${on ? 'border-senal bg-panel' : 'border-transparent'} p-3 sm:grid-cols-[13rem_minmax(0,1fr)]">
+            <div class="min-w-0">
+              <p class="font-medium ${on ? 'text-senal' : 'text-white'}">${l.donde}${on ? ' <span class="text-xs font-normal">· esta lección</span>' : ''}</p>
+              ${l.ruta ? `<p class="mt-0.5 break-words font-mono text-[12px] text-tenue">${l.ruta}</p>` : ''}
+            </div>
+            <div class="min-w-0 text-sm leading-relaxed text-tinta/90"><span class="text-white">${l.quien}</span> ${l.cuando}</div>
+          </li>`;
+        }).join('')}
+      </ol>
+      ${nota ? `<p class="mt-3 text-sm leading-relaxed text-tinta/90">${nota}</p>` : ''}
+    </section>`;
+  };
+
+  // "Construimos juntos": pasos concretos, marcables, con lo que hay que escribir y lo que debe salir
+  // pasos: [{ t, detalle, copiar, espera }]
+  const construimos = ({ titulo, tiempo, donde, pasos }) => `
+    <section class="rounded-lg border border-senal/40 bg-panel" data-construimos>
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
+        <div>
+          <p class="text-sm font-medium text-senal">Construimos juntos${tiempo ? ` · ${tiempo}` : ''}</p>
+          <p class="font-display text-xl font-semibold text-white">${titulo}</p>
+          ${donde ? `<p class="text-sm text-tenue">${donde}</p>` : ''}
+        </div>
+        <p class="pasos-marcador text-sm tabular-nums text-tenue" aria-live="polite"></p>
+      </div>
+      <ol class="divide-y divide-borde">
+        ${pasos.map((p, i) => `
+          <li class="grid gap-3 p-5 sm:grid-cols-[2rem_minmax(0,1fr)]">
+            <label class="flex items-start gap-2 sm:block" title="Marcar como hecho">
+              <input type="checkbox" data-paso="${i}" class="mt-1 h-4 w-4 accent-[#15803D]">
+              <span class="font-display text-lg font-semibold tabular-nums text-tenue sm:hidden">Paso ${i + 1}</span>
+            </label>
+            <div class="min-w-0 space-y-2">
+              <p class="font-medium text-white"><span class="hidden tabular-nums text-tenue sm:inline">${i + 1}. </span>${p.t}</p>
+              ${p.detalle ? `<p class="max-w-[64ch] leading-relaxed text-tinta/90">${p.detalle}</p>` : ''}
+              ${p.copiar ? copiable(p.copiar) : ''}
+              ${p.espera ? `<p class="text-sm leading-relaxed text-ok"><span class="font-medium">Debe salir:</span> ${p.espera}</p>` : ''}
+            </div>
+          </li>`).join('')}
+      </ol>
+    </section>`;
+
+  // Ejercicio en tu puesto real
+  const hazloAhora = ({ minutos, texto, entregable }) => `
+    <section class="rounded-lg border-2 border-senal/60 bg-senal/[.04] p-5">
+      <p class="text-sm font-medium text-senal">Hazlo ahora en tu trabajo${minutos ? ` · ${minutos} min` : ''}</p>
+      <p class="mt-2 leading-relaxed text-tinta">${texto}</p>
+      ${entregable ? `<p class="mt-3 text-sm text-white"><span class="text-tenue">Te llevas:</span> ${entregable}</p>` : ''}
+    </section>`;
+
+  const plantilla = (titulo, texto, nota = '') => `
+    <section class="space-y-2">
+      <p class="font-medium text-white">${titulo}</p>
+      ${nota ? `<p class="max-w-[64ch] text-sm leading-relaxed text-tenue">${nota}</p>` : ''}
+      ${copiable(texto)}
+    </section>`;
+
+  const versionCliente = (texto) => `
+    <section class="rounded-lg border border-borde bg-panel p-5">
+      <p class="text-sm font-medium text-white">Versión cliente</p>
+      <p class="mt-1 leading-relaxed text-tinta/90">${texto}</p>
+    </section>`;
+
+  // Pieza del proyecto insignia que construye esta lección
+  const piezaInsignia = (texto) => `
+    <section class="flex gap-4 rounded-lg border border-ok/40 bg-ok/[.05] p-5">
+      <span class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-ok" aria-hidden="true"></span>
+      <div><p class="text-sm font-medium text-ok">Tu proyecto insignia avanza</p><p class="mt-1 leading-relaxed text-tinta">${texto}</p></div>
+    </section>`;
+
+  // Repaso por recuperación: piensa la respuesta antes de abrirla
+  const repaso = (preguntas) => `
+    <section class="space-y-3">
+      <h2 class="font-display text-2xl font-semibold text-white">Repaso</h2>
+      <p class="text-sm text-tenue">Responde de memoria antes de abrir cada una. Recordar sin mirar es lo que fija lo aprendido.</p>
+      ${preguntas.map((q, i) => `
+        <details class="group rounded-lg border border-borde bg-panel p-4">
+          <summary class="cursor-pointer list-none text-white"><span class="mr-2 tabular-nums text-tenue">${i + 1}</span>${q.p} <span class="ml-1 text-sm text-senal group-open:hidden">Ver respuesta</span></summary>
+          <p class="mt-3 border-t border-borde pt-3 leading-relaxed text-tinta/90">${q.r}</p>
+        </details>`).join('')}
+    </section>`;
+
+  // Activa botones de copiar y pasos marcables dentro de una lección (lo llama app.js)
+  const CLAVE_PASOS = 'curso-claude-pasos';
+  const leerPasos = () => { try { return JSON.parse(localStorage.getItem(CLAVE_PASOS)) || {}; } catch { return {}; } };
+  function activar(raiz, clave) {
+    raiz.querySelectorAll('[data-copiar]').forEach(b => (b.onclick = async () => {
+      const texto = b.parentElement.querySelector('pre').textContent;
+      try { await navigator.clipboard.writeText(texto); b.textContent = 'Copiado'; }
+      catch { b.textContent = 'Selecciona y copia'; }
+      setTimeout(() => (b.textContent = 'Copiar'), 1600);
+    }));
+    raiz.querySelectorAll('[data-construimos]').forEach((bloque, n) => {
+      const id = `${clave}#${n}`;
+      const cajas = [...bloque.querySelectorAll('[data-paso]')];
+      const marcador = bloque.querySelector('.pasos-marcador');
+      const pintar = () => {
+        const hechos = cajas.filter(c => c.checked).length;
+        marcador.textContent = `${hechos} de ${cajas.length} pasos`;
+        marcador.className = `pasos-marcador text-sm tabular-nums ${hechos === cajas.length ? 'text-ok' : 'text-tenue'}`;
+      };
+      const guardados = leerPasos()[id] || [];
+      cajas.forEach(c => {
+        c.checked = guardados.includes(+c.dataset.paso);
+        c.onchange = () => {
+          const todo = leerPasos();
+          todo[id] = cajas.filter(x => x.checked).map(x => +x.dataset.paso);
+          try { localStorage.setItem(CLAVE_PASOS, JSON.stringify(todo)); } catch {}
+          pintar();
+        };
+      });
+      pintar();
+    });
+  }
+
+  return {
+    codigo, encargo, porQueCuando, caja, apartado, practica, reto, fuente, test,
+    copiable, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, activar,
+  };
 })();
 
 // Registro de lecciones: clave "pilar/leccion" → { html(ctx), init(raiz, ctx) }

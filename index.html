@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="es" class="h-full" style="color-scheme: dark">
+<html lang="es" class="h-full" style="color-scheme: light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Curso Claude</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23142030'/><circle cx='16' cy='16' r='6' fill='%235CC8F0'/><circle cx='16' cy='16' r='10.5' fill='none' stroke='%235CC8F0' stroke-opacity='.4' stroke-width='2'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23FAF7F2'/><circle cx='16' cy='16' r='6' fill='%23C2410C'/><circle cx='16' cy='16' r='10.5' fill='none' stroke='%23C2410C' stroke-opacity='.4' stroke-width='2'/></svg>">
 
   <!-- Tailwind vía CDN: estilos sin instalar nada -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // Tokens de diseño "Sala de control": cada color comunica un estado, no decora.
+    // Tokens de diseño "Cuaderno cálido" (v2): claro para estudiar; cada color comunica un estado, no decora.
     tailwind.config = {
       theme: {
         extend: {
@@ -19,17 +19,19 @@
             mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],          // solo código real
           },
           colors: {
-            fondo: '#0E1621',   // consola azul pizarra
-            panel: '#142030',   // módulos de la consola
-            borde: '#22344A',   // líneas de bastidor
-            tinta: '#D7E0EA',   // texto principal
-            tenue: '#8A9BB0',   // texto secundario
-            senal: '#5CC8F0',   // señal / progreso / enlaces
-            piloto: '#F2B84B',  // decisiones de arquitecto (piloto ámbar)
-            ok: '#5DD39E',      // completado
+            fondo: '#FAF7F2',   // papel cálido
+            panel: '#FFFFFF',   // tarjetas
+            borde: '#E7E1D7',   // líneas suaves
+            tinta: '#3A342E',   // texto de lectura
+            tenue: '#6E665C',   // texto secundario
+            white: '#1A1714',   // "texto fuerte": títulos y énfasis (en v1 era blanco)
+            black: '#EFE8DC',   // fondos de código y campos (en v1 era negro)
+            senal: '#C2410C',   // terracota: acción / enlace / disponible
+            piloto: '#7C3AED',  // violeta: SOLO decisiones de arquitecto
+            ok: '#15803D',      // verde: completado
             // Alias para módulos escritos antes del rediseño
-            dato: '#5CC8F0',
-            acento: '#F2B84B',
+            dato: '#C2410C',
+            acento: '#7C3AED',
           },
         },
       },
@@ -43,7 +45,7 @@
     h1, h2, h3 { font-family: "Barlow Semi Condensed", system-ui, sans-serif; letter-spacing: .005em; }
     /* Foco visible para teclado */
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid #5CC8F0; outline-offset: 2px; border-radius: 6px;
+      outline: 2px solid #C2410C; outline-offset: 2px; border-radius: 6px;
     }
     /* Mapa del sistema: la señal recorre la línea una vez al cargar */
     @keyframes recorrido { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -64,8 +66,8 @@
       <!-- Marca -->
       <a href="#" class="flex items-center gap-3 border-b border-borde px-6 py-5">
         <svg class="h-8 w-8 shrink-0" viewBox="0 0 32 32" aria-hidden="true">
-          <circle cx="16" cy="16" r="5.5" fill="#5CC8F0"/>
-          <circle cx="16" cy="16" r="10.5" fill="none" stroke="#5CC8F0" stroke-opacity=".35" stroke-width="2"/>
+          <circle cx="16" cy="16" r="5.5" fill="#C2410C"/>
+          <circle cx="16" cy="16" r="10.5" fill="none" stroke="#C2410C" stroke-opacity=".35" stroke-width="2"/>
         </svg>
         <span>
           <span class="block font-display text-xl font-semibold leading-none text-white">Curso Claude</span>
@@ -88,7 +90,7 @@
     </aside>
 
     <!-- Fondo oscuro al abrir el menú en móvil -->
-    <div id="velo" class="fixed inset-0 z-20 hidden bg-black/60 lg:hidden"></div>
+    <div id="velo" class="fixed inset-0 z-20 hidden bg-[#1A1714]/40 lg:hidden"></div>
 
     <!-- ============ ZONA PRINCIPAL ============ -->
     <div class="flex min-w-0 flex-1 flex-col">

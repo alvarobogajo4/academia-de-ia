@@ -63,7 +63,7 @@ window.SECCIONES = (function () {
             <div class="mt-4 border-b border-borde">${filas}</div>
           </section>
 
-          <button id="reiniciar" class="text-sm text-tenue underline underline-offset-4 hover:text-[#F08A8A]">Borrar mi progreso</button>
+          <button id="reiniciar" class="text-sm text-tenue underline underline-offset-4 hover:text-[#B91C1C]">Borrar mi progreso</button>
         </div>`;
     },
     init(raiz) {
@@ -72,7 +72,7 @@ window.SECCIONES = (function () {
         if (btn.dataset.confirmar) { window.Curso.reiniciar(); mostrar(); return; }
         btn.dataset.confirmar = '1';
         btn.textContent = 'Pulsa otra vez para borrarlo todo';
-        btn.classList.add('text-[#F08A8A]');
+        btn.classList.add('text-[#B91C1C]');
       };
     },
   };
@@ -87,7 +87,7 @@ window.SECCIONES = (function () {
       </summary>
       <dl class="grid gap-4 pb-6 pl-0 sm:grid-cols-3 sm:pl-60">
         <div><dt class="text-sm font-medium text-ok">Cuándo usarla</dt><dd class="mt-1 leading-relaxed text-tinta/90">${t.cuando}</dd></div>
-        <div><dt class="text-sm font-medium text-[#F08A8A]">Cuándo no</dt><dd class="mt-1 leading-relaxed text-tinta/90">${t.noCuando}</dd></div>
+        <div><dt class="text-sm font-medium text-[#B91C1C]">Cuándo no</dt><dd class="mt-1 leading-relaxed text-tinta/90">${t.noCuando}</dd></div>
         <div><dt class="text-sm font-medium text-senal">Pídela así</dt><dd class="mt-1 leading-relaxed text-tinta/90">${t.prompt}</dd></div>
       </dl>
     </details>`;

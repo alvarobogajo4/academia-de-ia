@@ -13,6 +13,12 @@ Convertir al usuario en un **Arquitecto de IA capaz de diseñar, montar y vender
 - **Orientado a producto.** Conectar lo aprendido con "Mis proyectos": algo que un cliente real pagaría.
 - **Verificar siempre.** Nada está "hecho" sin comprobarlo (consola sin errores, captura revisada, fuentes oficiales citadas).
 
+### Perfil del alumno y proyecto insignia (v2, 2026-11-18)
+- Data Analyst de RR. HH. (People Analytics): Excel, Power BI, Python/R y exportaciones del HRIS. Claude.ai y Claude Code aprobados en su empresa.
+- Meta a 12 meses: **referente de IA en RR. HH.**, capaz de montar proyectos grandes en su trabajo.
+- Hilo conductor: el **Copiloto de People Analytics** (`INSIGNIA` en `js/datos/curriculo.js`); cada pilar construye una pieza. Cada lección cierra con su versión cliente.
+- Plan completo: `docs/plan-master.md`.
+
 ## Roles
 - **Usuario**: decide el producto (qué se construye, orden, aspecto visual). Nivel técnico inicial.
 - **Claude**: Arquitecto de IA Senior, Tech Lead y mentor. Gestiona la complejidad técnica.
@@ -52,8 +58,9 @@ Después, actúa. Nada de pasos sin explicar.
 
 Formato de cada decisión: pregunta → regla rápida → cómo se hace → caso práctico.
 
-### Formato de máster (una página por lección)
-- Cada lección: **encargo** (problema real) → **concepto** (por qué / cuándo) → **práctica** interactiva → **reto** para el proyecto real.
+### Formato de máster v2: aprender haciendo (una página por lección)
+- Cada lección: **caso de su trabajo** (encargo) → **dónde va esto** (`dondeVa`: qué archivo/prompt, quién lo lee, cuándo) → concepto mínimo + **ejercicio de decisión** → **construimos juntos** (`construimos`: pasos con texto copiable y "debe salir") → **hazlo ahora en tu trabajo** (`hazloAhora`) → **plantilla** copiable → **versión cliente** → **pieza del proyecto insignia** → **repaso** (3-4 preguntas de recuperación).
+- Menos explicar, más hacer: cada concepto se aterriza en "cómo lo haría yo", con comandos y prompts concretos. Lección piloto de referencia: `modulos/01-dia-cero/claude-md.js`. Las lecciones v1 se migran a este formato poco a poco.
 - Cada pilar termina con un **test** y un **proyecto del pilar**.
 - Las lecciones se construyen con las piezas de `js/piezas.js` (no inventar estilos nuevos).
 
@@ -66,9 +73,9 @@ Formato de cada decisión: pregunta → regla rápida → cómo se hace → caso
 ## Tecnología
 - HTML5 + JavaScript (sin frameworks, sin paso de compilación).
 - Tailwind CSS vía CDN.
-- Estética "Sala de control" (oscura, dashboard de datos). Tokens en `index.html`:
-  - `fondo` #0E1621, `panel` #142030, `borde` #22344A, `tinta` #D7E0EA, `tenue` #8A9BB0.
-  - El color comunica estado, nunca decora: `senal` #5CC8F0 = disponible/enlace, `piloto` #F2B84B = **solo** decisiones de arquitecto, `ok` #5DD39E = completado.
+- Estética "Cuaderno cálido" (clara, pensada para estudiar). Tokens en `index.html`:
+  - `fondo` #FAF7F2, `panel` #FFFFFF, `borde` #E7E1D7, `tinta` #3A342E, `tenue` #6E665C. `white` = texto fuerte (#1A1714) y `black` = fondo de código (#EFE8DC): heredados de la v1, no son literalmente blanco y negro.
+  - El color comunica estado, nunca decora: `senal` #C2410C (terracota) = acción/enlace, `piloto` #7C3AED (violeta) = **solo** decisiones de arquitecto, `ok` #15803D = completado / proyecto insignia, rojo #B91C1C = error o fuga, ámbar suave #FEF7E0 = "dónde va esto".
   - Tipografía: Barlow Semi Condensed (títulos), IBM Plex Sans (lectura), IBM Plex Mono (solo código).
   - Sin etiquetas en MAYÚSCULAS, sin tarjetas idénticas; una sola animación (la señal del mapa) y respetando "reducir movimiento".
 - Se abre directamente con doble clic en `index.html`.

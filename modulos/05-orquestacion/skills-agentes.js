@@ -120,7 +120,7 @@ Si el currículum está en inglés, usa la skill de idiomas.`;
           <div class="p-5">
             <ul id="maleta" class="space-y-3"></ul>
             <label class="mt-5 block max-w-sm text-sm"><span class="text-tenue">Currículums por oferta: <span id="n-cv" class="tabular-nums text-white"></span></span>
-              <input id="cv" type="range" min="50" max="1000" step="50" value="300" class="mt-2 w-full accent-[#5CC8F0]"></label>
+              <input id="cv" type="range" min="50" max="1000" step="50" value="300" class="mt-2 w-full accent-[#C2410C]"></label>
             <div class="mt-5 grid gap-4 border-t border-borde pt-4 sm:grid-cols-3">
               <div><p class="text-sm text-tenue">Por currículum</p><p id="t-cv" class="font-display text-2xl font-semibold tabular-nums text-white"></p></div>
               <div><p class="text-sm text-tenue">Por oferta</p><p id="t-total" class="font-display text-2xl font-semibold tabular-nums text-white"></p></div>
@@ -135,7 +135,7 @@ Si el currículum está en inglés, usa la skill de idiomas.`;
         ${apartado('La decisión, caso a caso')}
         <div class="rounded-lg border border-piloto/40 bg-panel">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
-            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#F2B84B]"></span>¿Cómo equipas a este agente?</p>
+            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#7C3AED]"></span>¿Cómo equipas a este agente?</p>
             <p id="dec-marcador" class="text-sm tabular-nums text-tenue"></p>
           </div>
           <ol id="dec" class="divide-y divide-borde"></ol>
@@ -211,7 +211,7 @@ Si el currículum está en inglés, usa la skill de idiomas.`;
         const optimo = MALETA.every(s => cfg[s.id] === s.mejor);
         $('#maleta-avisos').innerHTML = optimo
           ? `<li class="text-ok">Equipaje óptimo: ${Math.round((1 - porCv / todo) * 100)} % menos que precargarlo todo, y el agente tiene siempre lo que usa en cada currículum.</li>`
-          : av.map(([k, m]) => `<li class="${k === 'error' ? 'text-[#F08A8A]' : 'text-tenue'}">${m}</li>`).join('');
+          : av.map(([k, m]) => `<li class="${k === 'error' ? 'text-[#B91C1C]' : 'text-tenue'}">${m}</li>`).join('');
       };
       raiz.querySelectorAll('#maleta [data-s]').forEach(li => li.querySelectorAll('.modo').forEach(b => (b.onclick = () => { cfg[li.dataset.s] = b.dataset.m; pintar(); })));
       $('#cv').oninput = pintar;
@@ -234,10 +234,10 @@ Si el currículum está en inglés, usa la skill de idiomas.`;
         li.querySelectorAll('.dec-op').forEach(b => (b.onclick = () => {
           const bien = b.dataset.o === c.ok;
           resp[i] = b.dataset.o;
-          li.querySelectorAll('.dec-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.dec-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.dec-exp');
-          e.className = `dec-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+          e.className = `dec-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
           e.textContent = (bien ? 'Correcto. ' : `Mejor: ${OPC.find(o => o.id === c.ok).t.toLowerCase()}. `) + c.por;
           marcador();
         }));

@@ -8,7 +8,7 @@
   // Monoespaciada solo para nombres de archivo reales, no para frases
   const esArchivo = (x) => /^[.~@]|\.(md|mdc)\b|cursorrules/.test(x);
   const btn = 'rounded-md border border-borde px-3 py-1.5 text-left text-sm text-tinta/90 hover:border-tenue/60';
-  const rojo = 'text-[#F08A8A]';
+  const rojo = 'text-[#B91C1C]';
 
   // ---------- Práctica 1: ¿dónde lo guardarías? ----------
   const SITIOS = {
@@ -120,7 +120,7 @@
         <p class="max-w-[62ch] leading-relaxed text-tenue">Ocho frases que la gestora quiere que Claude “recuerde”. Elige para cada una su sitio.</p>
         <div class="rounded-lg border border-piloto/40 bg-panel">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
-            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#F2B84B]"></span>¿Dónde lo guardarías?</p>
+            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#7C3AED]"></span>¿Dónde lo guardarías?</p>
             <p id="dl-marcador" class="text-sm tabular-nums text-tenue" aria-live="polite">0 de ${CASOS.length}</p>
           </div>
           <ol id="donde" class="divide-y divide-borde"></ol>
@@ -227,8 +227,8 @@
         const i = +li.dataset.c, c = CASOS[i];
         li.querySelectorAll('.dl-op').forEach(b => (b.onclick = () => {
           const bien = b.dataset.k === c.ok;
-          li.querySelectorAll('.dl-op').forEach(x => x.classList.remove('border-ok', 'border-[#F08A8A]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#F08A8A]');
+          li.querySelectorAll('.dl-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.dl-exp');
           e.className = `dl-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : rojo}`;
           e.textContent = bien ? `Correcto. ${c.por}` : `Mejor: ${SITIOS[c.ok]}. ${c.por}`;

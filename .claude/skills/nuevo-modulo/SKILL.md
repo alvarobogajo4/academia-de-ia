@@ -21,13 +21,14 @@ Sigue estos pasos en orden. No te saltes ninguno: este comando existe para que e
 - Anota las fuentes en `docs/fuentes.md`, en una sección con el nombre de la lección y la fecha.
 - Si un dato no se puede confirmar, no lo pongas, o márcalo como aproximado.
 
-## 3. Diseñar la lección (formato máster, ver CLAUDE.md)
-Antes de escribir código, decide y resume en 4 líneas:
-1. **Encargo**: un problema real de negocio, RR. HH. o finanzas que la lección resuelve.
-2. **Concepto**: por qué y cuándo (Magia Explicada).
-3. **Práctica interactiva**: algo que el alumno hace en la web (simulador, constructor, comparador…), no solo leer.
-4. **Reto**: qué aplica después a su proyecto real (ver `js/datos/proyectos.js`).
-Si la lección es una "Decisión de arquitecto", la práctica debe entrenar **la decisión** (elegir entre opciones y ver por qué).
+## 3. Diseñar la lección (formato v2 de CLAUDE.md: aprender haciendo)
+Antes de escribir código, decide y resume:
+1. **Caso de su trabajo** (People Analytics) y qué pieza del proyecto insignia construye (`INSIGNIA` en curriculo.js).
+2. **Dónde va esto**: qué archivo o prompt, quién lo lee y cuándo (`dondeVa`).
+3. **Ejercicio de decisión** interactivo (elegir y ver por qué).
+4. **Construimos juntos**: pasos reales con texto copiable y "debe salir" (`construimos`). Con datos ficticios.
+5. **Hazlo ahora en tu trabajo**, **plantilla**, **versión cliente**, **pieza insignia** y **repaso**.
+Referencia: `modulos/01-dia-cero/claude-md.js`.
 
 ## 4. Escribir el archivo
 Crea `modulos/<nn>-<pilar>/<leccion>.js` con esta forma:

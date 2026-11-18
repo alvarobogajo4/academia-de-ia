@@ -83,8 +83,8 @@
         ${apartado('Qué puede hacer un plugin en tu ordenador')}
         <p class="max-w-[62ch] leading-relaxed text-tinta/90">La documentación oficial es tajante: un plugin puede ejecutar cualquier código en tu equipo con tus permisos de usuario. Pero no todas sus piezas son iguales:</p>
         <div class="grid gap-3 sm:grid-cols-2">
-          <div class="rounded-lg border border-[#F08A8A]/40 bg-panel p-4">
-            <p class="font-medium text-[#F08A8A]">Ejecutan código</p>
+          <div class="rounded-lg border border-[#B91C1C]/40 bg-panel p-4">
+            <p class="font-medium text-[#B91C1C]">Ejecutan código</p>
             <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-tinta/90 marker:text-borde">
               <li><span class="text-white">Hooks</span>: comandos que se disparan solos (antes o después de cada acción de Claude).</li>
               <li><span class="text-white">Servidores MCP y LSP</span>: programas que arrancan en tu equipo.</li>
@@ -124,7 +124,7 @@
         <p class="max-w-[62ch] leading-relaxed text-tenue">Cuatro plugins que alguien te propone. Abre sus archivos, léelos y decide. <span class="text-tinta">Son ejemplos inventados para practicar</span>, pero las trampas son reales.</p>
         <div class="rounded-lg border border-piloto/40 bg-panel">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
-            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#F2B84B]"></span>Auditoría</p>
+            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#7C3AED]"></span>Auditoría</p>
             <p id="insp-marcador" class="text-sm tabular-nums text-tenue"></p>
           </div>
           <div id="insp-casos" class="flex flex-wrap gap-2 border-b border-borde px-5 py-3" role="tablist" aria-label="Plugins a revisar"></div>
@@ -190,7 +190,7 @@
         $('#insp-marcador').textContent = n ? `${bien} de ${CASOS.length} decisiones acertadas` : `${CASOS.length} plugins por revisar`;
         raiz.querySelectorAll('.insp-caso').forEach((b, i) => {
           const est = resp[i] === undefined ? '' : resp[i] === CASOS[i].ok ? 'ok' : 'mal';
-          b.className = `insp-caso rounded-md border px-3 py-1.5 text-sm ${i === actual ? 'border-senal bg-senal/10 text-white' : 'border-borde text-tenue hover:text-white'} ${est === 'ok' ? '!border-ok' : est === 'mal' ? '!border-[#F08A8A]' : ''}`;
+          b.className = `insp-caso rounded-md border px-3 py-1.5 text-sm ${i === actual ? 'border-senal bg-senal/10 text-white' : 'border-borde text-tenue hover:text-white'} ${est === 'ok' ? '!border-ok' : est === 'mal' ? '!border-[#B91C1C]' : ''}`;
           b.setAttribute('aria-selected', i === actual);
         });
       };
@@ -210,7 +210,7 @@
         $('#insp-archivos').innerHTML = Object.keys(c.archivos).map(a => `<button class="insp-arch" data-a="${a}">${a}</button>`).join('');
         raiz.querySelectorAll('.insp-arch').forEach(b => (b.onclick = () => verArchivo(b.dataset.a)));
         verArchivo(Object.keys(c.archivos)[0]);
-        $('#insp-decision').innerHTML = DECISIONES_A.map(d => `<button data-d="${d.id}" class="insp-dec ${btn} ${resp[i] === d.id ? (d.id === c.ok ? 'border-ok' : 'border-[#F08A8A]') : ''}">${d.t}</button>`).join('');
+        $('#insp-decision').innerHTML = DECISIONES_A.map(d => `<button data-d="${d.id}" class="insp-dec ${btn} ${resp[i] === d.id ? (d.id === c.ok ? 'border-ok' : 'border-[#B91C1C]') : ''}">${d.t}</button>`).join('');
         raiz.querySelectorAll('.insp-dec').forEach(b => (b.onclick = () => decidir(b.dataset.d)));
         const exp = $('#insp-exp');
         if (resp[i] === undefined) exp.className = 'mt-3 hidden';
@@ -221,15 +221,15 @@
       const pintarExp = (d) => {
         const c = CASOS[actual], bien = d === c.ok;
         const exp = $('#insp-exp');
-        exp.className = `mt-3 max-w-[75ch] leading-relaxed ${bien ? 'text-ok' : 'text-[#F08A8A]'}`;
+        exp.className = `mt-3 max-w-[75ch] leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
         exp.innerHTML = `${bien ? 'Bien decidido.' : `Mejor decisión: ${DECISIONES_A.find(x => x.id === c.ok).t.toLowerCase()}.`} <span class="text-tinta/90">${c.por}</span>`;
       };
 
       const decidir = (d) => {
         resp[actual] = d;
         raiz.querySelectorAll('.insp-dec').forEach(b => {
-          b.classList.remove('border-ok', 'border-[#F08A8A]');
-          if (b.dataset.d === d) b.classList.add(d === CASOS[actual].ok ? 'border-ok' : 'border-[#F08A8A]');
+          b.classList.remove('border-ok', 'border-[#B91C1C]');
+          if (b.dataset.d === d) b.classList.add(d === CASOS[actual].ok ? 'border-ok' : 'border-[#B91C1C]');
         });
         pintarExp(d);
         marcador();
@@ -243,7 +243,7 @@
       const lista = $('#checklist');
       lista.innerHTML = CHECKLIST.map(([t, d], i) => `
         <li><label class="flex cursor-pointer gap-3 rounded-lg border border-borde bg-fondo p-3 hover:border-tenue/50">
-          <input type="checkbox" class="peer mt-1 accent-[#5DD39E]">
+          <input type="checkbox" class="peer mt-1 accent-[#15803D]">
           <span class="mt-0.5 w-5 text-sm tabular-nums text-tenue">${i + 1}</span>
           <span class="peer-checked:opacity-50"><span class="text-white">${t}</span><span class="block text-sm leading-relaxed text-tenue">${d}</span></span>
         </label></li>`).join('');
