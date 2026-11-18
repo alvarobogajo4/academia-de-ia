@@ -181,4 +181,15 @@ const BITACORA = [
     porque: 'Una lección no está aprendida hasta que se aplica. Y una barrera que Claude puede quitarse solo no es una barrera: por eso editar permisos y hooks pide tu visto bueno.',
     concepto: 'Proteger las barreras', pilar: 'infraestructura',
   },
+  {
+    fecha: '2026-11-18', titulo: 'Primer commit y lección de memoria',
+    hicimos: [
+      'Primer commit del repositorio de APP_IA, con .gitattributes para unificar los saltos de línea entre Windows, Mac y Linux.',
+      'Lección de decisión de arquitecto “Memoria a corto y largo plazo”: tres horizontes, el mapa de archivos de memoria, un ejercicio de “¿dónde lo guardarías?” y un simulador de qué tiene Claude en contexto tras leer, /compact y /clear.',
+      'Traducción entre herramientas: CLAUDE.md, .claude/rules, AGENTS.md y las reglas de Cursor (.cursor/rules y el antiguo .cursorrules).',
+      'Hallazgo real: la memoria automática se guarda por repositorio git. Con la raíz en la carpeta de usuario, todos los proyectos compartían memoria; al crear el repositorio de APP_IA copiamos sus 3 notas a la nueva carpeta para no empezar de cero.',
+    ],
+    porque: 'Cada cambio de infraestructura tiene efectos secundarios. Separar el repositorio era correcto, pero movía la memoria de sitio: un arquitecto busca esas consecuencias antes de que alguien las sufra.',
+    concepto: 'Cada cosa en su horizonte de memoria', pilar: 'infraestructura',
+  },
 ];

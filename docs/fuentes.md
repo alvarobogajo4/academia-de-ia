@@ -116,3 +116,20 @@
   - Las reglas allow de `.claude/settings.json` solo se aplican tras aceptar la confianza del espacio de trabajo; deny y ask no la necesitan. La confianza se guarda por la raíz del repositorio git.
   - Modos: default (Manual), acceptEdits, plan, auto, dontAsk, bypassPermissions. Shift+Tab los alterna.
 - Hallazgo en el equipo del alumno: el repositorio git tiene su raíz en C:\Users\Usuario (toda la carpeta de usuario), no en el proyecto.
+
+## Pilar 06 · Memoria a corto y largo plazo, /rules y .cursorrules (consultado 2026-11-18)
+- https://code.claude.com/docs/en/memory
+  - Dos sistemas: CLAUDE.md (lo escribes tú) y memoria automática (la escribe Claude). Ambos son contexto, no configuración obligatoria; para bloquear, hook PreToolUse.
+  - Ubicaciones: política gestionada (Windows `C:\Program Files\ClaudeCode\CLAUDE.md`), `~/.claude/CLAUDE.md`, `./CLAUDE.md` o `./.claude/CLAUDE.md`, `./CLAUDE.local.md` (al .gitignore). Se concatenan, no se sustituyen; si se contradicen, Claude puede elegir cualquiera.
+  - CLAUDE.md de subcarpetas: se cargan al leer/editar un archivo de esa carpeta. Imports `@ruta`, hasta 4 saltos; no ahorran contexto. Comentarios HTML de bloque se eliminan antes de inyectar.
+  - Objetivo: menos de 200 líneas por CLAUDE.md; se omite un archivo de más de 4 MiB. `/context all` (Memory files), `/memory`, `/doctor prompt-audit` (v2.1.283+).
+  - `.claude/rules/*.md`: sin `paths` se cargan al empezar; con `paths:` (globs) al usar Read/Write/Edit sobre un archivo que coincide. `paths` es el único campo del frontmatter. `~/.claude/rules/` para reglas personales.
+  - AGENTS.md: Claude Code lo lee solo si no hay CLAUDE.md/CLAUDE.local.md; con ambos, solo CLAUDE.md (configurable en /config, "Project instructions"). Alternativa: CLAUDE.md que importa `@AGENTS.md`.
+  - Memoria automática: `~/.claude/projects/<proyecto>/memory/`, `<proyecto>` derivado del repositorio git (comparten carpeta todos los worktrees y subcarpetas). MEMORY.md: se cargan las primeras 200 líneas o 25 KB; notas de tema bajo demanda. Tipos: user, feedback, project, reference. Local a la máquina. `autoMemoryEnabled`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`, `autoMemoryDirectory`.
+  - `claudeMdExcludes` para repositorios grandes; la política gestionada no se puede excluir.
+- https://code.claude.com/docs/en/context-window ("What survives compaction")
+  - Tras /compact: CLAUDE.md de la raíz, reglas sin paths y memoria automática se reinyectan desde disco; reglas con paths y CLAUDE.md anidados se resumen y se recargan bajo demanda; se releen hasta 5 archivos recientes; cuerpos de skills invocadas reinyectados (5.000 tokens por skill, 25.000 en total).
+  - Cifras del simulador: ilustrativas, basadas en el ejemplo de esa página (MEMORY.md 680, ~/.claude/CLAUDE.md 320, CLAUDE.md 1.800, regla 380, resumen 1.725).
+- https://cursor.com/docs/context/rules
+  - Reglas en `.cursor/rules/*.mdc` (un .md ahí se ignora); frontmatter `description`, `globs`, `alwaysApply`; tipos Always Apply, Apply Intelligently, Apply to Specific Files, Apply Manually. AGENTS.md en raíz y subcarpetas. `.cursorrules`: formato antiguo de un único archivo (la página actual no lo menciona).
+- Hallazgo en el equipo del alumno: con la raíz git en C:\Users\Usuario, todos los proyectos compartían una memoria automática (8 notas). Tras `git init` en APP_IA, se copiaron sus 3 notas a la nueva carpeta de memoria del proyecto.
