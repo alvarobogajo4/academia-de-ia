@@ -1,0 +1,118 @@
+# Fuentes consultadas
+
+## Pilar 01 · Día Cero y Estructura (consultado 2026-11-15)
+- Documentación oficial "How Claude remembers your project": https://code.claude.com/docs/en/memory
+  - Niveles de CLAUDE.md: organización (managed policy), usuario (`~/.claude/CLAUDE.md`), proyecto (`./CLAUDE.md` o `./.claude/CLAUDE.md`), local (`./CLAUDE.local.md`, fuera de git).
+  - Se cargan todos y se **suman** (no se sustituyen); el más cercano a la carpeta de trabajo se lee el último.
+  - CLAUDE.md de subcarpetas: se cargan bajo demanda, cuando Claude toca un archivo de esa subcarpeta.
+  - Recomendación: menos de 200 líneas por archivo; instrucciones concretas y verificables.
+  - Es contexto, no una obligación técnica: para bloquear acciones se usan hooks o `permissions.deny`.
+  - `/init` genera un CLAUDE.md inicial analizando el proyecto; `/memory` permite ver y editar memorias.
+  - `.claude/rules/*.md`: reglas por tema; con `paths:` en el frontmatter solo se cargan al tocar esos archivos.
+  - Importar otros archivos: `@ruta/al/archivo`.
+
+## Decisiones de arquitecto (consultado 2026-11-15)
+- Skills y comandos: https://code.claude.com/docs/en/skills
+  - `.claude/commands/<n>.md` sigue funcionando; las skills (`.claude/skills/<n>/SKILL.md`) son el formato amplio. Mismo nombre → gana la skill.
+  - `$ARGUMENTS` (y `$0`, `$1`…), `disable-model-invocation: true` (solo el usuario lo lanza), `user-invocable: false` (solo Claude), `allowed-tools`, `context: fork`.
+- Subagentes: https://code.claude.com/docs/en/sub-agents
+  - `.claude/agents/` (proyecto) o `~/.claude/agents/` (usuario). Contexto propio; devuelven solo un resumen.
+  - Guía oficial: conversación principal para iterar; subagente para trabajo aislado con salida extensa o restricciones de herramientas; skill para flujos reutilizables dentro del contexto principal.
+- Permisos: https://code.claude.com/docs/en/permissions
+  - Orden de evaluación: deny → ask → allow. Un allow no abre excepciones en un deny. Deny de cualquier nivel gana.
+  - Modos: default (Manual), acceptEdits, plan, auto, dontAsk, bypassPermissions.
+  - Managed settings por encima de todo; los hooks bloqueantes actúan antes de las reglas.
+
+## Lección 04 · Comandos personalizados (consultado 2026-11-17)
+- https://code.claude.com/docs/en/skills
+  - Ubicación: `.claude/skills/<nombre>/SKILL.md` (proyecto), `~/.claude/skills/` (personal), plugins (`/plugin:skill`). `.claude/commands/<n>.md` sigue funcionando; mismo nombre → gana la skill.
+  - Quién lo lanza: por defecto tú y Claude; `disable-model-invocation: true` → solo tú (su descripción no se carga en contexto), pensado para flujos con efectos como `/deploy`; `user-invocable: false` → solo Claude (conocimiento de fondo).
+  - `description`: Claude la usa para decidir cuándo aplicarla; poner primero el caso de uso (límite 1.536 caracteres junto a `when_to_use`).
+  - `argument-hint`: pista que se muestra al autocompletar. `$ARGUMENTS`, `$0`, `$1`…
+  - Archivos de apoyo en la carpeta de la skill; SKILL.md por debajo de 500 líneas. Contexto dinámico con !`comando`.
+
+## Lección 04 · Crear tu primera skill (consultado 2026-11-17)
+- https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+  - Carga por capas (progressive disclosure): nivel 1 metadatos (name + description) siempre, ~100 tokens por skill; nivel 2 cuerpo de SKILL.md al activarse, menos de 5k tokens; nivel 3 archivos de apoyo solo al leerse; los scripts se ejecutan y solo su salida entra en contexto.
+  - `description` debe decir qué hace y cuándo usarla (máx. 1.024 caracteres). `name`: máx. 64, minúsculas, números y guiones; sin "anthropic" ni "claude".
+  - Seguridad: usar solo skills de fuentes de confianza y auditarlas como si se instalara software.
+  - Claude Code: `~/.claude/skills/` (personal) o `.claude/skills/` (proyecto); también por plugins.
+
+## Recorrido de skills: buscar, auditar y usar en agentes (consultado 2026-11-17)
+- https://code.claude.com/docs/en/sub-agents
+  - Campo `skills:` de un subagente: inyecta el contenido COMPLETO de cada skill al arrancar (hasta 32). Sin él, el subagente puede descubrir e invocar skills bajo demanda con la herramienta Skill. Para impedirlo: quitar `Skill` de `tools` o ponerlo en `disallowedTools`.
+  - Los subagentes no heredan las skills ya invocadas en la conversación principal. No se puede precargar una skill con `disable-model-invocation: true`.
+  - `context: fork` en una skill es lo inverso: la skill se ejecuta dentro del agente indicado.
+- https://code.claude.com/docs/en/discover-plugins
+  - Buscar: `/plugin` (pestaña Discover), marketplace oficial `claude-plugins-official`, claude.com/marketplace, `/plugin marketplace add owner/repo` para otros.
+  - Antes de instalar, el panel muestra "Will install" (comandos, agentes, skills, hooks, servidores MCP) y, en el marketplace oficial, el coste de contexto ("Every turn" y "When invoked").
+  - Ámbitos: usuario, proyecto (equipo) o local. `claude plugin details <nombre>` muestra los tokens que añade siempre.
+  - Un plugin puede ejecutar hooks y servidores MCP: leer el panel antes de instalar. Auto-actualización activada solo en marketplaces oficiales.
+
+## Bloque de skills: encontrar, auditar, acotar y probar (consultado 2026-11-17)
+- https://code.claude.com/docs/en/plugins/anthropic-marketplaces
+  - Oficial `claude-plugins-official` (repo anthropics/claude-plugins-official; Anthropic + socios; se añade solo). Comunidad `claude-community` (anthropics/claude-plugins-community; terceros que lo enviaron a Anthropic; se añade a mano). Temáticos: anthropics/skills, knowledge-work-plugins. Terceros: Anthropic no los revisa. Web: claude.com/marketplace (instalaciones, sello "Anthropic verified").
+- https://code.claude.com/docs/en/plugins/security
+  - "A plugin can execute arbitrary code on your machine with your user privileges." Hooks, monitores, mods y servidores MCP/LSP se ejecutan fuera del sandbox; las reglas de permisos cubren las llamadas de Claude, no el código que el plugin ejecuta solo. Skills, comandos y agentes entran como instrucciones. Auto-update puede cambiar los archivos revisados.
+  - Revisión en 4 pasos: 1) `claude plugin marketplace list` (origen); 2) ficha en `/plugin` ("Will install"); 3) leer `hooks/hooks.json`, `.mcp.json` y `bin/`; 4) `claude plugin details` (inventario). Niveles: oficial, comunidad (casi todo fijado a un commit), terceros.
+  - "A marketplace's name tells you who publishes the catalog, not what each plugin in it does".
+- https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+  - Concisión ("Claude is already very smart"); grados de libertad alto/medio/bajo (puente estrecho vs campo abierto); nombres en gerundio o acción, evitar `helper`, `utils`, `data`; descripción en tercera persona con qué + cuándo; referencias a un nivel de profundidad; SKILL.md < 500 líneas; scripts para operaciones deterministas.
+  - Evaluaciones primero: detectar fallos sin skill, 3 escenarios, medir línea base, instrucciones mínimas, iterar. Estructura: skills, query, files, expected_behavior. Probar con Haiku, Sonnet y Opus. Método Claude A (diseña) / Claude B (usa).
+- Medición real en el equipo del alumno (`claude plugin details`, 2026-11-17): equity-research ~1.483 tokens fijos (initiating-coverage 783 líneas, ~11,7k al usarse; hooks.json vacío); market-researcher ~839 fijos (comps-analysis ~11,4k); frontend-design ~80. idea-generation y sector-overview duplicadas con descripción idéntica en ambos plugins.
+
+## Equipar a tus agentes con skills (consultado 2026-11-17)
+- https://code.claude.com/docs/en/sub-agents (ver sección anterior): `skills:` precarga el contenido completo (hasta 32); sin él, invocación bajo demanda con la herramienta Skill; quitar `Skill` de `tools` o ponerlo en `disallowedTools` impide usar skills; no se precargan skills con `disable-model-invocation: true`; los subagentes no heredan las skills de la conversación; `context: fork` en una skill es el mecanismo inverso.
+- Caso real: agente `market-researcher` (plugin market-researcher 0.1.1): nombra 5 skills en su cuerpo sin campo `skills:` (bajo demanda); su `tools` (Read, Write, Edit, mcp__capiq__*, mcp__factset__*) no incluye `Skill` → según la documentación no podría invocarlas (pendiente de comprobar en uso real). Depende de MCP de CapIQ y FactSet. Buenas prácticas visibles: descripción con exclusión ("not for single-name coverage updates"), contenido de terceros tratado como no fiable, citar cada cifra, paradas para revisión humana, sin distribución.
+
+## Pilar 05 · Fundamentos: agentes y subagentes (consultado 2026-11-17)
+- https://code.claude.com/docs/en/how-claude-code-works
+  - Bucle agéntico en tres fases que se mezclan: reunir contexto, actuar y verificar; se repite hasta terminar. Lo mueven el modelo (razona) y las herramientas (actúan); Claude Code es el "agentic harness" que las aporta y gestiona el contexto.
+  - Cinco categorías de herramientas: archivos, búsqueda, ejecución, web e inteligencia de código; además, herramientas de orquestación (subagentes, preguntar al usuario).
+  - El usuario forma parte del bucle: Esc detiene; escribir una corrección la deja en cola y Claude la lee tras la herramienta en curso. Esc dos veces vuelve a un punto anterior (checkpoints de archivos; las acciones remotas no se pueden deshacer).
+  - Al llenarse el contexto, Claude compacta y pueden perderse instrucciones del principio. Consejo oficial: "Delegate, don't dictate".
+- https://code.claude.com/docs/en/sub-agents
+  - Subagentes de serie: Explore (solo lectura, búsqueda en el código), Plan (solo lectura, modo plan), general-purpose (todas las herramientas), claude-code-guide (Haiku, preguntas sobre Claude Code).
+  - Al arrancar recibe: su propio system prompt, el mensaje de encargo que escribe Claude, CLAUDE.md, estado de git y skills precargadas (Explore y Plan sin CLAUDE.md). No ve la conversación, ni las skills ya invocadas, ni los archivos leídos. Devuelve solo un resumen. Excepción: fork (hereda la conversación).
+  - Delegación por la descripción ("use proactively"), por lenguaje natural, @-mención o `claude --agent`. Anidación hasta 3 niveles; hasta 20 subagentes simultáneos por defecto; en segundo plano con Ctrl+B. `/agents` en versiones recientes solo recuerda cómo crearlos.
+  - Los subagentes consumen su propio uso: muchos en paralelo con resultados grandes suman.
+
+## Pilar 05 · Subagente, skill o MCP: cómo decidir (consultado 2026-11-17)
+- https://code.claude.com/docs/en/features-overview ("Extend Claude Code")
+  - Resumen oficial: "CLAUDE.md handles always-on context, skills handle on-demand knowledge and workflows, MCP handles external connections, subagents handle isolation, and hooks handle automation."
+  - Tabla de qué es y cuándo usar: CLAUDE.md (reglas "haz siempre X"), skill (contenido reutilizable, flujos repetibles), subagente (aislamiento, paralelo, trabajadores especializados), MCP (datos o acciones externas), hook (automatización que debe ocurrir en cada evento), plugin (empaquetar y distribuir).
+  - Señales para añadir cada pieza ("Build your setup over time"): error repetido dos veces → CLAUDE.md; mismo procedimiento pegado por tercera vez → skill; copiar datos de una pestaña que Claude no ve → MCP; tarea lateral que inunda la conversación → subagente; algo que debe pasar siempre sin pedirlo → hook; otro repositorio necesita lo mismo → plugin.
+  - Comparativas: skill vs subagente (contenido reutilizable vs trabajador aislado; se combinan con `skills:` y `context: fork`); MCP vs skill (conexión vs saber usarla); hook vs skill (determinista, coste cero, "Put guardrails in hooks" vs instrucciones que Claude interpreta).
+  - Coste de contexto: CLAUDE.md en cada petición; skills bajo (descripciones) hasta usarse; MCP bajo hasta usar una herramienta (búsqueda de herramientas activada por defecto); subagentes aislados; hooks cero salvo que devuelvan salida.
+  - Combinaciones: skill + MCP, skill + subagente, CLAUDE.md + skills, hook + MCP. Para trabajos que superan unos pocos subagentes: dynamic workflows.
+
+## Hook verificar-js (consultado 2026-11-17)
+- https://code.claude.com/docs/en/hooks
+  - Estructura: hooks → evento → { matcher, hooks: [{ type: "command", command, timeout }] }. Matcher con solo letras y `|` = nombres exactos de herramienta (`Edit|Write`).
+  - Entrada por stdin: JSON con session_id, cwd, hook_event_name, tool_name, tool_input (file_path en Edit/Write).
+  - PostToolUse: código 0 = éxito (Claude no ve stderr); código 2 = Claude ve stderr (la herramienta ya se ejecutó, no se bloquea); otros = aviso solo al usuario.
+  - `CLAUDE_PROJECT_DIR` = raíz del proyecto. En Windows los comandos se ejecutan con Git Bash (o PowerShell si no hay Git Bash). Tiempo máximo por defecto: 600 s. `/hooks` es un visor de solo lectura; los cambios en settings se detectan solos.
+
+## Pilar 06 · Hooks: reglas que se cumplen siempre (consultado 2026-11-17)
+- https://code.claude.com/docs/en/hooks-guide
+  - "Hooks are user-defined shell commands... deterministic control: certain actions always happen rather than relying on the LLM to choose to run them."
+  - Eventos (unos 30): SessionStart, UserPromptSubmit, PreToolUse (puede bloquear), PermissionRequest, PostToolUse, PostToolUseFailure, Notification, SubagentStart/Stop, Stop, PreCompact/PostCompact, ConfigChange, FileChanged, SessionEnd, etc.
+  - Bloquear: exit 2 con motivo en stderr, o exit 0 con JSON `hookSpecificOutput.permissionDecision: "deny"` y `permissionDecisionReason`. Un "deny" de PreToolUse se cumple en todos los modos de permisos, incluido bypassPermissions.
+  - Otros códigos (ni 0 ni 2): la acción sigue en la mayoría de eventos, salvo hooks con `onFailure: "block"`.
+  - Ejemplo oficial: proteger .env, package-lock.json y .git/ con un PreToolUse que normaliza las barras de Windows y sale con 2.
+  - SessionStart con matcher "compact" para reinyectar normas tras compactar.
+  - Tipos: command, http, mcp_tool, prompt (un modelo decide con {"ok": true/false}), agent (experimental).
+  - Ubicaciones: ~/.claude/settings.json, .claude/settings.json, .claude/settings.local.json, políticas gestionadas, plugin hooks/hooks.json, frontmatter de skills y subagentes. `disableAllHooks` los desactiva.
+  - Límites: solo se comunican por stdout, stderr y código de salida; PostToolUse no puede deshacer; tiempos máximos por tipo (command 10 min, prompt 30 s, agent 60 s).
+
+## Pilar 06 · Permisos en proyectos complejos (consultado 2026-11-17)
+- https://code.claude.com/docs/en/permissions
+  - "Permission rules are enforced by Claude Code, not by the model." CLAUDE.md da forma a lo que Claude intenta, no a lo que se le permite.
+  - allow / ask / deny; orden deny → ask → allow; gana la primera coincidencia y la especificidad no cambia el orden; un allow no abre excepciones en un deny. `Bash` a secas en deny quita la herramienta del contexto.
+  - Sintaxis: `Bash(npm run *)`, `Read(./.env)`, `WebFetch(domain:x)`, `mcp__servidor__*`. El `*` va tras el subcomando (`Bash(git log *)` y no `Bash(git *)`); `Bash(ls *)` no casa con `lsof`, `Bash(ls*)` sí. Comandos compuestos (&&, ||, ;, |): para permitir sin preguntar, cada parte debe estar permitida; deny y ask se aplican si coincide cualquier parte.
+  - Límite: una regla de Bash no es una frontera de seguridad: `Bash(git push *)` no para `git -C . push`; `Bash(rm *)` no para `/bin/rm` ni `bash -c 'rm …'`. Para eso: sandbox o hook PreToolUse.
+  - Read deny también bloquea Edit y Write sobre esa ruta. Rutas: `/x` relativa al origen de la regla, `//` absoluta, `~/` home; en Windows se normalizan a `/c/...`.
+  - Precedencia: políticas gestionadas por encima de todo; un deny en cualquier nivel no se puede revocar desde otro.
+  - Las reglas allow de `.claude/settings.json` solo se aplican tras aceptar la confianza del espacio de trabajo; deny y ask no la necesitan. La confianza se guarda por la raíz del repositorio git.
+  - Modos: default (Manual), acceptEdits, plan, auto, dontAsk, bypassPermissions. Shift+Tab los alterna.
+- Hallazgo en el equipo del alumno: el repositorio git tiene su raíz en C:\Users\Usuario (toda la carpeta de usuario), no en el proyecto.

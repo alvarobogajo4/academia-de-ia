@@ -1,0 +1,10 @@
+# Capturas y registros de pruebas del navegador (se regeneran)
+.playwright-mcp/
+*.log
+# Arneses de prueba temporales
+_prueba*.html
+# Ajustes personales de Claude Code (no se comparten)
+.claude/settings.local.json
+# Secretos: nunca al repositorio
+.env
+.env.*

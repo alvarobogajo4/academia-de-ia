@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es" class="h-full" style="color-scheme: dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curso Claude</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23142030'/><circle cx='16' cy='16' r='6' fill='%235CC8F0'/><circle cx='16' cy='16' r='10.5' fill='none' stroke='%235CC8F0' stroke-opacity='.4' stroke-width='2'/></svg>">
+
+  <!-- Tailwind vía CDN: estilos sin instalar nada -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tokens de diseño "Sala de control": cada color comunica un estado, no decora.
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Semi Condensed"', 'system-ui', 'sans-serif'], // títulos: señalética técnica
+            sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],            // lectura larga
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],          // solo código real
+          },
+          colors: {
+            fondo: '#0E1621',   // consola azul pizarra
+            panel: '#142030',   // módulos de la consola
+            borde: '#22344A',   // líneas de bastidor
+            tinta: '#D7E0EA',   // texto principal
+            tenue: '#8A9BB0',   // texto secundario
+            senal: '#5CC8F0',   // señal / progreso / enlaces
+            piloto: '#F2B84B',  // decisiones de arquitecto (piloto ámbar)
+            ok: '#5DD39E',      // completado
+            // Alias para módulos escritos antes del rediseño
+            dato: '#5CC8F0',
+            acento: '#F2B84B',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    h1, h2, h3 { font-family: "Barlow Semi Condensed", system-ui, sans-serif; letter-spacing: .005em; }
+    /* Foco visible para teclado */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #5CC8F0; outline-offset: 2px; border-radius: 6px;
+    }
+    /* Mapa del sistema: la señal recorre la línea una vez al cargar */
+    @keyframes recorrido { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes recorrido-v { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .senal { transform-origin: top; animation: recorrido-v .5s cubic-bezier(.6,0,.2,1) both; }
+    @media (min-width: 1024px) { .senal { transform-origin: left; animation-name: recorrido; } }
+    @media (prefers-reduced-motion: reduce) { .senal { animation: none; } }
+  </style>
+</head>
+
+<body class="h-full bg-fondo font-sans text-tinta antialiased">
+  <div class="flex h-full">
+
+    <!-- ============ MENÚ LATERAL ============ -->
+    <aside id="menu"
+      class="fixed inset-y-0 left-0 z-30 flex w-80 -translate-x-full flex-col border-r border-borde bg-panel transition-transform lg:static lg:translate-x-0">
+
+      <!-- Marca -->
+      <a href="#" class="flex items-center gap-3 border-b border-borde px-6 py-5">
+        <svg class="h-8 w-8 shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="5.5" fill="#5CC8F0"/>
+          <circle cx="16" cy="16" r="10.5" fill="none" stroke="#5CC8F0" stroke-opacity=".35" stroke-width="2"/>
+        </svg>
+        <span>
+          <span class="block font-display text-xl font-semibold leading-none text-white">Curso Claude</span>
+          <span class="mt-1 block text-xs text-tenue">Arquitectura de IA aplicada</span>
+        </span>
+      </a>
+
+      <!-- Navegación (se rellena desde js/app.js) -->
+      <nav id="nav" class="flex-1 overflow-y-auto px-3 py-5" aria-label="Navegación del curso"></nav>
+
+      <!-- Progreso global -->
+      <a href="#progreso" class="block border-t border-borde px-6 py-4 hover:bg-white/[.02]">
+        <div class="flex justify-between text-xs text-tenue">
+          <span>Lecciones completadas</span><span id="progreso-texto" class="tabular-nums text-tinta">0</span>
+        </div>
+        <div class="mt-2 h-1 bg-borde">
+          <div id="progreso-barra" class="h-1 bg-ok transition-[width] duration-500" style="width:0%"></div>
+        </div>
+      </a>
+    </aside>
+
+    <!-- Fondo oscuro al abrir el menú en móvil -->
+    <div id="velo" class="fixed inset-0 z-20 hidden bg-black/60 lg:hidden"></div>
+
+    <!-- ============ ZONA PRINCIPAL ============ -->
+    <div class="flex min-w-0 flex-1 flex-col">
+
+      <!-- Barra superior -->
+      <header class="flex items-center gap-3 border-b border-borde px-4 py-3 sm:px-8">
+        <button id="boton-menu" class="rounded-md p-2 text-tenue hover:bg-panel hover:text-white lg:hidden" aria-label="Abrir menú">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <p id="miga" class="truncate text-sm text-tenue">Inicio</p>
+      </header>
+
+      <!-- Contenido (cambia según la sección elegida) -->
+      <main id="contenido" class="flex-1 overflow-y-auto px-4 py-8 sm:px-10 sm:py-10"></main>
+    </div>
+  </div>
+
+  <!-- Orden de carga: 1) datos, 2) piezas, 3) lecciones (se registran), 4) secciones, 5) app (lo pinta todo) -->
+  <script src="js/datos/curriculo.js"></script>
+  <script src="js/datos/tecnologias.js"></script>
+  <script src="js/datos/proyectos.js"></script>
+  <script src="js/datos/chuleta.js"></script>
+  <script src="js/datos/bitacora.js"></script>
+  <script src="js/piezas.js"></script>
+
+  <!-- Lecciones: una línea por lección (las añade /nuevo-modulo) -->
+  <script src="modulos/01-dia-cero/carpetas.js"></script>
+  <script src="modulos/01-dia-cero/claude-md.js"></script>
+  <script src="modulos/01-dia-cero/scaffolding.js"></script>
+  <script src="modulos/01-dia-cero/test.js"></script>
+  <script src="modulos/04-conexiones/comandos.js"></script>
+  <script src="modulos/04-conexiones/primera-skill.js"></script>
+  <script src="modulos/04-conexiones/buscar-skills.js"></script>
+  <script src="modulos/04-conexiones/auditar.js"></script>
+  <script src="modulos/04-conexiones/acotar.js"></script>
+  <script src="modulos/04-conexiones/probar-skill.js"></script>
+  <script src="modulos/04-conexiones/test-skills.js"></script>
+  <script src="modulos/05-orquestacion/agente.js"></script>
+  <script src="modulos/05-orquestacion/subagentes.js"></script>
+  <script src="modulos/05-orquestacion/decidir.js"></script>
+  <script src="modulos/05-orquestacion/skills-agentes.js"></script>
+  <script src="modulos/06-infraestructura/permisos.js"></script>
+  <script src="modulos/06-infraestructura/hooks.js"></script>
+  <!-- /lecciones -->
+
+  <script src="js/secciones.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

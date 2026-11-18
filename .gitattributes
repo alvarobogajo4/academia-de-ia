@@ -1,0 +1,2 @@
+# Saltos de línea unificados (LF) para que Windows, Mac y Linux no generen cambios fantasma
+* text=auto eol=lf

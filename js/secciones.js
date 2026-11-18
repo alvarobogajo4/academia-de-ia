@@ -1,0 +1,278 @@
+// Secciones de apoyo: Mi progreso, Tecnologías, Mis proyectos, Laboratorio, Chuleta y Bitácora.
+// Cada sección: { titulo, html(sub), init(raiz, sub) }. `sub` es lo que va tras la barra en la URL (#tecnologias/html).
+// Usa funciones de js/app.js (estado, piloto, completada…) que ya existen cuando se pinta la página.
+
+window.SECCIONES = (function () {
+  const cabecera = (titulo, intro) => `
+    <header>
+      <h1 class="font-display text-4xl font-bold text-white sm:text-5xl">${titulo}</h1>
+      <p class="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-tenue">${intro}</p>
+    </header>`;
+
+  const buscador = (id, texto) => `
+    <label class="block max-w-md">
+      <span class="sr-only">${texto}</span>
+      <input id="${id}" type="search" placeholder="${texto}" autocomplete="off"
+        class="w-full rounded-md border border-borde bg-panel px-3 py-2 text-tinta placeholder:text-tenue/70 outline-none focus:border-senal">
+    </label>`;
+
+  const normalizar = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  // ---------- Mi progreso ----------
+  const progreso = {
+    titulo: 'Mi progreso',
+    html() {
+      const todas = todasLasLecciones();
+      const hechas = todas.filter(l => completada(l.clave)).length;
+      const siguiente = todas.find(l => !completada(l.clave) && window.LECCIONES[l.clave]) || todas.find(l => !completada(l.clave));
+      const pilaresHechos = PILARES.filter(p => estado(p) === 'hecho').length;
+
+      const filas = PILARES.map(p => {
+        const n = p.lecciones.filter(l => completada(`${p.id}/${l.id}`)).length;
+        const pct = Math.round((n / p.lecciones.length) * 100);
+        return `
+          <a href="#${p.id}" class="group grid items-center gap-x-6 gap-y-2 border-t border-borde py-4 hover:bg-white/[.02] md:grid-cols-[2rem_1fr_14rem_5rem]">
+            <span class="text-sm tabular-nums text-tenue">${p.num}</span>
+            <span class="font-display text-lg font-semibold text-white group-hover:text-senal">${p.titulo}</span>
+            <span class="flex items-center gap-1.5" aria-label="${n} de ${p.lecciones.length} lecciones">
+              ${p.lecciones.map(l => piloto(estadoLeccion(p, l), 'h-2 w-2')).join('')}
+            </span>
+            <span class="text-sm tabular-nums text-tenue md:text-right">${n} de ${p.lecciones.length}<span class="sr-only"> (${pct}%)</span></span>
+          </a>`;
+      }).join('');
+
+      return `
+        <div class="mx-auto max-w-4xl space-y-12 pb-16">
+          ${cabecera('Mi progreso', 'Lo que has completado y lo que te toca ahora. El progreso se guarda en este navegador.')}
+
+          <dl class="grid grid-cols-2 gap-6 border-y border-borde py-5 sm:grid-cols-3">
+            <div><dt class="text-sm text-tenue">Lecciones completadas</dt><dd class="mt-1 font-display text-3xl font-semibold tabular-nums text-white">${hechas}<span class="text-lg text-tenue"> de ${todas.length}</span></dd></div>
+            <div><dt class="text-sm text-tenue">Pilares completados</dt><dd class="mt-1 font-display text-3xl font-semibold tabular-nums text-white">${pilaresHechos}<span class="text-lg text-tenue"> de ${PILARES.length}</span></dd></div>
+          </dl>
+
+          ${siguiente ? `
+            <a href="#${siguiente.clave}" class="group block rounded-lg border border-senal/40 bg-senal/5 p-6 hover:border-senal">
+              <span class="block text-sm font-medium text-senal">Tu siguiente lección</span>
+              <span class="mt-1 block font-display text-2xl font-semibold text-white">${siguiente.t}</span>
+              <span class="mt-1 block text-tenue">Pilar ${siguiente.pilar.num}, ${siguiente.pilar.titulo}</span>
+            </a>` : `
+            <p class="rounded-lg border border-ok/40 bg-ok/5 p-6 text-ok">Has completado todo el curso.</p>`}
+
+          <section>
+            <h2 class="font-display text-2xl font-semibold text-white">Por pilar</h2>
+            <div class="mt-4 border-b border-borde">${filas}</div>
+          </section>
+
+          <button id="reiniciar" class="text-sm text-tenue underline underline-offset-4 hover:text-[#F08A8A]">Borrar mi progreso</button>
+        </div>`;
+    },
+    init(raiz) {
+      const btn = raiz.querySelector('#reiniciar');
+      btn.onclick = () => {
+        if (btn.dataset.confirmar) { window.Curso.reiniciar(); mostrar(); return; }
+        btn.dataset.confirmar = '1';
+        btn.textContent = 'Pulsa otra vez para borrarlo todo';
+        btn.classList.add('text-[#F08A8A]');
+      };
+    },
+  };
+
+  // ---------- Tecnologías ----------
+  const ficha = (t) => `
+    <details id="tec-${t.id}" class="tec group border-t border-borde" data-cat="${t.cat}" data-texto="${normalizar(t.nombre + ' ' + t.que + ' ' + t.cuando)}">
+      <summary class="flex cursor-pointer list-none items-baseline gap-4 py-4 hover:bg-white/[.02]">
+        <span class="w-56 shrink-0 font-display text-lg font-semibold text-white group-open:text-senal">${t.nombre}</span>
+        <span class="flex-1 text-tenue">${t.que}</span>
+        <span class="text-tenue transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+      </summary>
+      <dl class="grid gap-4 pb-6 pl-0 sm:grid-cols-3 sm:pl-60">
+        <div><dt class="text-sm font-medium text-ok">Cuándo usarla</dt><dd class="mt-1 leading-relaxed text-tinta/90">${t.cuando}</dd></div>
+        <div><dt class="text-sm font-medium text-[#F08A8A]">Cuándo no</dt><dd class="mt-1 leading-relaxed text-tinta/90">${t.noCuando}</dd></div>
+        <div><dt class="text-sm font-medium text-senal">Pídela así</dt><dd class="mt-1 leading-relaxed text-tinta/90">${t.prompt}</dd></div>
+      </dl>
+    </details>`;
+
+  const tecnologias = {
+    titulo: 'Tecnologías',
+    html() {
+      const porId = Object.fromEntries(TECNOLOGIAS.map(t => [t.id, t]));
+      const recetas = RECETAS_TEC.map(r => `
+        <li class="border-t border-borde py-4">
+          <p class="font-display text-lg font-semibold text-white">${r.nombre}</p>
+          <p class="mt-1 text-tenue">${r.nota}</p>
+          <p class="mt-2 flex flex-wrap gap-2">${r.piezas.map(id => `<a href="#tecnologias/${id}" class="rounded border border-borde px-2 py-0.5 text-sm text-tinta hover:border-senal hover:text-senal">${porId[id].nombre}</a>`).join('')}</p>
+        </li>`).join('');
+
+      return `
+        <div class="mx-auto max-w-5xl space-y-12 pb-16">
+          ${cabecera('Tecnologías', 'No hace falta dominarlas: basta con saber qué es cada una, para qué sirve y cuándo pedirla. Así tus prompts dicen exactamente qué quieres, como los de un profesional.')}
+
+          <section>
+            <h2 class="font-display text-2xl font-semibold text-white">Recetas según el proyecto</h2>
+            <p class="mt-1 text-tenue">Combinaciones típicas para no empezar de cero.</p>
+            <ul class="mt-4 grid gap-x-10 border-b border-borde md:grid-cols-2">${recetas}</ul>
+          </section>
+
+          <section>
+            <h2 class="font-display text-2xl font-semibold text-white">Catálogo</h2>
+            <div class="mt-4 space-y-4">
+              ${buscador('buscar-tec', 'Buscar: contraseñas, gráficos, base de datos…')}
+              <div id="filtros" class="flex flex-wrap gap-2">
+                <button data-cat="" class="filtro rounded-full border px-3 py-1 text-sm">Todas</button>
+                ${CATEGORIAS_TEC.map(c => `<button data-cat="${c.id}" class="filtro rounded-full border px-3 py-1 text-sm">${c.nombre}</button>`).join('')}
+              </div>
+            </div>
+            ${CATEGORIAS_TEC.map(c => `
+              <div class="grupo-tec mt-8" data-cat="${c.id}">
+                <h3 class="font-display text-xl font-semibold text-tenue">${c.nombre}</h3>
+                <div class="mt-2 border-b border-borde">${TECNOLOGIAS.filter(t => t.cat === c.id).map(ficha).join('')}</div>
+              </div>`).join('')}
+            <p id="sin-resultados" class="mt-8 hidden text-tenue">Ninguna tecnología coincide. Prueba con otra palabra o quita el filtro.</p>
+          </section>
+        </div>`;
+    },
+    init(raiz, sub) {
+      let cat = '';
+      const input = raiz.querySelector('#buscar-tec');
+      const aplicar = () => {
+        const q = normalizar(input.value.trim());
+        let visibles = 0;
+        raiz.querySelectorAll('.tec').forEach(el => {
+          const ver = (!cat || el.dataset.cat === cat) && (!q || el.dataset.texto.includes(q));
+          el.hidden = !ver;
+          if (ver) visibles++;
+        });
+        raiz.querySelectorAll('.grupo-tec').forEach(g => { g.hidden = !g.querySelector('.tec:not([hidden])'); });
+        raiz.querySelector('#sin-resultados').classList.toggle('hidden', visibles > 0);
+        raiz.querySelectorAll('.filtro').forEach(b => {
+          const on = b.dataset.cat === cat;
+          b.className = `filtro rounded-full border px-3 py-1 text-sm ${on ? 'border-senal bg-senal/10 text-white' : 'border-borde text-tenue hover:text-white'}`;
+          b.setAttribute('aria-pressed', on);
+        });
+      };
+      raiz.querySelectorAll('.filtro').forEach(b => (b.onclick = () => { cat = b.dataset.cat; aplicar(); }));
+      input.oninput = aplicar;
+      aplicar();
+      // Enlace directo a una tecnología: #tecnologias/html
+      if (sub) {
+        const el = raiz.querySelector('#tec-' + sub);
+        if (el) { el.open = true; el.scrollIntoView(); }
+      }
+    },
+  };
+
+  // ---------- Mis proyectos ----------
+  const ESTADO_PROYECTO = {
+    propuesta: ['pendiente', 'Propuesta'],
+    'en-curso': ['listo', 'En curso'],
+    terminado: ['hecho', 'Terminado'],
+  };
+
+  const proyectos = {
+    titulo: 'Mis proyectos',
+    html() {
+      const tec = Object.fromEntries(TECNOLOGIAS.map(t => [t.id, t]));
+      const pil = Object.fromEntries(PILARES.map(p => [p.id, p]));
+      const fichas = PROYECTOS.map(pr => {
+        const [est, txt] = ESTADO_PROYECTO[pr.estado];
+        return `
+          <article class="border-t border-borde py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 class="font-display text-2xl font-semibold text-white">${pr.nombre}</h2>
+              <span class="inline-flex items-center gap-2 text-sm text-tenue">${piloto(est)} ${txt}</span>
+            </div>
+            <dl class="mt-4 grid gap-x-10 gap-y-4 md:grid-cols-2">
+              <div><dt class="text-sm font-medium text-tinta">Para quién</dt><dd class="mt-1 leading-relaxed text-tenue">${pr.cliente}</dd></div>
+              <div><dt class="text-sm font-medium text-tinta">Problema que resuelve</dt><dd class="mt-1 leading-relaxed text-tenue">${pr.problema}</dd></div>
+              <div><dt class="text-sm font-medium text-tinta">Solución</dt><dd class="mt-1 leading-relaxed text-tenue">${pr.solucion}</dd></div>
+              <div><dt class="text-sm font-medium text-tinta">Cómo se cobra</dt><dd class="mt-1 leading-relaxed text-tenue">${pr.cobro}</dd></div>
+            </dl>
+            <div class="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+              <p><span class="text-tenue">Pilares que aplica:</span> ${pr.pilares.map(id => `<a href="#${id}" class="text-senal hover:underline">${pil[id].titulo}</a>`).join(', ')}</p>
+              <p class="flex flex-wrap items-center gap-2"><span class="text-tenue">Tecnologías:</span>
+                ${pr.tecnologias.map(id => `<a href="#tecnologias/${id}" class="rounded border border-borde px-2 py-0.5 text-tinta hover:border-senal hover:text-senal">${tec[id].nombre}</a>`).join('')}</p>
+            </div>
+          </article>`;
+      }).join('');
+
+      return `
+        <div class="mx-auto max-w-4xl pb-16">
+          ${cabecera('Mis proyectos', 'Productos reales que construiremos aplicando el curso, pensados desde el principio para poder venderse a clientes. Son propuestas: tú eliges por cuál empezar.')}
+          <div class="mt-10 border-b border-borde">${fichas}</div>
+        </div>`;
+    },
+  };
+
+  // ---------- Laboratorio ----------
+  const laboratorio = {
+    titulo: 'Construyendo desde 0',
+    html: () => `
+      <div class="mx-auto max-w-3xl pb-16">
+        ${cabecera('Laboratorio: construyendo desde 0', 'Describirás un proyecto con tus palabras y el laboratorio te devolverá su arquitectura de IA: estructura, modelo, conexiones, agentes, memoria y permisos.')}
+        <p class="mt-10 rounded-lg border border-dashed border-borde p-8 text-tenue">Se construirá cuando los pilares tengan contenido, porque usará todo lo que enseñan. Mientras tanto, empieza por el <a href="#dia-cero" class="text-senal underline underline-offset-4">pilar 01</a>.</p>
+      </div>`,
+  };
+
+  // ---------- Chuleta ----------
+  const NOMBRE_PILAR = () => Object.fromEntries(PILARES.map(p => [p.id, p.titulo]));
+
+  const chuleta = {
+    titulo: 'Chuleta de comandos',
+    html() {
+      const np = NOMBRE_PILAR();
+      return `
+        <div class="mx-auto max-w-4xl space-y-10 pb-16">
+          ${cabecera('Chuleta de comandos', 'Consulta rápida de Claude Code: comandos, atajos y archivos. Cada fila enlaza al pilar donde se explica a fondo.')}
+          ${buscador('buscar-chuleta', 'Buscar: memoria, permisos, contexto…')}
+          ${CHULETA.map(g => `
+            <section class="grupo-ch">
+              <h2 class="font-display text-2xl font-semibold text-white">${g.grupo}</h2>
+              <ul class="mt-3 border-b border-borde">
+                ${g.items.map(i => `
+                  <li class="item-ch grid gap-x-6 gap-y-1 border-t border-borde py-3 sm:grid-cols-[16rem_1fr_9rem]" data-texto="${normalizar(i.c + ' ' + i.d)}">
+                    <code class="font-mono text-[14px] text-senal">${i.c.replace(/</g, '&lt;')}</code>
+                    <span class="text-tinta/90">${i.d}</span>
+                    ${i.pilar ? `<a href="#${i.pilar}" class="text-sm text-tenue hover:text-senal sm:text-right">${np[i.pilar]}</a>` : '<span></span>'}
+                  </li>`).join('')}
+              </ul>
+            </section>`).join('')}
+          <p id="ch-vacio" class="hidden text-tenue">Nada coincide con tu búsqueda.</p>
+        </div>`;
+    },
+    init(raiz) {
+      const input = raiz.querySelector('#buscar-chuleta');
+      input.oninput = () => {
+        const q = normalizar(input.value.trim());
+        let n = 0;
+        raiz.querySelectorAll('.item-ch').forEach(li => { li.hidden = q && !li.dataset.texto.includes(q); if (!li.hidden) n++; });
+        raiz.querySelectorAll('.grupo-ch').forEach(g => { g.hidden = !g.querySelector('.item-ch:not([hidden])'); });
+        raiz.querySelector('#ch-vacio').classList.toggle('hidden', n > 0);
+      };
+    },
+  };
+
+  // ---------- Bitácora ----------
+  const bitacora = {
+    titulo: 'Bitácora',
+    html() {
+      const fecha = (f) => new Date(f + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+      const entradas = BITACORA.map((e, i) => `
+        <li class="relative pb-10 pl-10">
+          ${i < BITACORA.length - 1 ? '<span class="absolute bottom-0 left-[11px] top-6 w-px bg-borde" aria-hidden="true"></span>' : ''}
+          <span class="absolute left-0 top-0 grid h-6 w-6 place-items-center rounded-full border border-borde bg-fondo text-xs tabular-nums text-tenue">${i + 1}</span>
+          <p class="text-sm text-tenue"><time datetime="${e.fecha}">${fecha(e.fecha)}</time></p>
+          <h2 class="mt-0.5 font-display text-2xl font-semibold text-white">${e.titulo}</h2>
+          <ul class="mt-3 list-disc space-y-1 pl-5 leading-relaxed text-tinta/90 marker:text-borde">${e.hicimos.map(h => `<li>${h}</li>`).join('')}</ul>
+          <p class="mt-3 max-w-[62ch] leading-relaxed text-tenue"><span class="text-tinta">Por qué:</span> ${e.porque}</p>
+          <p class="mt-3 text-sm"><span class="text-tenue">Concepto practicado:</span> <span class="text-senal">${e.concepto}</span>${e.pilar ? ` <a href="#${e.pilar}" class="text-tenue underline underline-offset-4 hover:text-senal">(ver pilar)</a>` : ''}</p>
+        </li>`).join('');
+      return `
+        <div class="mx-auto max-w-3xl pb-16">
+          ${cabecera('Bitácora', 'Cómo estamos construyendo esta academia, paso a paso. Cada entrada es también un ejemplo real de lo que enseña el curso.')}
+          <ol class="mt-12">${entradas}</ol>
+        </div>`;
+    },
+  };
+
+  return { progreso, tecnologias, proyectos, laboratorio, chuleta, bitacora };
+})();

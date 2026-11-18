@@ -1,0 +1,184 @@
+// Bitácora del proyecto: cómo empezamos y qué vamos incorporando.
+// Regla: al cerrar cada paso, se añade una entrada AL FINAL de la lista.
+// Campos: fecha, titulo, hicimos (lista), porque, concepto (lo aprendido), pilar (opcional)
+
+const BITACORA = [
+  {
+    fecha: '2026-11-15', titulo: 'Día cero de la academia',
+    hicimos: [
+      'Escribimos CLAUDE.md con las reglas del proyecto, entre ellas la "Magia Explicada".',
+      'Creamos las carpetas: js, modulos, laboratorio, assets y docs.',
+      'Montamos index.html con un menú de 6 pilares.',
+    ],
+    porque: 'Antes de construir hay que decidir dónde va cada cosa y qué reglas sigue Claude.',
+    concepto: 'CLAUDE.md y scaffolding', pilar: 'dia-cero',
+  },
+  {
+    fecha: '2026-11-15', titulo: 'Primer pilar completo',
+    hicimos: [
+      'Consultamos la documentación oficial de Claude Code y anotamos las fuentes en docs/fuentes.md.',
+      'Construimos el pilar 01 con el caso de RR. HH., un generador de CLAUDE.md y un test.',
+      'El progreso se guarda en el navegador.',
+    ],
+    porque: 'Un pilar terminado de verdad sirve de modelo para todos los demás.',
+    concepto: 'Contrastar con fuentes oficiales', pilar: 'dia-cero',
+  },
+  {
+    fecha: '2026-11-15', titulo: 'Temario completo y decisiones de arquitecto',
+    hicimos: [
+      'Separamos el temario (datos) de la navegación (lógica).',
+      'Añadimos las 4 decisiones de arquitecto: comandos, subagente/skill/MCP, memoria y permisos.',
+      'Revisamos las herramientas instaladas: frontend-design, Playwright y skill-creator.',
+    ],
+    porque: 'Los datos cambian más que la lógica; tenerlos aparte evita romper la web al ampliar el temario.',
+    concepto: 'Separar datos y lógica',
+  },
+  {
+    fecha: '2026-11-16', titulo: 'Ver la web de verdad',
+    hicimos: [
+      'Conectamos Playwright y servimos la web con un servidor local.',
+      'Las capturas destaparon fallos invisibles en el código: texto cortado y barras de desplazamiento claras.',
+      'Descubrimos la caché del navegador (se soluciona con Ctrl+F5).',
+    ],
+    porque: 'El código puede ser correcto y la pantalla estar mal. Hay que mirar el resultado.',
+    concepto: 'Verificar en el navegador real', pilar: 'conexiones',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Diseño "Sala de control"',
+    hicimos: [
+      'Usamos la skill frontend-design para planificar el diseño antes de programarlo.',
+      'Definimos tokens: cada color comunica un estado (cian disponible, ámbar decisión, verde completado).',
+      'Creamos el mapa del sistema de la portada.',
+    ],
+    porque: 'Un diseño con reglas se mantiene coherente aunque crezca a cien páginas.',
+    concepto: 'Tokens de diseño y skills', pilar: 'conexiones',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Estructura de máster',
+    hicimos: [
+      'Pasamos a una página por lección, cada una en su propio archivo, con menú desplegable por pilar.',
+      'Creamos las piezas compartidas para las lecciones: encargo, por qué/cuándo, práctica, reto y test.',
+      'Nuevas secciones: Tecnologías, Mis proyectos, Mi progreso, Chuleta y esta Bitácora.',
+    ],
+    porque: 'Un archivo por lección permite que el comando /nuevo-modulo cree lecciones sin tocar las existentes.',
+    concepto: 'Arquitectura de la información',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Primer comando: /nuevo-modulo',
+    hicimos: [
+      'Añadimos a CLAUDE.md el objetivo final (formar a un arquitecto de IA capaz de montar grandes proyectos) y la forma de pensar en cada paso.',
+      'Creamos .claude/skills/nuevo-modulo/SKILL.md: 7 pasos fijos para crear cualquier lección, verificación incluida.',
+      'Lo configuramos para que solo lo lance el usuario (disable-model-invocation: true), porque crea archivos y cambia la web.',
+      'Lo estrenamos con la lección “Comandos personalizados”: simulador de decisiones, anatomía de un comando y constructor.',
+      'La prueba automática destapó un fallo: el aviso de riesgo no reconocía “envía” por la tilde. Se corrigió antes de entregar.',
+    ],
+    porque: 'Quedan 25 lecciones y cada una exige los mismos pasos. Un comando convierte el proceso en algo que no depende de la memoria.',
+    concepto: 'Comandos personalizados', pilar: 'conexiones',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Lección: crear tu primera skill',
+    hicimos: [
+      'Seguimos la receta de /nuevo-modulo para la lección 3 del pilar 04.',
+      'Contrastamos con la documentación oficial cómo carga Claude una skill por capas (unos 100 tokens la descripción, menos de 5.000 las instrucciones, nada los archivos de apoyo hasta que se usan).',
+      'Prácticas: simulador de carga por capas y test “¿se activaría la skill?” con el método de valoración de un family office.',
+    ],
+    porque: 'Comando y skill se parecen por fuera, pero se deciden distinto: el comando lo lanzas tú y la skill la abre Claude cuando encaja con la descripción.',
+    concepto: 'Skills y carga por capas', pilar: 'conexiones',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Recorrido completo de skills',
+    hicimos: [
+      'Ampliamos el temario: de “crear una skill” a todo su ciclo de vida: buscar, auditar, acotar, probar, usar en agentes y empaquetar.',
+      'Dos nuevas decisiones de arquitecto: “Instalar, adaptar o escribir la tuya” (pilar 04) y “Equipar a tus agentes con skills” (pilar 05).',
+      'Cada lección pendiente muestra ya su objetivo, para ver el plan completo.',
+    ],
+    porque: 'Un arquitecto no solo fabrica piezas: sabe encontrarlas, juzgarlas, limitarlas y decidir a qué agente dárselas y cuándo cargarlas.',
+    concepto: 'Ciclo de vida de una skill', pilar: 'conexiones',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Bloque de skills completo, con caso real',
+    hicimos: [
+      'Auditamos los plugins de finanzas instalados con claude plugin details: ninguno ejecuta código, pero equity-research añade ~1.483 tokens a cada mensaje, initiating-coverage tiene 783 líneas y dos skills están duplicadas en dos plugins.',
+      'Construimos 4 lecciones con ese caso como hilo: encontrar skills (escalera de confianza y lectura de fichas), auditar (inspector de plugins con un hook que filtra datos), acotar (doctor de descripciones y skill monstruo) y probar (constructor de evaluaciones).',
+      'Todo contrastado con la documentación oficial: marketplaces, seguridad de plugins y buenas prácticas de autoría.',
+    ],
+    porque: 'Enseñar con datos medidos en tu propio equipo convierte la teoría en criterio: ahora sabes qué cuesta y qué hace cada cosa que tienes instalada.',
+    concepto: 'Auditar antes de confiar', pilar: 'conexiones',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Evaluación de skills y skills en agentes',
+    hicimos: [
+      'Evaluación del bloque de skills: 8 situaciones reales que mezclan crear, buscar, auditar, acotar y probar.',
+      'Lección “Equipar a tus agentes con skills” (pilar 05): precargar (“en el prompt inicial”), bajo demanda (“poco a poco”) o sin skills, con una calculadora de coste para un equipo que criba 300 currículums.',
+      'Auditamos el agente real market-researcher: carga sus skills bajo demanda, pero su lista de herramientas no incluye Skill, y según la documentación así no podría usarlas. Queda marcado “a comprobar”.',
+    ],
+    porque: 'La pregunta “¿en el prompt inicial o poco a poco?” tiene respuesta de arquitecto: precarga lo que el agente usa siempre y deja bajo demanda lo ocasional. Se mide en tokens por ejecución, es decir, en margen.',
+    concepto: 'Equipaje de los agentes', pilar: 'orquestacion',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Fundamentos del pilar 05 y limpieza de plugins',
+    hicimos: [
+      'Desactivamos market-researcher (no desinstalado: reversible). Fin de las skills duplicadas y unos 839 tokens menos en cada mensaje.',
+      'Lección “Qué es un agente”: modelo + herramientas + bucle (reunir contexto, actuar, verificar), con la traza real de cómo se creó la lección de comandos, incluido el fallo de la tilde.',
+      'Lección “Subagentes y contexto aislado”: simulador de cómo se llena el contexto al analizar decenas de empresas, qué recibe un subagente al arrancar y un doctor de encargos autosuficientes.',
+      'Corregimos la chuleta: en versiones recientes, /agents ya no abre un asistente.',
+    ],
+    porque: 'La lección de equipar agentes con skills necesitaba sus cimientos. Y la documentación cambia: revisarla destapó un dato desactualizado en nuestra propia chuleta.',
+    concepto: 'El bucle agéntico y el contexto aislado', pilar: 'orquestacion',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'La decisión central: subagente, skill o MCP',
+    hicimos: [
+      'Lección síntesis de los pilares 04 y 05, basada en la guía oficial “Extend Claude Code”.',
+      'Asistente de decisión: cinco preguntas en orden de arquitecto (primero lo que no puede fallar) que llevan a la pieza correcta.',
+      'Diseño de sistema: las 8 necesidades de un análisis semanal de 100 empresas, que al resolverse dibujan el plano de arquitectura por capas.',
+      'Comparativas oficiales, coste de contexto por pieza, señales para ir añadiendo piezas y el mapa de piezas de esta propia academia.',
+    ],
+    porque: 'Es la decisión que más repetirás como arquitecto: descomponer un problema en necesidades y dar a cada una la pieza que la resuelve mejor.',
+    concepto: 'Asignar cada necesidad a su pieza', pilar: 'orquestacion',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Primer automatismo: el hook verificar-js',
+    hicimos: [
+      'Creamos un hook PostToolUse (.claude/settings.json) que, tras cada edición de un archivo .js, ejecuta node --check.',
+      'Lo escribimos en Node y no en bash: Node ya estaba instalado y lee JSON sin herramientas extra (no había jq).',
+      'Si hay error sale con código 2, el único con el que Claude ve el mensaje y puede corregirlo. Mensaje limpio, sin trazas internas, para no gastar contexto.',
+      'Prueba de extremo a extremo: un archivo roto a propósito hizo saltar el hook solo; al corregirlo, el hook calló. Archivo de prueba borrado.',
+      'De paso corregimos la chuleta: /hooks es un visor de solo lectura, no un configurador.',
+    ],
+    porque: 'La comprobación de sintaxis dependía de acordarse. Un hook la convierte en garantía: “pon las barreras en hooks”.',
+    concepto: 'Hooks: de petición a garantía', pilar: 'infraestructura',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Lección de hooks con el caso real',
+    hicimos: [
+      'Lección “Hooks: reglas que se cumplen siempre” (pilar 06): los 9 eventos clave, la anatomía de verificar-js, su prueba de extremo a extremo tal como ocurrió, un simulador de códigos de salida, la decisión “falla abierta o falla cerrada” y un constructor de hooks de protección.',
+      'La propia lección la verificó nuestro hook al escribirla: sin avisos.',
+      'Probamos también el código que genera el constructor. Las tres primeras pruebas fallaban por culpa de la shell, que se comía las barras de las rutas de Windows. El hook bloqueaba, pero por el motivo equivocado. Con una prueba sin shell, bloquea por la razón correcta.',
+    ],
+    porque: 'Verificar no es ver que algo pasa, sino comprobar por qué pasa. Una protección que funciona por accidente no es una protección.',
+    concepto: 'Comprobar el porqué, no solo el resultado', pilar: 'infraestructura',
+  },
+  {
+    fecha: '2026-11-17', titulo: 'Permisos en proyectos complejos',
+    hicimos: [
+      'Lección de decisión de arquitecto: allow, ask y deny, el orden deny → ask → allow, dónde viven las reglas, la confianza del espacio de trabajo y los seis modos.',
+      'Evaluador en vivo: editas la política y ves qué decide Claude Code para 10 acciones reales y qué regla gana. Antes de publicarlo, 22 pruebas unitarias contra los ejemplos de la documentación: 22 de 22.',
+      'Defensa en capas: CLAUDE.md, permisos, hooks y sandbox, de la más blanda a la más dura.',
+      'Hallazgo real: el repositorio git del equipo empieza en la carpeta de usuario completa; la confianza se guarda por la raíz del repositorio. Recomendación: un repositorio propio para cada proyecto.',
+    ],
+    porque: 'Una política buena reduce las preguntas a las que importan: lo rutinario, libre; lo arriesgado, con pausa; lo prohibido, imposible. Y una sola barrera nunca basta.',
+    concepto: 'Política de permisos y defensa en capas', pilar: 'infraestructura',
+  },
+  {
+    fecha: '2026-11-18', titulo: 'Aplicamos la lección: repositorio propio y política de permisos',
+    hicimos: [
+      'git init dentro de APP_IA: el repositorio ya no empieza en la carpeta de usuario, así que confianza, reglas e historial quedan acotados al proyecto.',
+      '.gitignore para lo que no debe guardarse: capturas de prueba, ajustes personales (settings.local.json) y secretos (.env).',
+      'Política en .claude/settings.json, junto al hook: libre lo rutinario (node --check, servidor local, leer git); con pregunta los commits, deshacer y tocar las propias barreras; prohibido rm -rf, push forzado y leer .env.',
+      'La comprobamos con el evaluador de la propia lección: 14 de 14 casos como se esperaba.',
+    ],
+    porque: 'Una lección no está aprendida hasta que se aplica. Y una barrera que Claude puede quitarse solo no es una barrera: por eso editar permisos y hooks pide tu visto bueno.',
+    concepto: 'Proteger las barreras', pilar: 'infraestructura',
+  },
+];

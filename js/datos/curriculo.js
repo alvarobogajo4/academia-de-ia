@@ -1,0 +1,162 @@
+// Temario de "Curso Claude": solo datos, sin lógica.
+// Cada lección tiene un `id` (su dirección: #pilar/leccion). Su contenido vive en modulos/<num>-<pilar>/<id>.js
+// Las lecciones con `decision` son las "Decisiones de arquitecto".
+// Fuentes de los datos técnicos: docs/fuentes.md
+
+const PILARES = [
+  {
+    id: 'dia-cero', num: '01', titulo: 'Día Cero y Estructura', tema: 'Carpetas, rules y scaffolding', nivel: 'Principiante',
+    caso: 'Montar desde cero el proyecto de un cuadro de mando de RR. HH.',
+    encargo: {
+      cita: 'Necesito un panel que me diga qué departamentos pierden más gente y por qué.',
+      quien: 'Directora de RR. HH. Te pasa un Excel con 1.200 empleados, salarios y bajas de los últimos 3 años.',
+      texto: 'La tentación es abrir Claude y pedir “hazme un dashboard”. Funciona… el primer día. Al tercero, Claude ya no recuerda que los datos son confidenciales, hay cinco versiones del Excel y nadie sabe qué archivo es el bueno. El Día Cero existe para evitar eso.',
+    },
+    proyecto: 'Deja montado el esqueleto de tu propio proyecto: carpetas, CLAUDE.md de menos de 50 líneas y primer commit.',
+    lecciones: [
+      { id: 'carpetas', t: 'Carpetas: un sitio para cada cosa' },
+      { id: 'claude-md', t: 'CLAUDE.md: las reglas que no hay que repetir' },
+      { id: 'scaffolding', t: 'Scaffolding: el esqueleto antes que los músculos' },
+      { id: 'test', t: 'Test del pilar', test: true },
+    ],
+  },
+  {
+    id: 'economia', num: '02', titulo: 'Economía de la IA', tema: 'Tokens y optimización de contexto', nivel: 'Principiante',
+    caso: 'Analizar 100 informes anuales sin disparar el coste.',
+    proyecto: 'Calcula el coste de tu proyecto antes de construirlo y diseña cómo reducirlo a la mitad.',
+    lecciones: [
+      { id: 'tokens', t: 'Qué es un token y cuánto cuesta' },
+      { id: 'contexto', t: 'La ventana de contexto: la mesa de trabajo de Claude' },
+      { id: 'modelos', t: 'Elegir modelo según la tarea (Haiku, Sonnet, Opus)' },
+      { id: 'limpiar-contexto', t: 'Limpiar y resumir contexto: /clear y /compact' },
+      { id: 'cribar', t: 'Cribar con código, IA solo para los finalistas' },
+    ],
+  },
+  {
+    id: 'prompting', num: '03', titulo: 'Prompt Engineering Avanzado', tema: 'Estructuras complejas y razonamiento', nivel: 'Intermedio',
+    caso: 'Un prompt que valora una empresa paso a paso y justifica cada cifra.',
+    proyecto: 'Escribe la plantilla de prompt principal de tu proyecto, con formato de salida verificable.',
+    lecciones: [
+      { id: 'anatomia', t: 'Anatomía de un prompt: rol, contexto, tarea y formato' },
+      { id: 'xml', t: 'Etiquetas XML y plantillas reutilizables' },
+      { id: 'ejemplos', t: 'Ejemplos que enseñan (few-shot)' },
+      { id: 'razonamiento', t: 'Razonamiento paso a paso y pensamiento extendido' },
+      { id: 'salidas', t: 'Salidas estructuradas que se pueden verificar' },
+      { id: 'tecnologias-en-prompt', t: 'Pedir tecnologías con criterio en el prompt' },
+    ],
+  },
+  {
+    id: 'conexiones', num: '04', titulo: 'Conexiones', tema: 'Plugins, Skills y servidores MCP', nivel: 'Intermedio',
+    caso: 'Conectar Claude a datos de mercado en vivo.',
+    proyecto: 'Crea un comando propio para la tarea que más repites en tu proyecto.',
+    lecciones: [
+      { id: 'mapa', t: 'Mapa: qué es un plugin, una skill y un MCP',
+        objetivo: 'Las piezas para ampliar a Claude y cómo encajan: comando, skill, MCP, subagente y plugin.' },
+      {
+        id: 'comandos', t: 'Comandos personalizados: cuándo y cómo', decision: 'comandos',
+        pregunta: '¿Cuándo merece la pena convertir lo que pides a mano en un /comando?',
+        regla: 'Si repites el mismo flujo de pasos tres veces, conviértelo en comando. Si el comando hace algo con consecuencias (enviar, publicar, borrar), que solo lo puedas lanzar tú.',
+        como: [
+          'Archivo <code>.claude/skills/&lt;nombre&gt;/SKILL.md</code> (el formato clásico <code>.claude/commands/&lt;nombre&gt;.md</code> sigue funcionando).',
+          '<code>$ARGUMENTS</code> recoge lo que escribes después del comando.',
+          '<code>disable-model-invocation: true</code> evita que Claude lo lance por su cuenta.',
+        ],
+        casoPractico: '<code>/informe-rotacion marzo</code>: genera el informe mensual de bajas de RR. HH. siempre con el mismo formato.',
+      },
+      { id: 'primera-skill', t: 'Crear tu primera skill con conocimiento propio',
+        objetivo: 'Qué es una skill, cómo la carga Claude por capas y por qué la descripción lo decide todo.' },
+      { id: 'buscar-skills', t: 'Encontrar skills ya creadas',
+        objetivo: 'Dónde buscar (marketplace oficial, terceros, comunidad), cómo leer su ficha y su coste de contexto antes de instalar.' },
+      {
+        id: 'auditar', t: 'Instalar, adaptar o escribir la tuya', decision: 'auditar',
+        pregunta: 'He encontrado una skill que parece útil: ¿la instalo tal cual, la adapto o escribo la mía?',
+        regla: 'Instálala si viene de una fuente de confianza, hace <b>exactamente</b> tu tarea y has leído todos sus archivos. Adáptala si el método es bueno pero no encaja con tus datos o tu forma de trabajar. Escribe la tuya si toca datos sensibles o es tu ventaja competitiva.',
+        como: [
+          'Leer SKILL.md entero y cada script: ¿qué archivos toca?, ¿se conecta a internet?, ¿ejecuta comandos?',
+          'Revisar la ficha en <code>/plugin</code>: qué instala (skills, agentes, hooks, MCP) y cuánto contexto gasta.',
+          'Probarla primero en un proyecto de prueba, con ámbito local, nunca con datos de clientes.',
+        ],
+        casoPractico: 'Una skill de la comunidad que “analiza balances” envía los datos a un servicio externo: para un cliente de banca, se descarta y se escribe una propia.',
+      },
+      { id: 'acotar', t: 'Acotar una skill: una tarea, límites claros y sin solapes',
+        objetivo: 'Una skill = un trabajo. Qué debe hacer, qué no, cuándo no activarse y cómo evitar que dos skills se pisen.' },
+      { id: 'probar-skill', t: 'Probar una skill: activación, resultado y coste',
+        objetivo: 'Comprobar que se activa cuando toca (y solo entonces), que el resultado es estable y cuánto contexto consume.' },
+      { id: 'test-skills', t: 'Evaluación del bloque de skills', test: true,
+        objetivo: 'Casos reales que mezclan crear, buscar, auditar, acotar y probar skills.' },
+      { id: 'mcp', t: 'Conectar un servidor MCP de datos financieros',
+        objetivo: 'Dar a Claude “manos” para traer datos reales de bolsa, y decidir qué permisos necesita.' },
+      { id: 'plugins', t: 'Empaquetar tus skills en un plugin para clientes',
+        objetivo: 'Convertir tus comandos, skills y agentes en un paquete instalable: tu método de trabajo como producto.' },
+    ],
+  },
+  {
+    id: 'orquestacion', num: '05', titulo: 'Orquestación', tema: 'Agentes, subagentes y contexto aislado', nivel: 'Avanzado',
+    caso: 'Un equipo de agentes que criba candidatos y redacta el informe final.',
+    proyecto: 'Diseña el equipo de agentes de tu proyecto: quién hace qué y qué devuelve cada uno.',
+    lecciones: [
+      { id: 'agente', t: 'Qué es un agente: el bucle pensar → usar herramienta → mirar' },
+      { id: 'subagentes', t: 'Subagentes y contexto aislado' },
+      {
+        id: 'decidir', t: 'Subagente, skill o MCP: cómo decidir', decision: 'decidir',
+        pregunta: 'Tengo una tarea nueva: ¿la resuelvo con un subagente, una skill o un servidor MCP?',
+        regla: '¿Necesitas <b>datos o acciones de un sistema externo</b>? → MCP. ¿Necesitas <b>un método o conocimiento</b> que se aplique en tu conversación? → Skill. ¿Necesitas <b>un trabajo pesado y aislado</b> del que solo quieres el resumen? → Subagente.',
+        como: [
+          'MCP = las manos: conecta con bolsa, Gmail, bases de datos.',
+          'Skill = el manual: cómo valoramos una empresa, cómo redactamos un informe.',
+          'Subagente = el becario con su propia mesa: lee 100 documentos y te trae una página.',
+        ],
+        casoPractico: 'Analizar 100 empresas: MCP para los precios, skill con el método de valoración y subagentes que criban en paralelo.',
+      },
+      {
+        id: 'skills-agentes', t: 'Equipar a tus agentes con skills', decision: 'skills-agentes',
+        pregunta: '¿Qué skills le doy a cada agente, y se las cargo desde el principio o dejo que las busque cuando las necesite?',
+        regla: 'Precarga (campo <code>skills:</code>) solo lo que el agente usa <b>en todas</b> sus tareas: es su formación de base. Lo que usa a veces, déjalo bajo demanda. Y si un agente no debe usar skills, quítale la herramienta.',
+        como: [
+          '<code>skills:</code> en el subagente inyecta la skill <b>completa</b> al arrancar: coste fijo de contexto en cada uso.',
+          'Sin <code>skills:</code>, el agente descubre y carga skills solo cuando encajan (carga por capas).',
+          'Los subagentes no heredan las skills de tu conversación: cada agente lleva su propio equipaje.',
+        ],
+        casoPractico: 'Equipo que criba 300 currículums: el agente evaluador precarga “criterios-seleccion” (lo usa siempre); “redactar-informe” queda bajo demanda para el agente que escribe el resumen final.',
+      },
+      { id: 'patrones', t: 'Patrones: en paralelo, en cadena y con revisor' },
+      { id: 'worktrees', t: 'Aislar trabajos arriesgados en copias del proyecto (worktrees)' },
+    ],
+  },
+  {
+    id: 'infraestructura', num: '06', titulo: 'Infraestructura', tema: 'Memoria persistente y permisos', nivel: 'Experto',
+    caso: 'Un asistente financiero que recuerda tu cartera y no toca lo que no debe.',
+    proyecto: 'Escribe la política de memoria y permisos de tu proyecto antes de dárselo a un cliente.',
+    lecciones: [
+      {
+        id: 'memoria', t: 'Memoria a corto y largo plazo, /rules y .cursorrules', decision: 'memoria',
+        pregunta: '¿Qué debe recordar Claude solo en esta conversación y qué tiene que saber siempre?',
+        regla: 'Lo que importa para la tarea de hoy se queda en la conversación. Lo que repetirías mañana va a un archivo de reglas. Lo que solo importa en una carpeta va a una regla de esa carpeta.',
+        como: [
+          '<b>Corto plazo</b>: la conversación. Se vacía con <code>/clear</code> y se resume con <code>/compact</code>.',
+          '<b>Largo plazo</b>: <code>CLAUDE.md</code> (lo escribes tú) y la memoria automática <code>MEMORY.md</code> (la escribe Claude).',
+          '<b>Por zonas</b>: <code>.claude/rules/*.md</code> con <code>paths:</code>. Equivalen a <code>.cursorrules</code> / <code>.cursor/rules/</code> en Cursor; <code>AGENTS.md</code> es el formato que comparten varias herramientas.',
+        ],
+        casoPractico: 'El asistente recuerda tu perfil de riesgo (largo plazo), las reglas de /datos-cartera (por zona) y olvida el borrador de hoy (corto plazo).',
+      },
+      {
+        id: 'permisos', t: 'Permisos en proyectos complejos', decision: 'permisos',
+        pregunta: '¿Qué puede hacer Claude sin preguntar, qué debe consultarme y qué no debe hacer nunca?',
+        regla: 'Lo que no debe pasar nunca va a <b>deny</b>; lo arriesgado pero necesario, a <b>ask</b>; lo rutinario, a <b>allow</b>. Deny gana siempre, aunque otra regla diga allow.',
+        como: [
+          'Reglas en <code>.claude/settings.json</code> (equipo) o <code>.claude/settings.local.json</code> (solo tú).',
+          'Ejemplos: <code>Read(./.env)</code>, <code>Bash(git push *)</code>, <code>Edit(datos/crudos/**)</code>.',
+          'Modos: manual, aceptar ediciones, plan, auto… y hooks para lo que debe cumplirse sin excepción.',
+        ],
+        casoPractico: 'Proyecto de nóminas: Claude lee el código libremente, pregunta antes de hacer push y nunca abre los ficheros con DNI.',
+      },
+      { id: 'hooks', t: 'Hooks: reglas que se cumplen siempre' },
+      { id: 'sandbox', t: 'Sandbox y datos sensibles' },
+    ],
+  },
+];
+
+const LAB = { id: 'laboratorio', num: 'LAB', titulo: 'Construyendo desde 0', tema: 'Describe tu proyecto y obtén su arquitectura IA', nivel: 'Simulador', lecciones: [] };
+
+// Lista plana de las decisiones de arquitecto, con su pilar
+const DECISIONES = PILARES.flatMap(p => p.lecciones.filter(l => l.decision).map(l => ({ ...l, pilar: p })));
