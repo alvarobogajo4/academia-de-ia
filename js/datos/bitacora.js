@@ -226,4 +226,15 @@ const BITACORA = [
     porque: 'Un pilar debe dejar algo construido, no solo leído. Y lo que se aprende sobre el propio proyecto se recuerda y se aplica.',
     concepto: 'Aprender construyendo un proyecto real', pilar: 'dia-cero',
   },
+  {
+    fecha: '2026-11-18', titulo: 'Pilar 02 completo: el presupuesto del Copiloto',
+    hicimos: [
+      'Seis lecciones nuevas en formato v2 alrededor de un caso real: analizar los 3.000 comentarios de la encuesta de clima.',
+      'Tokens (calculadora de coste), contexto (simulador de la mesa y la regla “Python procesa, Claude ve resúmenes”), modelos (experimento Haiku contra Sonnet), higiene de sesión y cribado (embudo con alertas a una persona).',
+      'Precios oficiales en un único archivo de datos (js/datos/modelos.js), con fecha y fuente, que usan todas las lecciones.',
+      'Proyecto del pilar: el presupuesto del Copiloto con retorno en horas y una revisión “de director financiero” antes de presentarlo.',
+    ],
+    porque: 'Un arquitecto responde a “¿cuánto cuesta?” antes de construir, con cifras medidas. Y las cifras de un análisis de personas siempre salen del código, nunca del modelo.',
+    concepto: 'Coste, contexto y la división de trabajo entre código e IA', pilar: 'economia',
+  },
 ];

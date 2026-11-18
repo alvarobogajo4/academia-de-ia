@@ -22,14 +22,20 @@ const PILARES = [
   },
   {
     id: 'economia', num: '02', titulo: 'Economía de la IA', tema: 'Tokens y optimización de contexto', nivel: 'Principiante',
-    caso: 'Analizar 100 informes anuales sin disparar el coste.',
-    proyecto: 'Calcula el coste de tu proyecto antes de construirlo y diseña cómo reducirlo a la mitad.',
+    caso: 'Analizar los 3.000 comentarios de la encuesta de clima sin disparar el coste.',
+    encargo: {
+      cita: 'Este año la encuesta de clima tiene 3.000 comentarios abiertos. Nadie los lee. ¿Puede la IA decirnos qué preocupa a la plantilla, y cuánto nos costaría?',
+      quien: 'La directora de RR. HH., antes de presentar los resultados al comité.',
+      texto: 'Es la pregunta que te harán siempre: “¿cuánto cuesta?”. Un arquitecto la responde antes de construir, con números: cuántos tokens, qué modelo, qué parte hace Python gratis y qué parte necesita IA. Este pilar te da esa respuesta, y con ella el presupuesto del Copiloto.',
+    },
+    proyecto: 'El presupuesto del Copiloto (docs/presupuesto.md): coste mensual estimado del análisis de comentarios, modelo elegido por etapa, qué se criba con Python y cuánto se ahorra frente a hacerlo todo con IA.',
     lecciones: [
-      { id: 'tokens', t: 'Qué es un token y cuánto cuesta' },
+      { id: 'tokens', t: 'Qué es un token y cuánto cuesta tu análisis' },
       { id: 'contexto', t: 'La ventana de contexto: la mesa de trabajo de Claude' },
-      { id: 'modelos', t: 'Elegir modelo según la tarea (Haiku, Sonnet, Opus)' },
-      { id: 'limpiar-contexto', t: 'Limpiar y resumir contexto: /clear y /compact' },
-      { id: 'cribar', t: 'Cribar con código, IA solo para los finalistas' },
+      { id: 'modelos', t: 'Elegir modelo según la tarea' },
+      { id: 'limpiar-contexto', t: 'Higiene de sesión: /clear, /compact y una tarea por sesión' },
+      { id: 'cribar', t: 'Cribar con código, IA solo donde aporta' },
+      { id: 'test', t: 'Test y proyecto del pilar', test: true },
     ],
   },
   {

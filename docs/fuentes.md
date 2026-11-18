@@ -152,3 +152,15 @@
   - No recibe: la conversación (salvo fork), la memoria automática ni el estilo de salida. Explore y Plan arrancan sin CLAUDE.md.
   - Recomendación oficial: si una regla debe llegar al subagente, repetirla en el encargo.
 - Claude Academy / Anthropic Academy (anthropic.skilljar.com): itinerarios AI Fluency, Claude Code 101 / in Action, skills, subagentes, API y MCP. Referencia para el temario v2.
+
+## Pilar 02 · Economía de la IA (consultado 2026-11-18)
+- Referencia oficial de la API de Claude (skill claude-api, tabla de modelos en caché a 2026-11-03), precios por millón de tokens:
+  - Haiku 5.5 `claude-haiku-5-5`: $0,10 / $0,50 (peticiones hasta 100K tokens; por encima $0,50 / $2,50).
+  - Sonnet 5.5 `claude-sonnet-5-5`: $2 / $10; lectura de caché $0,10.
+  - Opus 5.5 `claude-opus-5-5`: $4 / $20; lectura de caché $0,20; effort por defecto "medium".
+  - Fable 5.2 `claude-fable-5-2`: $8 / $40; lectura de caché $0,20.
+  - Todos con 1M de contexto. Escritura en caché ~1,25× (5 min) o 2× (1 h). Batch API: −50 % sobre todos los tokens, se suma a la caché.
+- Conteo de tokens: endpoint `POST /v1/messages/count_tokens` (`client.messages.count_tokens`), específico por modelo. No usar tokenizadores de otros proveedores (infracuentan, sobre todo fuera del inglés).
+- Guía oficial de optimización de costes: medir coste por tarea terminada; probar el modelo más capaz a menor effort antes de montar cascadas de modelos.
+- https://code.claude.com/docs/en/context-window: /context, /clear entre tareas, /compact con foco, delegar lecturas grandes a subagentes; qué sobrevive a la compactación.
+- Todas las cifras de los simuladores (contexto y embudo) son ilustrativas y están marcadas como tales en las lecciones.
