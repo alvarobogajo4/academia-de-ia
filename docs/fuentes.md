@@ -133,3 +133,15 @@
 - https://cursor.com/docs/context/rules
   - Reglas en `.cursor/rules/*.mdc` (un .md ahí se ignora); frontmatter `description`, `globs`, `alwaysApply`; tipos Always Apply, Apply Intelligently, Apply to Specific Files, Apply Manually. AGENTS.md en raíz y subcarpetas. `.cursorrules`: formato antiguo de un único archivo (la página actual no lo menciona).
 - Hallazgo en el equipo del alumno: con la raíz git en C:\Users\Usuario, todos los proyectos compartían una memoria automática (8 notas). Tras `git init` en APP_IA, se copiaron sus 3 notas a la nueva carpeta de memoria del proyecto.
+
+## Pilar 06 · Sandbox y datos sensibles (consultado 2026-11-18)
+- https://code.claude.com/docs/en/sandboxing
+  - Frontera aplicada por el sistema operativo alrededor de los comandos Bash, PowerShell y Monitor y sus procesos hijos. Basado en `@anthropic-ai/sandbox-runtime`. Desactivado por defecto.
+  - Soporte: macOS (Seatbelt), Linux y WSL2 (bubblewrap + socat). **Windows nativo: los comandos se ejecutan sin sandbox**; usar WSL2.
+  - Archivos: escribe solo en la carpeta de trabajo, una temporal y las añadidas; lee casi todo (incluidas ~/.ssh y ~/.aws/credentials). Rutas protegidas (.claude, .mcp.json, .bashrc) no escribibles. `filesystem.denyRead`, `allowWrite`, `denyWrite`, `allowRead`.
+  - Red: proxy local que comprueba el nombre de dominio contra `network.allowedDomains` (empieza vacía). Dominio no listado: pregunta en modo Manual, se rechaza en dontAsk. `deniedDomains`, `strictAllowlist`. No inspecciona TLS por defecto.
+  - Activación: `/sandbox` o `sandbox.enabled: true`. `failIfUnavailable`, `allowUnsandboxedCommands: false` (cierra el reintento con `dangerouslyDisableSandbox`), `excludedCommands`.
+  - Modos: aprobación automática (deny/ask siguen aplicándose) o permisos normales.
+  - Fuera del sandbox: Read, Edit, Write, WebFetch, WebSearch (los rigen los permisos; denyRead no frena Read y allowedDomains no limita WebFetch), hooks, MCP locales, línea de estado, comandos con `!`, excludedCommands.
+  - Limitaciones: dominios amplios como github.com permiten exfiltrar (domain fronting); sockets Unix (docker.sock); escritura en $PATH o .bashrc; se necesitan los dos muros (archivos y red). Para todo el proceso: contenedor, dev container o VM.
+- Hallazgo en el equipo del alumno: Windows 11 nativo → la academia trabaja sin sandbox; capas activas: permisos, hook y git.

@@ -192,4 +192,14 @@ const BITACORA = [
     porque: 'Cada cambio de infraestructura tiene efectos secundarios. Separar el repositorio era correcto, pero movía la memoria de sitio: un arquitecto busca esas consecuencias antes de que alguien las sufra.',
     concepto: 'Cada cosa en su horizonte de memoria', pilar: 'infraestructura',
   },
+  {
+    fecha: '2026-11-18', titulo: 'Sandbox y datos sensibles',
+    hicimos: [
+      'Commit de la lección de memoria: un commit por lección, para poder deshacer cada paso por separado.',
+      'Lección “Sandbox y datos sensibles”: los dos muros (archivos y red), qué cubre el sandbox y qué no, un simulador de fugas con un agente nocturno de nóminas, cómo se activa, cinco trampas de configuración y los niveles de sensibilidad de los datos.',
+      'Hallazgo real: en Windows nativo Claude Code no tiene sandbox (solo macOS, Linux y WSL2). Decisión consciente: la academia no maneja datos sensibles y se protege con permisos, hook y git; los proyectos con datos reales irán a WSL2 o a un contenedor.',
+    ],
+    porque: 'Las reglas de permisos comparan texto; el sandbox lo aplica el sistema operativo. Para un agente desatendido con datos personales es la capa que no depende de cómo se escriba el comando.',
+    concepto: 'Aislamiento real y datos sensibles', pilar: 'infraestructura',
+  },
 ];
