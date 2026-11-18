@@ -247,4 +247,14 @@ const BITACORA = [
     porque: 'Un prompt que produce resultados para dirección se trata como el código: archivo, versión, prueba y medición. Y los textos de terceros (encuestas, currículos) son datos, nunca órdenes.',
     concepto: 'Prompts como ingeniería: diseñar, versionar y medir', pilar: 'prompting',
   },
+  {
+    fecha: '2026-11-18', titulo: 'La academia, en GitHub',
+    hicimos: [
+      'Antes de publicar, revisamos que el repositorio no contuviera claves, contraseñas ni datos de la empresa.',
+      'Repositorio privado academia-de-ia en GitHub, con un README que explica cómo abrirla, cómo usarla en otro ordenador (clone, pull, push) y cómo colaborar (ramas, pull requests, nunca datos reales).',
+      'GitHub Pages queda pendiente de decidir: en un repositorio privado requiere plan de pago y la web resultante sería pública.',
+    ],
+    porque: 'Un proyecto que vive en varios ordenadores y con varias personas necesita una copia central, un historial común y unas reglas de colaboración escritas.',
+    concepto: 'Repositorio remoto y trabajo en equipo con git', pilar: 'dia-cero',
+  },
 ];
