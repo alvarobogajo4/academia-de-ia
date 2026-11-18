@@ -28,7 +28,15 @@ git commit -m "Qué has cambiado y por qué"
 git push      # sube tus cambios
 ```
 
-> El progreso de las lecciones se guarda en el navegador de cada ordenador, no en el repositorio.
+### Que tu progreso viaje entre ordenadores
+
+El progreso (lecciones completadas y pasos marcados) se guarda en **`progreso.json`**, dentro del repositorio, y viaja con git como todo lo demás. Funciona en **Chrome y Edge**.
+
+1. **Primer ordenador:** en la web, *Mi progreso → Crear progreso.json* y guárdalo en la raíz del proyecto (junto a `index.html`). Después, `git add -A`, `git commit` y `git push`.
+2. **Otro ordenador:** `git pull`, y en la web *Mi progreso → Abrir progreso.json*.
+3. **A partir de ahí es automático:** cada cosa que completas se escribe en el archivo, y al abrir la web gana la versión más reciente. En una sesión nueva del navegador puede pedirte un clic para confirmar el permiso (lo verás en el menú lateral).
+
+Tu rutina: **`git pull` al empezar; `git add -A`, `git commit` y `git push` al terminar.** Si usas otro navegador: *Mi progreso → Exportar / Importar*.
 
 ## Colaborar (compañeros de equipo)
 

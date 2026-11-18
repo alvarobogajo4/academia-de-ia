@@ -10,6 +10,7 @@ const NIVELES = ['Principiante', 'Intermedio', 'Avanzado', 'Experto'];
 const CLAVE = 'curso-claude-progreso';
 function guardar(lista) {
   try { localStorage.setItem(CLAVE, JSON.stringify(lista)); } catch {}
+  window.Sync && window.Sync.alGuardar();   // que el progreso viaje a progreso.json
 }
 function leerProgreso() {
   let lista;
@@ -444,5 +445,27 @@ function cerrarMenu() { menu.classList.add('-translate-x-full'); velo.classList.
 document.getElementById('boton-menu').onclick = () => { menu.classList.remove('-translate-x-full'); velo.classList.remove('hidden'); };
 velo.onclick = cerrarMenu;
 
+// ---------- Sincronización del progreso (js/sincronizar.js) ----------
+const TEXTO_SYNC = {
+  'conectado': ['Sincronizado con progreso.json', 'text-ok'],
+  'reconectar': ['Pulsa para reconectar tu progreso', 'text-senal'],
+  'sin-conectar': ['Solo en este navegador · Configurar', 'text-tenue'],
+  'no-disponible': ['Solo en este navegador', 'text-tenue'],
+  'error': ['No se pudo sincronizar · Ver', 'text-[#B91C1C]'],
+};
+function pintarSync() {
+  const el = document.getElementById('sync-estado');
+  if (!el) return;
+  const [texto, color] = TEXTO_SYNC[window.Sync.estado] || TEXTO_SYNC['sin-conectar'];
+  el.textContent = texto;
+  el.className = `mt-2 block text-left text-xs hover:underline ${color}`;
+  el.onclick = () => window.Sync.estado === 'reconectar' ? window.Sync.reconectar() : (location.hash = '#progreso');
+}
+window.addEventListener('curso-sync', (e) => {
+  pintarSync();
+  if (e.detail.cambio || rutaActual.id === 'progreso') mostrar();   // repinta solo si hace falta
+});
+
 window.addEventListener('hashchange', mostrar);
 mostrar();
+window.Sync.iniciar();

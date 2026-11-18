@@ -266,6 +266,7 @@ window.Piezas = (function () {
           const todo = leerPasos();
           todo[id] = cajas.filter(x => x.checked).map(x => +x.dataset.paso);
           try { localStorage.setItem(CLAVE_PASOS, JSON.stringify(todo)); } catch {}
+          window.Sync && window.Sync.alGuardar();
           pintar();
         };
       });

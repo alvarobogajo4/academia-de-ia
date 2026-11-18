@@ -87,6 +87,7 @@ js/datos/               → SOLO datos: curriculo, tecnologias, proyectos, chule
 js/piezas.js            → piezas visuales de lección (encargo, porQueCuando, practica, reto, test)
 js/secciones.js         → vistas de progreso, tecnologías, proyectos, laboratorio, chuleta, bitácora
 js/app.js               → progreso, menú, portada, página de pilar y de lección, enrutador
+js/sincronizar.js       → progreso ↔ progreso.json (viaja con git; gana lo más reciente)
 modulos/<nn>-<pilar>/   → una lección por archivo: <id-leccion>.js
 laboratorio/  assets/  docs/ (fuentes en docs/fuentes.md)
 ```

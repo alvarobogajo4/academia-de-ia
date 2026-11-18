@@ -257,4 +257,14 @@ const BITACORA = [
     porque: 'Un proyecto que vive en varios ordenadores y con varias personas necesita una copia central, un historial común y unas reglas de colaboración escritas.',
     concepto: 'Repositorio remoto y trabajo en equipo con git', pilar: 'dia-cero',
   },
+  {
+    fecha: '2026-11-18', titulo: 'El progreso viaja entre ordenadores',
+    hicimos: [
+      'Decisión de arquitecto: un archivo progreso.json dentro del repositorio, en lugar de usuarios con inicio de sesión en la nube. Gratis, privado y sin servicios nuevos en el ordenador del trabajo. El registro de usuarios queda como futuro proyecto del máster.',
+      'Módulo js/sincronizar.js: la web escribe el progreso en el archivo con permiso del usuario (Chrome y Edge) y, al abrirse, gana la versión más reciente. Alternativa manual de exportar e importar.',
+      'Prueba de extremo a extremo en un navegador real controlado por el protocolo de DevTools: el modo de captura habitual no espera a las operaciones de disco y la prueba se quedaba parada sin decir por qué.',
+    ],
+    porque: 'La formación diaria de media hora se reparte entre el portátil y el ordenador del trabajo: el avance tiene que estar donde estés.',
+    concepto: 'Elegir la arquitectura más simple que resuelve el problema real', pilar: 'infraestructura',
+  },
 ];

@@ -3,6 +3,7 @@
 // Usa funciones de js/app.js (estado, piloto, completada…) que ya existen cuando se pinta la página.
 
 window.SECCIONES = (function () {
+  const { codigo } = window.Piezas;
   const cabecera = (titulo, intro) => `
     <header>
       <h1 class="font-display text-4xl font-bold text-white sm:text-5xl">${titulo}</h1>
@@ -17,6 +18,44 @@ window.SECCIONES = (function () {
     </label>`;
 
   const normalizar = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  // ---------- Sincronización entre ordenadores (lógica en js/sincronizar.js) ----------
+  const btnSync = 'rounded-md border border-borde px-3 py-1.5 text-sm text-tinta hover:border-senal hover:text-senal';
+  function panelSync() {
+    const S = window.Sync;
+    const rutina = `<p class="text-sm leading-relaxed text-tenue"><span class="text-white">Tu rutina:</span> al empezar, ${codigo('git pull')} y abre la web; al terminar, ${codigo('git add -A')}, ${codigo('git commit -m "Progreso"')} y ${codigo('git push')}. El archivo viaja con el resto del proyecto.</p>`;
+    const cuerpo = {
+      'conectado': `<p class="text-ok">Sincronizado. Cada lección y cada paso que marcas se guardan en progreso.json.</p>${rutina}`,
+      'reconectar': `<p class="text-tinta">El navegador pide confirmar el permiso en esta sesión.</p><button id="sync-reconectar" class="${btnSync}">Reconectar con progreso.json</button>`,
+      'sin-conectar': `<p class="text-tinta">Ahora tu progreso solo vive en este navegador. Conéctalo a un archivo del proyecto para que viaje entre tus ordenadores con git.</p>
+        <div class="flex flex-wrap gap-2"><button id="sync-crear" class="${btnSync}">Crear progreso.json (primer ordenador)</button><button id="sync-abrir" class="${btnSync}">Abrir progreso.json (ya existe)</button></div>
+        <p class="text-sm text-tenue">Guárdalo en la carpeta raíz del proyecto, junto a index.html. En el otro ordenador, tras el ${codigo('git pull')}, usa “Abrir”.</p>`,
+      'error': `<p class="text-[#B91C1C]">No se pudo leer o escribir el archivo. Vuelve a elegirlo.</p><div class="flex flex-wrap gap-2"><button id="sync-crear" class="${btnSync}">Crear progreso.json</button><button id="sync-abrir" class="${btnSync}">Abrir progreso.json</button></div>`,
+      'no-disponible': `<p class="text-tinta">Este navegador no permite guardar en archivos. Usa Chrome o Edge, o la opción manual de abajo.</p>`,
+    }[S.estado] || '';
+    return `
+      <section class="space-y-3 rounded-lg border border-borde bg-panel p-5">
+        <h2 class="font-display text-xl font-semibold text-white">Tu progreso en todos tus ordenadores</h2>
+        ${cuerpo}
+        <details class="text-sm text-tenue"><summary class="cursor-pointer hover:text-white">Alternativa manual: exportar e importar</summary>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button id="sync-exportar" class="${btnSync}">Exportar progreso</button>
+            <label class="${btnSync} cursor-pointer">Importar progreso<input id="sync-importar" type="file" accept=".json,application/json" class="sr-only"></label>
+            <span id="sync-msg" class="text-sm"></span>
+          </div></details>
+      </section>`;
+  }
+  function activarSync(raiz) {
+    const S = window.Sync, $ = (s) => raiz.querySelector(s);
+    if ($('#sync-crear')) $('#sync-crear').onclick = () => S.conectar(true);
+    if ($('#sync-abrir')) $('#sync-abrir').onclick = () => S.conectar(false);
+    if ($('#sync-reconectar')) $('#sync-reconectar').onclick = () => S.reconectar();
+    $('#sync-exportar').onclick = () => S.exportar();
+    $('#sync-importar').onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try { await S.importar(f); } catch (err) { $('#sync-msg').textContent = err.message; $('#sync-msg').className = 'text-sm text-[#B91C1C]'; }
+    };
+  }
 
   // ---------- Mi progreso ----------
   const progreso = {
@@ -43,7 +82,7 @@ window.SECCIONES = (function () {
 
       return `
         <div class="mx-auto max-w-4xl space-y-12 pb-16">
-          ${cabecera('Mi progreso', 'Lo que has completado y lo que te toca ahora. El progreso se guarda en este navegador.')}
+          ${cabecera('Mi progreso', 'Lo que has completado y lo que te toca ahora.')}
 
           <dl class="grid grid-cols-2 gap-6 border-y border-borde py-5 sm:grid-cols-3">
             <div><dt class="text-sm text-tenue">Lecciones completadas</dt><dd class="mt-1 font-display text-3xl font-semibold tabular-nums text-white">${hechas}<span class="text-lg text-tenue"> de ${todas.length}</span></dd></div>
@@ -58,6 +97,8 @@ window.SECCIONES = (function () {
             </a>` : `
             <p class="rounded-lg border border-ok/40 bg-ok/5 p-6 text-ok">Has completado todo el curso.</p>`}
 
+          ${panelSync()}
+
           <section>
             <h2 class="font-display text-2xl font-semibold text-white">Por pilar</h2>
             <div class="mt-4 border-b border-borde">${filas}</div>
@@ -67,6 +108,7 @@ window.SECCIONES = (function () {
         </div>`;
     },
     init(raiz) {
+      activarSync(raiz);
       const btn = raiz.querySelector('#reiniciar');
       btn.onclick = () => {
         if (btn.dataset.confirmar) { window.Curso.reiniciar(); mostrar(); return; }
