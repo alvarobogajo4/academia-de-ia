@@ -227,7 +227,9 @@ window.Piezas = (function () {
           b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
           const e = li.querySelector('.de-exp');
           e.className = `de-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
-          e.textContent = bien ? `Correcto. ${c.por}` : `Mejor: ${opciones[c.ok]}. ${c.por}`;
+          const etiqueta = document.createElement('span');
+          etiqueta.innerHTML = opciones[c.ok];   // decodifica entidades como &lt;
+          e.textContent = bien ? `Correcto. ${c.por}` : `Mejor: ${etiqueta.textContent}. ${c.por}`;
           if (bien) aciertos.add(i);
           const m = bloque.querySelector('.de-marcador');
           m.textContent = `${aciertos.size} de ${casos.length}`;

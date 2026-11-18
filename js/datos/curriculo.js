@@ -40,15 +40,21 @@ const PILARES = [
   },
   {
     id: 'prompting', num: '03', titulo: 'Prompt Engineering Avanzado', tema: 'Estructuras complejas y razonamiento', nivel: 'Intermedio',
-    caso: 'Un prompt que valora una empresa paso a paso y justifica cada cifra.',
-    proyecto: 'Escribe la plantilla de prompt principal de tu proyecto, con formato de salida verificable.',
+    caso: 'Los prompts del Copiloto: clasificar comentarios con fiabilidad medida y redactar para dirección sin generalidades.',
+    encargo: {
+      cita: 'El resumen que me dio la IA decía “conviene mejorar la comunicación interna”. Eso lo sabía sin IA. ¿Qué quiere decir mi plantilla de verdad?',
+      quien: 'La directora de RR. HH., leyendo el primer borrador del análisis de la encuesta.',
+      texto: 'La diferencia entre una respuesta genérica y una útil casi nunca es el modelo: es el prompt. Contexto, criterio de calidad, ejemplos bien elegidos y una salida que se pueda comprobar. Y una disciplina de arquitecto: los prompts se guardan como archivos, se versionan y se miden contra un conjunto de referencia.',
+    },
+    proyecto: 'La biblioteca de prompts del Copiloto (prompts/): clasificación de comentarios con ejemplos y salida estructurada, resumen para dirección con cifras citadas, y su resultado medido contra tu conjunto de referencia.',
     lecciones: [
-      { id: 'anatomia', t: 'Anatomía de un prompt: rol, contexto, tarea y formato' },
-      { id: 'xml', t: 'Etiquetas XML y plantillas reutilizables' },
-      { id: 'ejemplos', t: 'Ejemplos que enseñan (few-shot)' },
-      { id: 'razonamiento', t: 'Razonamiento paso a paso y pensamiento extendido' },
+      { id: 'anatomia', t: 'Anatomía de un buen prompt: contexto, tarea y criterio de calidad' },
+      { id: 'xml', t: 'Etiquetas y plantillas: prompts como archivos del proyecto' },
+      { id: 'ejemplos', t: 'Ejemplos que enseñan y un conjunto de referencia para medir' },
+      { id: 'razonamiento', t: 'Razonamiento: cuándo hacer pensar al modelo y cómo anclarlo a las cifras' },
       { id: 'salidas', t: 'Salidas estructuradas que se pueden verificar' },
-      { id: 'tecnologias-en-prompt', t: 'Pedir tecnologías con criterio en el prompt' },
+      { id: 'tecnologias-en-prompt', t: 'Pedir tecnologías con criterio: prompts para construir' },
+      { id: 'test', t: 'Test y proyecto del pilar', test: true },
     ],
   },
   {

@@ -237,4 +237,14 @@ const BITACORA = [
     porque: 'Un arquitecto responde a “¿cuánto cuesta?” antes de construir, con cifras medidas. Y las cifras de un análisis de personas siempre salen del código, nunca del modelo.',
     concepto: 'Coste, contexto y la división de trabajo entre código e IA', pilar: 'economia',
   },
+  {
+    fecha: '2026-11-18', titulo: 'Pilar 03 completo: la biblioteca de prompts del Copiloto',
+    hicimos: [
+      'Siete lecciones construidas sobre la guía oficial actual de Anthropic, incluida la que marca como anticuados consejos muy difundidos (“piensa paso a paso”, mayúsculas de alarma, “responde solo en JSON”).',
+      'Anatomía (constructor de prompts y “¿prompt de 2023 o de 2026?”), etiquetas y plantillas (con defensa ante comentarios que contienen instrucciones), ejemplos y un conjunto de referencia etiquetado a mano para medir, razonamiento con cifras citadas y verificadas por código, salidas estructuradas con cola de revisión humana y peticiones de construcción (KPI en Power BI con cifra de control).',
+      'Mejora de la pieza “decide”: ahora muestra bien las opciones con etiquetas en las explicaciones.',
+    ],
+    porque: 'Un prompt que produce resultados para dirección se trata como el código: archivo, versión, prueba y medición. Y los textos de terceros (encuestas, currículos) son datos, nunca órdenes.',
+    concepto: 'Prompts como ingeniería: diseñar, versionar y medir', pilar: 'prompting',
+  },
 ];

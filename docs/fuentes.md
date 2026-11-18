@@ -164,3 +164,14 @@
 - Guía oficial de optimización de costes: medir coste por tarea terminada; probar el modelo más capaz a menor effort antes de montar cascadas de modelos.
 - https://code.claude.com/docs/en/context-window: /context, /clear entre tareas, /compact con foco, delegar lecturas grandes a subagentes; qué sobrevive a la compactación.
 - Todas las cifras de los simuladores (contexto y embudo) son ilustrativas y están marcadas como tales en las lecciones.
+
+## Pilar 03 · Prompt Engineering (consultado 2026-11-18)
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+  - Claro y directo; "brillante pero nuevo empleado"; prueba del compañero con poco contexto. Dar contexto y el porqué ("Claude can generalize from the explanation").
+  - Ejemplos: relevantes, diversos, en <example>/<examples>; 3-5 para mejores resultados.
+  - XML: etiquetas descriptivas y consistentes (<instructions>, <context>, <input>), anidadas cuando hay jerarquía.
+  - Rol: una frase en el system prompt enfoca el comportamiento.
+  - Contexto largo (20k+): datos arriba, consulta al final (hasta un 30 % mejor en pruebas); documentos con <document>/<source>; anclar en citas.
+- Guía oficial de auditoría de prompts (skill claude-api, shared/prompt-audit.md): lenguaje de presión (CRITICAL/MUST) innecesario; "think step by step" y secciones de razonamiento obligatorias → pensamiento adaptativo + effort; prefill y "solo JSON" → salidas estructuradas (output_config.format); coreografía paso a paso en tareas de criterio y listas de prohibiciones degradan; ejemplos variados frente a un único "ejemplo perfecto"; aritmética en código.
+- Referencia oficial de la API: effort low/medium/high/xhigh/max (Opus 5.5 por defecto medium); salidas estructuradas con output_config.format y client.messages.parse; prefill devuelve 400 en los modelos actuales.
+- https://code.claude.com/docs/en/memory: `/doctor prompt-audit [ruta]` audita CLAUDE.md, reglas, skills y prompts (v2.1.283+), sin cambiar nada hasta que se pide.
