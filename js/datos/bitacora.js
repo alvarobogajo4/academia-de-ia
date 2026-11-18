@@ -214,4 +214,16 @@ const BITACORA = [
     porque: 'Se aprende lo que se usa. Un caso propio, un sitio claro para cada pieza y un entregable que se usa al día siguiente convierten la información en criterio.',
     concepto: 'Diseño instruccional: del concepto a la aplicación', pilar: 'dia-cero',
   },
+  {
+    fecha: '2026-11-18', titulo: 'Pilar 01 migrado: el Día Cero del Copiloto',
+    hicimos: [
+      'Las cuatro lecciones del pilar forman ahora una sola obra: al terminarlas, el repositorio del Copiloto de People Analytics existe y funciona.',
+      'Carpetas: estructura de un proyecto de datos de RR. HH. (crudos, ficticios, procesados…), datos ficticios y diccionario de datos. Scaffolding: esqueleto del pipeline del cierre, entorno de Python, regla para datos/ y primer commit. La lección de CLAUDE.md se encadena entre ambas.',
+      'Test de aplicación (casos, no definiciones) y proyecto del pilar como revisión guiada del repositorio. Corregimos un fallo didáctico: la respuesta correcta era siempre la segunda.',
+      'Pieza reutilizable “decide” para los ejercicios de decisión: a la tercera vez que repetíamos el mismo código, se convirtió en pieza.',
+      'Cada “Hazlo ahora” alimenta el caso de negocio: inventario de la carpeta real y mapa del proceso actual con tiempos.',
+    ],
+    porque: 'Un pilar debe dejar algo construido, no solo leído. Y lo que se aprende sobre el propio proyecto se recuerda y se aplica.',
+    concepto: 'Aprender construyendo un proyecto real', pilar: 'dia-cero',
+  },
 ];

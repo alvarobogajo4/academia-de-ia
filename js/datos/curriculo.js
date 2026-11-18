@@ -6,18 +6,18 @@
 const PILARES = [
   {
     id: 'dia-cero', num: '01', titulo: 'Día Cero y Estructura', tema: 'Carpetas, rules y scaffolding', nivel: 'Principiante',
-    caso: 'Montar desde cero el proyecto de un cuadro de mando de RR. HH.',
+    caso: 'Montar el repositorio del Copiloto de People Analytics, listo para construir.',
     encargo: {
-      cita: 'Necesito un panel que me diga qué departamentos pierden más gente y por qué.',
-      quien: 'Directora de RR. HH. Te pasa un Excel con 1.200 empleados, salarios y bajas de los últimos 3 años.',
-      texto: 'La tentación es abrir Claude y pedir “hazme un dashboard”. Funciona… el primer día. Al tercero, Claude ya no recuerda que los datos son confidenciales, hay cinco versiones del Excel y nadie sabe qué archivo es el bueno. El Día Cero existe para evitar eso.',
+      cita: 'Quiero que el cierre mensual deje de depender de tu Excel y de tu memoria. Si un mes no estás, ¿alguien podría sacarlo?',
+      quien: 'Tu responsable de RR. HH., en la reunión de seguimiento.',
+      texto: 'La tentación es abrir Claude y pedir “hazme el informe del mes”. Funciona el primer día. Al tercero hay cinco versiones del Excel, nadie sabe cuál es la buena y Claude ya no recuerda cómo calculáis la rotación. El Día Cero existe para evitarlo: antes de la primera línea de código, el proyecto tiene sitio para cada cosa, reglas escritas y un esqueleto que cualquiera entiende.',
     },
-    proyecto: 'Deja montado el esqueleto de tu propio proyecto: carpetas, CLAUDE.md de menos de 50 líneas y primer commit.',
+    proyecto: 'Tu repositorio del Copiloto de People Analytics listo: estructura, datos ficticios, diccionario de datos, CLAUDE.md probado en una sesión nueva, esqueleto del pipeline, regla para datos/ y primer commit sin datos personales.',
     lecciones: [
-      { id: 'carpetas', t: 'Carpetas: un sitio para cada cosa' },
+      { id: 'carpetas', t: 'Carpetas: el repositorio de un proyecto de datos de HR' },
       { id: 'claude-md', t: 'CLAUDE.md y el prompt inicial: dónde va cada cosa' },
-      { id: 'scaffolding', t: 'Scaffolding: el esqueleto antes que los músculos' },
-      { id: 'test', t: 'Test del pilar', test: true },
+      { id: 'scaffolding', t: 'Scaffolding: el esqueleto del pipeline antes que la lógica' },
+      { id: 'test', t: 'Test y proyecto del pilar', test: true },
     ],
   },
   {

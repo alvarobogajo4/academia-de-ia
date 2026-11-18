@@ -194,10 +194,54 @@ window.Piezas = (function () {
         </details>`).join('')}
     </section>`;
 
+  // Ejercicio de decisión reutilizable: cada caso se responde eligiendo una opción y explica el porqué
+  // decide({ id, titulo, opciones: { clave: 'Etiqueta' }, casos: [{ s, ok, por }] })
+  const DECISIONES = {};
+  const decide = ({ id, titulo, opciones, casos }) => {
+    DECISIONES[id] = { opciones, casos };
+    return `
+    <div class="rounded-lg border border-borde bg-panel" data-decide="${id}">
+      <div class="flex items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
+        <p class="text-sm font-medium text-white">${titulo}</p>
+        <p class="de-marcador text-sm tabular-nums text-tenue" aria-live="polite">0 de ${casos.length}</p>
+      </div>
+      <ol class="divide-y divide-borde">
+        ${casos.map((c, i) => `
+          <li class="p-5" data-c="${i}">
+            <p class="text-white"><span class="mr-2 text-sm tabular-nums text-tenue">${i + 1}</span>${c.s}</p>
+            <div class="mt-3 flex flex-wrap gap-2">${Object.entries(opciones).map(([k, v]) => `<button type="button" data-k="${k}" class="de-op rounded-md border border-borde px-3 py-1.5 text-left text-sm text-tinta/90 hover:border-tenue/60">${v}</button>`).join('')}</div>
+            <p class="de-exp mt-2 hidden text-sm leading-relaxed"></p>
+          </li>`).join('')}
+      </ol>
+    </div>`;
+  };
+  function activarDecisiones(raiz) {
+    raiz.querySelectorAll('[data-decide]').forEach(bloque => {
+      const { opciones, casos } = DECISIONES[bloque.dataset.decide];
+      const aciertos = new Set();
+      bloque.querySelectorAll('[data-c]').forEach(li => {
+        const i = +li.dataset.c, c = casos[i];
+        li.querySelectorAll('.de-op').forEach(b => (b.onclick = () => {
+          const bien = b.dataset.k === c.ok;
+          li.querySelectorAll('.de-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
+          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
+          const e = li.querySelector('.de-exp');
+          e.className = `de-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
+          e.textContent = bien ? `Correcto. ${c.por}` : `Mejor: ${opciones[c.ok]}. ${c.por}`;
+          if (bien) aciertos.add(i);
+          const m = bloque.querySelector('.de-marcador');
+          m.textContent = `${aciertos.size} de ${casos.length}`;
+          m.className = `de-marcador text-sm tabular-nums ${aciertos.size === casos.length ? 'text-ok' : 'text-tenue'}`;
+        }));
+      });
+    });
+  }
+
   // Activa botones de copiar y pasos marcables dentro de una lección (lo llama app.js)
   const CLAVE_PASOS = 'curso-claude-pasos';
   const leerPasos = () => { try { return JSON.parse(localStorage.getItem(CLAVE_PASOS)) || {}; } catch { return {}; } };
   function activar(raiz, clave) {
+    activarDecisiones(raiz);
     raiz.querySelectorAll('[data-copiar]').forEach(b => (b.onclick = async () => {
       const texto = b.parentElement.querySelector('pre').textContent;
       try { await navigator.clipboard.writeText(texto); b.textContent = 'Copiado'; }
@@ -229,7 +273,7 @@ window.Piezas = (function () {
 
   return {
     codigo, encargo, porQueCuando, caja, apartado, practica, reto, fuente, test,
-    copiable, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, activar,
+    copiable, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, decide, activar,
   };
 })();
 

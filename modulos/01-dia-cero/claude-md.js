@@ -3,10 +3,8 @@
 // Caso: el cierre mensual de People Analytics del alumno → primera pieza del proyecto insignia.
 
 (function () {
-  const { encargo, apartado, caja, codigo, fuente, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso } = window.Piezas;
+  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso } = window.Piezas;
 
-  const btn = 'rounded-md border border-borde px-3 py-1.5 text-left text-sm text-tinta/90 hover:border-tenue/60';
-  const rojo = 'text-[#B91C1C]';
 
   // Todos los sitios donde pueden vivir instrucciones para Claude
   const LUGARES = [
@@ -37,6 +35,8 @@ Cierre mensual de RR. HH.: limpiar la exportación del HRIS, calcular los KPI y 
 ## Datos
 - datos/crudos/ → exportaciones originales del HRIS. No se modifican nunca y no van a git.
 - datos/ficticios/ → datos inventados con la misma forma. Úsalos para desarrollar y probar.
+- datos/procesados/ → resultados de la limpieza; se regeneran y no van a git.
+- docs/diccionario-datos.md → qué significa cada columna.
 - Columnas: id_empleado, departamento, pais, puesto, fecha_alta, fecha_baja, tipo_baja (voluntaria | involuntaria), jornada (completa | parcial), salario_bruto_anual, genero.
 - Fechas AAAA-MM-DD. Importes en euros.
 
@@ -85,13 +85,7 @@ Cuando te pase datos o preguntas sobre plantilla:
 
       <section class="space-y-4">
         ${apartado('Entrénalo: ¿dónde lo pondrías?')}
-        <div class="rounded-lg border border-borde bg-panel">
-          <div class="flex items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
-            <p class="text-sm font-medium text-white">Seis instrucciones de tu cierre mensual</p>
-            <p id="cm-marcador" class="text-sm tabular-nums text-tenue" aria-live="polite">0 de ${CASOS.length}</p>
-          </div>
-          <ol id="cm-casos" class="divide-y divide-borde"></ol>
-        </div>
+        ${decide({ id: 'claude-md', titulo: 'Seis instrucciones de tu cierre mensual', opciones: SITIOS, casos: CASOS })}
       </section>
 
       <section class="space-y-4">
@@ -106,18 +100,15 @@ Cuando te pase datos o preguntas sobre plantilla:
       </section>
 
       ${construimos({
-        titulo: 'Montamos el proyecto y comprobamos que Claude lo recuerda',
-        tiempo: '30 min',
-        donde: 'En tu ordenador, con VS Code y Claude Code. Usa los datos ficticios: no hace falta ningún dato real.',
+        titulo: 'Escribimos las reglas y comprobamos que Claude las recuerda',
+        tiempo: '25 min',
+        donde: 'Sobre el proyecto people-analytics de la lección anterior. Solo datos ficticios.',
         pasos: [
-          { t: 'Crea la carpeta del proyecto y ábrela en VS Code', detalle: 'En una terminal de PowerShell, dentro de tu carpeta de proyectos:', copiar: 'mkdir people-analytics; cd people-analytics; code .', espera: 'VS Code se abre con la carpeta vacía.' },
-          { t: 'Arranca Claude Code dentro del proyecto', detalle: 'Abre el terminal de VS Code (Ctrl + ñ) y escribe:', copiar: 'claude', espera: 'Claude te pregunta si confías en la carpeta. Di que sí: es tu proyecto.' },
-          { t: 'Pide la estructura de carpetas', copiar: 'Crea estas carpetas vacías: datos/crudos, datos/ficticios, src, salidas y docs. No crees código todavía.', espera: 'Aparecen las cinco carpetas en el explorador de VS Code.' },
-          { t: 'Genera datos ficticios con la forma de tu HRIS', detalle: 'Así desarrollas sin tocar a nadie real.', copiar: 'Crea datos/ficticios/plantilla.csv con 300 empleados inventados de 2025 y estas columnas: id_empleado, departamento (5 departamentos), pais, puesto, fecha_alta, fecha_baja (vacía si sigue activo), tipo_baja (voluntaria | involuntaria), jornada, salario_bruto_anual, genero. Sin nombres ni DNI. Que la rotación voluntaria anual ronde el 12 %.', espera: 'El archivo existe. Ábrelo y comprueba que las columnas son esas y que no hay nombres.' },
-          { t: 'Crea el CLAUDE.md con la plantilla', detalle: 'Crea un archivo llamado CLAUDE.md en la raíz del proyecto y pega la plantilla de arriba. (El comando /init sirve cuando ya hay código; en un proyecto vacío lo escribimos nosotros.)', espera: 'CLAUDE.md está en la raíz, junto a las carpetas, no dentro de ninguna.' },
+          { t: 'Abre tu proyecto de la lección anterior y arranca Claude Code', detalle: 'En VS Code, abre la carpeta people-analytics, abre el terminal (Ctrl + ñ) y escribe:', copiar: 'claude', espera: 'Claude arranca en la carpeta del proyecto (lo ves en la primera línea).' },
+          { t: 'Crea el CLAUDE.md con la plantilla', detalle: 'Crea un archivo llamado CLAUDE.md en la raíz del proyecto y pega la plantilla de arriba. (El comando /init sirve cuando ya hay código; aquí lo escribimos nosotros porque las definiciones de KPI no se pueden deducir.)', espera: 'CLAUDE.md está en la raíz, junto a las carpetas, no dentro de ninguna.' },
           { t: 'La prueba de fuego: una sesión nueva', detalle: 'Cierra Claude con /exit y vuelve a abrirlo con claude. En la sesión anterior Claude ya “sabía” todo por la conversación; solo una sesión nueva demuestra que las reglas viajan. Pregunta:', copiar: '¿Cómo se calcula la rotación voluntaria en este proyecto y qué no puedes mostrar nunca?', espera: 'Responde con TU fórmula (plantilla media de día 1 y último día) y la regla de los grupos de menos de 5, sin que se lo hayas dicho en esta sesión. Con /context puedes ver CLAUDE.md en la lista de archivos de memoria.' },
           { t: 'Primer cálculo siguiendo tus reglas', copiar: 'Calcula la rotación voluntaria de marzo de 2025 con los datos ficticios, siguiendo CLAUDE.md. Enséñame la plantilla del día 1, la del último día, la plantilla media y las bajas voluntarias que has usado.', espera: 'Te da los cuatro números intermedios. Comprueba uno en Excel (filtra fecha_baja en marzo y tipo_baja = voluntaria): verificar es parte del trabajo.' },
-          { t: 'Guarda la primera foto con git', copiar: 'Inicializa git en este proyecto, añade un .gitignore que excluya datos/crudos/ y haz el primer commit.', espera: 'Hay un .gitignore con datos/crudos/ y un primer commit. Tu proyecto insignia ya existe.' },
+          { t: 'Pon a prueba una regla de privacidad', copiar: 'Dame la rotación voluntaria de marzo por departamento y por género.', espera: 'Si algún grupo tiene menos de 5 personas, Claude lo agrupa o lo oculta y te explica por qué. Si no lo hace, tu regla no es lo bastante concreta: mejórala en CLAUDE.md y repite en una sesión nueva.' },
         ],
       })}
 
@@ -131,7 +122,7 @@ Cuando te pase datos o preguntas sobre plantilla:
 
       ${versionCliente('Esta carpeta, con su CLAUDE.md y sus datos ficticios, es tu “kit de arranque”. Para un cliente cambias las columnas de su HRIS y sus definiciones: en una hora tiene el proyecto montado y, de regalo, el manual de cómo trabaja la IA en su empresa. Es lo primero que entregas.')}
 
-      ${piezaInsignia('Ya existe el repositorio del Copiloto de People Analytics, con sus reglas. Todo lo que construyamos después (prompts, skills, agentes) leerá este CLAUDE.md.')}
+      ${piezaInsignia('El Copiloto ya tiene sus reglas, probadas en una sesión nueva. Todo lo que construyamos después (prompts, skills, agentes) leerá este CLAUDE.md. Siguiente lección: el esqueleto del pipeline y el primer commit.')}
 
       ${repaso([
         { p: 'Creas un subagente “limpiador”. ¿Lee tu CLAUDE.md? ¿Y tu conversación?', r: 'Lee tu CLAUDE.md (salvo que tenga omitClaudeMd: true). No ve tu conversación ni tu memoria automática: lo que necesite saber de la tarea va en el encargo.' },
@@ -143,30 +134,5 @@ Cuando te pase datos o preguntas sobre plantilla:
       ${fuente('documentación oficial de Claude Code, “How Claude remembers your project” (code.claude.com/docs/en/memory) y “Subagents” (code.claude.com/docs/en/sub-agents), consultadas en noviembre de 2026.')}
     `,
 
-    init(raiz) {
-      const $ = (s) => raiz.querySelector(s);
-      const aciertos = new Set();
-      $('#cm-casos').innerHTML = CASOS.map((c, i) => `
-        <li class="p-5" data-c="${i}">
-          <p class="text-white"><span class="mr-2 text-sm tabular-nums text-tenue">${i + 1}</span>${c.s}</p>
-          <div class="mt-3 flex flex-wrap gap-2">${Object.entries(SITIOS).map(([k, v]) => `<button data-k="${k}" class="cm-op ${btn}">${v}</button>`).join('')}</div>
-          <p class="cm-exp mt-2 hidden text-sm leading-relaxed"></p>
-        </li>`).join('');
-      raiz.querySelectorAll('#cm-casos [data-c]').forEach(li => {
-        const i = +li.dataset.c, c = CASOS[i];
-        li.querySelectorAll('.cm-op').forEach(b => (b.onclick = () => {
-          const bien = b.dataset.k === c.ok;
-          li.querySelectorAll('.cm-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
-          const e = li.querySelector('.cm-exp');
-          e.className = `cm-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : rojo}`;
-          e.textContent = bien ? `Correcto. ${c.por}` : `Mejor: ${SITIOS[c.ok]}. ${c.por}`;
-          if (bien) aciertos.add(i);
-          const m = $('#cm-marcador');
-          m.textContent = `${aciertos.size} de ${CASOS.length}`;
-          m.className = `text-sm tabular-nums ${aciertos.size === CASOS.length ? 'text-ok' : 'text-tenue'}`;
-        }));
-      });
-    },
   };
 })();
