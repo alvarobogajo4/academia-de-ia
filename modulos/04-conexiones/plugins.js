@@ -237,7 +237,7 @@ Marketplace privado por cliente, o uno general con acceso por invitación.`;
         ${promptComentado(COMENTADO)}
       </section>
 
-      ${plantilla('.claude-plugin/marketplace.json (en un repositorio aparte)', MARKETPLACE, 'Tu compañera escribe claude plugin marketplace add [tu-usuario]/people-analytics-herramientas y después claude plugin install copiloto-hr@people-analytics-herramientas.')}
+      ${plantilla('.claude-plugin/marketplace.json (en un repositorio aparte)', MARKETPLACE, 'El catálogo puede ser un repositorio (GitHub para proyectos tuyos o de cliente; el servidor de la empresa si IT os da uno) o una carpeta. En la empresa, sin servidor de código: una carpeta en una biblioteca de SharePoint que tu equipo tenga sincronizada.')}
 
       ${construimos({
         titulo: 'El plugin copiloto-hr',
@@ -247,8 +247,8 @@ Marketplace privado por cliente, o uno general con acceso por invitación.`;
           { t: 'Crea la estructura y copia el método', detalle: 'Usa el prompt comentado de arriba.', espera: 'copiloto-hr/ con .claude-plugin/plugin.json y skills/ al mismo nivel, sin datos ni src/.' },
           { t: 'Valídalo', copiar: 'claude plugin validate ./copiloto-hr', espera: '✔ Validation passed. Si falla, cada línea dice qué campo corregir.' },
           { t: 'Pruébalo sin instalar', copiar: 'claude --plugin-dir ./copiloto-hr', detalle: 'Lánzalo desde un proyecto de prueba que no tenga las skills, para comprobar que vienen del plugin. Dentro de la sesión, escribe /copiloto-hr:kpi-hr.', espera: 'La skill aparece con el prefijo del plugin y funciona. Si editas un archivo, /reload-plugins lo recarga.' },
-          { t: 'Publícalo para el equipo', detalle: 'Crea un repositorio privado people-analytics-herramientas con .claude-plugin/marketplace.json (plantilla de arriba) y el plugin en plugins/copiloto-hr. Valídalo y súbelo a GitHub.', espera: 'claude plugin validate ./people-analytics-herramientas pasa.' },
-          { t: 'Instálalo como lo haría Marta', copiar: 'claude plugin marketplace add [tu-usuario]/people-analytics-herramientas', espera: 'Después, claude plugin install copiloto-hr@people-analytics-herramientas y claude plugin list lo muestra habilitado.' },
+          { t: 'Publícalo para el equipo', detalle: 'Crea la carpeta people-analytics-herramientas con .claude-plugin/marketplace.json (plantilla de arriba) y el plugin en plugins/copiloto-hr, dentro de una biblioteca de SharePoint que tu equipo tenga sincronizada (sin datos: solo el método). Valídala.', espera: 'claude plugin validate pasa sobre esa carpeta.' },
+          { t: 'Instálalo como lo haría Marta', detalle: 'Desde su ordenador, con la ruta de su carpeta sincronizada:', copiar: 'claude plugin marketplace add "C:\\Users\\marta\\Fluidra\\RRHH - Copiloto\\people-analytics-herramientas"', espera: 'Después, claude plugin install copiloto-hr@people-analytics-herramientas y claude plugin list lo muestra habilitado. Cuando publicas una versión nueva en esa carpeta, le llega con la sincronización.' },
         ],
       })}
 

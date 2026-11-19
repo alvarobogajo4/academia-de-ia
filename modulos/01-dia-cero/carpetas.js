@@ -1,9 +1,11 @@
-// Pilar 01, lección "Carpetas: el repositorio de un proyecto de datos de HR" (formato v3: entender → decidir → practicar → aplicar)
+// Pilar 01, lección "Carpetas: el repositorio de un proyecto de datos de HR" (formato v4, piloto: la lección como academia)
+// Recorrido en pestañas: míralo en una sesión real → cómo se dice en el chat → pruébalo → arregla un proyecto heredado → entiéndelo → aplícalo.
 // Caso: el cierre mensual de People Analytics → pieza 1 del proyecto insignia. Casos de otros ámbitos: trading, vivienda, brecha salarial, operaciones.
 
 (function () {
-  const { encargo, apartado, caja, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso,
-    promptComentado, esquema, otrosAmbitos, fichaEnlace, etapa, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion } = window.Piezas;
+  const { encargo, apartado, caja, fuente, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso,
+    promptComentado, esquema, otrosAmbitos, fichaEnlace, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion,
+    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, selectorProyecto, respondedor } = window.Piezas;
 
   const CARPETAS = [
     { id: 'crudos', donde: 'datos/crudos/', quien: 'Las exportaciones originales del HRIS, tal cual llegan.', cuando: 'Nadie las modifica y no van a git. Si algo sale mal, se vuelve a ellas.' },
@@ -15,7 +17,6 @@
     { id: 'docs', donde: 'docs/', quien: 'Diccionario de datos, definiciones, decisiones y fuentes.', cuando: 'Lo que un compañero nuevo necesita leer el primer día.' },
     { id: 'claude', donde: '.claude/', quien: 'Reglas por zona, skills, agentes y permisos del proyecto.', cuando: 'La configuración de cómo trabaja la IA aquí (pilares 04 a 06).' },
   ];
-
   const ESTRUCTURA = `people-analytics/
 ├── CLAUDE.md
 ├── .gitignore         ← datos/crudos/, datos/procesados/, .env
@@ -28,8 +29,6 @@
 ├── salidas/           ← informes y gráficos entregables
 ├── docs/              ← diccionario de datos y decisiones
 └── .claude/           ← reglas, skills y agentes`;
-
-  // ---------- Etapa 1 · Entender ----------
   const A_FONDO = [
     { t: 'Git no guarda carpetas vacías', d: 'Solo guarda archivos. Por eso cada carpeta lleva un README.md de una línea: así existe en todos los ordenadores que clonen el proyecto y, de paso, explica qué va dentro.' },
     { t: '.gitignore decide qué no se sube', d: 'Un archivo de texto en la raíz con una ruta por línea (<span class="font-mono text-[13px]">datos/crudos/</span>, <span class="font-mono text-[13px]">datos/procesados/</span>, <span class="font-mono text-[13px]">.env</span>). Git deja de ver lo que coincide con esas rutas.' },
@@ -38,8 +37,6 @@
     { t: 'Regenerable es reproducible', d: 'Si datos/procesados/ y salidas/ salen de los crudos con un comando, perder un archivo no es grave y cualquier cifra se puede rastrear hasta su origen. Si se hicieron a mano, no.' },
     { t: 'Claude lee la estructura', d: 'Al empezar, Claude explora el proyecto como un compañero nuevo. Nombres que dicen qué hay dentro y un mapa en CLAUDE.md hacen que acierte antes y gaste menos contexto buscando.' },
   ];
-
-  // ---------- Etapa 2 · Decidir ----------
   const COMPARATIVA = {
     titulo: 'Las ocho carpetas, frente a frente',
     cols: ['Qué guarda y si va a git', 'Úsala cuando', 'No la uses cuando'],
@@ -55,7 +52,6 @@
     ],
     nota: '<span class="text-white">La pregunta que decide casi todo:</span> ¿se puede regenerar con un comando? Si sí, no hace falta guardarlo en git. Si no, o es un original (crudos) o es trabajo tuyo (código y documentos).',
   };
-
   const ARBOL = {
     id: 'carpetas-donde',
     titulo: '¿Dónde guardo este archivo?',
@@ -80,7 +76,6 @@
       crudos: { t: 'datos/crudos/', porque: 'Es un original que no se puede rehacer: se guarda intacto, fuera de git, y es la carpeta que protegerás con permisos.', ojo: 'Anota de dónde salió y cuándo (en docs/fuentes.md): dentro de un año nadie lo recordará.' },
     },
   };
-
   const SINTOMAS = [
     { sintoma: 'Hay tres archivos “plantilla_FINAL” y nadie sabe cuál es el bueno.', causa: 'No hay separación entre el original y lo procesado, y los cambios se hacen a mano.', arreglo: 'El original en datos/crudos/; todo lo demás se regenera desde src/. Las versiones las guarda git, no el nombre del archivo.' },
     { sintoma: 'git status muestra la exportación del HRIS como archivo nuevo.', causa: 'Falta el .gitignore o no incluye datos/crudos/.', arreglo: 'Añade la ruta al .gitignore antes de hacer commit y comprueba que desaparece de git status.' },
@@ -89,44 +84,6 @@
     { sintoma: 'Claude busca por todo el proyecto antes de encontrar algo.', causa: 'Carpetas con nombres genéricos (“varios”, “nuevo”) y sin README.', arreglo: 'Nombres que digan qué hay dentro, un README por carpeta y el mapa del proyecto en CLAUDE.md.' },
     { sintoma: 'No puedo enseñar el proyecto a mi jefe sin enseñar datos de personas.', causa: 'No hay datos ficticios: todo se desarrolló sobre los reales.', arreglo: 'Crea datos/ficticios/ con la misma forma y desarrolla siempre sobre ellos.' },
   ];
-
-  // ---------- Etapa 3 · Practicar ----------
-  const OPCIONES_1 = { crudos: 'datos/crudos', ficticios: 'datos/ficticios', procesados: 'datos/procesados', src: 'src', notebooks: 'notebooks', salidas: 'salidas', docs: 'docs', claude: '.claude' };
-  const CASOS_1 = [
-    { s: 'Exportacion_plantilla_2025-10.xlsx, tal cual sale de People Connect.', ok: 'crudos', por: 'Es el original: no se toca y no va a git. Todo lo demás se puede regenerar a partir de él.' },
-    { s: 'plantilla_limpia_2025-10.csv, generada por tu script de limpieza.', ok: 'procesados', por: 'Es un resultado intermedio: si se pierde, se vuelve a generar con un comando.' },
-    { s: 'limpiar.py, que corrige fechas y unifica nombres de departamento.', ok: 'src', por: 'Es código que se ejecuta cada mes: va al pipeline y a git.' },
-    { s: 'exploracion_absentismo.ipynb, donde pruebas ideas.', ok: 'notebooks', por: 'Es exploración. Cuando un cálculo funciona, se pasa a src/ para que forme parte del cierre.' },
-    { s: 'informe_cierre_2025-10.pdf para el comité de dirección.', ok: 'salidas', por: 'Es lo que se entrega. Con la fecha en el nombre, cada mes queda archivado.' },
-    { s: 'diccionario_kpi.md con cómo se calcula cada indicador.', ok: 'docs', por: 'Es conocimiento del proyecto. Además, lo subirás como conocimiento a tu Project de Claude.ai.' },
-    { s: 'plantilla_300_inventados.csv para hacer pruebas.', ok: 'ficticios', por: 'Datos inventados con la forma de los reales: con ellos se desarrolla y se enseña.' },
-    { s: 'Una regla para Claude que solo aplica cuando trabaja con datos.', ok: 'claude', por: 'Las reglas por zona viven en .claude/rules/. La crearás en la lección de scaffolding.' },
-  ];
-
-  const OPCIONES_2 = { crudos: 'datos/crudos', ficticios: 'datos/ficticios', procesados: 'datos/procesados', src: 'src', salidas: 'salidas', docs: 'docs', otro: 'Repositorio propio' };
-  const CASOS_2 = [
-    { s: '<span class="text-tenue">Trading (TFM) ·</span> spy_diario.csv, descargado del proveedor de datos de mercado.', ok: 'crudos', por: 'Es el original de una fuente externa. Aunque no sea personal, se guarda intacto: si el proveedor corrige una serie, sabrás con qué versión trabajaste.' },
-    { s: '<span class="text-tenue">Trading (TFM) ·</span> backtest.py, que simula la estrategia sobre el histórico.', ok: 'src', por: 'Código que produce los resultados del TFM: versionado y reproducible.' },
-    { s: '<span class="text-tenue">Trading (TFM) ·</span> rendimientos_diarios.parquet, calculado a partir de los precios.', ok: 'procesados', por: 'Se regenera con un comando desde los precios: no hace falta en git.' },
-    { s: '<span class="text-tenue">Vivienda ·</span> La tabla de precios de vivienda descargada de Eurostat el 3 de marzo.', ok: 'crudos', por: 'Es el original, con su fecha de descarga anotada. Al ser pública y pequeña podrías versionarla para que otro reproduzca el panel; lo que no puede es modificarse.' },
-    { s: '<span class="text-tenue">Vivienda ·</span> panel_asequibilidad.pbix, el panel de Power BI que se presenta.', ok: 'salidas', por: 'Es el entregable. Ojo: es un archivo binario, git guarda versiones pero no muestra qué cambió dentro.' },
-    { s: '<span class="text-tenue">Brecha salarial ·</span> Tabla de media y mediana por sexo y grupo profesional para la mesa de igualdad.', ok: 'salidas', por: 'Es un entregable agregado. Si algún grupo es muy pequeño, se oculta antes de entregarla.' },
-    { s: '<span class="text-tenue">Brecha salarial ·</span> 500 salarios inventados para comprobar que el cálculo funciona.', ok: 'ficticios', por: 'Inventados: con ellos se prueba el método sin tocar un solo salario real.' },
-    { s: '<span class="text-tenue">Operaciones ·</span> Notas de la reunión sobre qué indicadores quiere el jefe de operaciones.', ok: 'docs', por: 'Es una decisión del proyecto que alguien necesitará consultar.' },
-    { s: '<span class="text-tenue">Tú ·</span> Meter tu TFM de trading como subcarpeta del proyecto de People Analytics.', ok: 'otro', por: 'Distinto objetivo, distintos datos y distinto ritmo: cada uno merece su repositorio, su CLAUDE.md y su historial.' },
-  ];
-
-  const OPCIONES_3 = { bien: 'Está bien', mover: 'Mover a otra carpeta', renombrar: 'Renombrar con fecha', src: 'Pasar a src/ como script', gitignore: 'Sacar de git (.gitignore)', secreto: 'Fuera: a .env, nunca a git' };
-  const CASOS_3 = [
-    { s: 'Exportacion_HRIS_oct.xlsx, suelta en la raíz del proyecto.', ok: 'mover', por: 'Es un original: va a datos/crudos/, donde no se toca y no se sube.' },
-    { s: 'Un .gitignore con datos/crudos/ y datos/procesados/.', ok: 'bien', por: 'Justo lo que protege los datos. Compruébalo con git status antes de cada commit.' },
-    { s: 'salidas/informe_FINAL_v2_bueno.docx y salidas/informe_FINAL_v3.docx.', ok: 'renombrar', por: 'Las versiones las guarda git. En el nombre, la fecha del cierre: informe_cierre_2025-10.docx.' },
-    { s: 'calculo_rotacion.ipynb es lo único que calcula la rotación del cierre.', ok: 'src', por: 'Si el cierre depende de él, ya no es exploración: pásalo a un script en src/.' },
-    { s: 'datos/procesados/ aparece en GitHub con todos sus CSV.', ok: 'gitignore', por: 'Se regeneran con un comando: añádelos al .gitignore. Y si contienen datos personales, trátalo como un incidente.' },
-    { s: 'docs/claves.txt con la clave de la API de Claude.', ok: 'secreto', por: 'Los secretos van en .env, que está en .gitignore. Una clave subida a git se da por comprometida: hay que cambiarla.' },
-    { s: 'Un README.md de una línea en cada carpeta.', ok: 'bien', por: 'Hace que la carpeta exista en git y que cualquiera, persona o IA, sepa qué va dentro.' },
-  ];
-
   const RETO_SOLUCION = `trading-spy/
 ├── CLAUDE.md          ← regla clave: nunca datos posteriores a la fecha de predicción
 ├── .gitignore         ← datos/crudos/, datos/procesados/, modelos/, .env
@@ -142,8 +99,6 @@
 ├── notebooks/         ← exploración
 ├── salidas/           ← gráficos y tablas de la memoria del TFM
 └── docs/              ← fuentes, decisiones y bibliografía`;
-
-  // ---------- Etapa 4 · Aplicar ----------
   const COMENTADO = {
     titulo: 'Que Claude proponga la estructura y la justifique',
     encargo: 'Empiezo un proyecto nuevo y quiero la estructura bien desde el principio.',
@@ -154,7 +109,7 @@
       '<span class="text-white">¿Qué riesgo hay?</span> El primer commit. Pido el .gitignore antes de crear nada.',
     ],
     partes: [
-      { etiqueta: 'Contexto: el proyecto, sus datos y quién lo usará', texto: 'Voy a empezar {{PROYECTO}}: {{QUÉ HACE EN DOS FRASES}}. Los datos de origen son {{FUENTE}} y {{SON / NO SON}} datos personales. Lo usaré yo en dos ordenadores sincronizados con GitHub, y quizá un compañero.', por: 'La fuente y si hay datos personales cambian la estructura entera. Dos ordenadores y un compañero significan que todo lo necesario debe estar en git, y nada sensible.' },
+      { etiqueta: 'Contexto: el proyecto, sus datos y quién lo usará', texto: 'Voy a empezar {{PROYECTO}}: {{QUÉ HACE EN DOS FRASES}}. Los datos de origen son {{FUENTE}} y {{SON / NO SON}} datos personales. Lo usaré yo y quizá una compañera, y se compartirá con las herramientas de la empresa (SharePoint y Teams), no con GitHub.', por: 'La fuente y si hay datos personales cambian la estructura entera. Decir cómo se compartirá evita que Claude dé por hecho GitHub, que en un proyecto de la empresa no es una opción.' },
       { etiqueta: 'Restricciones que no se negocian', texto: 'Restricciones: los originales nunca se modifican; nada con datos personales ni secretos va a git; todo resultado se tiene que poder regenerar con un comando desde los originales.', por: 'Son las tres reglas que hacen un proyecto de datos reproducible y seguro. Dichas al principio, Claude diseña a partir de ellas en lugar de añadirlas al final.' },
       { etiqueta: 'La tarea: proponer antes de crear', texto: 'Propón la estructura de carpetas como un árbol. Al lado de cada carpeta, una línea con qué va dentro, si va a git y por qué. Propón también el .gitignore. No crees nada todavía.', por: '“No crees nada todavía” te deja revisar el diseño cuando cambiarlo es gratis. Pedir el porqué de cada carpeta te obliga a ti a entenderla.' },
       { etiqueta: 'El criterio de calidad', texto: 'Cada carpeta debe tener una regla distinta (qué contiene, si va a git, si se regenera). Si dos carpetas tendrían la misma regla, fusiónalas. Nada de carpetas “por si acaso”.', por: 'Es el criterio de la comparativa de esta lección, convertido en instrucción. Evita las estructuras de plantilla con quince carpetas vacías.' },
@@ -162,7 +117,6 @@
     descartado: '“Créame la estructura de un proyecto de datos.” Saldría una plantilla genérica con carpetas que no necesitas, sin pensar en qué va a git ni en qué datos son sensibles, y ya creada: revisarla cuesta más que diseñarla.',
     cierre: 'Úsalo al empezar cualquier proyecto. Cuando estés de acuerdo con el árbol, pídele que lo cree con un README por carpeta y haz el primer commit solo después de comprobar git status.',
   };
-
   const AMBITOS = {
     intro: 'La estructura cambia con el ámbito, pero las preguntas son las mismas: qué es original, qué se regenera, qué se entrega y qué no debe salir del ordenador.',
     casos: [
@@ -171,126 +125,291 @@
       { ambito: 'Brecha salarial', caso: 'El registro retributivo y la auditoría salarial.', cambia: 'Los crudos son salarios individuales: mejor fuera del proyecto, en una ubicación protegida que el script lee. En el proyecto, solo ficticios para desarrollar y salidas agregadas.', riesgo: 'Un CSV de salarios en una carpeta sincronizada o en un commit es una fuga de datos sensibles. La estructura es tu primera barrera.' },
     ],
   };
+  // ---------- 1 · Míralo: una sesión real ----------
+  const SESION_ARRANQUE = {
+    id: 'carpetas-arranque',
+    titulo: 'Arrancar el repositorio del Copiloto',
+    situacion: 'Carpeta people-analytics vacía, abierta en VS Code, con Claude Code arrancado en el terminal. Así lo haría alguien con experiencia, incluido el primer error típico.',
+    turnos: [
+      { de: 'tu', t: 'Créame la estructura de un proyecto de datos de RR. HH.' },
+      { de: 'claude', t: '<p>Creo la estructura estándar de un proyecto de ciencia de datos:</p><p class="font-mono text-[12px] text-tenue">● data/raw · data/external · data/interim · data/processed · models/ · reports/figures · references/ · src/features · src/visualization · setup.py …</p><p>14 carpetas creadas.</p>' },
+      { de: 'mentor', tipo: 'fallo', t: 'Una plantilla genérica, en inglés, con carpetas que no vas a usar (models, external) y ya creada: revisarla cuesta más que diseñarla. Y lo grave: no sabe que tus datos son personales, así que no ha pensado qué no debe ir a git.' },
+      { de: 'tu', t: 'Para. Deshaz lo que has creado.\nAntes de crear nada: es el cierre mensual de RR. HH., los datos salen de People Connect y son datos personales. Los originales nunca se modifican ni van a git.\nPropón la estructura como un árbol, con una línea por carpeta: qué va dentro, si va a git y por qué. Propón también el .gitignore. No crees nada todavía.' },
+      { de: 'claude', t: '<p>Borro las 14 carpetas. Propuesta:</p><p class="whitespace-pre font-mono text-[12px] text-tenue">datos/crudos/      originales de People Connect · NO va a git\ndatos/ficticios/   inventados, misma forma · sí\ndatos/procesados/  salen de los crudos con un script · NO\nsrc/ · notebooks/ · salidas/ · docs/ · .claude/</p><p>.gitignore: datos/crudos/*, datos/procesados/*, .env</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'Tres frases cambiaron el resultado: qué datos son (personales), qué regla no se negocia (originales intactos, fuera de git) y “propón, no crees”. Ahora revisas cuando cambiar es gratis.' },
+      { de: 'tu', t: '¿Por qué separas datos/procesados de salidas? Si tuvieran la misma regla, fusiónalas.' },
+      { de: 'claude', t: '<p>Tienen reglas distintas: procesados se regenera y no lo lee nadie, así que no va a git; salidas es lo que se entrega a personas, con fecha en el nombre. Las mantengo separadas.</p>' },
+      { de: 'mentor', t: 'Preguntar el porqué no es desconfianza: es como aprendes la estructura. Y la pregunta “si tienen la misma regla, fusiónalas” evita carpetas por si acaso.' },
+      { de: 'tu', t: 'De acuerdo. Primero el .gitignore. Después crea las carpetas con un README.md de una línea en cada una que diga qué va dentro y si va a git.' },
+      { de: 'claude', t: '<p class="font-mono text-[12px] text-tenue">● Write .gitignore\n● Write datos/crudos/README.md … (8 README)</p><p>Estructura creada.</p>' },
+      { de: 'tu', t: 'Ejecuta git status y dime si aparece algún archivo de datos. No hagas commit todavía.' },
+      { de: 'claude', t: '<p>Aparecen .gitignore y los 8 README. De datos/crudos/ solo el README: el .gitignore funciona. Ningún dato.</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'Comprobar antes del primer commit es la costumbre que te salva: lo que se sube una vez queda en el historial aunque luego lo borres. Ahora sí: “Haz el primer commit: Estructura del Copiloto”.' },
+    ],
+  };
+
+  // ---------- 2 · Cómo se dice ----------
+  const FRASES = {
+    titulo: 'Ocho frases para estructurar un proyecto con Claude Code',
+    intro: 'Claude crea las carpetas en segundos. Lo que marca la diferencia es lo que le dices. Cada idea de la lección, convertida en la frase que escribes.',
+    frases: [
+      { idea: 'Proponer antes de crear', frase: 'Propón la estructura de carpetas como un árbol, con una línea por carpeta: qué va dentro, si va a git y por qué. No crees nada todavía.', nota: 'Revisas cuando cambiar es gratis.' },
+      { idea: 'Dar el contexto que lo cambia todo', frase: 'Los datos salen de People Connect y son datos personales. Los originales nunca se modifican ni van a git.', nota: 'Sin esto, Claude diseña para un proyecto cualquiera.' },
+      { idea: 'El .gitignore, lo primero', frase: 'Antes de crear nada más, escribe el .gitignore: fuera datos/crudos/, datos/procesados/, .env y .claude/settings.local.json.', nota: 'Lo que se sube una vez queda en el historial.' },
+      { idea: 'Comprobar antes del commit', frase: 'Ejecuta git status y dime si aparece algún archivo de datos. No hagas commit todavía.' },
+      { idea: 'Preguntar dónde va algo', frase: 'Me ha llegado la exportación de noviembre de People Connect. ¿En qué carpeta va según los README del proyecto, y puede ir a git?', nota: 'Si duda, el README de esa carpeta necesita una línea más.' },
+      { idea: 'Entender el porqué (y podar)', frase: '¿Por qué separas datos/procesados de salidas? Si dos carpetas tienen la misma regla, fusiónalas.' },
+      { idea: 'Datos para trabajar sin riesgo', frase: 'Crea datos/ficticios/plantilla.csv con 300 empleados inventados y las mismas columnas que la exportación de People Connect. Sin nombres ni DNI.' },
+      { idea: 'Ordenar algo que ya existe', frase: 'Antes de mover nada, haz un inventario: cada archivo, a qué carpeta iría y por qué. Después muévelos con git mv en una rama nueva. No borres nada.', nota: 'Lo verás entero en la pestaña Arréglalo.' },
+    ],
+  };
+
+  // ---------- 3 · Pruébalo ----------
+  const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const PERSONAL = /(dni|nombre|salario|sueldo|nomina|personal|emplead|baja medica|direccion|telefono)/;
+  const DONDE = {
+    secreto: { t: '.env (fuera del proyecto compartido)', git: 'Nunca.', porque: 'Es un secreto: una clave, una contraseña o un token. Va en .env, que está en el .gitignore.', ojo: 'Si alguna vez se subió a git, dala por comprometida y cámbiala: sigue en el historial.' },
+    claude: { t: 'CLAUDE.md o .claude/', git: 'Sí (salvo .claude/settings.local.json, que es solo tuyo).', porque: 'Configura cómo trabaja Claude en este proyecto. Una regla para todo el proyecto va en CLAUDE.md; una que solo aplica a una carpeta, en .claude/rules/; skills, agentes y permisos, en .claude/.', ojo: 'Una instrucción no es una barrera: si Claude no debe tocar los datos nunca, eso se bloquea con permisos (pilar 06).' },
+    anonimizada: { t: 'datos/crudos/ (no es ficticio)', git: 'No.', porque: 'Una muestra “anonimizada” de datos reales sigue saliendo de personas reales: a menudo se puede reidentificar.', ojo: 'Si necesitas datos para trabajar sin riesgo, pide a Claude datos inventados con la misma forma.' },
+    notebook: { t: 'notebooks/', git: 'Sí, si sus salidas no muestran datos reales.', porque: 'Es exploración: libertad para probar sin romper el proceso.', ojo: 'Si el cierre depende de este notebook, ya no es exploración: pásalo a src/.' },
+    procesados: { t: 'datos/procesados/', git: 'No: se regenera con un comando.', porque: 'Es un resultado intermedio que sale de los originales con tu código.', ojo: 'Si lo corriges a mano deja de ser regenerable: lleva la corrección al script.' },
+    src: { t: 'src/', git: 'Sí.', porque: 'Es código que el proceso ejecuta: tiene que estar versionado y ser reproducible.', ojo: 'Nada de rutas a datos reales ni claves escritas dentro del código.' },
+    ficticios: { t: 'datos/ficticios/', git: 'Sí.', porque: 'Datos inventados con la forma de los reales: con ellos desarrollas, pruebas y enseñas sin exponer a nadie.' },
+    salidas: { t: 'salidas/', git: 'Sí, si es agregado; no, si tiene datos individuales.', porque: 'Es lo que se entrega a otra persona. Con la fecha en el nombre, cada cierre queda archivado.', ojo: 'Las versiones las guarda git: nada de “FINAL_v2” en el nombre.' },
+    docs: { t: 'docs/', git: 'Sí.', porque: 'Es conocimiento para personas: diccionario de datos, definiciones, decisiones o fuentes.', ojo: 'Si es una regla que Claude debe cumplir siempre, va en CLAUDE.md.' },
+    crudos: { t: 'datos/crudos/', git: 'No.', porque: 'Es un original de un sistema o de un proveedor: se guarda intacto y todo lo demás se regenera a partir de él.', ojo: 'Anota en docs/fuentes.md de dónde salió y cuándo.' },
+  };
+  // Reglas en orden: la primera que encaja decide
+  const REGLAS = [
+    ['secreto', /(clave|contrasena|password|token|api ?key|credencial|secret)/],
+    ['claude', /((regla|instruccion|norma)s?\b.{0,40}claude|claude.{0,40}(regla|instruccion|norma)|skill|subagente|agente|settings|permisos)/],
+    ['anonimizada', /(anonimiz|seudonimiz|muestra de (los )?(datos )?reales)/],
+    ['notebook', /(notebook|ipynb|jupyter)/],
+    ['procesados', /(procesad|intermedi|parquet|\b(csv|tabla|archivo|fichero|datos|excel)\b.{0,40}(genera|sale|resultado|limpi|unir|unid|cruz|calcul|agreg))/],
+    ['src', /(\.py\b|\.r\b|\bscript|codigo|funcion|pipeline|macro)/],
+    ['ficticios', /(inventad|ficticio|falso|simulad|sintetic|de prueba|para probar)/],
+    ['salidas', /(informe|presentacion|\.pdf|pptx|powerpoint|docx|grafico|comite|direccion|entregable|pbix|dashboard|panel)/],
+    ['docs', /(diccionario|documentacion|notas|acta|reunion|decision|definicion|readme|manual|fuentes|metodologia)/],
+    ['notebook', /(explorar|exploracion|probar una idea|borrador)/],
+    ['procesados', /(limpi|calculad|agregad|unid[oa]s?|cruzad)/],
+    ['crudos', /(export|original|descarg|people connect|hris|sap|tal cual|extraccion|me llega|me manda|me envia|eurostat|proveedor|nomina|excel)/],
+  ];
+  const RESPONDEDOR = {
+    id: 'carpetas-donde-va',
+    titulo: '¿Dónde va este archivo?',
+    intro: 'Descríbelo con tus palabras y te digo en qué carpeta va, si puede ir a git y por qué. Funciona con las reglas de esta lección, sin IA: si no lo tiene claro, te da la frase para preguntárselo a Claude Code.',
+    placeholder: 'Por ejemplo: el Excel de nóminas que me manda Administración cada mes',
+    ejemplos: ['La exportación de bajas de People Connect, tal cual', 'El CSV que genera mi script de limpieza', 'Un notebook donde pruebo gráficos de absentismo', 'El PDF del informe para el comité', '300 empleados inventados para hacer pruebas', 'Un txt con la clave de la API'],
+    responder(texto) {
+      const n = norm(texto);
+      const regla = REGLAS.find(([, re]) => re.test(n));
+      if (!regla) return null;
+      const r = { ...DONDE[regla[0]] };
+      if (PERSONAL.test(n) && ['crudos', 'procesados', 'salidas'].includes(regla[0]))
+        r.ojo = `Contiene datos personales: fuera de git siempre, y en el pilar 06 bloquearás su carpeta con permisos. ${r.ojo || ''}`;
+      return r;
+    },
+    preguntaClaude: (texto) => `Tengo este archivo: "${texto}". Según la estructura y los README de este proyecto, ¿en qué carpeta debería ir y por qué? ¿Puede ir a git? Si contiene datos personales o secretos, dímelo. No lo muevas todavía.`,
+  };
+
+  const PROYECTOS = {
+    id: 'carpetas-proyectos',
+    titulo: 'La estructura cambia con el proyecto',
+    intro: 'Las preguntas son siempre las mismas (qué es original, qué se regenera, qué se entrega, qué no debe salir del ordenador). Las respuestas, no. Elige un tipo de proyecto.',
+    opciones: [
+      { id: 'cierre', t: 'Cierre mensual (HR)', arbol: null, cambia: 'Es la base: crudos y ficticios separados, todo regenerable desde src/, salidas con fecha.', prompt: 'Voy a empezar el proyecto del cierre mensual de RR. HH. con exportaciones de People Connect (datos personales). Propón la estructura como un árbol, con una línea por carpeta: qué va dentro, si va a git y por qué, y el .gitignore. No crees nada todavía.' },
+      { id: 'powerbi', t: 'Panel de Power BI', arbol: `panel-rotacion/
+├── CLAUDE.md
+├── datos/
+│   ├── crudos/        ← exportaciones (fuera de git)
+│   └── modelo/        ← tablas limpias que lee Power BI (se regeneran)
+├── src/               ← scripts que preparan las tablas
+├── informe/
+│   └── rotacion.pbix  ← el panel (binario)
+└── docs/
+    └── medidas_dax.md ← cada medida DAX, en texto`, cambia: 'El .pbix es binario: git guarda versiones pero no enseña qué cambió. Por eso las medidas DAX se documentan en texto en docs/, y las tablas que lee el panel se preparan con scripts, no a mano en Power Query.', prompt: 'Voy a crear un panel de Power BI de rotación con datos de People Connect. Propón una estructura de carpetas donde las tablas que lee Power BI se generen con scripts y las medidas DAX queden documentadas en texto. Una línea por carpeta: qué va y si va a git. No crees nada todavía.' },
+      { id: 'trading', t: 'TFM de trading', arbol: null, cambia: 'Aparecen modelos/ (se regeneran, fuera de git) y experimentos/ (un registro por prueba). No hay ficticios: los precios no son datos personales. La regla clave va a CLAUDE.md: nada posterior a la fecha de la señal.', prompt: 'Voy a empezar mi TFM: un modelo de machine learning sobre precios diarios del SPY evaluado con backtesting. Propón la estructura como un árbol: dónde van los datos del proveedor, los modelos entrenados y el registro de experimentos, qué va a git y por qué. No crees nada todavía.' },
+      { id: 'app', t: 'App para el equipo', arbol: `consulta-plantilla/
+├── CLAUDE.md
+├── app/               ← la aplicación (Streamlit)
+├── src/               ← lógica: cálculos y acceso a datos
+├── tests/             ← pruebas de la lógica
+├── datos/ficticios/   ← para desarrollar y hacer demos
+├── requirements.txt   ← dependencias con versión
+└── .streamlit/
+    └── secrets.toml   ← credenciales (fuera de git)`, cambia: 'La usan otras personas: aparecen tests/, dependencias fijadas y secretos. La app nunca lleva datos dentro: los lee de una fuente protegida al ejecutarse.', prompt: 'Voy a crear una pequeña app en Streamlit para que mi equipo consulte KPI de plantilla. Propón la estructura: separa la app de la lógica, incluye tests y dime dónde van las credenciales para que nunca lleguen a git. Una línea por carpeta. No crees nada todavía.' },
+      { id: 'puntual', t: 'Análisis de una tarde', arbol: `2026-11-absentismo-logistica/
+├── analisis.ipynb
+├── conclusiones.md
+└── datos/            ← la exportación (fuera de git o fuera de OneDrive)`, cambia: 'No todo merece la estructura completa. Para una pregunta puntual basta una carpeta con fecha, el notebook y las conclusiones. Lo que sí se mantiene: los datos personales no van a una carpeta sincronizada sin control.', prompt: 'Tengo que responder hoy una pregunta puntual sobre el absentismo de Logística. Propón la estructura mínima que necesito y dime qué hacer con la exportación para no dejar datos personales sueltos. No crees nada todavía.' },
+    ],
+  };
+
+  // ---------- 4 · Arréglalo ----------
+  const HEREDADO = {
+    id: 'carpetas-heredado',
+    titulo: 'La carpeta “cierre_rrhh” de un compañero',
+    intro: 'Te toca hacer el cierre con la carpeta que dejó un compañero. Pulsa cada línea que te parezca mal.',
+    lineas: [
+      { t: 'cierre_rrhh/' },
+      { t: '├── Exportacion_PeopleConnect_oct.xlsx', fallo: 'El original, suelto en la raíz: se puede modificar sin querer y acaba en git. Va a datos/crudos/.' },
+      { t: '├── informe_FINAL.docx' },
+      { t: '├── informe_FINAL_v2_bueno.docx', fallo: 'Versiones en el nombre: nadie sabe cuál es la buena. Las versiones las guarda git; el nombre lleva la fecha del cierre.' },
+      { t: '├── calculo_rotacion.ipynb', fallo: 'Es lo único que calcula la rotación: el cierre depende de un notebook. Pásalo a src/ y comprueba que da la misma cifra.' },
+      { t: '├── limpiar.py' },
+      { t: '├── claves.txt', fallo: 'Un secreto en un archivo de texto del proyecto. Va en .env, fuera de git; si alguna vez se subió, la clave se cambia.' },
+      { t: '├── datos/' },
+      { t: '│   ├── plantilla_limpia.csv', fallo: 'Procesados mezclados con originales en la misma carpeta: ¿cuál se puede regenerar y cuál no? Van a datos/procesados/.' },
+      { t: '│   └── muestra_anonimizada.csv', fallo: 'Una “muestra anonimizada” de reales no es ficticia: puede reidentificarse. Se trata como original o se sustituye por datos inventados.' },
+      { t: '├── varios/', fallo: 'Un nombre que no dice qué hay dentro: ni tú ni Claude sabréis qué guardar ahí.' },
+      { t: '└── .gitignore            (vacío)', fallo: 'Un .gitignore vacío no protege nada: todo lo anterior se sube a git.' },
+    ],
+  };
+
+  const SESION_ARREGLO = {
+    id: 'carpetas-arreglo',
+    titulo: 'Ordenar la carpeta heredada sin romper nada',
+    situacion: 'La carpeta “cierre_rrhh” de arriba, abierta con Claude Code. El orden importa: primero mirar, después decidir, al final mover.',
+    turnos: [
+      { de: 'tu', t: 'He heredado este proyecto. Antes de tocar nada: ¿está en git? ¿Hay algún archivo con datos personales o secretos en el historial? Solo mira y dime.' },
+      { de: 'claude', t: '<p>Sí, es un repositorio con 23 commits.</p><p>⚠ claves.txt está en el historial desde el commit 3.<br>⚠ Exportacion_PeopleConnect_oct.xlsx se subió en el commit 7.</p>' },
+      { de: 'mentor', tipo: 'fallo', t: 'Esto no se arregla moviendo archivos: es un incidente. Cambia la clave hoy, y avisa a quien gestione el repositorio y a protección de datos. Claude puede ayudarte a limpiar el historial, pero la decisión no es solo tuya.' },
+      { de: 'tu', t: 'Haz un inventario: cada archivo, a qué carpeta iría según esta estructura y por qué.\n[pega el árbol del Copiloto]\nNo muevas nada.' },
+      { de: 'claude', t: '<p class="whitespace-pre font-mono text-[12px] text-tenue">Exportacion_…xlsx      → datos/crudos/\nplantilla_limpia.csv   → datos/procesados/\ncalculo_rotacion.ipynb → src/rotacion.py (convertir)\ninforme_FINAL*.docx    → ¿cuál es el bueno? (preguntar)\nvarios/                → revisar contenido</p>' },
+      { de: 'tu', t: 'Crea una rama ordenar-estructura. Mueve con git mv según el inventario. No borres nada: lo dudoso, a una carpeta revisar/.' },
+      { de: 'claude', t: '<p class="font-mono text-[12px] text-tenue">● git switch -c ordenar-estructura\n● git mv … (9 archivos)</p><p>En revisar/ quedan los dos informe_FINAL: no sé cuál es el bueno.</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'Rama y git mv: todo se puede deshacer y cada archivo conserva su historial. Y lo que Claude no puede saber (qué informe es el bueno) no lo decide: te lo deja a ti.' },
+      { de: 'tu', t: 'Pasa calculo_rotacion.ipynb a src/rotacion.py y comprueba que da la misma cifra que el notebook con los datos ficticios.' },
+      { de: 'claude', t: '<p>Notebook: 3,1 %. src/rotacion.py: 3,1 %. Coinciden.</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'Antes de jubilar el notebook, la prueba de que el script hace lo mismo. Sin esa comprobación, “ordenar” puede cambiar las cifras del cierre sin que nadie lo note.' },
+    ],
+  };
+
+  const COMENTADO_ARREGLO = {
+    titulo: 'Reorganizar un proyecto que ya existe',
+    encargo: 'Esta carpeta es un caos y el cierre es la semana que viene.',
+    planteamiento: [
+      '<span class="text-white">¿Qué quiero de verdad?</span> Orden sin perder nada y sin cambiar ninguna cifra.',
+      '<span class="text-white">¿Qué no sabe Claude?</span> Qué versión de cada archivo es la buena y qué datos son sensibles. Le pido que pregunte.',
+      '<span class="text-white">¿Cómo sé que ha ido bien?</span> El cierre da las mismas cifras antes y después.',
+      '<span class="text-white">¿Qué riesgo hay?</span> Borrar algo, o datos personales ya subidos a git. Primero se mira; después se mueve.',
+    ],
+    partes: [
+      { etiqueta: 'Mirar antes de tocar', texto: 'Antes de cambiar nada, revisa este proyecto: ¿está en git? ¿Hay datos personales o secretos en algún archivo o en el historial? Solo informa.', por: 'Un dato personal ya subido no se arregla moviéndolo. Saberlo primero cambia el plan.' },
+      { etiqueta: 'Inventario contra la estructura objetivo', texto: 'Haz un inventario: cada archivo, a qué carpeta de esta estructura iría y por qué: [pega el árbol]. Marca lo que no sepas clasificar.', por: 'Decides sobre una lista, no sobre movimientos ya hechos.' },
+      { etiqueta: 'Mover de forma reversible', texto: 'Cuando lo apruebe, crea una rama y mueve con git mv. No borres nada: lo dudoso va a revisar/.', por: 'La rama y git mv hacen que todo se pueda deshacer y que cada archivo conserve su historial.' },
+      { etiqueta: 'Demostrar que nada cambió', texto: 'Al terminar, ejecuta el cierre con los datos ficticios y compara las cifras con las de antes de reorganizar.', por: 'Ordenar no puede cambiar resultados. Si cambian, algo se rompió.' },
+    ],
+    descartado: '“Ordena esta carpeta.” Claude movería y quizá borraría duplicados con su criterio, sin mirar el historial y sin comprobar que el cierre da lo mismo.',
+    cierre: 'Sirve para cualquier proyecto heredado: el tuyo de hace un año también cuenta.',
+  };
 
   window.LECCIONES['dia-cero/carpetas'] = {
     datos: { COMPARATIVA, ARBOL, SINTOMAS },   // los reutiliza la ficha "estructura-proyecto" (una sola fuente)
-    html: ({ pilar }) => `
+    html: ({ pilar }) => {
+      PROYECTOS.opciones[0].arbol = ESTRUCTURA;
+      PROYECTOS.opciones[2].arbol = RETO_SOLUCION;
+      return `
       ${encargo(pilar.encargo)}
 
-      ${etapa(1, 'Entender', 'Por qué un proyecto de datos se organiza así, qué hace git con cada carpeta y qué no se puede deshacer.')}
-
-      <section class="space-y-4">
-        ${apartado('Un sitio para cada cosa, y cada sitio con una regla')}
-        <p class="max-w-[62ch] leading-relaxed text-tinta/90">En un proyecto de datos de RR. HH. la estructura no es estética: decide <span class="text-white">qué datos personales se pueden tocar</span>, qué se puede regenerar y qué se entrega. Claude lee tu proyecto como un compañero nuevo: si los nombres dicen qué hay dentro, acierta más y gasta menos contexto buscando.</p>
-        ${dondeVa(CARPETAS, ['crudos', 'ficticios'],
-          '<span class="text-white">La separación que más importa:</span> crudos frente a ficticios. Con los datos reales en una sola carpeta, en el pilar 06 podrás bloquearla con una única regla. Y con datos ficticios puedes desarrollar, enseñar el proyecto a tu jefe o a un cliente y pedir ayuda a Claude sin exponer a nadie.')}
-      </section>
-
-      ${esquema({
-        titulo: 'el viaje de los datos por las carpetas',
-        nodos: [
-          { quien: 'Datos', t: 'datos/crudos/', d: 'El original, intacto y fuera de git.' },
-          { quien: 'Código', t: 'src/ limpia', d: 'Fechas, nombres, duplicados.' },
-          { quien: 'Datos', t: 'datos/procesados/', d: 'Regenerable con un comando.' },
-          { quien: 'Código', t: 'src/ calcula', d: 'KPI según CLAUDE.md.' },
-          { quien: 'Tú', t: 'salidas/', d: 'Informe con fecha, revisado.' },
-        ],
-        nota: 'Mientras desarrollas, datos/ficticios/ ocupa el lugar de los crudos: el mismo código funciona con los dos. Cada flecha es código en src/, nunca un paso a mano; por eso cualquier cifra de salidas/ se puede rastrear hasta el original.',
-      })}
-
-      ${aFondo('Lo que pasa por debajo: git, .gitignore y el historial', A_FONDO)}
-
-      ${etapa(2, 'Decidir', 'Dónde va cada archivo y qué se sube. La comparativa, el árbol de preguntas y los síntomas de una estructura mal pensada.')}
-
-      ${comparativa(COMPARATIVA)}
-
-      ${arbolDecision(ARBOL)}
-
-      ${sintomas('Síntomas de una estructura mal pensada', SINTOMAS)}
-
-      ${etapa(3, 'Practicar', 'Tres niveles y un reto sin ayuda. Los casos salen de tu cierre mensual y de otros proyectos: el criterio es el mismo.')}
-
-      <section class="space-y-4">
-        ${apartado('Nivel 1 · Tu cierre mensual')}
-        ${decide({ id: 'carpetas-1', titulo: 'Ocho archivos de tu cierre mensual', opciones: OPCIONES_1, casos: CASOS_1 })}
-      </section>
-
-      <section class="space-y-4">
-        ${apartado('Nivel 2 · Otros proyectos')}
-        <p class="max-w-[62ch] text-sm leading-relaxed text-tenue">Trading, vivienda, brecha salarial y operaciones. Hay una opción nueva: a veces la respuesta es que no va en este proyecto.</p>
-        ${decide({ id: 'carpetas-2', titulo: 'Nueve archivos de cinco proyectos', opciones: OPCIONES_2, casos: CASOS_2 })}
-      </section>
-
-      <section class="space-y-4">
-        ${apartado('Nivel 3 · Diagnostica un proyecto desordenado')}
-        <p class="max-w-[62ch] text-sm leading-relaxed text-tenue">Esto es lo que encuentras al heredar la carpeta “cierre_rrhh” de un compañero. Decide qué hacer con cada cosa.</p>
-        ${decide({ id: 'carpetas-3', titulo: 'Siete hallazgos en una carpeta heredada', opciones: OPCIONES_3, casos: CASOS_3 })}
-      </section>
-
-      ${retoConSolucion({
-        titulo: 'Diseña la estructura de tu TFM de trading',
-        nivel: 'nivel 4, sin ayuda',
-        enunciado: 'Tu TFM entrena un modelo de machine learning sobre precios diarios del SPY y evalúa una estrategia con backtesting. Dibuja su estructura de carpetas como un árbol, con una línea por carpeta que diga qué va dentro y si va a git, y escribe su .gitignore. Después compárala con la solución.',
-        pistas: [
-          '¿Dónde guardas los modelos entrenados? ¿Se pueden regenerar?',
-          'Dentro de tres meses tendrás que explicar qué configuración produjo cada cifra de la memoria. ¿Dónde queda registrado?',
-          '¿Qué regla del proyecto es tan importante que debería estar en CLAUDE.md desde el primer día?',
-        ],
-        solucion: RETO_SOLUCION,
-        comentarios: [
-          'modelos/ fuera de git: se regeneran con entrenar.py y una semilla fija, y suelen ser pesados.',
-          'experimentos/ es lo que separa un TFM defendible de uno que “funcionó una vez”: cada prueba con sus parámetros y su resultado.',
-          'No hay datos/ficticios/: los precios de mercado no son datos personales. La estructura se adapta al riesgo real, no a una plantilla.',
-        ],
-      })}
-
-      ${etapa(4, 'Aplicar', 'Ahora en tu proyecto: la estructura del Copiloto, el prompt para diseñarla con Claude y la prueba de que “habla”.')}
-
-      ${plantilla('Plantilla: estructura de un proyecto de datos de RR. HH.', ESTRUCTURA, 'Pégala en docs/ o en tu CLAUDE.md como mapa del proyecto.')}
-
-      <section class="space-y-4">
-        ${apartado('Así lo haría yo: que Claude proponga la estructura')}
-        ${promptComentado(COMENTADO)}
-      </section>
-
-      ${construimos({
-        titulo: 'Creamos el repositorio del Copiloto',
-        tiempo: '30 min',
-        donde: 'En tu ordenador, con VS Code y Claude Code. Solo datos ficticios.',
-        pasos: [
-          { t: 'Crea la carpeta del proyecto y ábrela en VS Code', detalle: 'En PowerShell, dentro de tu carpeta de proyectos:', copiar: 'mkdir people-analytics; cd people-analytics; code .', espera: 'VS Code se abre con la carpeta vacía.' },
-          { t: 'Arranca Claude Code dentro del proyecto', detalle: 'Abre el terminal de VS Code (Ctrl + ñ) y escribe:', copiar: 'claude', espera: 'Claude te pregunta si confías en la carpeta. Di que sí: es tu proyecto.' },
-          { t: 'Pide la estructura, con una nota en cada carpeta', detalle: 'La nota (README) hace que cualquiera, persona o IA, sepa qué va dentro sin preguntar, y que la carpeta exista en git.', copiar: 'Crea esta estructura de carpetas: datos/crudos, datos/ficticios, datos/procesados, src, notebooks, salidas, docs y .claude. En cada una, un README.md de una sola línea que diga qué va dentro y si va a git o no (datos/crudos y datos/procesados no van). No crees código todavía.', espera: 'Ocho carpetas, cada una con su README.md de una línea.' },
-          { t: 'Escribe el .gitignore antes de nada más', detalle: 'Antes del primer commit: lo que se sube una vez queda en el historial.', copiar: 'Crea un .gitignore que excluya el contenido de datos/crudos/ y datos/procesados/ (pero no sus README.md), y también .env y .claude/settings.local.json.', espera: 'El .gitignore existe. Más adelante comprobarás con git status que los datos no aparecen.' },
-          { t: 'Genera datos ficticios con la forma de tu HRIS', detalle: 'Así desarrollas sin tocar a nadie real.', copiar: 'Crea datos/ficticios/plantilla.csv con 300 empleados inventados de 2025 y estas columnas: id_empleado, departamento (5 departamentos), pais, puesto, fecha_alta, fecha_baja (vacía si sigue activo), tipo_baja (voluntaria | involuntaria), jornada, salario_bruto_anual, genero. Sin nombres ni DNI. Que la rotación voluntaria anual ronde el 12 %.', espera: 'El archivo existe. Ábrelo y comprueba que las columnas son esas y que no hay nombres.' },
-          { t: 'Escribe el diccionario de datos', detalle: 'Es el documento que más tiempo ahorra en un equipo de datos: qué significa cada columna.', copiar: 'Crea docs/diccionario-datos.md describiendo cada columna de datos/ficticios/plantilla.csv: tipo, valores posibles, ejemplo y si es un dato personal. Usa una tabla.', espera: 'Una tabla con las 10 columnas. Revisa la de “dato personal”: salario y género deben estar marcados.' },
-          { t: 'Comprueba que la estructura “habla”', copiar: 'Me acaba de llegar la exportación de noviembre de People Connect. ¿En qué carpeta la guardo y por qué? ¿Puede ir a git?', espera: 'Te dice datos/crudos, y que no va a git, apoyándose en los README. Si duda, mejora el README de esa carpeta.' },
-        ],
-      })}
-
-      ${hazloAhora({
-        minutos: 15,
-        texto: 'Abre la carpeta donde preparas hoy el cierre mensual. Sin mover nada, haz un inventario en una hoja: cada archivo, a cuál de las ocho carpetas iría y si contiene datos personales. Marca las versiones duplicadas (“FINAL”, “FINAL_v2”…) y anota cuál es la buena. Recorre el árbol de decisión con los dos archivos que más dudas te generen.',
-        entregable: 'el mapa de migración de tu carpeta real. Es la primera prueba para tu caso de negocio: muestra el riesgo de hoy (versiones y datos personales dispersos).',
-      })}
-
-      ${otrosAmbitos(AMBITOS)}
-
-      ${fichaEnlace('estructura-proyecto', 'Estructura de un proyecto de datos', 'Las ocho carpetas comparadas, las preguntas para decidir dónde va cada archivo y los síntomas de una estructura mal pensada.')}
-
-      ${versionCliente('Esta estructura es tu estándar de entrega: todos tus clientes reciben las mismas carpetas, con las mismas reglas. Quien herede el proyecto lo entiende en cinco minutos. Eso es lo que venden las consultoras serias: método, no solo resultados.')}
-
-      ${piezaInsignia('El Copiloto ya tiene su repositorio, con .gitignore, datos ficticios y diccionario de datos. Siguiente lección: las reglas que Claude leerá en cada sesión.')}
-
-      ${repaso([
-        { p: '¿Por qué los datos reales del HRIS van en una carpeta separada de todo lo demás?', r: 'Para que no se toquen ni se suban a git, y para poder protegerlos con una sola regla de permisos (pilar 06).' },
-        { p: '¿Para qué sirven los datos ficticios si ya tienes los reales?', r: 'Para desarrollar, probar y enseñar el proyecto (a tu jefe, a un cliente o a Claude) sin exponer datos personales.' },
-        { p: '¿Qué diferencia datos/procesados de datos/crudos?', r: 'Los procesados se regeneran con un comando a partir de los crudos; los crudos son el original y no se pueden recuperar si se estropean.' },
-        { p: 'Subiste un archivo con datos personales y luego lo añadiste al .gitignore. ¿Está resuelto?', r: 'No. Sigue en el historial de cada copia del repositorio. Hay que limpiar el historial y tratarlo como incidente; por eso el .gitignore va antes del primer commit.' },
-        { p: 'El cierre depende de un notebook. ¿Qué haces?', r: 'Pasar ese cálculo a un script en src/: lo que el proceso necesita cada vez tiene que ser código versionado y reproducible.' },
+      ${enUnMinuto([
+        { t: 'Una carpeta, una regla', d: 'Cada carpeta existe porque lo de dentro se trata distinto: se sube a git o no, se regenera o no, se entrega o no.' },
+        { t: 'Los datos reales, aparte', d: 'Los originales de People Connect en una sola carpeta, intactos y fuera de git. Para trabajar, datos inventados.' },
+        { t: 'Claude crea; tú decides', d: 'Las carpetas las crea Claude en segundos. Tu trabajo es pedirlo con el contexto justo y comprobar antes del primer commit.' },
       ])}
 
+      ${pestanas({
+        id: 'dia-cero/carpetas',
+        items: [
+          { id: 'mira', t: 'Míralo', sub: 'Una sesión real, paso a paso', html: `
+            ${sesionReal(SESION_ARRANQUE)}
+            ${caja('Lo que te llevas de esta sesión', `
+              <p><span class="text-white">El primer prompt falló por falta de contexto,</span> no por falta de técnica: Claude no sabía que los datos eran personales.</p>
+              <p><span class="text-white">“No crees nada todavía”</span> es la frase que más tiempo ahorra al empezar cualquier proyecto.</p>
+              <p><span class="text-white">git status antes del primer commit,</span> siempre.</p>
+              <p><span class="text-white">¿Y en la empresa, sin GitHub?</span> git funciona igual en tu ordenador. Cómo se comparte con SharePoint y Teams, en la <a href="#dia-cero/compartir" class="text-senal underline underline-offset-4">lección siguiente</a>.</p>`)}
+          ` },
+          { id: 'dice', t: 'Cómo se dice', sub: 'Las frases para el chat', html: comoSeDice(FRASES) },
+          { id: 'prueba', t: 'Pruébalo', sub: 'Pregunta dónde va algo y adáptalo', html: `
+            ${respondedor(RESPONDEDOR)}
+            ${selectorProyecto(PROYECTOS)}
+          ` },
+          { id: 'arregla', t: 'Arréglalo', sub: 'Un proyecto heredado, desordenado', html: `
+            ${encuentraFallos(HEREDADO)}
+            ${sesionReal(SESION_ARREGLO)}
+            <section class="space-y-4">
+              ${apartado('Así lo haría yo: el prompt para reorganizar')}
+              ${promptComentado(COMENTADO_ARREGLO)}
+            </section>
+          ` },
+          { id: 'entiende', t: 'Entiéndelo', sub: 'Por qué funciona así (consulta)', html: `
+            ${dondeVa(CARPETAS, ['crudos', 'ficticios'], '<span class="text-white">La separación que más importa:</span> crudos frente a ficticios. Con los datos reales en una sola carpeta, en el pilar 06 podrás bloquearla con una única regla.')}
+            ${esquema({
+              titulo: 'el viaje de los datos por las carpetas',
+              nodos: [
+                { quien: 'Datos', t: 'datos/crudos/', d: 'El original, intacto y fuera de git.' },
+                { quien: 'Código', t: 'src/ limpia', d: 'Fechas, nombres, duplicados.' },
+                { quien: 'Datos', t: 'datos/procesados/', d: 'Regenerable con un comando.' },
+                { quien: 'Código', t: 'src/ calcula', d: 'KPI según CLAUDE.md.' },
+                { quien: 'Tú', t: 'salidas/', d: 'Informe con fecha, revisado.' },
+              ],
+              nota: 'Mientras desarrollas, datos/ficticios/ ocupa el lugar de los crudos: el mismo código funciona con los dos. Cada flecha es código en src/, nunca un paso a mano.',
+            })}
+            ${aFondo('Lo que pasa por debajo: git, .gitignore y el historial', A_FONDO)}
+            ${comparativa(COMPARATIVA)}
+            ${arbolDecision(ARBOL)}
+            ${sintomas('Síntomas de una estructura mal pensada', SINTOMAS)}
+            ${otrosAmbitos(AMBITOS)}
+          ` },
+          { id: 'aplica', t: 'Aplícalo', sub: 'Tu repositorio y tu carpeta real', html: `
+            <section class="space-y-4">
+              ${apartado('Así lo haría yo: que Claude proponga la estructura')}
+              ${promptComentado(COMENTADO)}
+            </section>
+            ${construimos({
+              titulo: 'Creamos el repositorio del Copiloto',
+              tiempo: '30 min',
+              donde: 'En tu ordenador, con VS Code y Claude Code. Solo datos ficticios.',
+              pasos: [
+                { t: 'Crea la carpeta del proyecto y ábrela en VS Code', detalle: 'En PowerShell, dentro de tu carpeta de proyectos:', copiar: 'mkdir people-analytics; cd people-analytics; code .', espera: 'VS Code se abre con la carpeta vacía.' },
+                { t: 'Arranca Claude Code dentro del proyecto', detalle: 'Abre el terminal de VS Code (Ctrl + ñ) y escribe:', copiar: 'claude', espera: 'Claude te pregunta si confías en la carpeta. Di que sí: es tu proyecto.' },
+                { t: 'Pide la estructura, con una nota en cada carpeta', detalle: 'La nota (README) hace que cualquiera, persona o IA, sepa qué va dentro sin preguntar, y que la carpeta exista en git.', copiar: 'Crea esta estructura de carpetas: datos/crudos, datos/ficticios, datos/procesados, src, notebooks, salidas, docs y .claude. En cada una, un README.md de una sola línea que diga qué va dentro y si va a git o no (datos/crudos y datos/procesados no van). No crees código todavía.', espera: 'Ocho carpetas, cada una con su README.md de una línea.' },
+                { t: 'Escribe el .gitignore antes de nada más', detalle: 'Antes del primer commit: lo que se sube una vez queda en el historial.', copiar: 'Crea un .gitignore que excluya el contenido de datos/crudos/ y datos/procesados/ (pero no sus README.md), y también .env y .claude/settings.local.json.', espera: 'El .gitignore existe. Más adelante comprobarás con git status que los datos no aparecen.' },
+                { t: 'Genera datos ficticios con la forma de tu HRIS', detalle: 'Así desarrollas sin tocar a nadie real.', copiar: 'Crea datos/ficticios/plantilla.csv con 300 empleados inventados de 2025 y estas columnas: id_empleado, departamento (5 departamentos), pais, puesto, fecha_alta, fecha_baja (vacía si sigue activo), tipo_baja (voluntaria | involuntaria), jornada, salario_bruto_anual, genero. Sin nombres ni DNI. Que la rotación voluntaria anual ronde el 12 %.', espera: 'El archivo existe. Ábrelo y comprueba que las columnas son esas y que no hay nombres.' },
+                { t: 'Escribe el diccionario de datos', detalle: 'Es el documento que más tiempo ahorra en un equipo de datos: qué significa cada columna.', copiar: 'Crea docs/diccionario-datos.md describiendo cada columna de datos/ficticios/plantilla.csv: tipo, valores posibles, ejemplo y si es un dato personal. Usa una tabla.', espera: 'Una tabla con las 10 columnas. Revisa la de “dato personal”: salario y género deben estar marcados.' },
+                { t: 'Comprueba que la estructura “habla”', copiar: 'Me acaba de llegar la exportación de noviembre de People Connect. ¿En qué carpeta la guardo y por qué? ¿Puede ir a git?', espera: 'Te dice datos/crudos, y que no va a git, apoyándose en los README. Si duda, mejora el README de esa carpeta.' },
+              ],
+            })}
+            ${plantilla('Plantilla: estructura de un proyecto de datos de RR. HH.', ESTRUCTURA, 'Pégala en tu CLAUDE.md como mapa del proyecto.')}
+            ${hazloAhora({
+              minutos: 15,
+              texto: 'Abre la carpeta donde preparas hoy el cierre mensual y pásale a Claude Code el prompt de la pestaña Arréglalo, solo hasta el inventario: que mire y clasifique, sin mover nada. Lee el resultado: ¿hay datos personales donde no deberían? ¿Versiones duplicadas?',
+              entregable: 'el mapa de tu carpeta real y la lista de riesgos de hoy: la primera prueba para tu caso de negocio.',
+            })}
+            ${retoConSolucion({
+              titulo: 'Diseña la estructura de tu TFM de trading',
+              nivel: 'sin ayuda',
+              enunciado: 'Escribe el prompt que le darías a Claude Code para tu TFM (machine learning sobre el SPY con backtesting) y, antes de mirar la solución, dibuja el árbol que esperas que te proponga.',
+              pistas: ['¿Dónde van los modelos entrenados? ¿Se pueden regenerar?', 'Dentro de tres meses tendrás que explicar qué configuración produjo cada cifra. ¿Dónde queda registrado?', '¿Qué regla es tan importante que va en CLAUDE.md desde el primer día?'],
+              solucion: RETO_SOLUCION,
+              comentarios: ['modelos/ fuera de git: se regeneran con una semilla fija.', 'experimentos/ separa un TFM defendible de uno que “funcionó una vez”.', 'No hay datos/ficticios/: los precios no son personales. La estructura se adapta al riesgo real.'],
+            })}
+            ${fichaEnlace('estructura-proyecto', 'Estructura de un proyecto de datos', 'Las ocho carpetas comparadas, las preguntas para decidir dónde va cada archivo y los síntomas de una estructura mal pensada.')}
+            ${versionCliente('Esta estructura es tu estándar de entrega: todos tus clientes reciben las mismas carpetas, con las mismas reglas. Y saber reorganizar un proyecto heredado sin perder nada es un servicio en sí mismo: casi todos los clientes empiezan con una carpeta “cierre_rrhh”.')}
+            ${piezaInsignia('El Copiloto ya tiene su repositorio, con .gitignore, datos ficticios y diccionario de datos. Siguiente lección: las reglas que Claude leerá en cada sesión.')}
+            ${repaso([
+              { p: '¿Por qué los datos reales del HRIS van en una carpeta separada de todo lo demás?', r: 'Para que no se toquen ni se suban a git, y para poder protegerlos con una sola regla de permisos (pilar 06).' },
+              { p: '¿Para qué sirven los datos ficticios si ya tienes los reales?', r: 'Para desarrollar, probar y enseñar el proyecto (a tu jefe, a un cliente o a Claude) sin exponer datos personales.' },
+              { p: '¿Qué diferencia datos/procesados de datos/crudos?', r: 'Los procesados se regeneran con un comando a partir de los crudos; los crudos son el original y no se pueden recuperar si se estropean.' },
+              { p: 'Subiste un archivo con datos personales y luego lo añadiste al .gitignore. ¿Está resuelto?', r: 'No. Sigue en el historial de cada copia del repositorio. Hay que limpiar el historial y tratarlo como incidente; por eso el .gitignore va antes del primer commit.' },
+              { p: 'El cierre depende de un notebook. ¿Qué haces?', r: 'Pasar ese cálculo a un script en src/: lo que el proceso necesita cada vez tiene que ser código versionado y reproducible.' },
+            ])}
+          ` },
+        ],
+      })}
+
       ${fuente('estructura basada en prácticas habituales de proyectos de datos, documentación de git sobre .gitignore y recomendaciones de organización de Claude Code (code.claude.com/docs/en/memory).')}
-    `,
+    `;
+    },
   };
 })();

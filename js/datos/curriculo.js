@@ -15,6 +15,7 @@ const PILARES = [
     proyecto: 'Tu repositorio del Copiloto de People Analytics listo: estructura, datos ficticios, diccionario de datos, CLAUDE.md probado en una sesión nueva, esqueleto del pipeline, regla para datos/ y primer commit sin datos personales.',
     lecciones: [
       { id: 'carpetas', t: 'Carpetas: el repositorio de un proyecto de datos de HR' },
+      { id: 'compartir', t: 'Compartir en la empresa: git en local, SharePoint y lo que permite IT' },
       { id: 'claude-md', t: 'CLAUDE.md y el prompt inicial: dónde va cada cosa' },
       { id: 'scaffolding', t: 'Scaffolding: el esqueleto del pipeline antes que la lógica' },
       { id: 'test', t: 'Test y proyecto del pilar', test: true },

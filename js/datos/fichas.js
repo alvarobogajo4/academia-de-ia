@@ -136,6 +136,13 @@ Estructura y extensión exactas, y el porqué de cada regla.
     cuerpo: () => fichaDecision('dia-cero/carpetas', 'Síntomas de una estructura que falla'),
   },
   {
+    id: 'compartir-empresa',
+    titulo: 'Compartir un proyecto en la empresa',
+    resumen: 'git en local, SharePoint, Teams o servidor de código: dónde vive cada cosa cuando el proyecto es de la empresa, las preguntas para decidir y los síntomas de un proyecto mal compartido.',
+    pilar: 'dia-cero', leccion: 'compartir', actualizada: '2026-11-19',
+    cuerpo: () => fichaDecision('dia-cero/compartir', 'Síntomas de un proyecto mal compartido'),
+  },
+  {
     id: 'esqueleto-pipeline',
     titulo: 'El esqueleto de un pipeline',
     resumen: 'Cuándo empezar por el esqueleto y cuándo por un prototipo, cómo dividir en etapas, las preguntas para decidir y los síntomas de un mal arranque.',

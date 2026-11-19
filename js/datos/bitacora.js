@@ -363,4 +363,25 @@ const BITACORA = [
     porque: 'El Copiloto deja de depender de una persona: un comando que no se salta pasos, reglas escritas, datos personales que no salen del código y un paquete que otro equipo instala con una línea.',
     concepto: 'Ampliar a Claude con la pieza más simple, y minimizar los datos que ve', pilar: 'conexiones',
   },
+  {
+    fecha: '2026-11-19', titulo: 'Piloto v4: la lección como academia',
+    hicimos: [
+      'El alumno pidió lecciones menos de “bajar y leer” y más centradas en lo real: cómo se dice cada cosa en el chat de Claude Code, cómo adaptar la estructura a distintos proyectos y cómo arreglar uno que ya está mal.',
+      'Seis piezas nuevas y reutilizables: pestañas (la lección por bloques), la lección en un minuto, sesión real de Claude Code paso a paso (con el error típico y su corrección), “cómo se dice en el chat”, encuentra los fallos, selector de tipo de proyecto y un respondedor.',
+      'Piloto en la lección de Carpetas: míralo → cómo se dice → pruébalo → arréglalo → entiéndelo → aplícalo. La teoría v3 se conserva en “Entiéndelo”, como consulta.',
+      'Decisión de arquitecto: el respondedor funciona con reglas, sin IA. Conectarlo a Claude exigiría una clave de API dentro de una web que se abre con doble clic, y quedaría a la vista. Cuando duda, da la frase exacta para preguntárselo a Claude Code.',
+    ],
+    porque: 'Las carpetas las crea Claude en segundos: lo que hay que aprender es qué decirle, cómo comprobar lo que hace y cómo corregir lo que ya existe.',
+    concepto: 'Diseñar el aprendizaje alrededor de la tarea real, no del concepto', pilar: 'dia-cero',
+  },
+  {
+    fecha: '2026-11-19', titulo: 'Compartir en la empresa, sin GitHub',
+    hicimos: [
+      'El alumno señaló un hueco: un proyecto de la empresa no se puede compartir por GitHub. Todo el pilar 01 daba por hecho que sí.',
+      'Lección nueva en el pilar 01: git en local (git no es GitHub), datos en SharePoint leídos por ruta desde .env (“apuntar, no copiar”), versiones publicadas sin datos y las preguntas para IT. Con sesión real, frases para el chat, respondedor “¿dónde vive esto?” y los riesgos de cómo se comparte hoy.',
+      'Corregidas las lecciones que daban por hecho GitHub: Carpetas y el catálogo de plugins del pilar 04, que en la empresa puede ser una carpeta de SharePoint sincronizada (la documentación oficial admite catálogos en carpetas locales).',
+    ],
+    porque: 'Un arquitecto diseña con las herramientas que la empresa permite, no con las que usaría en casa. Saber qué preguntar a IT y llegar con un plan que protege los datos es lo que hace que un proyecto de IA se apruebe.',
+    concepto: 'Diseñar dentro de las restricciones reales de la empresa', pilar: 'dia-cero',
+  },
 ];

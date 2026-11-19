@@ -468,12 +468,283 @@ window.Piezas = (function () {
     });
   }
 
+  // ================= Piezas v4: la lección como academia (pestañas, sesión real, chat) =================
+
+  const guardarLocal = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const leerLocal = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+
+  // Pestañas: la lección se recorre por bloques en vez de en una sola página larga.
+  // pestanas({ id, items: [{ id, t, sub, html }] }) · recuerda la última pestaña abierta en este navegador
+  const COLUMNAS_PE = { 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5', 6: 'lg:grid-cols-6' };
+  const pestanas = ({ id, items }) => `
+    <section class="scroll-mt-4 space-y-6" data-pestanas="${id}">
+      <nav class="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 ${items.length <= 4 ? COLUMNAS_PE[items.length] || '' : ''}" aria-label="Partes de la lección">
+        ${items.map((it, i) => `
+          <button type="button" data-pe="${it.id}" class="pe-boton min-w-[9.5rem] shrink-0 snap-start sm:min-w-0 rounded-lg border border-borde bg-panel p-3 text-left hover:border-senal/60">
+            <span class="flex items-center gap-2"><span class="pe-num inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-borde text-xs font-semibold tabular-nums text-tinta">${i + 1}</span><span class="font-display text-lg font-semibold leading-tight text-white">${it.t}</span></span>
+            ${it.sub ? `<span class="mt-1 block text-xs leading-snug text-tenue">${it.sub}</span>` : ''}
+          </button>`).join('')}
+      </nav>
+      ${items.map((it, i) => `
+        <div class="pe-panel hidden space-y-8" data-panel="${it.id}" role="region" aria-label="${it.t}">
+          ${it.html}
+          ${items[i + 1] ? `<div class="flex justify-end border-t border-borde pt-4"><button type="button" data-pe-ir="${items[i + 1].id}" class="rounded-md bg-senal px-4 py-2 text-sm font-medium text-fondo hover:bg-white">Siguiente: ${items[i + 1].t} →</button></div>` : ''}
+        </div>`).join('')}
+    </section>`;
+  function activarPestanas(raiz) {
+    raiz.querySelectorAll('[data-pestanas]').forEach(bloque => {
+      const clave = `curso-claude-pestana:${bloque.dataset.pestanas}`;
+      const abrir = (id, desplazar) => {
+        bloque.querySelectorAll('.pe-panel').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== id));
+        bloque.querySelectorAll('.pe-boton').forEach(b => {
+          const on = b.dataset.pe === id;
+          b.classList.toggle('border-senal', on);
+          b.classList.toggle('bg-senal/[.06]', on);
+          b.setAttribute('aria-pressed', on);
+          const n = b.querySelector('.pe-num');
+          n.classList.toggle('bg-senal', on); n.classList.toggle('text-fondo', on); n.classList.toggle('bg-borde', !on);
+        });
+        guardarLocal(clave, id);
+        if (desplazar) bloque.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      bloque.querySelectorAll('.pe-boton').forEach(b => (b.onclick = () => abrir(b.dataset.pe, false)));
+      bloque.querySelectorAll('[data-pe-ir]').forEach(b => (b.onclick = () => abrir(b.dataset.peIr, true)));
+      const guardada = leerLocal(clave);
+      abrir(bloque.querySelector(`[data-panel="${guardada}"]`) ? guardada : bloque.querySelector('.pe-panel').dataset.panel, false);
+    });
+  }
+
+  // "En un minuto": las ideas clave de la lección, en tarjetas
+  const enUnMinuto = (ideas) => `
+    <section>
+      <p class="mb-2 text-sm font-medium text-tenue">La lección en un minuto</p>
+      <div class="grid gap-3 sm:grid-cols-3">
+        ${ideas.map((x, i) => `
+          <div class="rounded-lg border border-borde bg-panel p-4">
+            <p class="font-display text-3xl font-semibold leading-none tabular-nums text-senal">${i + 1}</p>
+            <p class="mt-2 font-medium leading-snug text-white">${x.t}</p>
+            <p class="mt-1 text-sm leading-relaxed text-tinta/90">${x.d}</p>
+          </div>`).join('')}
+      </div>
+    </section>`;
+
+  // Sesión real de Claude Code, que se reproduce paso a paso.
+  // sesionReal({ id, titulo, situacion, turnos: [{ de: 'tu' | 'claude' | 'mentor', t, tipo: 'fallo' | 'bien' }] })
+  const sesionReal = ({ id, titulo, situacion, turnos }) => `
+    <section class="rounded-lg border border-borde bg-panel" data-sesion="${id}">
+      <div class="border-b border-borde px-5 py-3">
+        <p class="text-sm font-medium text-senal">Sesión real · Claude Code</p>
+        <p class="font-display text-xl font-semibold text-white">${titulo}</p>
+        ${situacion ? `<p class="mt-1 max-w-[64ch] text-sm leading-relaxed text-tenue">${situacion}</p>` : ''}
+      </div>
+      <ol class="space-y-4 p-5">
+        ${turnos.map((x, i) => {
+          if (x.de === 'tu') return `
+            <li class="se-turno" data-i="${i}">
+              <p class="mb-1 text-xs font-medium text-senal">Tú escribes</p>
+              ${copiable(x.t)}
+            </li>`;
+          if (x.de === 'claude') return `
+            <li class="se-turno border-l-2 border-tenue/40 pl-4" data-i="${i}">
+              <p class="mb-1 text-xs font-medium text-tenue">Claude Code</p>
+              <div class="space-y-1 text-sm leading-relaxed text-tinta">${x.t}</div>
+            </li>`;
+          const etq = x.tipo === 'fallo' ? ['Aquí está el fallo', 'text-[#B91C1C]', 'border-[#B91C1C]/40 bg-[#B91C1C]/[.04]']
+            : x.tipo === 'bien' ? ['Por qué funciona', 'text-ok', 'border-ok/40 bg-ok/[.04]'] : ['El mentor', 'text-white', 'border-borde bg-fondo'];
+          return `
+            <li class="se-turno rounded-md border ${etq[2]} p-3" data-i="${i}">
+              <p class="text-xs font-medium ${etq[1]}">${etq[0]}</p>
+              <p class="mt-1 text-sm leading-relaxed text-tinta">${x.t}</p>
+            </li>`;
+        }).join('')}
+      </ol>
+      <div class="flex flex-wrap items-center gap-3 border-t border-borde px-5 py-3">
+        <button type="button" class="se-sig rounded-md bg-senal px-4 py-2 text-sm font-medium text-fondo hover:bg-white"></button>
+        <button type="button" class="se-todo text-sm text-tenue hover:text-senal">Ver la sesión entera</button>
+        <button type="button" class="se-reinicio hidden text-sm text-tenue hover:text-senal">Volver a empezar</button>
+      </div>
+    </section>`;
+  function activarSesiones(raiz) {
+    raiz.querySelectorAll('[data-sesion]').forEach(s => {
+      const turnos = [...s.querySelectorAll('.se-turno')];
+      let visibles = 1;   // arranca con tu primer mensaje a la vista
+      const pintar = () => {
+        turnos.forEach((t, i) => t.classList.toggle('hidden', i >= visibles));
+        const fin = visibles >= turnos.length;
+        s.querySelector('.se-sig').classList.toggle('hidden', fin);
+        s.querySelector('.se-todo').classList.toggle('hidden', fin);
+        s.querySelector('.se-reinicio').classList.toggle('hidden', !fin);
+        s.querySelector('.se-sig').textContent = `Siguiente paso (${visibles} de ${turnos.length})`;
+      };
+      s.querySelector('.se-sig').onclick = () => {
+        visibles = Math.min(turnos.length, visibles + 1);
+        pintar();
+        turnos[visibles - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      };
+      s.querySelector('.se-todo').onclick = () => { visibles = turnos.length; pintar(); };
+      s.querySelector('.se-reinicio').onclick = () => { visibles = 1; pintar(); s.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      pintar();
+    });
+  }
+
+  // "Cómo se dice en el chat": cada idea de la lección, convertida en la frase que escribes en Claude Code
+  // comoSeDice({ titulo, intro, frases: [{ idea, frase, nota }] })
+  const comoSeDice = ({ titulo, intro, frases }) => `
+    <section class="space-y-4">
+      <div>
+        <p class="text-sm font-medium text-senal">Cómo se dice en el chat</p>
+        <p class="font-display text-2xl font-semibold text-white">${titulo}</p>
+        ${intro ? `<p class="mt-1 max-w-[64ch] text-sm leading-relaxed text-tenue">${intro}</p>` : ''}
+      </div>
+      <div class="grid gap-3 lg:grid-cols-2">
+        ${frases.map(f => `
+          <div class="min-w-0 space-y-2 rounded-lg border border-borde bg-panel p-4">
+            <p class="font-medium text-white">${f.idea}</p>
+            ${copiable(f.frase)}
+            ${f.nota ? `<p class="text-sm leading-relaxed text-tinta/90">${f.nota}</p>` : ''}
+          </div>`).join('')}
+      </div>
+    </section>`;
+
+  // "Encuentra los fallos": un árbol de carpetas línea a línea; las líneas con fallo se descubren al pulsarlas
+  // encuentraFallos({ id, titulo, intro, lineas: [{ t, fallo }] })
+  const encuentraFallos = ({ id, titulo, intro, lineas }) => {
+    const total = lineas.filter(l => l.fallo).length;
+    return `
+    <section class="rounded-lg border border-borde bg-panel" data-fallos="${id}" data-total="${total}">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
+        <div>
+          <p class="text-sm font-medium text-senal">Encuentra los fallos</p>
+          <p class="font-display text-xl font-semibold text-white">${titulo}</p>
+        </div>
+        <p class="ef-marcador text-sm tabular-nums text-tenue" aria-live="polite">0 de ${total} fallos</p>
+      </div>
+      ${intro ? `<p class="px-5 pt-3 text-sm leading-relaxed text-tenue">${intro}</p>` : ''}
+      <ul class="space-y-0.5 overflow-x-auto p-5">
+        ${lineas.map((l, i) => `
+          <li>
+            <button type="button" data-ef="${i}" data-fallo="${l.fallo ? 1 : 0}" class="ef-linea block w-full whitespace-pre rounded px-2 py-0.5 text-left font-mono text-[12.5px] leading-6 text-tinta hover:bg-fondo">${esc(l.t)}</button>
+            ${l.fallo ? `<p class="ef-exp mb-1 ml-2 hidden border-l-2 border-[#B91C1C]/50 py-1 pl-3 text-sm leading-relaxed text-tinta">${l.fallo}</p>` : `<p class="ef-exp mb-1 ml-2 hidden py-0.5 pl-3 text-sm text-tenue">Esto está bien.</p>`}
+          </li>`).join('')}
+      </ul>
+      <div class="border-t border-borde px-5 py-3 text-sm"><button type="button" class="ef-todos text-tenue hover:text-senal">Ver todos los fallos</button></div>
+    </section>`;
+  };
+  function activarFallos(raiz) {
+    raiz.querySelectorAll('[data-fallos]').forEach(b => {
+      const total = +b.dataset.total, hallados = new Set();
+      const marcar = (btn) => {
+        btn.nextElementSibling.classList.remove('hidden');
+        if (btn.dataset.fallo === '1') { btn.classList.add('bg-[#B91C1C]/[.07]', 'text-[#B91C1C]'); hallados.add(btn.dataset.ef); }
+        const m = b.querySelector('.ef-marcador');
+        m.textContent = `${hallados.size} de ${total} fallos`;
+        m.className = `ef-marcador text-sm tabular-nums ${hallados.size === total ? 'text-ok' : 'text-tenue'}`;
+      };
+      b.querySelectorAll('.ef-linea').forEach(btn => (btn.onclick = () => marcar(btn)));
+      b.querySelector('.ef-todos').onclick = () => b.querySelectorAll('.ef-linea[data-fallo="1"]').forEach(marcar);
+    });
+  }
+
+  // Selector de tipo de proyecto: la misma idea adaptada a proyectos distintos
+  // selectorProyecto({ id, titulo, intro, opciones: [{ id, t, arbol, cambia, prompt }] })
+  const selectorProyecto = ({ id, titulo, intro, opciones }) => `
+    <section class="rounded-lg border border-borde bg-panel" data-selector="${id}">
+      <div class="border-b border-borde px-5 py-3">
+        <p class="text-sm font-medium text-senal">Adáptalo a tu proyecto</p>
+        <p class="font-display text-xl font-semibold text-white">${titulo}</p>
+        ${intro ? `<p class="mt-1 max-w-[64ch] text-sm leading-relaxed text-tenue">${intro}</p>` : ''}
+      </div>
+      <div class="flex flex-wrap gap-2 px-5 pt-4">
+        ${opciones.map(o => `<button type="button" data-sp="${o.id}" class="sp-op rounded-full border border-borde px-3 py-1.5 text-sm text-tinta hover:border-senal/60">${o.t}</button>`).join('')}
+      </div>
+      ${opciones.map(o => `
+        <div class="sp-panel hidden gap-4 p-5 xl:grid-cols-2" data-spp="${o.id}">
+          <pre class="min-w-0 overflow-x-auto rounded-lg border border-borde bg-black/40 p-4 font-mono text-[12.5px] leading-6 text-white">${esc(o.arbol)}</pre>
+          <div class="min-w-0 space-y-3 text-sm leading-relaxed text-tinta/90">
+            <p><span class="font-medium text-white">Qué cambia:</span> ${o.cambia}</p>
+            <p class="font-medium text-white">Cómo se lo pides a Claude Code</p>
+            ${copiable(o.prompt)}
+          </div>
+        </div>`).join('')}
+    </section>`;
+  function activarSelectores(raiz) {
+    raiz.querySelectorAll('[data-selector]').forEach(b => {
+      const abrir = (id) => {
+        b.querySelectorAll('.sp-panel').forEach(p => { const on = p.dataset.spp === id; p.classList.toggle('hidden', !on); p.classList.toggle('grid', on); });
+        b.querySelectorAll('.sp-op').forEach(x => {
+          const on = x.dataset.sp === id;
+          x.classList.toggle('border-senal', on); x.classList.toggle('text-senal', on); x.setAttribute('aria-pressed', on);
+        });
+      };
+      b.querySelectorAll('.sp-op').forEach(x => (x.onclick = () => abrir(x.dataset.sp)));
+      abrir(b.querySelector('.sp-op').dataset.sp);
+    });
+  }
+
+  // Respondedor: describes algo con tus palabras y la web responde con las reglas de la lección (sin IA).
+  // respondedor({ id, titulo, intro, placeholder, ejemplos: [texto], responder: (texto) => { t, git, porque, ojo } | null, preguntaClaude: (texto) => frase })
+  const RESPONDEDORES = {};
+  const respondedor = (r) => {
+    RESPONDEDORES[r.id] = r;
+    return `
+    <section class="rounded-lg border-2 border-senal/50 bg-panel" data-respondedor="${r.id}">
+      <div class="border-b border-borde px-5 py-3">
+        <p class="text-sm font-medium text-senal">Pregúntale a la lección</p>
+        <p class="font-display text-xl font-semibold text-white">${r.titulo}</p>
+        ${r.intro ? `<p class="mt-1 max-w-[64ch] text-sm leading-relaxed text-tenue">${r.intro}</p>` : ''}
+      </div>
+      <div class="space-y-3 p-5">
+        <label class="block"><span class="sr-only">Descríbelo</span>
+          <textarea rows="2" class="rs-texto w-full rounded-md border border-borde bg-fondo px-3 py-2 text-white outline-none focus:border-senal" placeholder="${esc(r.placeholder || '')}"></textarea></label>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" class="rs-ok rounded-md bg-senal px-4 py-2 text-sm font-medium text-fondo hover:bg-white">Responder</button>
+          <span class="text-xs text-tenue">o prueba con:</span>
+          ${r.ejemplos.map(e => `<button type="button" class="rs-ej rounded-full border border-borde px-2.5 py-1 text-left text-xs text-tinta hover:border-senal/60">${esc(e)}</button>`).join('')}
+        </div>
+        <div class="rs-salida space-y-3" aria-live="polite"></div>
+      </div>
+    </section>`;
+  };
+  function activarRespondedores(raiz) {
+    raiz.querySelectorAll('[data-respondedor]').forEach(b => {
+      const r = RESPONDEDORES[b.dataset.respondedor];
+      const caja = b.querySelector('.rs-texto'), salida = b.querySelector('.rs-salida');
+      const responder = () => {
+        const texto = caja.value.trim();
+        if (!texto) { salida.innerHTML = '<p class="text-sm text-tenue">Escribe primero qué es, con tus palabras.</p>'; return; }
+        const x = r.responder(texto);
+        salida.innerHTML = (x ? `
+          <div class="space-y-2 rounded-md border border-senal/40 bg-senal/[.04] p-4">
+            <p class="text-sm text-tenue">Va en</p>
+            <p class="font-display text-2xl font-semibold text-white">${x.t}</p>
+            ${x.git ? `<p class="text-sm text-tinta"><span class="font-medium text-white">¿A git?</span> ${x.git}</p>` : ''}
+            <p class="text-sm leading-relaxed text-tinta"><span class="font-medium text-white">Por qué:</span> ${x.porque}</p>
+            ${x.ojo ? `<p class="text-sm leading-relaxed text-tinta"><span class="font-medium text-[#B91C1C]">Ojo:</span> ${x.ojo}</p>` : ''}
+          </div>
+          <p class="text-sm text-tenue">Para confirmarlo en tu proyecto real, escríbele a Claude Code:</p>` : `
+          <p class="rounded-md border border-borde bg-fondo p-4 text-sm leading-relaxed text-tinta">Con esa descripción no lo tengo claro. Añade qué es (datos, código, un informe, una nota…) y de dónde sale, o pregúntaselo a Claude Code, que puede mirar tu proyecto:</p>`)
+          + copiable(r.preguntaClaude(texto));
+        activar(salida, null);   // activa el botón de copiar del fragmento nuevo
+      };
+      b.querySelector('.rs-ok').onclick = responder;
+      caja.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); responder(); } };
+      b.querySelectorAll('.rs-ej').forEach(e => (e.onclick = () => { caja.value = e.textContent; responder(); }));
+    });
+  }
+
   // Activa botones de copiar y pasos marcables dentro de una lección (lo llama app.js)
   const CLAVE_PASOS = 'curso-claude-pasos';
   const leerPasos = () => { try { return JSON.parse(localStorage.getItem(CLAVE_PASOS)) || {}; } catch { return {}; } };
   function activar(raiz, clave) {
-    activarDecisiones(raiz);
-    activarArboles(raiz);
+    if (clave) {   // con clave: la lección entera; sin clave: solo los botones de copiar de un fragmento nuevo
+      activarDecisiones(raiz);
+      activarArboles(raiz);
+      activarPestanas(raiz);
+      activarSesiones(raiz);
+      activarFallos(raiz);
+      activarSelectores(raiz);
+      activarRespondedores(raiz);
+    }
     raiz.querySelectorAll('[data-copiar]').forEach(b => (b.onclick = async () => {
       const texto = b.parentElement.querySelector('pre').textContent;
       try { await navigator.clipboard.writeText(texto); b.textContent = 'Copiado'; }
@@ -509,6 +780,7 @@ window.Piezas = (function () {
     copiable, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, decide, activar,
     promptComentado, esquema, otrosAmbitos, fichaEnlace,
     etapa, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion,
+    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, selectorProyecto, respondedor,
   };
 })();
 
