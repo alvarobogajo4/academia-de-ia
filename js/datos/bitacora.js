@@ -336,4 +336,18 @@ const BITACORA = [
     porque: 'La economía de la IA no es saber precios: es decidir dónde no usarla, cuánto contexto darle y qué modelo merece cada paso.',
     concepto: 'Decidir con el coste delante', pilar: 'economia',
   },
+  {
+    fecha: '2026-11-19', titulo: 'Pilar 03 completo en formato v3',
+    hicimos: [
+      'Anatomía: ¿cuánto prompt necesita esta tarea? Seis niveles, de una frase al prompt de producción, y un prompt flojo de absentismo para diagnosticar línea a línea.',
+      'Etiquetas y plantillas: chat suelto, plantilla versionada, instrucciones de Project o skill, y cómo aislar datos escritos por terceros.',
+      'Ejemplos: regla, ejemplos o conjunto de referencia, con síntomas como el acierto que sube al 98 % porque los ejemplos salen del examen.',
+      'Razonamiento: qué palanca según el error (número → código; criterio → otra pasada o persona; lógica → effort).',
+      'Salidas estructuradas: el formato según quién lee la salida, una persona o un programa.',
+      'Tecnologías: Excel, Power BI, script, notebook, Streamlit o aplicación según quién lo usa, cada cuánto, con qué datos y qué permite la empresa.',
+      'Seis fichas nuevas en PDF (quince en total), todas en 2 páginas A4.',
+    ],
+    porque: 'Escribir buenos prompts no es una técnica: son decisiones. Cuánto contexto, dónde guardarlo, cuándo ejemplos, cómo verificar y qué formato pedir dependen de la tarea, del lector y del riesgo.',
+    concepto: 'Prompts como decisiones de diseño', pilar: 'prompting',
+  },
 ];
