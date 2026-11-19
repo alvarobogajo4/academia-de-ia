@@ -15,6 +15,8 @@ Convertir al usuario en un **Arquitecto de IA capaz de diseñar, montar y vender
 
 ### Perfil del alumno y proyecto insignia (v2, 2026-11-18)
 - Data Analyst de RR. HH. (People Analytics): Excel, Power BI, Python/R y exportaciones del HRIS. Claude.ai y Claude Code aprobados en su empresa.
+- **Su HRIS es People Connect** (el SAP de RR. HH. de su empresa, donde se hacen todos los procesos): de ahí salen las exportaciones. Los casos, ejercicios y datos ficticios deben imitar la forma de una exportación de People Connect (nunca datos reales).
+- Trabaja en dos ordenadores (portátil de empresa y personal) sincronizados con GitHub; el de empresa es donde aplica lo aprendido con su contexto real.
 - Meta a 12 meses: **referente de IA en RR. HH.**, capaz de montar proyectos grandes en su trabajo.
 - Hilo conductor: el **Copiloto de People Analytics** (`INSIGNIA` en `js/datos/curriculo.js`); cada pilar construye una pieza. Cada lección cierra con su versión cliente.
 - Plan completo: `docs/plan-master.md`.
@@ -63,6 +65,7 @@ Formato de cada decisión: pregunta → regla rápida → cómo se hace → caso
 - Menos explicar, más hacer: cada concepto se aterriza en "cómo lo haría yo", con comandos y prompts concretos. Lección piloto de referencia: `modulos/01-dia-cero/claude-md.js`. Las lecciones v1 se migran a este formato poco a poco.
 - Cada pilar termina con un **test** y un **proyecto del pilar**.
 - Las lecciones se construyen con las piezas de `js/piezas.js` (no inventar estilos nuevos).
+- **Prompt comentado** (`promptComentado`): cuando una lección enseñe a pedir algo a Claude, incluir al menos uno. Muestra cómo lo plantea el mentor antes de escribir (decisión que apoya, qué no sabe Claude, cómo se verifica, riesgos), el prompt partido en trozos con el porqué de cada uno, lo descartado y el prompt completo copiable. Casos con exportaciones de People Connect y datos ficticios. Ejemplo de referencia: `modulos/03-prompting/anatomia.js`.
 
 ### Secciones de apoyo
 - **Tecnologías**: qué es, cuándo usarla, cuándo no y cómo pedirla en un prompt. Nivel "saber elegir", no experto.

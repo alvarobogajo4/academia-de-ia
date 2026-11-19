@@ -267,4 +267,14 @@ const BITACORA = [
     porque: 'La formación diaria de media hora se reparte entre el portátil y el ordenador del trabajo: el avance tiene que estar donde estés.',
     concepto: 'Elegir la arquitectura más simple que resuelve el problema real', pilar: 'infraestructura',
   },
+  {
+    fecha: '2026-11-19', titulo: 'Prompts comentados: así lo haría el mentor',
+    hicimos: [
+      'La academia ya sabe que los datos salen de People Connect, el SAP de RR. HH. de la empresa: los casos y los datos ficticios imitarán sus exportaciones.',
+      'Nueva pieza promptComentado en js/piezas.js: las preguntas que me hago antes de escribir, el prompt partido en trozos con el porqué de cada uno, lo que descarté y el prompt completo para copiar.',
+      'Primer uso en la lección de anatomía del pilar 03: la rotación de octubre a partir de una exportación de bajas de People Connect.',
+    ],
+    porque: 'Copiar un buen prompt sirve una vez; entender por qué está escrito así sirve para escribir el siguiente. Es la diferencia entre usar la IA y diseñar con ella.',
+    concepto: 'Ejemplo resuelto y comentado: aprender el criterio, no solo el resultado', pilar: 'prompting',
+  },
 ];

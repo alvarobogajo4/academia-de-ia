@@ -4,6 +4,7 @@ Decidido con el alumno el 2026-11-18. Guía para todas las sesiones de reorganiz
 
 ## Perfil
 - Data Analyst de RR. HH. (People Analytics). Herramientas: Excel, Power BI, Python/R y exportaciones del HRIS.
+- HRIS de su empresa: **People Connect** (SAP de RR. HH.). Todos los procesos de personas pasan por él y de él salen las exportaciones (añadido 2026-11-19).
 - En su empresa tiene **Claude.ai y Claude Code aprobados** (siempre dentro de la política de datos interna).
 - Objetivo a 12 meses: **ser el referente de IA en RR. HH.** (automatiza, forma al equipo, propone proyectos).
 - Dedicación: 4-6 h/semana → lecciones de 30-45 min + práctica en el trabajo.

@@ -2,7 +2,53 @@
 // Fuentes: guía oficial "Prompting best practices" (platform.claude.com) y guía de auditoría de prompts (skill oficial claude-api). Ver docs/fuentes.md.
 
 (function () {
-  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso } = window.Piezas;
+  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, promptComentado } = window.Piezas;
+
+  // Ejemplo resuelto: cómo plantearía el mentor un prompt real con una exportación de People Connect
+  const COMENTADO = {
+    titulo: 'La rotación de octubre desde People Connect',
+    encargo: 'Analiza la exportación de bajas de octubre para el comité.',
+    planteamiento: [
+      '<span class="text-white">¿Qué decisión apoya?</span> El comité quiere saber dónde se le va la gente y si es para preocuparse. Eso fija el tono y la extensión.',
+      '<span class="text-white">¿Qué no sabe Claude?</span> Qué es People Connect, qué significa cada columna y cómo calculamos aquí la rotación. Todo eso va escrito.',
+      '<span class="text-white">¿Cómo comprobaré que está bien?</span> Cada cifra debe poder rehacerse a mano. Si no puedo verificarla, no la llevo al comité.',
+      '<span class="text-white">¿Qué riesgo hay?</span> Datos personales. Se trabaja con datos ficticios o agregados y la respuesta no nombra a nadie.',
+    ],
+    partes: [
+      {
+        etiqueta: 'Contexto: quién eres, de dónde salen los datos y quién lo leerá',
+        texto: 'Preparo el análisis mensual de bajas para el comité de dirección. Los datos son una exportación de People Connect (nuestro SAP de RR. HH.). El comité lo leerá en cinco minutos para decidir si actúa en algún centro.',
+        por: 'Claude no conoce People Connect ni a tu comité. Saber que lo leen directivos con prisa cambia la extensión, el vocabulario y lo que se destaca. Es lo que le contarías a un compañero nuevo.',
+      },
+      {
+        etiqueta: 'Los datos, separados de las instrucciones',
+        texto: '<datos>\nColumnas: id_empleado, centro, departamento, fecha_baja, motivo_baja, tipo_baja (voluntaria / involuntaria).\n{{EXPORTACION_BAJAS_OCTUBRE}}\n</datos>',
+        por: 'Las etiquetas dejan claro dónde empiezan y acaban los datos, así Claude no confunde un comentario de la tabla con una orden. Describir las columnas evita que adivine qué significa “tipo_baja”.',
+      },
+      {
+        etiqueta: 'Las definiciones de la casa',
+        texto: '<definiciones>\nRotación voluntaria = bajas voluntarias del mes / plantilla media del mes × 100.\nPlantilla media de octubre: {{PLANTILLA_MEDIA}} (total) y por centro en la tabla adjunta.\n</definiciones>',
+        por: 'La rotación se calcula de varias maneras. Si no fijas la tuya, Claude elige una y la cifra no cuadra con tu Power BI. Es la causa número uno de los resultados que “no cuadran”.',
+      },
+      {
+        etiqueta: 'La tarea',
+        texto: 'Calcula la rotación voluntaria total y por centro, señala los tres centros que más se separan de la media (y cuánto) y resume los motivos de baja más frecuentes.',
+        por: 'Tres entregables concretos y comprobables. No le digo cómo pensar, le digo qué tiene que entregar: así puedo revisar punto por punto.',
+      },
+      {
+        etiqueta: 'El criterio de calidad',
+        texto: 'Una buena respuesta muestra el cálculo de cada cifra para que pueda rehacerlo. Si falta un dato para calcular algo, dilo en lugar de estimarlo. “Mejorar el clima laboral” no es una conclusión: di dónde, cuánto y qué se podría mirar.',
+        por: 'Es la pieza que más cambia el resultado. “Muestra el cálculo” te deja verificar; “no lo estimes” corta las cifras inventadas; el ejemplo de frase vacía marca la diferencia entre genérico y útil.',
+      },
+      {
+        etiqueta: 'Formato y el porqué de cada regla',
+        texto: 'Responde con una tabla (centro | bajas voluntarias | rotación %) y después cinco frases como máximo para el comité, sin introducción. No uses id_empleado ni menciones grupos de menos de 5 personas, porque podría identificarse a alguien.',
+        por: 'Un formato concreto se pega directo en tu informe. Explicar el porqué de la regla de privacidad hace que Claude la aplique también en casos que no previste (por ejemplo, un departamento de 3 personas).',
+      },
+    ],
+    descartado: '“Eres un experto en People Analytics. Analiza estas bajas y dame insights.” Es más corto, pero Claude tendría que adivinar la fórmula, la audiencia y el formato, y no podrías comprobar ninguna cifra. Tampoco uso “piensa paso a paso”: los modelos actuales ya razonan solos.',
+    cierre: 'Guárdalo como <span class="font-mono">prompts/rotacion_mensual.md</span>: cada mes solo cambian las dos variables entre llaves. Úsalo siempre con datos ficticios o agregados, nunca con la exportación real con datos personales.',
+  };
 
   const PARTES = [
     { id: 'contexto', donde: 'Contexto y para qué', ruta: 'quién lo leerá, qué decisión apoya', quien: 'Lo que un compañero nuevo necesitaría saber.', cuando: 'La guía oficial: piensa en Claude como un empleado brillante pero nuevo, que no conoce tus normas.' },
@@ -31,6 +77,12 @@
         ${apartado('Las seis piezas de un prompt que funciona')}
         <p class="max-w-[62ch] leading-relaxed text-tinta/90">La prueba que propone la guía oficial: <span class="text-white">enséñale tu prompt a un compañero que no conoce la tarea</span>. Si él se confundiría, Claude también. Un buen prompt le da lo que ese compañero necesitaría.</p>
         ${dondeVa(PARTES, ['contexto', 'criterio'], '<span class="text-white">Sobre el “rol”:</span> una frase como “eres un analista de People Analytics” ayuda a enfocar, pero no sustituye al contexto. La audiencia, el propósito y el criterio de calidad dicen mucho más que cualquier identidad.')}
+      </section>
+
+      <section class="space-y-4">
+        ${apartado('Así lo haría yo: un caso real, pieza a pieza')}
+        <p class="max-w-[62ch] text-sm leading-relaxed text-tenue">Antes de escribir una línea, cuatro preguntas. Después, cada parte del prompt responde a una de ellas.</p>
+        ${promptComentado(COMENTADO)}
       </section>
 
       <section class="space-y-4">

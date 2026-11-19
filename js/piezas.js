@@ -175,6 +175,51 @@ window.Piezas = (function () {
       <p class="mt-1 leading-relaxed text-tinta/90">${texto}</p>
     </section>`;
 
+  // "Prompt comentado": el prompt que propondría el mentor, partido en trozos, con el porqué de cada uno.
+  // promptComentado({ titulo, encargo, planteamiento: [pasos], partes: [{ etiqueta, texto, por }], descartado, cierre })
+  // El botón Copiar copia el prompt completo (las partes unidas), listo para usar.
+  const promptComentado = ({ titulo, encargo: pedido, planteamiento = [], partes, descartado, cierre }) => {
+    const completo = partes.map(p => p.texto).join('\n\n');
+    return `
+    <section class="rounded-lg border border-borde bg-panel">
+      <div class="border-b border-borde px-5 py-3">
+        <p class="text-sm font-medium text-senal">Prompt comentado</p>
+        <p class="font-display text-xl font-semibold text-white">${titulo}</p>
+        ${pedido ? `<p class="mt-1 text-sm text-tenue">Lo que te piden: “${pedido}”</p>` : ''}
+      </div>
+      ${planteamiento.length ? `
+      <div class="border-b border-borde px-5 py-4">
+        <p class="text-sm font-medium text-white">Cómo lo planteo antes de escribir</p>
+        <ol class="mt-2 max-w-[64ch] list-decimal space-y-1 pl-5 text-sm leading-relaxed text-tinta/90">
+          ${planteamiento.map(p => `<li>${p}</li>`).join('')}
+        </ol>
+      </div>` : ''}
+      <ol class="divide-y divide-borde">
+        ${partes.map((p, i) => `
+          <li class="grid gap-3 p-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            <div class="min-w-0">
+              <p class="mb-1.5 text-sm text-tenue"><span class="mr-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-senal/10 text-xs font-medium tabular-nums text-senal">${i + 1}</span>${p.etiqueta}</p>
+              <pre class="overflow-x-auto whitespace-pre-wrap rounded-lg border border-borde bg-black/40 p-3 font-mono text-[12.5px] leading-6 text-white">${esc(p.texto)}</pre>
+            </div>
+            <div class="min-w-0 text-sm leading-relaxed text-tinta/90 lg:pt-7">
+              <p class="font-medium text-white">Por qué</p>
+              <p class="mt-1">${p.por}</p>
+            </div>
+          </li>`).join('')}
+      </ol>
+      ${descartado ? `
+      <div class="border-t border-borde px-5 py-4 text-sm leading-relaxed">
+        <p class="font-medium text-white">Lo que descarté</p>
+        <p class="mt-1 max-w-[64ch] text-tinta/90">${descartado}</p>
+      </div>` : ''}
+      <div class="space-y-2 border-t border-borde px-5 py-4">
+        <p class="text-sm font-medium text-white">El prompt completo, listo para copiar</p>
+        ${copiable(completo)}
+        ${cierre ? `<p class="max-w-[64ch] text-sm leading-relaxed text-tenue">${cierre}</p>` : ''}
+      </div>
+    </section>`;
+  };
+
   // Pieza del proyecto insignia que construye esta lección
   const piezaInsignia = (texto) => `
     <section class="flex gap-4 rounded-lg border border-ok/40 bg-ok/[.05] p-5">
@@ -277,6 +322,7 @@ window.Piezas = (function () {
   return {
     codigo, encargo, porQueCuando, caja, apartado, practica, reto, fuente, test,
     copiable, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, decide, activar,
+    promptComentado,
   };
 })();
 
