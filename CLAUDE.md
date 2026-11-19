@@ -64,8 +64,19 @@ Formato de cada decisión: pregunta → regla rápida → cómo se hace → caso
 - Cada lección: **caso de su trabajo** (encargo) → **dónde va esto** (`dondeVa`: qué archivo/prompt, quién lo lee, cuándo) → concepto mínimo + **ejercicio de decisión** → **construimos juntos** (`construimos`: pasos con texto copiable y "debe salir") → **hazlo ahora en tu trabajo** (`hazloAhora`) → **plantilla** copiable → **versión cliente** → **pieza del proyecto insignia** → **repaso** (3-4 preguntas de recuperación).
 - Menos explicar, más hacer: cada concepto se aterriza en "cómo lo haría yo", con comandos y prompts concretos. Lección piloto de referencia: `modulos/01-dia-cero/claude-md.js`. Las lecciones v1 se migran a este formato poco a poco.
 - Cada pilar termina con un **test** y un **proyecto del pilar**.
+
+### Formato v3 (desde 2026-11-19): Entender → Decidir → Practicar → Aplicar
+Pedido por el alumno: más profundidad, más práctica y, sobre todo, **saber cuándo usar cada cosa**. Lección de referencia: `modulos/01-dia-cero/claude-md.js`. Cada lección se organiza en cuatro etapas (`etapa(n, …)`):
+1. **Entender**: dónde va (`dondeVa`), `esquema` y `aFondo` (cómo funciona por dentro, con matices y límites).
+2. **Decidir**: `comparativa` con la columna **“No lo uses cuando”**, `arbolDecision` (preguntas de sí/no → recomendación con porqué y “ojo”) y `sintomas` (si te pasa X, la causa suele ser Y).
+3. **Practicar**: ejercicios por niveles con `decide`: nivel 1 con su caso de RR. HH., nivel 2 con casos de otros ámbitos y más opciones, nivel 3 de diagnóstico (corregir algo mal hecho), y un `retoConSolucion` sin ayuda.
+4. **Aplicar**: plantilla, `promptComentado`, `construimos`, `hazloAhora`, `otrosAmbitos`, `fichaEnlace`, versión cliente, pieza insignia y repaso.
+- La ficha de una lección reutiliza sus datos (`window.LECCIONES[clave].datos`), no los copia.
 - Las lecciones se construyen con las piezas de `js/piezas.js` (no inventar estilos nuevos).
 - **Prompt comentado** (`promptComentado`): cuando una lección enseñe a pedir algo a Claude, incluir al menos uno. Muestra cómo lo plantea el mentor antes de escribir (decisión que apoya, qué no sabe Claude, cómo se verifica, riesgos), el prompt partido en trozos con el porqué de cada uno, lo descartado y el prompt completo copiable. Casos con exportaciones de People Connect y datos ficticios. Ejemplo de referencia: `modulos/03-prompting/anatomia.js`.
+- **Esquema** (`esquema`): cuando una lección explique un flujo o una arquitectura (quién hace qué y en qué orden), dibujarlo con esta pieza. Etiquetas de actor en texto (Datos, Código, Tú, Claude), sin colores decorativos.
+- **Otros ámbitos** (`otrosAmbitos`): People Analytics es el hilo principal, pero cada lección incluye 2-3 casos de otros ámbitos del alumno (finanzas y mercados, vivienda y macroeconomía, brecha salarial, operaciones): qué cambia en el prompt o la arquitectura y el riesgo propio de ese ámbito.
+- **Fichas en PDF** (`js/datos/fichas.js`, sección `#fichas`, enlace con `fichaEnlace`): resumen de consulta de 1-2 páginas A4 por lección o tema. El PDF lo genera el navegador (estilos `@media print` en `index.html`); no se guardan PDF en el repositorio. Comprobar la paginación generando el PDF real.
 
 ### Secciones de apoyo
 - **Tecnologías**: qué es, cuándo usarla, cuándo no y cómo pedirla en un prompt. Nivel "saber elegir", no experto.

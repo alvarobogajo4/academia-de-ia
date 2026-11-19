@@ -89,6 +89,7 @@ const ICONOS = {
   laboratorio: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>',
   chuleta: '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>',
   bitacora: '<path d="M5 3h11l3 3v15H5zM9 8h6M9 12h6M9 16h4"/>',
+  fichas: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',
 };
 
 function enlaceMenu(href, texto, id) {
@@ -136,7 +137,7 @@ function pintarMenu() {
     ${titulo('Proyectos')}
     <ul>${enlaceMenu('#proyectos', 'Mis proyectos', 'proyectos')}${enlaceMenu('#laboratorio', 'Laboratorio', 'laboratorio')}</ul>
     ${titulo('Consulta')}
-    <ul>${enlaceMenu('#chuleta', 'Chuleta de comandos', 'chuleta')}${enlaceMenu('#bitacora', 'Bitácora', 'bitacora')}</ul>`;
+    <ul>${enlaceMenu('#fichas', 'Fichas en PDF', 'fichas')}${enlaceMenu('#chuleta', 'Chuleta de comandos', 'chuleta')}${enlaceMenu('#bitacora', 'Bitácora', 'bitacora')}</ul>`;
 
   document.querySelectorAll('[data-plegar]').forEach(b => (b.onclick = () => {
     const id = b.dataset.plegar;
@@ -209,6 +210,7 @@ function vistaInicio() {
   const apoyo = [
     ['#tecnologias', 'Tecnologías', `${TECNOLOGIAS.length} tecnologías explicadas: qué son, cuándo usarlas y cómo pedirlas.`],
     ['#proyectos', 'Mis proyectos', `${PROYECTOS.length} proyectos vendibles para construir aplicando el curso.`],
+    ['#fichas', 'Fichas en PDF', 'Resúmenes de una página con esquemas, para descargar y tener a mano.'],
     ['#chuleta', 'Chuleta de comandos', 'Comandos, atajos y archivos de Claude Code a mano.'],
     ['#bitacora', 'Bitácora', 'Cómo estamos construyendo esta academia, paso a paso.'],
   ];

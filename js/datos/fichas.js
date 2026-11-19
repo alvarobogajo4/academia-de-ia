@@ -1,0 +1,126 @@
+// Fichas de consulta: resúmenes de una o dos páginas para guardar en PDF y tener a mano.
+// Cada ficha: { id, titulo, resumen, pilar, leccion, actualizada, cuerpo() }.
+// cuerpo() devuelve HTML y se llama al pintar, cuando window.Piezas ya existe (puede usar esquema, plantilla…).
+
+const FICHAS = [
+  {
+    id: 'anatomia-prompt',
+    titulo: 'Anatomía de un prompt profesional',
+    resumen: 'Las cuatro preguntas antes de escribir, las seis piezas, el esqueleto copiable y lo que ya no se hace.',
+    pilar: 'prompting', leccion: 'anatomia', actualizada: '2026-11-19',
+    cuerpo() {
+      const { esquema, copiable } = window.Piezas;
+      const fila = (a, b, c) => `<tr class="border-t border-borde align-top"><td class="py-2 pr-4 font-medium text-white">${a}</td><td class="py-2 pr-4 text-tinta/90">${b}</td><td class="py-2 text-tinta/90">${c}</td></tr>`;
+      return `
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold text-white">1. Antes de escribir: cuatro preguntas</h2>
+          <ol class="list-decimal space-y-1 pl-5 leading-relaxed text-tinta/90">
+            <li><span class="text-white">¿Qué decisión apoya?</span> Quién lo lee y qué hará con ello: fija tono y extensión.</li>
+            <li><span class="text-white">¿Qué no sabe Claude?</span> Tu sistema (People Connect), tus columnas, tus definiciones de KPI.</li>
+            <li><span class="text-white">¿Cómo comprobaré que está bien?</span> Cada cifra debe poder rehacerse.</li>
+            <li><span class="text-white">¿Qué riesgo hay?</span> Datos personales, decisiones sobre personas, instrucciones escondidas en los datos.</li>
+          </ol>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold text-white">2. Las seis piezas</h2>
+          <table class="w-full text-left text-sm">
+            <thead><tr class="text-tenue"><th class="pb-1 pr-4 font-medium">Pieza</th><th class="pb-1 pr-4 font-medium">Qué responde</th><th class="pb-1 font-medium">Ejemplo de RR. HH.</th></tr></thead>
+            <tbody>
+              ${fila('Contexto', 'Quién eres, de dónde salen los datos, quién lo lee y para qué.', '“Exportación de bajas de People Connect; lo lee el comité en 5 minutos.”')}
+              ${fila('Datos', 'La información, separada de las órdenes.', '&lt;datos&gt; … &lt;/datos&gt;, arriba si son largos.')}
+              ${fila('Definiciones', 'Cómo se calcula aquí cada métrica.', '“Rotación voluntaria = bajas voluntarias / plantilla media × 100.”')}
+              ${fila('Tarea', 'Qué debe entregar, no cómo pensar.', '“Rotación por centro y los tres que más se desvían.”')}
+              ${fila('Criterio de calidad', 'Cómo distinguir una respuesta útil de una genérica.', '“Cada cifra con su cálculo; si falta un dato, dilo.”')}
+              ${fila('Formato y porqués', 'Cómo llega la respuesta y la razón de cada regla.', '“Tabla + 5 frases. Sin grupos de menos de 5, porque identificaría a alguien.”')}
+            </tbody>
+          </table>
+        </section>
+
+        ${esquema({
+          titulo: 'el viaje de un prompt en un proyecto real',
+          nodos: [
+            { quien: 'Datos', t: 'Exportación', d: 'People Connect u otra fuente.' },
+            { quien: 'Código', t: 'Limpiar y anonimizar', d: 'Python: sin nombres ni ids.' },
+            { quien: 'Tú', t: 'Prompt', d: 'Seis piezas, guardado en un archivo.' },
+            { quien: 'Claude', t: 'Analiza y redacta', d: 'Cita la cifra de cada conclusión.' },
+            { quien: 'Código', t: 'Verificar', d: 'Cada cifra existe en los datos.' },
+            { quien: 'Tú', t: 'Revisar y entregar', d: 'Nada sale sin tu visto bueno.' },
+          ],
+        })}
+
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold text-white">3. Esqueleto copiable</h2>
+          ${copiable(`<contexto>
+Quién soy, de dónde salen los datos y quién leerá el resultado (y para qué).
+</contexto>
+
+<datos>
+{{DATOS}}
+</datos>
+
+<definiciones>
+Cómo calculamos aquí cada métrica.
+</definiciones>
+
+<tarea>
+Qué debes entregar, en una o dos frases.
+</tarea>
+
+<criterio>
+Cómo es una buena respuesta. Si falta un dato, dilo en lugar de estimarlo.
+</criterio>
+
+<formato>
+Estructura y extensión exactas, y el porqué de cada regla.
+</formato>`)}
+        </section>
+
+        <section class="grid gap-6 sm:grid-cols-2">
+          <div class="space-y-2">
+            <h2 class="font-display text-xl font-semibold text-white">4. Lo que ya no se hace</h2>
+            <ul class="list-disc space-y-1 pl-5 text-sm leading-relaxed text-tinta/90">
+              <li>“Piensa paso a paso”: la profundidad se regula con <span class="font-mono">effort</span>.</li>
+              <li>MAYÚSCULAS de alarma (“DEBES”, “SIEMPRE”).</li>
+              <li>“Eres un experto…” como único contexto.</li>
+              <li>“Responde solo en JSON”: se usan salidas estructuradas.</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h2 class="font-display text-xl font-semibold text-white">5. Antes de darlo por bueno</h2>
+            <ul class="space-y-1 text-sm leading-relaxed text-tinta/90">
+              <li>☐ Un compañero nuevo entendería la tarea.</li>
+              <li>☐ Las métricas están definidas, no supuestas.</li>
+              <li>☐ He comprobado tres cifras al azar.</li>
+              <li>☐ No hay datos personales que no hagan falta.</li>
+              <li>☐ Está guardado como archivo, con versión.</li>
+            </ul>
+          </div>
+        </section>`;
+    },
+  },
+  {
+    id: 'donde-va-cada-cosa',
+    titulo: 'Dónde va cada instrucción',
+    resumen: 'Las ocho opciones para dar instrucciones a Claude, cuándo usar cada una y cuándo no, las preguntas para decidir y los síntomas de una mala elección.',
+    pilar: 'dia-cero', leccion: 'claude-md', actualizada: '2026-11-19',
+    cuerpo() {
+      const { comparativa, sintomas } = window.Piezas;
+      const { COMPARATIVA, ARBOL, SINTOMAS } = window.LECCIONES['dia-cero/claude-md'].datos;
+      // El árbol interactivo, en versión imprimible: preguntas en orden y adónde lleva el "sí"
+      const preguntas = [];
+      for (let id = ARBOL.inicio; ARBOL.preguntas[id]; id = ARBOL.preguntas[id].no) preguntas.push(ARBOL.preguntas[id]);
+      const ultima = preguntas[preguntas.length - 1];
+      return `
+        ${comparativa(COMPARATIVA)}
+        <section class="space-y-2">
+          <h2 class="font-display text-xl font-semibold text-white">Pregúntate en este orden</h2>
+          <ol class="list-decimal space-y-1 pl-5 text-sm leading-relaxed text-tinta/90">
+            ${preguntas.map(q => `<li>${q.p} <span class="text-white">Sí → ${ARBOL.resultados[q.si].t}.</span></li>`).join('')}
+            <li class="list-none -ml-5 text-tenue">Si a todo has respondido que no: <span class="text-white">${ARBOL.resultados[ultima.no].t}</span>.</li>
+          </ol>
+        </section>
+        ${sintomas('Síntomas de una instrucción en el sitio equivocado', SINTOMAS)}`;
+    },
+  },
+];

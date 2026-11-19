@@ -316,5 +316,55 @@ window.SECCIONES = (function () {
     },
   };
 
-  return { progreso, tecnologias, proyectos, laboratorio, chuleta, bitacora };
+  // ---------- Fichas de consulta (se guardan en PDF con la impresión del navegador) ----------
+  const fichas = {
+    titulo: 'Fichas',
+    html(sub) {
+      const np = NOMBRE_PILAR();
+      const f = FICHAS.find(x => x.id === sub);
+      const fecha = (d) => new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+      if (f) return `
+        <article class="mx-auto max-w-4xl space-y-8 pb-16">
+          <div class="no-imprimir flex flex-wrap items-center justify-between gap-3">
+            <a href="#fichas" class="text-sm text-tenue hover:text-senal">← Todas las fichas</a>
+            <button type="button" id="ficha-pdf" class="rounded-md bg-senal px-4 py-2 text-sm font-medium text-[#FFFFFF] hover:bg-senal/90">Descargar PDF</button>
+          </div>
+          <header class="border-b border-borde pb-5">
+            <p class="text-sm text-tenue">Ficha de consulta · ${np[f.pilar] || ''}</p>
+            <h1 class="mt-1 font-display text-4xl font-semibold leading-tight text-white">${f.titulo}</h1>
+            <p class="mt-2 max-w-[62ch] leading-relaxed text-tinta/90">${f.resumen}</p>
+          </header>
+          ${f.cuerpo()}
+          <footer class="border-t border-borde pt-4 text-xs text-tenue">
+            Academia de IA · Curso Claude · actualizada el ${fecha(f.actualizada)}
+            <span class="no-imprimir"> · <a href="#${f.pilar}/${f.leccion}" class="underline underline-offset-4 hover:text-senal">ver la lección completa</a></span>
+          </footer>
+          <p class="no-imprimir text-sm text-tenue">Al pulsar <span class="text-tinta">Descargar PDF</span> se abre la ventana de impresión: elige <span class="text-tinta">Guardar como PDF</span> como impresora.</p>
+        </article>`;
+      return `
+        <div class="mx-auto max-w-4xl space-y-8 pb-16">
+          ${cabecera('Fichas', 'Resúmenes de una o dos páginas para guardar en PDF y tener a mano: en el trabajo, antes de una reunión o para repasar sin abrir la web.')}
+          <ul class="border-b border-borde">
+            ${FICHAS.map(x => `
+              <li class="border-t border-borde">
+                <a href="#fichas/${x.id}" class="group grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[minmax(0,1fr)_12rem]">
+                  <span>
+                    <span class="block font-display text-xl font-semibold text-white group-hover:text-senal">${x.titulo}</span>
+                    <span class="block text-sm leading-relaxed text-tinta/90">${x.resumen}</span>
+                  </span>
+                  <span class="text-sm text-tenue sm:text-right">${np[x.pilar] || ''}<span class="block">Actualizada el ${fecha(x.actualizada)}</span></span>
+                </a>
+              </li>`).join('')}
+          </ul>
+          <p class="text-sm text-tenue">Las fichas se generan desde la propia web: si una lección cambia, su PDF sale ya actualizado.</p>
+        </div>`;
+    },
+    init(raiz) {
+      const b = raiz.querySelector('#ficha-pdf');
+      if (b) b.onclick = () => window.print();
+      window.Piezas.activar(raiz, 'ficha');
+    },
+  };
+
+  return { progreso, tecnologias, proyectos, laboratorio, chuleta, bitacora, fichas };
 })();

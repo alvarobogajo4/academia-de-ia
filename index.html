@@ -53,6 +53,44 @@
     .senal { transform-origin: top; animation: recorrido-v .5s cubic-bezier(.6,0,.2,1) both; }
     @media (min-width: 1024px) { .senal { transform-origin: left; animation-name: recorrido; } }
     @media (prefers-reduced-motion: reduce) { .senal { animation: none; } }
+
+    /* Pieza "esquema": vertical en móvil; horizontal en pantalla ancha y al imprimir */
+    .esquema-flujo { display: flex; flex-direction: column; gap: .25rem; list-style: none; padding: 0; }
+    .esquema-nodo { min-width: 0; }
+    .esquema-flecha { display: flex; justify-content: center; color: #6E665C; }
+    .esquema-flecha svg { width: 1.1rem; height: 1.1rem; transform: rotate(90deg); }
+    @media (min-width: 768px), print {
+      .esquema-flujo { flex-direction: row; align-items: stretch; }
+      .esquema-nodo { flex: 1 1 0; }
+      .esquema-flecha { align-items: center; }
+      .esquema-flecha svg { transform: none; }
+    }
+
+    /* Pieza "comparativa": filas apiladas en móvil; tabla en pantalla ancha y al imprimir */
+    .comparativa-cab { display: none; }
+    .comparativa-cab, .comparativa-fila { --cols: 11rem repeat(var(--n), minmax(0,1fr)); }
+    @media (min-width: 768px), print {
+      .comparativa-cab { display: grid; grid-template-columns: var(--cols); }
+      .comparativa-fila { grid-template-columns: var(--cols); }
+      .comparativa-etq { display: none !important; }
+    }
+
+    /* Impresión / "Guardar como PDF": solo el contenido, sin menú ni barras */
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      html, body, body > div, main { height: auto !important; overflow: visible !important; }
+      body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #menu, #velo, #barra-superior, .no-imprimir, [data-copiar] { display: none !important; }
+      pre { font-size: 11px !important; line-height: 1.45 !important; padding: .75rem !important; }
+      .comparativa-fila, .comparativa-cab { --cols: 8.5rem repeat(var(--n), minmax(0,1fr)); padding: .45rem .75rem !important; font-size: 11px !important; line-height: 1.35 !important; }
+      .esquema-nodo { padding: .5rem !important; }
+      .esquema-nodo p { font-size: 11.5px !important; line-height: 1.3 !important; overflow-wrap: break-word; hyphens: auto; }
+      main { padding: 0 !important; }
+      .solo-imprimir { display: block !important; }
+      figure, li, pre { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+    .solo-imprimir { display: none; }
   </style>
 </head>
 
@@ -97,7 +135,7 @@
     <div class="flex min-w-0 flex-1 flex-col">
 
       <!-- Barra superior -->
-      <header class="flex items-center gap-3 border-b border-borde px-4 py-3 sm:px-8">
+      <header id="barra-superior" class="flex items-center gap-3 border-b border-borde px-4 py-3 sm:px-8">
         <button id="boton-menu" class="rounded-md p-2 text-tenue hover:bg-panel hover:text-white lg:hidden" aria-label="Abrir menú">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -116,6 +154,7 @@
   <script src="js/datos/chuleta.js"></script>
   <script src="js/datos/bitacora.js"></script>
   <script src="js/datos/modelos.js"></script>
+  <script src="js/datos/fichas.js"></script>
   <script src="js/piezas.js"></script>
 
   <!-- Lecciones: una línea por lección (las añade /nuevo-modulo) -->

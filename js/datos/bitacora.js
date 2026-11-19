@@ -289,4 +289,26 @@ const BITACORA = [
     porque: 'Cada técnica del pilar se ve aplicada a un problema real de RR. HH., con las decisiones de diseño a la vista: qué se incluye, qué se descarta y por qué.',
     concepto: 'Diseñar prompts pensando en el uso, el riesgo y la verificación', pilar: 'prompting',
   },
+  {
+    fecha: '2026-11-19', titulo: 'Esquemas, fichas en PDF y otros ámbitos',
+    hicimos: [
+      'Pieza esquema: diagramas de flujo hechos con HTML, en horizontal en pantalla ancha y al imprimir, en vertical en el móvil.',
+      'Pieza otrosAmbitos: la misma técnica aplicada a finanzas y mercados, vivienda y macroeconomía y brecha salarial, con lo que cambia en el prompt y el riesgo propio de cada ámbito.',
+      'Sección Fichas en PDF: resúmenes de consulta que se descargan con “Guardar como PDF” del navegador. Primera ficha: anatomía de un prompt profesional, comprobada generando el PDF real (2 páginas A4).',
+      'Piloto completo en la lección de anatomía del pilar 03.',
+    ],
+    porque: 'Decisión de arquitecto: los PDF salen de la propia web en lugar de generarse con una librería o guardarse aparte. Sin dependencias nuevas y sin copias que se queden desactualizadas: si cambia la lección, cambia su ficha.',
+    concepto: 'Una sola fuente de verdad para el contenido y sus formatos', pilar: 'prompting',
+  },
+  {
+    fecha: '2026-11-19', titulo: 'Formato v3: entender, decidir, practicar, aplicar',
+    hicimos: [
+      'Diagnóstico del alumno tras hacer la lección de CLAUDE.md: demasiado centrada en RR. HH., poca profundidad y, sobre todo, poca ayuda para decidir cuándo usar cada cosa.',
+      'Seis piezas nuevas: etapa, aFondo (cómo funciona por dentro), comparativa (con la columna “no lo uses cuando”), arbolDecision (preguntas de sí/no hasta una recomendación), sintomas (diagnóstico de errores de diseño) y retoConSolucion (práctica sin ayuda con solución plegada).',
+      'Lección piloto de CLAUDE.md rehecha en cuatro etapas: niveles de memoria e imports, ocho opciones comparadas, árbol de decisión, seis síntomas, tres niveles de ejercicios (RR. HH., cinco proyectos distintos, corregir un CLAUDE.md de trading), reto del panel de Eurostat, prompt comentado para que Claude te entreviste y casos de otros ámbitos.',
+      'Nueva ficha en PDF “Dónde va cada instrucción”, que reutiliza los datos de la lección en lugar de copiarlos. Ajustes de impresión para que tablas y esquemas no se apilen en el PDF.',
+    ],
+    porque: 'Un experto no se distingue por saber qué es cada herramienta, sino por elegir la adecuada y reconocer cuándo se eligió mal. Eso se aprende comparando, decidiendo y equivocándose en ejercicios, no leyendo definiciones.',
+    concepto: 'Criterio de arquitecto: cuándo sí, cuándo no y cómo detectar el error', pilar: 'dia-cero',
+  },
 ];

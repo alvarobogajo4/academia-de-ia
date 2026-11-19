@@ -2,7 +2,32 @@
 // Fuentes: guía oficial "Prompting best practices" (platform.claude.com) y guía de auditoría de prompts (skill oficial claude-api). Ver docs/fuentes.md.
 
 (function () {
-  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, promptComentado } = window.Piezas;
+  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, promptComentado, esquema, otrosAmbitos, fichaEnlace } = window.Piezas;
+
+  // El mismo método de seis piezas, trasladado a otros ámbitos del alumno
+  const AMBITOS = {
+    intro: 'Las seis piezas no son de RR. HH.: son de cualquier análisis. Lo que cambia de un ámbito a otro son las definiciones, el lector y el riesgo que hay que vigilar.',
+    casos: [
+      {
+        ambito: 'Finanzas y mercados',
+        caso: 'Resumen semanal de un modelo de trading sobre el SPY.',
+        cambia: 'Las <span class="text-white">definiciones</span> pasan a ser métricas de riesgo (rentabilidad, drawdown máximo, ratio de Sharpe y sobre qué periodo). El <span class="text-white">criterio</span> exige separar el resultado del backtest del resultado fuera de muestra, y el contexto dice que es un análisis, no una recomendación.',
+        riesgo: 'Un buen backtest redactado con seguridad parece una predicción. Pide que cada conclusión diga sobre qué periodo se calculó y que señale si el modelo podría estar sobreajustado.',
+      },
+      {
+        ambito: 'Vivienda y macroeconomía',
+        caso: 'Nota de asequibilidad con datos de Eurostat para un dashboard de Power BI.',
+        cambia: 'Las <span class="text-white">definiciones</span> fijan el indicador (por ejemplo, precio de la vivienda frente a renta disponible), el año base y si las series son nominales o reales. El <span class="text-white">contexto</span> cita la tabla de Eurostat y la fecha de descarga.',
+        riesgo: 'Mezclar series nominales y deflactadas, o países con metodologías distintas, da comparaciones falsas que suenan bien. Pide que avise cuando compara cosas que no son comparables.',
+      },
+      {
+        ambito: 'Brecha salarial',
+        caso: 'Resumen del registro retributivo para la mesa de igualdad.',
+        cambia: 'Las <span class="text-white">definiciones</span> son las que fija la normativa del registro (media y mediana por sexo y por grupo profesional, retribución equivalente a jornada completa). El <span class="text-white">criterio</span> distingue brecha bruta de brecha en puestos de igual valor.',
+        riesgo: 'Una brecha bruta no prueba discriminación, y un grupo pequeño identifica a personas. Pide que no saque conclusiones causales y que oculte grupos de menos de 5.',
+      },
+    ],
+  };
 
   // Ejemplo resuelto: cómo plantearía el mentor un prompt real con una exportación de People Connect
   const COMENTADO = {
@@ -79,10 +104,24 @@
         ${dondeVa(PARTES, ['contexto', 'criterio'], '<span class="text-white">Sobre el “rol”:</span> una frase como “eres un analista de People Analytics” ayuda a enfocar, pero no sustituye al contexto. La audiencia, el propósito y el criterio de calidad dicen mucho más que cualquier identidad.')}
       </section>
 
+      ${esquema({
+        titulo: 'dónde vive el prompt en un proyecto real',
+        nodos: [
+          { quien: 'Datos', t: 'Exportación', d: 'People Connect u otra fuente.' },
+          { quien: 'Código', t: 'Limpiar y anonimizar', d: 'Python: sin nombres ni ids.' },
+          { quien: 'Tú', t: 'Prompt', d: 'Seis piezas, guardado en un archivo.' },
+          { quien: 'Claude', t: 'Analiza y redacta', d: 'Cita la cifra de cada conclusión.' },
+          { quien: 'Código', t: 'Verificar', d: 'Cada cifra existe en los datos.' },
+          { quien: 'Tú', t: 'Revisar y entregar', d: 'Nada sale sin tu visto bueno.' },
+        ],
+        nota: 'El prompt es solo una pieza del sistema. Lo que hace fiable el resultado está antes (datos limpios y sin datos personales) y después (verificación por código y tu revisión). Un arquitecto diseña el viaje entero, no solo la frase.',
+      })}
+
       <section class="space-y-4">
         ${apartado('Así lo haría yo: un caso real, pieza a pieza')}
         <p class="max-w-[62ch] text-sm leading-relaxed text-tenue">Antes de escribir una línea, cuatro preguntas. Después, cada parte del prompt responde a una de ellas.</p>
         ${promptComentado(COMENTADO)}
+        ${otrosAmbitos(AMBITOS)}
       </section>
 
       <section class="space-y-4">
@@ -131,6 +170,8 @@
       })}
 
       ${plantilla('Plantilla: estructura de un prompt de análisis', ORDEN.map(k => BLOQUES[k]).join('\n\n'), 'Sustituye el contenido de cada pieza por tu caso. El orden importa poco; que estén todas, mucho.')}
+
+      ${fichaEnlace('anatomia-prompt', 'Anatomía de un prompt profesional', 'Las cuatro preguntas, las seis piezas, el esqueleto y la checklist en una página.')}
 
       ${hazloAhora({
         minutos: 15,
