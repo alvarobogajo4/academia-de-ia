@@ -1,203 +1,294 @@
-// Pilar 04, lección "Crear tu primera skill con conocimiento propio"
-// Fuentes: platform.claude.com/docs/en/agents-and-tools/agent-skills/overview y code.claude.com/docs/en/skills (ver docs/fuentes.md)
+// Pilar 04, lección "Tu primera skill: las definiciones de KPI que Claude carga sola" (formato v3)
+// Fuentes: platform.claude.com/docs/en/agents-and-tools/agent-skills/overview y best-practices; code.claude.com/docs/en/skills (ver docs/fuentes.md)
+// Caso: sacar del CLAUDE.md las reglas largas de cálculo de KPI a la skill kpi-hr.
 
 (function () {
-  const { encargo, porQueCuando, apartado, caja, practica, reto, codigo, fuente } = window.Piezas;
+  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso,
+    promptComentado, esquema, otrosAmbitos, fichaEnlace, etapa, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion } = window.Piezas;
 
-  // ---------- Carga por capas ----------
-  // Cifras orientativas basadas en la documentación oficial (nivel 1 ≈ 100 tokens; nivel 2 < 5.000; nivel 3 solo si se usa)
-  const ARCHIVOS = [
-    { id: 'desc', nombre: 'description (2 líneas)', nivel: 1, tokens: 100 },
-    { id: 'skill', nombre: 'SKILL.md: los pasos del método', nivel: 2, tokens: 3000 },
-    { id: 'metodo', nombre: 'metodo-completo.md: las 12 páginas', nivel: 3, tokens: 8000 },
-    { id: 'umbrales', nombre: 'umbrales-sector.csv', nivel: 3, tokens: 2000 },
-    { id: 'script', nombre: 'scripts/ratios.py (solo su resultado)', nivel: 3, tokens: 200 },
-  ];
-  const TODO_EN_CLAUDE_MD = 13100; // si pegaras todo el método en CLAUDE.md, se cargaría siempre
-
-  const ESCENARIOS = [
-    { t: 'Le pides arreglar un fallo de la web', carga: ['desc'],
-      nota: 'Nada que ver con valorar empresas: Claude solo tiene presente la descripción. El método completo no gasta ni un token.' },
-    { t: 'Le pides analizar Inditex', carga: ['desc', 'skill', 'script'],
-      nota: 'La descripción encaja, así que Claude lee SKILL.md y ejecuta el script de ratios. Del script solo entra el resultado, no su código.' },
-    { t: 'Preguntas por qué el método penaliza la deuda en la banca', carga: ['desc', 'skill', 'metodo', 'umbrales'],
-      nota: 'Una pregunta de detalle: ahora sí abre el método completo y los umbrales por sector. Solo cuando hace falta.' },
+  // ---------- Etapa 1 · Entender ----------
+  const CAPAS = [
+    { id: 'n1', donde: 'Capa 1 · Descripción', ruta: 'name + description', quien: 'Siempre cargada: unos 100 tokens por skill.', cuando: 'Claude la lee en cada mensaje para saber que la skill existe y cuándo usarla.' },
+    { id: 'n2', donde: 'Capa 2 · Instrucciones', ruta: 'el cuerpo de SKILL.md', quien: 'Se carga solo cuando la skill se activa.', cuando: 'El método: pasos, reglas y a qué archivo ir para cada caso.' },
+    { id: 'n3', donde: 'Capa 3 · Archivos de apoyo', ruta: 'definiciones.md, scripts/…', quien: 'Se leen solo si hacen falta; de un script solo entra su resultado.', cuando: 'El detalle largo y lo que se calcula mejor con código.' },
   ];
 
-  // ---------- ¿Se activaría? ----------
-  const DESC_BUENA = 'Aplica el método de valoración de la casa a una empresa cotizada: ratios, comparación con rivales y veredicto. Úsalo cuando se pida analizar, valorar o comparar una empresa, un ticker o si merece la pena invertir en ella.';
-  const PETICIONES = [
-    { p: 'Analiza ITX.MC con nuestro método.', si: true, por: 'Pide analizar una empresa por su ticker: encaja con la descripción palabra por palabra.' },
-    { p: '¿Merece la pena comprar Iberdrola?', si: true, por: 'No dice “analiza”, pero la descripción contempla “si merece la pena invertir”. Escríbela pensando en cómo pregunta la gente de verdad.' },
-    { p: 'Compara Repsol con sus rivales.', si: true, por: 'Comparar una empresa está en la descripción.' },
-    { p: 'Resume este artículo sobre los tipos de interés.', si: false, por: 'Es finanzas, pero no es valorar una empresa. Una descripción precisa evita que la skill se cargue cuando no toca.' },
-    { p: 'Cambia el color de los botones de la web.', si: false, por: 'Nada que ver: la skill no ocupa contexto en esta tarea.' },
+  const A_FONDO = [
+    { t: 'La descripción lo decide todo', d: 'Claude no ve el cuerpo de la skill hasta que la activa, y la activa solo si la descripción encaja con lo que pides. Si la descripción no dice cuándo usarla, la skill no existe en la práctica.' },
+    { t: 'Límites oficiales', d: `${codigo('name')}: hasta 64 caracteres, en minúsculas, números y guiones, sin “anthropic” ni “claude”. Descripción: qué hace y cuándo usarla, en tercera persona. En Claude Code, descripción y ${codigo('when_to_use')} se cortan juntas a 1.536 caracteres en el listado.` },
+    { t: 'Concisión: Claude ya es listo', d: 'La guía oficial insiste: no expliques lo que Claude ya sabe (qué es una media). Escribe solo lo propio: vuestras reglas, vuestras excepciones, vuestros archivos. SKILL.md por debajo de 500 líneas.' },
+    { t: 'Grados de libertad', d: 'Donde hay una sola forma correcta (calcular la plantilla media), instrucciones exactas o un script: un puente estrecho. Donde hay criterio (explicar una diferencia con Finanzas), dirección general: campo abierto.' },
+    { t: 'Los scripts no gastan contexto', d: 'Claude ejecuta el script y solo recibe su salida. Un cuadre de plantilla en Python cuesta unas palabras de resultado, no las 200 líneas del código.' },
+    { t: 'Referencias a un solo nivel', d: 'SKILL.md enlaza a definiciones.md; definiciones.md no debería enlazar a un tercer archivo. Si Claude tiene que encadenar lecturas, puede quedarse a medias.' },
   ];
 
-  const ARBOL = `.claude/skills/metodo-valoracion/
-├── SKILL.md             ← nivel 2: los pasos
-├── metodo-completo.md   ← nivel 3: si hace falta
-├── umbrales-sector.csv  ← nivel 3: consulta
-└── scripts/
-    └── ratios.py        ← nivel 3: entra el resultado`;
+  // ---------- Etapa 2 · Decidir ----------
+  const COMPARATIVA = {
+    titulo: 'Dónde guardar conocimiento para Claude',
+    cols: ['Cuándo se carga', 'Úsalo cuando', 'No lo uses cuando'],
+    filas: [
+      { nombre: 'CLAUDE.md', celdas: ['Siempre, entero.', 'Definiciones de una línea y normas que valen en todo momento.', 'Ocupa páginas y solo hace falta en ciertas tareas.'] },
+      { nombre: 'Skill', celdas: ['La descripción siempre; el cuerpo al activarse.', 'Reglas y métodos extensos para un tipo de tarea.', 'Es una norma de una línea, o algo que no puede fallar nunca.'] },
+      { nombre: 'Archivo de apoyo', celdas: ['Solo si Claude lo lee.', 'Detalle largo dentro de una skill: tablas, definiciones, ejemplos.', 'Lo necesita en todas las tareas de la skill: va en SKILL.md.'] },
+      { nombre: 'Script de la skill', celdas: ['Se ejecuta; solo entra su salida.', 'Comprobaciones exactas: cuadres, validaciones, formatos.', 'Hace falta interpretar o redactar.'] },
+      { nombre: 'Documento del proyecto', celdas: ['Cuando alguien lo abre.', 'Explicación para personas (docs/diccionario-datos.md).', 'Quieres que Claude lo aplique solo: una skill le dice cuándo leerlo.'] },
+    ],
+    nota: 'Patrón típico: definición corta en CLAUDE.md, reglas finas en la skill, detalle en un archivo de apoyo y comprobación en un script.',
+  };
 
-  const SKILL_EJEMPLO = `---
-name: metodo-valoracion
-description: ${DESC_BUENA}
+  const ARBOL = {
+    id: 'skill-arbol',
+    titulo: '¿Dónde pongo esta regla?',
+    inicio: 'q1',
+    preguntas: {
+      q1: { p: '¿Es una comprobación exacta que un programa puede hacer?', ayuda: 'Que la plantilla cuadre, que no haya fechas imposibles.', si: 'script', no: 'q2' },
+      q2: { p: '¿Cabe en una línea y vale para todo el proyecto, siempre?', si: 'claudemd', no: 'q3' },
+      q3: { p: '¿Es explicación para personas, sin una tarea concreta de Claude detrás?', ayuda: 'Si solo hace falta en un tipo de tarea (calcular KPI, preparar un informe), responde que no.', si: 'doc', no: 'q4' },
+      q4: { p: '¿Ocupa más de una pantalla o tiene tablas y casos especiales?', si: 'apoyo', no: 'skill' },
+    },
+    resultados: {
+      script: { t: 'Un script dentro de la skill', porque: 'El código lo comprueba siempre bien y a Claude solo le llega el resultado.', ojo: 'La skill debe decir cuándo ejecutarlo y qué hacer si falla.' },
+      claudemd: { t: 'Una línea en CLAUDE.md', porque: 'Se usa en todo momento: merece estar siempre cargada.', ojo: 'Si empieza a crecer con excepciones, las excepciones van a la skill.' },
+      apoyo: { t: 'Archivo de apoyo de la skill', porque: 'Solo se lee cuando hace falta ese detalle.', ojo: 'SKILL.md debe decir qué apartado leer para cada caso.' },
+      skill: { t: 'En el cuerpo de SKILL.md', porque: 'Corto, pero solo útil al hacer esa tarea.', ojo: 'Vigila que SKILL.md no pase de 500 líneas.' },
+      doc: { t: 'Documento para personas (docs/)', porque: 'Si no es para una tarea concreta de Claude, es documentación del proyecto.', ojo: 'Si quieres que Claude lo aplique, una skill puede decirle cuándo leerlo.' },
+    },
+  };
+
+  const SINTOMAS = [
+    { sintoma: 'La skill existe pero Claude nunca la usa.', causa: 'La descripción no dice cuándo usarla, o usa palabras que no aparecen en tus peticiones.', arreglo: 'Reescribe la descripción con qué hace y “Úsala cuando…”, con las palabras que tú usas (rotación, plantilla, bajas).' },
+    { sintoma: 'Claude lee la skill pero calcula sin aplicar las excepciones.', causa: 'Las excepciones están enterradas en un archivo que SKILL.md no señala.', arreglo: 'En SKILL.md: “antes de calcular, lee el apartado de ese KPI en definiciones.md”.' },
+    { sintoma: 'La misma pregunta da cifras distintas cada vez.', causa: 'Claude calcula “de cabeza” en lugar de con código.', arreglo: 'La skill obliga a usar src/kpis.py y a pasar el cuadre antes de dar cifras.' },
+    { sintoma: 'Mi CLAUDE.md sigue enorme después de crear la skill.', causa: 'Se copiaron las reglas a la skill sin quitarlas de CLAUDE.md.', arreglo: 'Deja solo las definiciones de una línea y una referencia a la skill.' },
+    { sintoma: 'SKILL.md tiene 900 líneas.', causa: 'Todo el detalle está en el cuerpo.', arreglo: 'Mueve tablas y casos a archivos de apoyo; deja en SKILL.md el método y el índice.' },
+  ];
+
+  // ---------- Etapa 3 · Practicar ----------
+  const OPCIONES = { 'claude-md': 'CLAUDE.md', skill: 'Cuerpo de SKILL.md', apoyo: 'Archivo de apoyo', script: 'Script de la skill' };
+  const CASOS_1 = [
+    { s: 'Rotación voluntaria = bajas voluntarias del mes / plantilla media × 100.', ok: 'claude-md', por: 'La definición corta se usa en todo el proyecto y por todos los agentes.' },
+    { s: 'La tabla completa de 23 motivos de baja de People Connect y si cada uno es voluntario o no.', ok: 'apoyo', por: 'Detalle largo que solo se consulta al clasificar una baja.' },
+    { s: 'Comprobar que plantilla inicial + altas − bajas = plantilla final en cada departamento.', ok: 'script', por: 'Comprobación exacta: Python, y a Claude solo le llega el resultado.' },
+    { s: '“Antes de calcular, identifica el KPI y lee su apartado; junto a cada cifra, cita la definición usada.”', ok: 'skill', por: 'Es el método de la skill: corto y necesario en cada uso.' },
+    { s: 'Los datos están en datos/ y nunca se suben a git.', ok: 'claude-md', por: 'Norma de todo el proyecto, corta y siempre vigente.' },
+    { s: 'Cómo tratar recontratados, traslados entre sociedades y excedencias, con ejemplos.', ok: 'apoyo', por: 'Casos especiales extensos: definiciones.md, que SKILL.md señala.' },
+  ];
+
+  const CASOS_2 = [
+    { s: '<span class="text-tenue">Trading (TFM) ·</span> Comprobar que ninguna señal usa un precio posterior a su fecha.', ok: 'script', por: 'Comprobación exacta y crítica: código.' },
+    { s: '<span class="text-tenue">Trading (TFM) ·</span> Cómo se construye cada indicador técnico del modelo, con parámetros. Tres páginas.', ok: 'apoyo', por: 'Detalle largo que solo se consulta al tocar un indicador.' },
+    { s: '<span class="text-tenue">Vivienda en Europa ·</span> “Las cifras de precio, siempre en euros constantes de 2020.”', ok: 'claude-md', por: 'Norma corta para todo el proyecto.' },
+    { s: '<span class="text-tenue">Vivienda en Europa ·</span> “Para calcular el índice: primero ingresos, luego precios, después el ratio, y cita la tabla de Eurostat.”', ok: 'skill', por: 'El método de la tarea, corto y necesario cada vez.' },
+    { s: '<span class="text-tenue">Brecha salarial ·</span> Tabla de equivalencias entre puestos y grupos profesionales del convenio.', ok: 'apoyo', por: 'Tabla extensa que se consulta solo al asignar puestos.' },
+    { s: '<span class="text-tenue">Brecha salarial ·</span> Validar que ningún grupo de la tabla final tiene menos de 5 personas.', ok: 'script', por: 'Validación exacta y obligatoria: código.' },
+  ];
+
+  const OPCIONES_3 = { bien: 'Está bien', descripcion: 'Descripción que no activa', cabeza: 'Calcula sin código', gorda: 'Todo en el sitio equivocado' };
+  const CASOS_3 = [
+    { s: 'description: “Skill de KPI.”', ok: 'descripcion', por: 'No dice qué KPI ni cuándo usarla: se activará poco y mal.' },
+    { s: 'SKILL.md de 1.200 líneas con todas las tablas dentro.', ok: 'gorda', por: 'Cada vez que se activa, carga todo. Las tablas van a archivos de apoyo.' },
+    { s: '“Calcula la rotación con los datos que te pase.” (sin script ni funciones)', ok: 'cabeza', por: 'Claude hará la aritmética de cabeza: cifras que cambian entre ejecuciones.' },
+    { s: 'Descripción con qué y cuándo, método corto en SKILL.md, definiciones aparte y script de cuadre.', ok: 'bien', por: 'Cada cosa en su capa.' },
+    { s: 'Las 40 reglas de cálculo, copiadas en CLAUDE.md “para que no se le olviden”.', ok: 'gorda', por: 'Se pagan en cada mensaje, aunque estés escribiendo un correo.' },
+  ];
+
+  const SKILL = `---
+name: kpi-hr
+description: Reglas de cálculo de los KPI de plantilla del Copiloto (plantilla media, rotación, absentismo, antigüedad) y sus casos especiales. Úsala siempre que haya que calcular, revisar o explicar un KPI de plantilla.
 ---
 
-# Método de valoración de la casa
+# KPI de RR. HH.
 
-1. Calcula los ratios con scripts/ratios.py <ticker>.
-2. Compara con 3 rivales del mismo sector.
-3. Revisa los umbrales de umbrales-sector.csv.
-4. Da un veredicto: comprar, vigilar o descartar,
-   con las 3 razones principales.
+## Cómo trabajar
+1. Antes de calcular, identifica qué KPI se pide y lee su apartado en [definiciones.md](definiciones.md).
+2. Calcula con las funciones de src/kpis.py. Nunca hagas el cálculo de cabeza.
+3. Después de calcular, ejecuta \`python .claude/skills/kpi-hr/scripts/cuadre.py\` y no des ninguna cifra si el cuadre falla.
+4. Junto a cada cifra, indica qué definición has usado (por ejemplo, "rotación voluntaria, def. 2.1").
 
-Para casos especiales (banca, aseguradoras),
-consulta metodo-completo.md.`;
+## Casos que hay que preguntar
+- Si un motivo de baja de People Connect no aparece en definiciones.md, pregunta cómo clasificarlo. No lo decidas tú.`;
 
-  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); // miles siempre con punto
+  const DEFINICIONES = `# Definiciones de KPI (versión 2026-11)
+
+## 1. Plantilla
+1.1 Plantilla media del mes = (plantilla a día 1 + plantilla a último día) / 2.
+1.2 Jornada parcial: cuenta como 1 persona en plantilla y como su % en FTE.
+
+## 2. Rotación
+2.1 Rotación voluntaria = bajas voluntarias del mes / plantilla media × 100.
+2.2 Un traslado entre sociedades del grupo NO es baja.
+2.3 Recontratado en menos de 6 meses: la baja original se mantiene; el alta no cuenta como alta nueva.
+2.4 Fin de contrato temporal: baja involuntaria.
+
+## 3. Absentismo
+3.1 Horas de ausencia / horas teóricas × 100. Excluye vacaciones y permisos retribuidos.
+
+(Sustituye estos ejemplos por vuestras definiciones reales: las acordadas con Finanzas.)`;
+
+  const RETO_SOLUCION = `---
+name: indicadores-clima
+description: Cómo se calculan y presentan los indicadores de la encuesta de clima (participación, eNPS, favorabilidad por bloque). Úsala al calcular, comparar o explicar resultados de la encuesta de clima. No es para clasificar comentarios abiertos.
+---
+
+# Indicadores de clima
+
+1. Lee el apartado del indicador en [definiciones.md](definiciones.md) antes de calcular.
+2. Calcula con src/clima.py; nunca de cabeza.
+3. Ejecuta scripts/minimos.py: ningún grupo con menos de 5 respuestas. Si falla, agrupa o no lo muestres.
+4. Al comparar con el año anterior, avisa si cambió alguna pregunta.
+
+# definiciones.md (resumen)
+- Participación = respuestas / plantilla invitada × 100
+- eNPS = % promotores (9-10) − % detractores (0-6)
+- Favorabilidad = % de respuestas 4-5 en escala de 5`;
+
+  // ---------- Etapa 4 · Aplicar ----------
+  const COMENTADO = {
+    titulo: 'Pedir a Claude que te ayude a escribir la skill (sin que invente las reglas)',
+    encargo: 'Que Claude calcule los KPI como los calculamos nosotros, no como cree que se calculan.',
+    planteamiento: [
+      '<span class="text-white">¿Qué decisión apoya?</span> Que las cifras del Copiloto cuadren con las de Finanzas.',
+      '<span class="text-white">¿Qué no sabe Claude?</span> Vuestras reglas: traslados, recontrataciones, motivos de baja de People Connect. Las pongo yo; Claude solo ordena.',
+      '<span class="text-white">¿Cómo se verifica?</span> Con un caso de prueba que tenga un traslado y un recontratado: la cifra debe aplicar las dos reglas.',
+      '<span class="text-white">¿Qué riesgo hay?</span> Que Claude “complete” las definiciones con reglas genéricas que no son las vuestras.',
+    ],
+    partes: [
+      { etiqueta: 'Contexto', texto: 'Voy a crear la skill kpi-hr en .claude/skills/kpi-hr/. Te pego nuestras reglas de cálculo de KPI tal como las acordamos con Finanzas: [pega aquí tus reglas].', por: 'Las reglas vienen de ti. Claude organiza, no decide qué cuenta como baja.' },
+      { etiqueta: 'La tarea', texto: 'Organízalas en definiciones.md con apartados numerados (1. Plantilla, 2. Rotación…) y escribe un SKILL.md corto que diga cómo trabajar: leer el apartado, calcular con src/kpis.py, ejecutar el cuadre y citar la definición junto a cada cifra.', por: 'Separa el método (SKILL.md) del detalle (definiciones.md): la carga por capas.' },
+      { etiqueta: 'Los límites', texto: 'No añadas ninguna regla que no esté en lo que te he pegado. Si ves un caso que mis reglas no cubren, apúntalo al final como pregunta abierta, no lo resuelvas.', por: 'Evita que el modelo rellene huecos con lo que “suele hacerse”: los huecos son tuyos.' },
+      { etiqueta: 'La descripción', texto: 'Propón tres descripciones distintas (qué hace, cuándo usarla y cuándo no) y explica cuál activaría mejor la skill con peticiones como "rotación de octubre" o "por qué no cuadra con Finanzas".', por: 'La descripción decide la activación: comparar tres te obliga a pensarla.' },
+    ],
+    descartado: '“Escríbeme una skill de KPI de RR. HH.” Saldría con definiciones de manual que no son las vuestras, y nadie notaría la diferencia hasta que Finanzas tenga otra cifra.',
+    cierre: 'Vale para cualquier conocimiento propio: cambia las reglas que pegas y los ejemplos de petición.',
+  };
+
+  const AMBITOS = {
+    intro: 'La estructura de capas es la misma; cambia qué es “definición corta”, qué es “detalle” y qué se comprueba con código.',
+    casos: [
+      { ambito: 'Finanzas y mercados', caso: 'Skill “indicadores” del TFM de trading.', cambia: 'Las definiciones son fórmulas con parámetros; el script comprueba que ninguna señal mira al futuro.', riesgo: 'Un indicador mal definido no da error: da señales plausibles y falsas. El script es la defensa.' },
+      { ambito: 'Vivienda y macroeconomía', caso: 'Skill “asequibilidad” del panel europeo.', cambia: 'El detalle son las tablas de Eurostat y los ajustes por país; la definición corta, la fórmula del índice.', riesgo: 'Mezclar euros corrientes y constantes: la regla debe estar en la capa que siempre se lee.' },
+      { ambito: 'Brecha salarial', caso: 'Skill “registro-retributivo”.', cambia: 'Las definiciones son legales (retribución total, complementos); el script valida los mínimos por grupo.', riesgo: 'Una definición distinta a la de la norma invalida el registro: las reglas se copian de la fuente oficial, no se resumen.' },
+    ],
+  };
 
   window.LECCIONES['conexiones/primera-skill'] = {
+    datos: { COMPARATIVA, ARBOL, SINTOMAS },   // los reutiliza la ficha "skill-propia"
     html: () => `
       ${encargo({
-        cita: 'Cada analista valora a su manera. Quiero que Claude aplique siempre nuestro método.',
-        quien: 'La directora de inversiones de un family office. Su método ocupa un documento de 12 páginas.',
-        texto: 'Pegar el método en cada conversación es lento y acaba olvidándose. Meterlo en CLAUDE.md lo carga siempre, aunque estés arreglando la web. Lo que necesitas es que Claude lo consulte <em>solo</em> cuando haya una empresa que valorar. Eso es una skill.',
+        cita: 'Has contado como bajas los traslados a la filial de Portugal. Finanzas tiene 12 bajas menos que tú.',
+        quien: 'El controller de Finanzas, cuadrando el informe trimestral.',
+        texto: 'La definición de rotación cabe en una línea, pero las reglas finas (traslados, recontrataciones, excedencias, los motivos de baja de People Connect) ocupan tres páginas. Si las metes en CLAUDE.md, las pagas en cada mensaje aunque estés escribiendo un correo. Si no las metes, Claude las adivina. Una skill es el término medio: Claude sabe que existen y las lee solo cuando calcula un KPI.',
       })}
 
-      <section class="space-y-5">
-        ${apartado('El manual que Claude consulta solo cuando lo necesita')}
-        <p class="max-w-[62ch] leading-relaxed text-tinta/90">En la lección anterior, el comando lo lanzabas tú. Una skill de conocimiento funciona al revés: Claude lee su descripción, reconoce cuándo encaja con lo que pides y la abre por su cuenta. Es como darle a un empleado nuevo el manual de la casa: no se lo lee entero cada mañana, lo consulta cuando le toca.</p>
-        ${porQueCuando(
-          'Tu conocimiento (métodos, criterios, plantillas) queda guardado una vez y se aplica igual en todas las conversaciones, sin llenar el contexto cuando no hace falta.',
-          'Cuando tienes un método o conocimiento extenso que Claude debe aplicar en un tipo de tarea concreto. Si es una norma corta que vale siempre, basta CLAUDE.md. Si es un flujo que decides tú cuándo empieza, un comando.'
-        )}
+      ${etapa(1, 'Entender', 'Cómo carga Claude una skill, qué pasa por dentro y por qué la descripción lo decide todo.')}
+
+      <section class="space-y-4">
+        ${apartado('Una skill se carga por capas')}
+        ${dondeVa(CAPAS, ['n1', 'n2', 'n3'], 'Por eso puedes tener muchas skills sin llenar el contexto: de cada una solo está siempre la descripción.')}
+      </section>
+
+      ${esquema({
+        titulo: 'qué pasa cuando preguntas por la rotación',
+        nodos: [
+          { quien: 'Tú', t: '“¿Rotación de octubre?”', d: 'Sin nombrar ninguna skill.' },
+          { quien: 'Claude', t: 'Lee las descripciones', d: 'La de kpi-hr encaja: la activa.' },
+          { quien: 'Claude', t: 'Lee SKILL.md y el apartado 2', d: 'Solo lo necesario de definiciones.md.' },
+          { quien: 'Código', t: 'src/kpis.py y cuadre.py', d: 'Calcula y comprueba; a Claude llega el resultado.' },
+          { quien: 'Claude', t: 'Cifra con su definición', d: '“3,1 % (rotación voluntaria, def. 2.1)”.' },
+        ],
+        nota: 'Si la descripción no hubiera encajado, Claude habría calculado con lo que “suele hacerse”. Ese es el error de las 12 bajas.',
+      })}
+
+      ${aFondo('Lo que dice la guía oficial de skills', A_FONDO)}
+
+      ${etapa(2, 'Decidir', 'Qué va en CLAUDE.md, qué en la skill, qué en un archivo de apoyo y qué en un script.')}
+
+      ${comparativa(COMPARATIVA)}
+
+      ${arbolDecision(ARBOL)}
+
+      ${sintomas('Síntomas de una skill mal construida', SINTOMAS)}
+
+      ${etapa(3, 'Practicar', 'Tres niveles y un reto: tus reglas de KPI, otros proyectos y skills ajenas que corregir.')}
+
+      <section class="space-y-4">
+        ${apartado('Nivel 1 · Las reglas del Copiloto')}
+        ${decide({ id: 'skill-1', titulo: 'Seis reglas del cálculo de KPI', opciones: OPCIONES, casos: CASOS_1 })}
       </section>
 
       <section class="space-y-4">
-        ${apartado('Cómo la carga Claude: por capas')}
-        <p class="max-w-[62ch] leading-relaxed text-tenue">Una skill tiene tres niveles. Claude solo lee el siguiente si lo necesita. Elige una situación y mira qué entra en su contexto.</p>
-        ${practica('Qué se carga en cada situación', `
-          <div class="p-5">
-            <div id="esc" class="flex flex-wrap gap-2" role="group" aria-label="Situaciones"></div>
-            <ul id="capas" class="mt-5 space-y-2.5"></ul>
-            <div class="mt-5 grid gap-4 border-t border-borde pt-4 sm:grid-cols-2">
-              <div>
-                <p class="text-sm text-tenue">Con la skill</p>
-                <p id="total-skill" class="font-display text-2xl font-semibold tabular-nums text-white"></p>
-              </div>
-              <div>
-                <p class="text-sm text-tenue">Si todo estuviera en CLAUDE.md</p>
-                <p class="font-display text-2xl font-semibold tabular-nums text-tenue">${fmt(TODO_EN_CLAUDE_MD)} tokens, siempre</p>
-              </div>
-            </div>
-            <p id="esc-nota" class="mt-3 max-w-[70ch] leading-relaxed text-tinta/90" aria-live="polite"></p>
-            <p class="mt-3 text-xs text-tenue/70">Cifras orientativas. La documentación oficial indica unos 100 tokens por descripción, menos de 5.000 para SKILL.md y cero para los archivos de apoyo hasta que se leen.</p>
-          </div>`)}
+        ${apartado('Nivel 2 · Otros proyectos')}
+        ${decide({ id: 'skill-2', titulo: 'Seis reglas de tres proyectos', opciones: OPCIONES, casos: CASOS_2 })}
       </section>
 
       <section class="space-y-4">
-        ${apartado('La descripción lo decide todo')}
-        <p class="max-w-[62ch] leading-relaxed text-tenue">Claude compara cada petición con la descripción para decidir si abre la skill. Debe decir <span class="text-white">qué hace</span> y <span class="text-white">cuándo usarla</span>, con las palabras que usaría quien la pide.</p>
-        <p class="rounded-lg border border-borde bg-black/30 p-4 leading-relaxed text-tinta/90">${DESC_BUENA}</p>
-        ${practica('Con esta descripción, ¿se activaría la skill?', `
-          <ol id="act" class="divide-y divide-borde"></ol>
-          <p id="act-marcador" class="border-t border-borde px-5 py-3 text-sm tabular-nums text-tenue"></p>`)}
-        ${caja('Compara con una descripción vaga', `
-          <p>${codigo('description: Ayuda con finanzas.')}</p>
-          <p>Se activaría al resumir el artículo de tipos de interés (no toca) y podría no hacerlo con “¿merece la pena comprar Iberdrola?” (sí toca). Una descripción vaga hace que la skill aparezca cuando sobra y falte cuando se necesita.</p>
-        `)}
+        ${apartado('Nivel 3 · Diagnostica skills ajenas')}
+        ${decide({ id: 'skill-3', titulo: 'Cinco skills de un compañero', opciones: OPCIONES_3, casos: CASOS_3 })}
       </section>
+
+      ${retoConSolucion({
+        titulo: 'La skill de indicadores de clima',
+        nivel: 'nivel 4, sin ayuda',
+        enunciado: 'Escribe la skill indicadores-clima: descripción (qué, cuándo y cuándo no), método corto, qué va a definiciones.md y qué comprobación hace un script. Ojo: no debe activarse al clasificar comentarios, que es otra tarea.',
+        pistas: [
+          '¿Qué palabras usarías tú al pedir estos indicadores?',
+          '¿Qué comprobación de privacidad necesita una tabla de clima por departamento?',
+          '¿Qué cambia si una pregunta de la encuesta es nueva este año?',
+        ],
+        solucion: RETO_SOLUCION,
+        comentarios: [
+          'El “No es para clasificar comentarios” evita que se pise con la clasificación del pilar 03.',
+          'El mínimo de 5 respuestas lo comprueba un script, no una instrucción.',
+          'Avisar de preguntas cambiadas protege la comparación interanual: es conocimiento vuestro, no de manual.',
+        ],
+      })}
+
+      ${etapa(4, 'Aplicar', 'Tus reglas reales en una skill, con la prueba de que Claude la usa sola.')}
 
       <section class="space-y-4">
-        ${apartado('Por dentro: carpeta y archivo')}
-        <div class="grid gap-4 lg:grid-cols-2">
-          <pre class="overflow-x-auto rounded-lg border border-borde bg-black/40 p-4 font-mono text-[12px] leading-6 text-tinta/90">${ARBOL}</pre>
-          <pre class="overflow-x-auto whitespace-pre-wrap rounded-lg border border-borde bg-black/40 p-4 font-mono text-[12px] leading-5 text-tinta/90">${SKILL_EJEMPLO}</pre>
-        </div>
-        ${caja('Reglas del archivo', `
-          <p><span class="text-white">name:</span> hasta 64 caracteres, solo minúsculas, números y guiones. No puede contener “claude” ni “anthropic”.</p>
-          <p><span class="text-white">description:</span> obligatoria, hasta 1.024 caracteres, con qué hace y cuándo usarla.</p>
-          <p><span class="text-white">SKILL.md:</span> los pasos, por debajo de 500 líneas. Lo largo va en archivos aparte que el SKILL.md menciona.</p>
-          <p><span class="text-white">Scripts:</span> para cálculos exactos, mejor un script que pedir a Claude que calcule: siempre da el mismo resultado y solo ocupa contexto su salida.</p>
-        `)}
+        ${apartado('Así lo haría yo: escribir la skill sin que Claude invente reglas')}
+        ${promptComentado(COMENTADO)}
       </section>
 
-      ${caja('Seguridad: una skill es software', `
-        <p>Una skill da instrucciones y puede ejecutar código. Usa solo las que hayas escrito tú o vengan de fuentes de confianza, y revisa todos sus archivos antes de instalarla, como harías con un programa. Lo verás a fondo en <a href="#conexiones/auditar" class="text-senal underline underline-offset-4">Instalar, adaptar o escribir la tuya</a>.</p>
-      `)}
+      ${plantilla('.claude/skills/kpi-hr/SKILL.md', SKILL, 'Sin disable-model-invocation: aquí queremos que Claude la use sola cuando calcule. Tú también puedes lanzarla con /kpi-hr.')}
+      ${plantilla('.claude/skills/kpi-hr/definiciones.md', DEFINICIONES)}
 
-      ${caja('Pensar a escala', `
-        <p><span class="text-white">En equipo:</span> las skills del proyecto (${codigo('.claude/skills/')}) se suben a git y todos los analistas aplican el mismo método.</p>
-        <p><span class="text-white">Para clientes:</span> tu método empaquetado en una skill o un plugin es un activo vendible. El cliente no compra “acceso a Claude”, compra tu forma de analizar.</p>
-        <p><span class="text-white">Con garantías:</span> el plugin skill-creator, que ya tienes instalado, ayuda a crear skills y a medir con pruebas si se activan y funcionan bien.</p>
-      `)}
+      ${construimos({
+        titulo: 'La skill kpi-hr',
+        tiempo: '30 min',
+        donde: 'En people-analytics, con Claude Code.',
+        pasos: [
+          { t: 'Crea la estructura', detalle: 'Usa el prompt comentado con tus reglas reales, o crea los dos archivos con las plantillas y cambia los ejemplos de definiciones.md por los vuestros.', espera: 'SKILL.md y definiciones.md en .claude/skills/kpi-hr/. Las reglas son las vuestras; los datos, siempre ficticios.' },
+          { t: 'Pide el script de cuadre', copiar: 'Crea .claude/skills/kpi-hr/scripts/cuadre.py: comprueba por departamento que plantilla inicial + altas − bajas = plantilla final usando datos/ficticios/plantilla.csv (forma de exportación de People Connect) y el mes que reciba como argumento. Que imprima solo "cuadre correcto" o los departamentos que no cuadran y por cuánto. Nunca filas de personas.', espera: 'Un script que devuelve una línea si todo cuadra.' },
+          { t: 'Adelgaza el CLAUDE.md', copiar: 'Revisa CLAUDE.md. Deja solo las definiciones de KPI de una línea y sustituye las reglas largas de cálculo por: "Reglas de cálculo detalladas: skill kpi-hr". Enséñame qué quitas antes de guardarlo.', espera: 'Un CLAUDE.md más corto, que ya no se paga en cada mensaje.' },
+          { t: 'Comprueba que la usa sola', detalle: 'Abre una sesión nueva y pregunta sin nombrar la skill:', copiar: 'Calcula la rotación voluntaria de octubre de 2026 con los datos ficticios. Hay un empleado trasladado a Portugal y uno recontratado a los 3 meses.', espera: 'Claude abre kpi-hr, aplica las reglas 2.2 y 2.3, cita la definición junto a la cifra y ejecuta el cuadre.' },
+          { t: 'Mide y guarda', copiar: '/skills', espera: 'kpi-hr aparece en la lista. Haz un commit: "Skill kpi-hr con las definiciones de KPI (pilar 04)".' },
+        ],
+      })}
 
-      ${reto('En tu proyecto de análisis de empresas, crea la skill metodo-analisis. En SKILL.md, los pasos que ya aplicas: rivales, sector, histórico, márgenes y demanda. En un archivo aparte, los criterios detallados. Después pruébala con tres peticiones dichas de formas distintas (“analiza…”, “¿compro…?”, “compara…”) y comprueba que se activa en las tres.')}
+      ${hazloAhora({
+        minutos: 15,
+        texto: 'Escribe en un documento las tres reglas de cálculo que más discusiones os han dado con Finanzas o con dirección (traslados, temporales, jornadas…). Escritas, dejan de depender de quién haga el informe.',
+        entregable: 'el primer borrador de vuestras definiciones.md, útil con o sin IA.',
+      })}
 
-      ${fuente('documentación oficial de Anthropic, “Agent Skills” (platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) y “Extend Claude with skills” (code.claude.com/docs/en/skills), consultadas en noviembre de 2026.')}
+      ${otrosAmbitos(AMBITOS)}
+
+      ${fichaEnlace('skill-propia', 'Tu propia skill', 'Qué va en cada capa, las preguntas para decidir dónde poner una regla y los síntomas de una skill mal construida.')}
+
+      ${versionCliente('Para un cliente, la skill de definiciones es su “manual de KPI” vivo: cada cifra del informe dice qué definición usa. Cuando dos departamentos discuten un número, la respuesta está escrita. Y es reutilizable: cambias definiciones.md y el resto del sistema sirve para otra empresa.')}
+
+      ${piezaInsignia('El Copiloto tiene la skill kpi-hr: vuestras reglas de cálculo, que Claude carga sola al calcular, y un script de cuadre que bloquea cifras que no cuadran.')}
+
+      ${repaso([
+        { p: '¿Qué parte de una skill está siempre en contexto?', r: 'Solo el nombre y la descripción. El cuerpo se carga al activarse y los archivos de apoyo, solo si se leen.' },
+        { p: '¿Qué debe decir la descripción?', r: 'Qué hace la skill y cuándo usarla (y, si hace falta, cuándo no).' },
+        { p: '¿Por qué el cuadre va en un script?', r: 'Porque es una comprobación exacta: el código la hace siempre bien y a Claude solo le llega el resultado.' },
+        { p: '¿Qué haces con un caso que tus reglas no cubren?', r: 'Que la skill pregunte, no que Claude lo decida: los huecos en las definiciones son tuyos.' },
+        { p: '¿Qué queda en CLAUDE.md después de crear la skill?', r: 'Las definiciones de una línea y una referencia a la skill.' },
+      ])}
+
+      ${fuente('documentación oficial de Agent Skills (platform.claude.com/docs/en/agents-and-tools/agent-skills/overview y best-practices) y de Claude Code, “Extend Claude with skills” (code.claude.com/docs/en/skills), consultadas en noviembre de 2026.')}
     `,
-
-    init(raiz) {
-      const $ = (s) => raiz.querySelector(s);
-      const maximo = TODO_EN_CLAUDE_MD;
-
-      // Carga por capas
-      const verEscenario = (i) => {
-        const e = ESCENARIOS[i];
-        raiz.querySelectorAll('.btn-esc').forEach((b, j) => {
-          b.className = `btn-esc rounded-md border px-3 py-1.5 text-sm ${i === j ? 'border-senal bg-senal/10 text-white' : 'border-borde text-tenue hover:text-white'}`;
-          b.setAttribute('aria-pressed', i === j);
-        });
-        $('#capas').innerHTML = ARCHIVOS.map(a => {
-          const dentro = e.carga.includes(a.id);
-          const ancho = Math.max(1.5, (a.tokens / maximo) * 100);
-          return `
-            <li class="grid items-center gap-x-4 gap-y-1 sm:grid-cols-[17rem_1fr_6rem]">
-              <span class="text-sm ${dentro ? 'text-white' : 'text-tenue/60'}"><span class="mr-2 text-xs tabular-nums text-tenue">Nivel ${a.nivel}</span>${a.nombre}</span>
-              <span class="h-2 rounded-sm bg-borde/60"><span class="block h-2 rounded-sm transition-[width] duration-300 ${dentro ? 'bg-senal' : 'bg-transparent'}" style="width:${dentro ? ancho : 0}%"></span></span>
-              <span class="text-sm tabular-nums sm:text-right ${dentro ? 'text-tinta' : 'text-tenue/60'}">${dentro ? fmt(a.tokens) : 'no se carga'}</span>
-            </li>`;
-        }).join('');
-        const total = ARCHIVOS.filter(a => e.carga.includes(a.id)).reduce((s, a) => s + a.tokens, 0);
-        $('#total-skill').textContent = `${fmt(total)} tokens`;
-        $('#esc-nota').textContent = e.nota;
-      };
-      $('#esc').innerHTML = ESCENARIOS.map((e, i) => `<button class="btn-esc" data-i="${i}">${e.t}</button>`).join('');
-      raiz.querySelectorAll('.btn-esc').forEach(b => (b.onclick = () => verEscenario(+b.dataset.i)));
-      verEscenario(0);
-
-      // ¿Se activaría?
-      const resp = {};
-      const marcador = () => {
-        const n = Object.keys(resp).length, bien = Object.entries(resp).filter(([i, r]) => PETICIONES[i].si === r).length;
-        $('#act-marcador').textContent = n ? `${bien} de ${PETICIONES.length} aciertos` : `${PETICIONES.length} peticiones`;
-      };
-      $('#act').innerHTML = PETICIONES.map((p, i) => `
-        <li class="p-5" data-p="${i}">
-          <div class="flex flex-wrap items-center gap-3">
-            <p class="w-full text-white sm:w-auto sm:flex-1">“${p.p}”</p>
-            <button data-r="1" class="act-op rounded-md border border-borde px-3 py-1.5 text-sm text-tinta/90 hover:border-tenue/60">Se activa</button>
-            <button data-r="0" class="act-op rounded-md border border-borde px-3 py-1.5 text-sm text-tinta/90 hover:border-tenue/60">No se activa</button>
-          </div>
-          <p class="act-exp mt-2 hidden text-sm leading-relaxed"></p>
-        </li>`).join('');
-      raiz.querySelectorAll('[data-p]').forEach(li => {
-        const i = +li.dataset.p, p = PETICIONES[i];
-        li.querySelectorAll('.act-op').forEach(b => (b.onclick = () => {
-          const r = b.dataset.r === '1', bien = r === p.si;
-          resp[i] = r;
-          li.querySelectorAll('.act-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]', 'text-white'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]', 'text-white');
-          const exp = li.querySelector('.act-exp');
-          exp.className = `act-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
-          exp.textContent = `${bien ? 'Correcto.' : (p.si ? 'Sí se activaría.' : 'No se activaría.')} ${p.por}`;
-          marcador();
-        }));
-      });
-      marcador();
-    },
   };
 })();

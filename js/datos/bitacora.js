@@ -350,4 +350,17 @@ const BITACORA = [
     porque: 'Escribir buenos prompts no es una técnica: son decisiones. Cuánto contexto, dónde guardarlo, cuándo ejemplos, cómo verificar y qué formato pedir dependen de la tarea, del lector y del riesgo.',
     concepto: 'Prompts como decisiones de diseño', pilar: 'prompting',
   },
+  {
+    fecha: '2026-11-19', titulo: 'Pilar 04 completo en formato v3: el kit del Copiloto',
+    hicimos: [
+      'Pilar reorganizado en ocho lecciones: mapa de piezas, comando /cierre-mensual, skill kpi-hr con las definiciones de KPI, acotar y probar una skill, auditar piezas de terceros, servidor MCP propio, plugin para el equipo y test. “Buscar” se unió a “auditar” y “probar” a “acotar”: son el mismo trabajo visto dos veces.',
+      'Cada lección en las cuatro etapas del formato v3: comparativa con “no lo uses cuando”, árbol de decisión, síntomas, tres niveles de ejercicios (con casos de trading, vivienda, brecha salarial y operaciones), reto con solución, prompt comentado y su ficha en PDF (siete fichas nuevas, dos páginas A4 cada una).',
+      'Lección nueva de MCP con una idea de arquitecto: un servidor propio que solo devuelve agregados de People Connect (nada de filas de personas, grupos de menos de 5 juntos) y un test que lo demuestra.',
+      'Lección nueva de plugins que empieza por la pregunta incómoda: si todo pasa en un repositorio, no hace falta plugin.',
+      'Comprobado en la documentación oficial que el SDK de MCP para Python ha cambiado a la versión 2 (MCPServer en lugar de FastMCP): la plantilla usa la forma actual.',
+      'Primera mezcla de trabajo de los dos ordenadores: git pull trajo el formato v3 hecho en el otro equipo y el único conflicto (la bitácora) se resolvió conservando las dos entradas.',
+    ],
+    porque: 'El Copiloto deja de depender de una persona: un comando que no se salta pasos, reglas escritas, datos personales que no salen del código y un paquete que otro equipo instala con una línea.',
+    concepto: 'Ampliar a Claude con la pieza más simple, y minimizar los datos que ve', pilar: 'conexiones',
+  },
 ];
