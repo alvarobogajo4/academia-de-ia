@@ -2,7 +2,43 @@
 // Fuentes: referencia oficial de la API (pensamiento adaptativo y effort), guía oficial de costes y "Prompting best practices" (citas). Ver docs/fuentes.md.
 
 (function () {
-  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso } = window.Piezas;
+  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, promptComentado } = window.Piezas;
+
+  // Ejemplo resuelto: un problema que sí merece razonar, con cada hipótesis anclada a una comprobación
+  const COMENTADO = {
+    titulo: 'La plantilla de People Connect no cuadra con Power BI',
+    encargo: 'People Connect dice 1.284 personas a 31 de octubre y mi Power BI dice 1.247. ¿Cuál está bien?',
+    planteamiento: [
+      '<span class="text-white">¿Es una tarea de pensar?</span> Sí: varias causas posibles y una sola real. Subo el esfuerzo a high en la configuración de Claude Code, no escribo “piensa paso a paso”.',
+      '<span class="text-white">¿Cómo evito una explicación bonita pero falsa?</span> Cada hipótesis debe venir con la comprobación que la confirma o la descarta, y con la cifra que sale.',
+      '<span class="text-white">¿Quién comprueba?</span> El código (pandas) sobre las dos fuentes, no la opinión del modelo.',
+      '<span class="text-white">¿Qué datos necesita?</span> Las dos exportaciones con identificador y fechas, sin nombres. Ficticias para practicar.',
+    ],
+    partes: [
+      {
+        etiqueta: 'El problema, con las dos cifras exactas',
+        texto: 'La plantilla a 31/10/2026 no cuadra: la exportación de People Connect (nuestro SAP de RR. HH.) da 1.284 personas y el informe de Power BI, que lee salidas/plantilla.csv generado por src/kpis.py, da 1.247. Diferencia: 37.',
+        por: 'Las dos cifras y la diferencia exacta son el ancla: cualquier explicación tiene que sumar 37. Decir de dónde sale cada número (qué archivo, qué script) le ahorra a Claude adivinar.',
+      },
+      {
+        etiqueta: 'Lo que ya sé, para no repetirlo',
+        texto: 'Ya he comprobado que las dos fuentes son del mismo día de corte y que no hay ids duplicados en ninguna.',
+        por: 'Descartar lo ya revisado evita que gaste el razonamiento en lo obvio. Es lo que le contarías a un compañero antes de pedirle ayuda.',
+      },
+      {
+        etiqueta: 'La tarea: hipótesis comprobables, no opiniones',
+        texto: 'Encuentra la causa. Para cada hipótesis, escribe y ejecuta la comprobación en pandas sobre datos/people_connect_plantilla.csv y salidas/plantilla.csv, y dime cuántas personas explica. Sigue hasta que las explicaciones sumen 37.',
+        por: 'Es la diferencia entre “puede ser por las excedencias” y “las excedencias explican 29 de 37, aquí está el cálculo”. La condición de parada (que sumen 37) impide dar por buena una explicación parcial.',
+      },
+      {
+        etiqueta: 'Las pistas de la casa y el formato',
+        texto: 'Causas típicas aquí: excedencias y suspensiones de contrato, becarios, expatriados, altas con fecha futura y bajas registradas tarde. Termina con una tabla (causa | personas | comprobación) y di cuál de las dos cifras es la correcta según la definición de plantilla de CLAUDE.md.',
+        por: 'Las pistas vienen de tu experiencia con People Connect: orientan sin imponer. Y la pregunta final no es “cuál me gusta”, sino cuál cumple la definición escrita: así la respuesta se puede defender ante dirección.',
+      },
+    ],
+    descartado: '“Piensa paso a paso y dime por qué no cuadra la plantilla.” La frase ya no aporta nada en los modelos actuales (la profundidad se regula con effort) y, sin comprobaciones, obtendrías una lista de causas posibles sin saber cuál es la real.',
+    cierre: 'Cuando encuentres la causa, conviértela en una regla en CLAUDE.md (“las excedencias no cuentan en plantilla activa”) y en una comprobación automática del cierre. Así no vuelve a pasar.',
+  };
 
   const LUGARES = [
     { id: 'effort', donde: 'Cuánto piensa', ruta: 'parámetro effort: low · medium · high · xhigh · max', quien: 'Lo decides en la configuración, no en el texto del prompt.', cuando: 'Los modelos actuales piensan por sí mismos (pensamiento adaptativo). En Opus 5.5 el valor por defecto es medium.' },
@@ -26,6 +62,14 @@ Si una conclusión no se apoya en una cifra concreta de la tabla, no la incluyas
       <section class="space-y-4">
         ${apartado('Tres decisiones sobre el razonamiento')}
         ${dondeVa(LUGARES, ['citas', 'codigo'])}
+      </section>
+
+      <section class="space-y-4">
+        ${apartado('Así lo haría yo: cuando sí hay que pensar')}
+        ${promptComentado(COMENTADO)}
+      </section>
+
+      <section class="space-y-4">
         ${caja('Lo que ha cambiado con los modelos actuales', `
           <p><span class="text-white">Ya no se escribe “piensa paso a paso”.</span> Los modelos actuales deciden cuánto razonar (pensamiento adaptativo) y la profundidad se ajusta con ${codigo('effort')}. La guía oficial considera esa frase redundante en el mejor caso.</p>
           <p><span class="text-white">Tampoco se pide “muestra tu razonamiento” dentro de la respuesta</span> para obtener calidad: el razonamiento ocurre igualmente. Si necesitas una justificación para el lector, pide una explicación breve y concreta, como las citas de cifras.</p>

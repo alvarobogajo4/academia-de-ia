@@ -2,7 +2,43 @@
 // Fuentes: guía oficial "Prompting best practices" (Use examples effectively) y guía oficial de auditoría de prompts. Ver docs/fuentes.md.
 
 (function () {
-  const { encargo, apartado, caja, codigo, fuente, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso } = window.Piezas;
+  const { encargo, apartado, caja, codigo, fuente, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, promptComentado } = window.Piezas;
+
+  // Ejemplo resuelto: ejemplos que enseñan a normalizar los puestos de People Connect
+  const COMENTADO = {
+    titulo: 'Normalizar los puestos de People Connect a familias profesionales',
+    encargo: 'Necesito la plantilla por familia profesional, pero en People Connect cada puesto está escrito de una forma.',
+    planteamiento: [
+      '<span class="text-white">¿Basta con explicarlo?</span> No del todo. “Agrupa por familia” deja dudas en los casos raros (abreviaturas, inglés, niveles). Los ejemplos enseñan ese criterio mejor que un párrafo.',
+      '<span class="text-white">¿Qué ejemplos elijo?</span> Los difíciles, no los obvios: una abreviatura, un puesto en inglés, un nivel que no cambia la familia y un caso que debe ir a revisión.',
+      '<span class="text-white">¿Cómo sabré si mejora?</span> Con un conjunto de referencia de 40 puestos que etiqueto yo y que nunca entra en el prompt.',
+      '<span class="text-white">¿Qué hago con lo dudoso?</span> Que no adivine: una salida “revisar” que va a una persona.',
+    ],
+    partes: [
+      {
+        etiqueta: 'Contexto y para qué sirve',
+        texto: 'En People Connect (nuestro SAP de RR. HH.) la denominación del puesto se escribe a mano y hay cientos de variantes. Necesito asignar cada denominación a una familia profesional para contar la plantilla por familia en el informe mensual.',
+        por: 'Dice de dónde viene el desorden y para qué se usa el resultado. Así Claude entiende que importa la coherencia (contar), no la elegancia del nombre.',
+      },
+      {
+        etiqueta: 'Las familias permitidas',
+        texto: '<familias>\nproducción · mantenimiento · logística y almacén · calidad · comercial · ingeniería e I+D · administración y finanzas · personas (RR. HH.) · sistemas (IT) · dirección\n</familias>',
+        por: 'Lista cerrada: el resultado tiene que poder sumarse. Si Claude pudiera inventar familias, cada mes habría una nueva.',
+      },
+      {
+        etiqueta: 'Los ejemplos: solo casos difíciles y variados',
+        texto: '<ejemplos>\n<ejemplo>\nPuesto: "Téc. Mant. Eléctrico II"\nFamilia: mantenimiento\nPor qué: las abreviaturas y el nivel (II) no cambian la familia.\n</ejemplo>\n<ejemplo>\nPuesto: "Key Account Manager Iberia"\nFamilia: comercial\nPor qué: los puestos en inglés se clasifican por su función.\n</ejemplo>\n<ejemplo>\nPuesto: "Responsable Calidad Proveedores"\nFamilia: calidad\nPor qué: ser responsable no lo convierte en dirección; manda la función.\n</ejemplo>\n<ejemplo>\nPuesto: "Técnico de proyectos"\nFamilia: revisar\nPor qué: puede ser ingeniería o sistemas; sin más datos, no se adivina.\n</ejemplo>\n</ejemplos>',
+        por: 'Cuatro ejemplos, cada uno enseña una regla distinta. El “Por qué” de cada uno hace que Claude aprenda el criterio y no solo copie la respuesta. El último enseña algo que una explicación suele olvidar: cuándo no decidir.',
+      },
+      {
+        etiqueta: 'La instrucción y el formato',
+        texto: 'Asigna una familia de <familias> a cada puesto de la lista. Si no puedes decidir con seguridad, responde "revisar". Devuelve una tabla con dos columnas: puesto_original | familia.\n\n<puestos>\n{{PUESTOS_UNICOS}}\n</puestos>',
+        por: 'Le paso los puestos únicos, no los 3.000 empleados: menos tokens y ningún dato personal. La tabla de dos columnas se cruza después en Excel o Python con la exportación completa.',
+      },
+    ],
+    descartado: 'Un único “ejemplo perfecto”: Claude lo copiaría demasiado. Tampoco uso puestos del conjunto de referencia como ejemplos, porque sería darle las respuestas del examen y el acierto subiría sin que el prompt mejorara.',
+    cierre: 'Mide el acierto contra tus 40 puestos etiquetados antes y después de añadir los ejemplos. Cuando una familia falle mucho, añade un ejemplo de ese caso, no una regla más larga.',
+  };
 
   const CANDIDATOS = [
     { t: 'El sueldo no ha subido en tres años.', tema: 'salario', rasgos: ['salario'] },
@@ -54,6 +90,11 @@ Tema: formación
       <section class="space-y-4">
         ${apartado('Ejemplos para enseñar, referencia para medir')}
         ${dondeVa(LUGARES, ['ejemplos', 'referencia'], '<span class="text-white">La regla que no se puede romper:</span> los comentarios del conjunto de referencia nunca se usan como ejemplos del prompt. Sería como dar las respuestas del examen: el acierto subiría sin que el prompt mejorara.')}
+      </section>
+
+      <section class="space-y-4">
+        ${apartado('Así lo haría yo: ejemplos que enseñan el criterio')}
+        ${promptComentado(COMENTADO)}
       </section>
 
       <section class="space-y-4">

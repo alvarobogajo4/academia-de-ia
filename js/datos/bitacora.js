@@ -277,4 +277,16 @@ const BITACORA = [
     porque: 'Copiar un buen prompt sirve una vez; entender por qué está escrito así sirve para escribir el siguiente. Es la diferencia entre usar la IA y diseñar con ella.',
     concepto: 'Ejemplo resuelto y comentado: aprender el criterio, no solo el resultado', pilar: 'prompting',
   },
+  {
+    fecha: '2026-11-19', titulo: 'Pilar 03: un prompt comentado en cada lección',
+    hicimos: [
+      'Etiquetas y plantillas: los motivos reales de salida de la entrevista de People Connect, como plantilla mensual con variables y defensa ante comentarios con instrucciones.',
+      'Ejemplos: normalizar las denominaciones de puesto de People Connect a familias profesionales, con cuatro ejemplos difíciles y una salida “revisar”.',
+      'Razonamiento: por qué no cuadra la plantilla entre People Connect y Power BI, con esfuerzo alto en la configuración y cada hipótesis comprobada en pandas.',
+      'Salidas estructuradas: necesidades de formación desde la evaluación del desempeño, solo agregadas, porque evaluar personas con IA es alto riesgo en el Reglamento europeo de IA.',
+      'Tecnologías: un Excel por responsable cada lunes desde la exportación de People Connect, sin conexión directa al SAP hasta que IT lo apruebe.',
+    ],
+    porque: 'Cada técnica del pilar se ve aplicada a un problema real de RR. HH., con las decisiones de diseño a la vista: qué se incluye, qué se descarta y por qué.',
+    concepto: 'Diseñar prompts pensando en el uso, el riesgo y la verificación', pilar: 'prompting',
+  },
 ];

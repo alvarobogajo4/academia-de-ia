@@ -2,7 +2,48 @@
 // Caso: llevar los KPI del Copiloto a Power BI con medidas DAX fieles a CLAUDE.md.
 
 (function () {
-  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso } = window.Piezas;
+  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, promptComentado } = window.Piezas;
+
+  // Ejemplo resuelto: una petición de construcción que parte de la exportación de People Connect
+  const COMENTADO = {
+    titulo: 'Un Excel por responsable, cada lunes, desde People Connect',
+    encargo: 'Cada lunes paso dos horas partiendo la exportación de ausencias de People Connect en un Excel para cada responsable. ¿Se puede automatizar?',
+    planteamiento: [
+      '<span class="text-white">¿Qué usa el destinatario?</span> Los responsables viven en Excel. La tecnología la decide el usuario final, no lo que a mí me parezca más moderno.',
+      '<span class="text-white">¿Qué puedo tocar?</span> La exportación que yo descargo de People Connect. Conectarse directamente al SAP exige permisos de IT: no lo doy por hecho, lo dejo como fase 2.',
+      '<span class="text-white">¿Cómo sé que está terminado?</span> Con una cifra de control: la suma de todos los Excel debe ser igual al total de la exportación.',
+      '<span class="text-white">¿Qué riesgo hay?</span> Que un responsable reciba datos de otro equipo. Eso se comprueba, no se supone.',
+    ],
+    partes: [
+      {
+        etiqueta: 'Objetivo y usuario',
+        texto: 'Objetivo: que cada responsable reciba cada lunes un Excel con las ausencias de su equipo de la semana anterior, para revisarlas. Hoy lo hago a mano partiendo la exportación de People Connect (nuestro SAP de RR. HH.) y me cuesta dos horas.',
+        por: 'Quién lo usa y para qué, más el coste actual (dos horas): eso justifica el proyecto y orienta el diseño hacia lo que el responsable necesita revisar, no hacia un informe bonito.',
+      },
+      {
+        etiqueta: 'Tecnología y por qué',
+        texto: 'Tecnología: un script de Python con pandas y openpyxl, que lea el archivo que descargo de People Connect y genere un .xlsx por responsable.\nMotivo: los responsables trabajan en Excel y no quiero instalar nada nuevo en sus equipos.',
+        por: 'Si no la dices, Claude podría proponerte una web o un panel. Nombrar las librerías (pandas para partir, openpyxl para escribir Excel con formato) acota la solución a lo que ya funciona en tu portátil.',
+      },
+      {
+        etiqueta: 'Restricciones del entorno real',
+        texto: 'Restricciones:\n- Nada de conectarse a People Connect ni a su API: solo leer el archivo exportado de la carpeta entrada/.\n- Cada Excel solo contiene personas del equipo de ese responsable.\n- No envíes correos: deja los archivos en salida/AAAA-MM-DD/ y yo los reviso antes de enviarlos.\n- Trabaja con datos/ficticios/ausencias_people_connect.csv hasta que yo lo apruebe.',
+        por: 'Son las reglas que Claude no puede adivinar: sin acceso directo al SAP, sin mezclar equipos, sin envíos automáticos y con datos ficticios primero. Cada una protege de un error caro (de seguridad, de privacidad o de reputación).',
+      },
+      {
+        etiqueta: 'Cuándo está terminado',
+        texto: 'Terminado cuando:\n- La suma de filas de todos los Excel es igual al número de filas de la exportación.\n- Ninguna persona aparece en el Excel de un responsable que no es el suyo (compruébalo con un test).\n- Se ejecuta con un solo comando: python src/ausencias_semanales.py',
+        por: 'Pruebas concretas en lugar de “que funcione bien”. La cifra de control detecta filas perdidas; el test de equipos detecta fugas de datos. Son tu criterio de aceptación.',
+      },
+      {
+        etiqueta: 'Plan antes que código',
+        texto: 'Antes de escribir código, enséñame el plan: qué columnas de la exportación usarás para saber el responsable de cada persona, cómo se llamarán los archivos y qué tests escribirás.',
+        por: 'Revisar el plan cuesta dos minutos; rehacer el código, una tarde. Además, la pregunta “qué columna indica el responsable” suele destapar el problema real: en People Connect puede haber más de una (responsable directo y funcional).',
+      },
+    ],
+    descartado: '“Conéctate a People Connect y automatiza el envío de ausencias a los responsables.” Pide acceso a un sistema crítico sin autorización de IT y envíos sin revisión humana. Primero se demuestra el valor con la exportación; la conexión directa (por ejemplo, con un MCP aprobado por IT) es una fase 2 con su propio permiso.',
+    cierre: 'Este es el patrón para cualquier automatización con People Connect: exportación → script → revisión humana → envío. Cuando funcione con datos ficticios, pide a IT el visto bueno antes de usarlo con datos reales.',
+  };
 
   const PIEZAS_PETICION = [
     { id: 'objetivo', donde: 'Objetivo y usuario', ruta: 'qué problema resuelve y para quién', quien: '“Que dirección vea la rotación mensual en el portal que ya usa.”', cuando: 'Sin esto, Claude elige la solución más genérica.' },
@@ -39,6 +80,11 @@ y qué medidas DAX escribirás.`;
       <section class="space-y-4">
         ${apartado('Las cinco piezas de una petición de construcción')}
         ${dondeVa(PIEZAS_PETICION, ['stack', 'hecho'], `<span class="text-white">No hace falta ser experto en cada tecnología</span>, sino saber elegir. Para eso está la sección <a href="#tecnologias" class="text-senal underline underline-offset-4">Tecnologías</a>: qué es cada una, cuándo usarla y cómo pedirla. Por ejemplo, <a href="#tecnologias/pandas" class="text-senal underline underline-offset-4">pandas</a> o <a href="#tecnologias/streamlit" class="text-senal underline underline-offset-4">Streamlit</a>.`)}
+      </section>
+
+      <section class="space-y-4">
+        ${apartado('Así lo haría yo: una automatización real con People Connect')}
+        ${promptComentado(COMENTADO)}
       </section>
 
       <section class="space-y-4">

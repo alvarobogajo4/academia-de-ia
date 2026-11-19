@@ -2,7 +2,43 @@
 // Fuentes: referencia oficial de la API (structured outputs: output_config.format, messages.parse; prefill retirado) y guía de auditoría de prompts. Ver docs/fuentes.md.
 
 (function () {
-  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso } = window.Piezas;
+  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso, promptComentado } = window.Piezas;
+
+  // Ejemplo resuelto: del texto libre de la evaluación del desempeño a campos que lee un programa
+  const COMENTADO = {
+    titulo: 'Necesidades de formación desde la evaluación del desempeño',
+    encargo: 'Con los comentarios de los responsables en la evaluación de People Connect, prepara el plan de formación del año que viene.',
+    planteamiento: [
+      '<span class="text-white">¿Quién lee la respuesta?</span> Un script que suma necesidades por competencia y área. Entonces el formato es un contrato (esquema JSON), no una petición.',
+      '<span class="text-white">¿Para qué se usa?</span> Para un plan de formación <span class="text-white">agregado</span>, nunca para decidir sobre una persona. Usar IA para evaluar o promocionar a empleados es alto riesgo en el Reglamento europeo de IA: lo dejo fuera del diseño y lo escribo en el prompt.',
+      '<span class="text-white">¿Qué hago con lo dudoso?</span> Un campo de confianza; lo bajo va a revisión humana.',
+      '<span class="text-white">¿Qué datos entran?</span> Solo id anónimo, área y texto del comentario. Ficticios para practicar.',
+    ],
+    partes: [
+      {
+        etiqueta: 'Contexto y límite de uso',
+        texto: 'Son comentarios de responsables en la evaluación del desempeño anual registrada en People Connect (nuestro SAP de RR. HH.). El resultado solo se usa de forma agregada para diseñar el plan de formación por área; no se usa para valorar ni tomar decisiones sobre ninguna persona.',
+        por: 'Decir el uso permitido orienta a Claude (busca necesidades formativas, no juicios sobre la persona) y deja por escrito el límite. Es tu primera línea de gobernanza: el prompt documenta para qué existe el sistema.',
+      },
+      {
+        etiqueta: 'Los datos',
+        texto: '<comentarios>\n{{LOTE: id_anonimo | area | comentario_responsable}}\n</comentarios>',
+        por: 'Sin nombres ni puesto exacto: con id anónimo y área basta para agregar. Menos datos personales, menos riesgo, y el resultado es el mismo.',
+      },
+      {
+        etiqueta: 'El criterio de cada campo',
+        texto: 'Para cada comentario extrae:\n- competencia: la necesidad formativa principal, de la lista permitida en el esquema; "ninguna" si el comentario no apunta a ninguna.\n- prioridad: alta si el responsable la describe como necesaria para el puesto actual; media si es para crecer; baja si es una sugerencia.\n- confianza: alta si el comentario lo dice claramente; media si se deduce; baja si es ambiguo o mezcla varias cosas.\nNo deduzcas necesidades que el comentario no menciona.',
+        por: 'El esquema garantiza la forma (qué campos y qué valores); el prompt explica el criterio (cuándo es alta o baja). Las dos cosas hacen falta. La última frase evita que “complete” comentarios vagos con necesidades inventadas.',
+      },
+      {
+        etiqueta: 'Lo que no va en el prompt',
+        texto: '(El formato JSON no se pide aquí: va en output_config.format con el esquema de prompts/esquema_formacion.json.)',
+        por: 'Nada de “responde solo en JSON”. Con salidas estructuradas, la API garantiza que la respuesta cumple el esquema: lista cerrada de competencias, campos obligatorios y ningún campo extra. El prompt se queda para el criterio.',
+      },
+    ],
+    descartado: 'Pedir “un resumen de las áreas de mejora de cada empleado”. Además de ser texto libre que un programa no puede sumar, convertiría la herramienta en una evaluación individual asistida por IA: más riesgo legal y peor recibida por la plantilla y la representación sindical.',
+    cierre: 'El esquema define competencia (lista cerrada), prioridad y confianza. Lo de confianza baja va a salidas/revision_manual.csv para que lo revise una persona antes de entrar en el plan.',
+  };
 
   const TEMAS = ['salario', 'carga de trabajo', 'teletrabajo', 'liderazgo', 'formación', 'carrera', 'otro'];
 
@@ -51,6 +87,11 @@
         ${apartado('El esquema de la clasificación')}
         <p class="max-w-[62ch] leading-relaxed text-tinta/90">Fíjate en tres decisiones de diseño: los temas son una <span class="text-white">lista cerrada</span> (así nunca llega “Sueldo”), el tema secundario tiene la opción “ninguno” en lugar de quedarse vacío, y la <span class="text-white">confianza</span> permite enviar los casos dudosos a revisión humana.</p>
         ${plantilla('prompts/esquema_clasificacion.json', ESQUEMA)}
+      </section>
+
+      <section class="space-y-4">
+        ${apartado('Así lo haría yo: el prompt que acompaña al esquema')}
+        ${promptComentado(COMENTADO)}
       </section>
 
       <section class="space-y-4">
