@@ -2,6 +2,28 @@
 // Cada ficha: { id, titulo, resumen, pilar, leccion, actualizada, cuerpo() }.
 // cuerpo() devuelve HTML y se llama al pintar, cuando window.Piezas ya existe (puede usar esquema, plantilla…).
 
+// Ficha de decisión estándar (formato v3): comparativa + preguntas del árbol en orden + síntomas,
+// leídos de los datos de la lección (window.LECCIONES[clave].datos). Una sola fuente de verdad.
+function fichaDecision(clave, tituloSintomas) {
+  const { comparativa, sintomas } = window.Piezas;
+  const { COMPARATIVA, ARBOL, SINTOMAS } = window.LECCIONES[clave].datos;
+  // El árbol sigue la rama del "no" hasta el final; cada pregunta indica adónde lleva el "sí"
+  const preguntas = [];
+  for (let id = ARBOL.inicio; ARBOL.preguntas[id] && preguntas.length < 20; id = ARBOL.preguntas[id].no) preguntas.push(ARBOL.preguntas[id]);
+  const destino = (id) => (ARBOL.resultados[id] ? ARBOL.resultados[id].t : (ARBOL.preguntas[id] ? `ver: “${ARBOL.preguntas[id].p}”` : id));
+  const ultima = preguntas[preguntas.length - 1];
+  return `
+    ${comparativa(COMPARATIVA)}
+    <section class="space-y-2">
+      <h2 class="font-display text-xl font-semibold text-white">Pregúntate en este orden</h2>
+      <ol class="list-decimal space-y-1 pl-5 text-sm leading-relaxed text-tinta/90">
+        ${preguntas.map(q => `<li>${q.p} <span class="text-white">Sí → ${destino(q.si)}.</span></li>`).join('')}
+        <li class="-ml-5 list-none text-tenue">Si a todo has respondido que no: <span class="text-white">${destino(ultima.no)}</span>.</li>
+      </ol>
+    </section>
+    ${sintomas(tituloSintomas || 'Síntomas de una mala elección', SINTOMAS)}`;
+}
+
 const FICHAS = [
   {
     id: 'anatomia-prompt',
@@ -104,23 +126,20 @@ Estructura y extensión exactas, y el porqué de cada regla.
     titulo: 'Dónde va cada instrucción',
     resumen: 'Las ocho opciones para dar instrucciones a Claude, cuándo usar cada una y cuándo no, las preguntas para decidir y los síntomas de una mala elección.',
     pilar: 'dia-cero', leccion: 'claude-md', actualizada: '2026-11-19',
-    cuerpo() {
-      const { comparativa, sintomas } = window.Piezas;
-      const { COMPARATIVA, ARBOL, SINTOMAS } = window.LECCIONES['dia-cero/claude-md'].datos;
-      // El árbol interactivo, en versión imprimible: preguntas en orden y adónde lleva el "sí"
-      const preguntas = [];
-      for (let id = ARBOL.inicio; ARBOL.preguntas[id]; id = ARBOL.preguntas[id].no) preguntas.push(ARBOL.preguntas[id]);
-      const ultima = preguntas[preguntas.length - 1];
-      return `
-        ${comparativa(COMPARATIVA)}
-        <section class="space-y-2">
-          <h2 class="font-display text-xl font-semibold text-white">Pregúntate en este orden</h2>
-          <ol class="list-decimal space-y-1 pl-5 text-sm leading-relaxed text-tinta/90">
-            ${preguntas.map(q => `<li>${q.p} <span class="text-white">Sí → ${ARBOL.resultados[q.si].t}.</span></li>`).join('')}
-            <li class="list-none -ml-5 text-tenue">Si a todo has respondido que no: <span class="text-white">${ARBOL.resultados[ultima.no].t}</span>.</li>
-          </ol>
-        </section>
-        ${sintomas('Síntomas de una instrucción en el sitio equivocado', SINTOMAS)}`;
-    },
+    cuerpo: () => fichaDecision('dia-cero/claude-md', 'Síntomas de una instrucción en el sitio equivocado'),
+  },
+  {
+    id: 'estructura-proyecto',
+    titulo: 'Estructura de un proyecto de datos',
+    resumen: 'Qué va en cada carpeta, qué va a git y qué no, las preguntas para decidir dónde guardar cada archivo y los síntomas de una estructura que falla.',
+    pilar: 'dia-cero', leccion: 'carpetas', actualizada: '2026-11-19',
+    cuerpo: () => fichaDecision('dia-cero/carpetas', 'Síntomas de una estructura que falla'),
+  },
+  {
+    id: 'esqueleto-pipeline',
+    titulo: 'El esqueleto de un pipeline',
+    resumen: 'Cuándo empezar por el esqueleto y cuándo por un prototipo, cómo dividir en etapas, las preguntas para decidir y los síntomas de un mal arranque.',
+    pilar: 'dia-cero', leccion: 'scaffolding', actualizada: '2026-11-19',
+    cuerpo: () => fichaDecision('dia-cero/scaffolding', 'Síntomas de un mal arranque'),
   },
 ];

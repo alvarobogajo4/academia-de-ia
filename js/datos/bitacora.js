@@ -311,4 +311,16 @@ const BITACORA = [
     porque: 'Un experto no se distingue por saber qué es cada herramienta, sino por elegir la adecuada y reconocer cuándo se eligió mal. Eso se aprende comparando, decidiendo y equivocándose en ejercicios, no leyendo definiciones.',
     concepto: 'Criterio de arquitecto: cuándo sí, cuándo no y cómo detectar el error', pilar: 'dia-cero',
   },
+  {
+    fecha: '2026-11-19', titulo: 'Pilar 01 completo en formato v3',
+    hicimos: [
+      'Carpetas: qué va en cada carpeta y qué va a git, árbol “¿dónde guardo este archivo?”, síntomas como los archivos “FINAL” duplicados o un Excel que sigue en el historial, y reto de diseñar la estructura del TFM de trading.',
+      'Scaffolding: la decisión de cómo arrancar un trabajo (notebook, prototipo de usar y tirar, script, pipeline con esqueleto o plan antes del código), con síntomas como el script de 400 líneas o el prototipo convertido en proceso oficial.',
+      'Las dos lecciones se rehicieron en paralelo con dos agentes, cada uno en su propio archivo; la revisión, las fichas y las pruebas se hicieron después en la sesión principal.',
+      'Validador de datos de lección: comprueba que cada árbol no tiene ramas rotas ni recomendaciones inalcanzables y que cada respuesta correcta existe entre las opciones.',
+      'Fichas nuevas en PDF: “Estructura de un proyecto de datos” y “El esqueleto de un pipeline”, generadas con una función común a partir de los datos de cada lección.',
+    ],
+    porque: 'Repartir trabajo entre agentes solo funciona si cada uno toca archivos distintos y alguien revisa al final. Y una comprobación automática detecta errores que una lectura rápida no ve.',
+    concepto: 'Orquestar agentes en paralelo y verificar su trabajo', pilar: 'orquestacion',
+  },
 ];
