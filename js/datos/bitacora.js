@@ -323,4 +323,17 @@ const BITACORA = [
     porque: 'Repartir trabajo entre agentes solo funciona si cada uno toca archivos distintos y alguien revisa al final. Y una comprobación automática detecta errores que una lectura rápida no ve.',
     concepto: 'Orquestar agentes en paralelo y verificar su trabajo', pilar: 'orquestacion',
   },
+  {
+    fecha: '2026-11-19', titulo: 'Pilar 02 completo en formato v3',
+    hicimos: [
+      'Tokens: qué palanca usar para bajar el coste (Python sin IA, cribar, lotes, acortar la salida, modelo más barato, Batch, /clear) y un reto de presupuesto con los precios del proyecto.',
+      'Contexto: cómo darle la información a Claude (entera, muestra, Python más resultado, bajo demanda, referencia permanente, lotes o subagente).',
+      'Modelos: un modelo por etapa, el esfuerzo como segunda palanca y medir contra el conjunto de referencia antes de decidir.',
+      'Higiene de sesión: seguir, /compact con foco, /clear, sesión nueva o subagente, y guardar las decisiones en un archivo antes de limpiar.',
+      'Cribar: la decisión más rentable del máster, ¿código, regla, IA que escribe el código, IA por registro o persona?',
+      'Cinco agentes en paralelo, uno por lección. El validador encontró dos fallos propios (no cargaba todos los datos y confundía limpiar-contexto con contexto): corregidos antes de usarlo. Cinco fichas nuevas, todas en 2 páginas A4.',
+    ],
+    porque: 'La economía de la IA no es saber precios: es decidir dónde no usarla, cuánto contexto darle y qué modelo merece cada paso.',
+    concepto: 'Decidir con el coste delante', pilar: 'economia',
+  },
 ];

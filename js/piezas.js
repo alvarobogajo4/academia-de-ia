@@ -374,7 +374,7 @@ window.Piezas = (function () {
 
   // Diagnóstico por síntomas: "si te pasa esto, la causa suele ser esta y se arregla así"
   const sintomas = (titulo, casos) => `
-    <section class="rounded-lg border border-borde bg-panel">
+    <section class="sintomas rounded-lg border border-borde bg-panel">
       <p class="border-b border-borde px-5 py-3 text-sm font-medium text-white">${titulo}</p>
       <ul class="divide-y divide-borde">
         ${casos.map(c => `
