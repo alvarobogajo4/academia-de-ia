@@ -384,4 +384,14 @@ const BITACORA = [
     porque: 'Un arquitecto diseña con las herramientas que la empresa permite, no con las que usaría en casa. Saber qué preguntar a IT y llegar con un plan que protege los datos es lo que hace que un proyecto de IA se apruebe.',
     concepto: 'Diseñar dentro de las restricciones reales de la empresa', pilar: 'dia-cero',
   },
+  {
+    fecha: '2026-11-19', titulo: 'CLAUDE.md, en formato academia',
+    hicimos: [
+      'La lección de CLAUDE.md pasa al formato de pestañas del piloto: sesión real (el CLAUDE.md inventado frente al escrito con una entrevista, y la prueba tras /clear), ocho frases para el chat, respondedor “¿dónde va esta instrucción?”, CLAUDE.md según el tipo de proyecto, un CLAUDE.md heredado con nueve fallos y su saneamiento con /doctor prompt-audit.',
+      'Los ejercicios de clasificar instrucciones se sustituyen por el respondedor y el CLAUDE.md heredado: misma decisión, aplicada a lo que harás de verdad.',
+      'Una prueba automática genérica para cualquier lección en pestañas: sesiones, fallos, selectores, respondedores, todos los caminos del árbol, móvil y ficha en PDF.',
+    ],
+    porque: 'Escribir un CLAUDE.md lleva cinco minutos; lo difícil es que no invente tus reglas, que esté en el sitio correcto y que siga funcionando cuando lo hereda otra persona.',
+    concepto: 'Instrucciones persistentes: escribir, probar y sanear', pilar: 'dia-cero',
+  },
 ];

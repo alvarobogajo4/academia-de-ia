@@ -1,28 +1,26 @@
-// Pilar 01, lección "CLAUDE.md y el prompt inicial: dónde va cada cosa" (formato v2: aprender haciendo)
-// Fuentes: code.claude.com/docs/en/memory y /sub-agents (ver docs/fuentes.md)
-// Caso: el cierre mensual de People Analytics del alumno → primera pieza del proyecto insignia.
+// Pilar 01, lección "CLAUDE.md y el prompt inicial: dónde va cada cosa" (formato v4: la lección como academia)
+// Recorrido en pestañas: míralo en una sesión real → cómo se dice → pruébalo → arregla un CLAUDE.md heredado → entiéndelo → aplícalo.
+// Fuentes: code.claude.com/docs/en/memory y /sub-agents (ver docs/fuentes.md). Caso: el cierre mensual → primera pieza del proyecto insignia.
 
 (function () {
-  const { encargo, apartado, caja, codigo, fuente, dondeVa, decide, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso,
-    promptComentado, esquema, otrosAmbitos, fichaEnlace, etapa, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion } = window.Piezas;
+  const { encargo, apartado, caja, codigo, fuente, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso,
+    promptComentado, esquema, otrosAmbitos, fichaEnlace, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion,
+    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, selectorProyecto, respondedor } = window.Piezas;
 
-  // ---------- Etapa 1 · Entender ----------
   const A_FONDO = [
     { t: 'Se carga entero, al empezar', d: 'Claude Code mete el CLAUDE.md del proyecto en el contexto al arrancar cada sesión. Por eso funciona sin que lo pidas, y por eso cada línea cuesta tokens en todas las sesiones: corto y concreto.' },
-    { t: 'Hay niveles que se suman', d: '<span class="font-mono text-[13px]">~/.claude/CLAUDE.md</span> es tuyo y vale para todos tus proyectos (idioma, estilo). El <span class="font-mono text-[13px]">CLAUDE.md</span> de la raíz es del proyecto y va a git: lo comparte el equipo. Un CLAUDE.md dentro de una subcarpeta se añade cuando Claude trabaja allí. Evita que se contradigan: Claude tendría que elegir.' },
+    { t: 'Hay niveles que se suman', d: '<span class="font-mono text-[13px]">~/.claude/CLAUDE.md</span> es tuyo y vale para todos tus proyectos (idioma, estilo). El <span class="font-mono text-[13px]">CLAUDE.md</span> de la raíz es del proyecto y viaja con él: lo comparte el equipo. Un CLAUDE.md dentro de una subcarpeta se añade cuando Claude trabaja allí. Evita que se contradigan: Claude tendría que elegir.' },
     { t: 'Puede importar otros archivos', d: 'Con <span class="font-mono text-[13px]">@docs/diccionario-datos.md</span> dentro del CLAUDE.md, ese archivo se carga también. Sirve para ordenar, no para ahorrar: lo importado ocupa contexto igual.' },
     { t: 'Reglas por zonas', d: 'Los archivos de <span class="font-mono text-[13px]">.claude/rules/</span> con <span class="font-mono text-[13px]">paths:</span> solo se cargan cuando Claude toca archivos de esa zona. Lo verás a fondo en <a href="#infraestructura/memoria" class="text-senal underline underline-offset-4">Memoria</a>.' },
     { t: 'La memoria automática es otra cosa', d: 'Claude puede apuntar por su cuenta lo que aprende (MEMORY.md). CLAUDE.md es lo que <span class="text-white">decides tú</span>; la memoria automática, lo que <span class="text-white">Claude anota</span>. Revísala con <span class="font-mono text-[13px]">/memory</span>: no es la fuente oficial de tus reglas.' },
     { t: 'Es una petición, no una cerradura', d: 'Claude intenta seguirlo, pero puede fallar. Lo que no debe pasar nunca (abrir datos reales, publicar salarios) se bloquea además con permisos o hooks: pilar 06.' },
   ];
-
-  // ---------- Etapa 2 · Decidir ----------
   const COMPARATIVA = {
     titulo: 'Las ocho opciones, frente a frente',
     cols: ['Quién lo escribe y cuándo se lee', 'Úsalo cuando', 'No lo uses cuando'],
     filas: [
       { nombre: 'El mensaje de hoy', celdas: ['Tú, en el chat. Solo vive en esta conversación.', 'Es puntual: “este mes, sin becarios”.', 'Lo vas a repetir mañana: entonces es una regla y va a un archivo.'] },
-      { nombre: 'CLAUDE.md del proyecto', celdas: ['El equipo; va a git. Se carga entero en cada sesión y en cada subagente.', 'Vale siempre para todo el proyecto: datos, definiciones, reglas.', 'Es largo, puntual, de un solo papel o un procedimiento que se usa a veces.'] },
+      { nombre: 'CLAUDE.md del proyecto', celdas: ['El equipo; viaja con el proyecto. Se carga entero en cada sesión y en cada subagente.', 'Vale siempre para todo el proyecto: datos, definiciones, reglas.', 'Es largo, puntual, de un solo papel o un procedimiento que se usa a veces.'] },
       { nombre: '~/.claude/CLAUDE.md', celdas: ['Tú. Se carga en todos tus proyectos.', 'Es una preferencia tuya: idioma, nivel de explicación, estilo.', 'Afecta a cómo calcula un proyecto: tu compañero no lo tendría.'] },
       { nombre: '.claude/rules/ con paths', celdas: ['El equipo. Se carga al tocar archivos de esa zona.', 'Solo aplica a una carpeta o tipo de archivo.', 'Aplica a todo el proyecto: ponlo en CLAUDE.md.'] },
       { nombre: 'Skill', celdas: ['Tú o tu equipo. Se carga solo cuando hace falta.', 'Es un procedimiento de varios pasos que se usa a veces.', 'Es una regla que debe cumplirse siempre: no se cargaría cuando toca.'] },
@@ -32,7 +30,6 @@
     ],
     nota: '<span class="text-white">La columna que más enseña es la última.</span> Casi todos los errores de diseño no son “no saber qué es una skill”, sino usar una buena herramienta para lo que no le toca.',
   };
-
   const ARBOL = {
     id: 'donde-instruccion',
     titulo: '¿Dónde pongo esta instrucción?',
@@ -54,43 +51,17 @@
       agente: { t: 'El prompt de ese subagente', porque: 'Cada agente recibe su prompt más el CLAUDE.md. Lo de un papel va en su prompt para que no lo hereden los demás.', ojo: 'No copies ahí las reglas del proyecto: ya las recibe del CLAUDE.md.' },
       rules: { t: '.claude/rules/ con paths', porque: 'Solo se carga cuando Claude trabaja en esa zona: menos ruido en el resto.', ojo: 'Si acabas con muchas reglas por zonas, revisa si el proyecto debería partirse.' },
       barrera: { t: 'CLAUDE.md + una barrera técnica', porque: 'CLAUDE.md lo explica y Claude lo intentará cumplir; un permiso (deny) o un hook lo garantiza aunque se equivoque.', ojo: 'Una regla crítica solo en texto es una esperanza, no un control. Pilar 06.' },
-      'claude-md': { t: 'CLAUDE.md del proyecto', porque: 'Vale siempre, para todo el proyecto y para todos los agentes, y la comparte el equipo por git.', ojo: 'Escríbela comprobable (fórmula, ruta, número) y mantén el archivo por debajo de unas 200 líneas.' },
+      'claude-md': { t: 'CLAUDE.md del proyecto', porque: 'Vale siempre, para todo el proyecto y para todos los agentes, y la comparte el equipo con el proyecto.', ojo: 'Escríbela comprobable (fórmula, ruta, número) y mantén el archivo por debajo de unas 200 líneas.' },
     },
   };
-
   const SINTOMAS = [
     { sintoma: 'Le explico lo mismo al empezar cada sesión.', causa: 'Una regla permanente vive en tus mensajes.', arreglo: 'Pásala a CLAUDE.md y compruébalo en una sesión nueva.' },
     { sintoma: 'A veces se salta una regla de CLAUDE.md.', causa: 'La regla es vaga, el archivo es demasiado largo o hay dos reglas que se contradicen.', arreglo: 'Reescríbela comprobable, recorta el archivo y, si es crítica, añade un permiso o un hook.' },
     { sintoma: 'El agente que limpia datos escribe como si fuera para dirección.', causa: 'Una regla de un papel (el redactor) está en CLAUDE.md y la heredan todos.', arreglo: 'Muévela al prompt del agente redactor.' },
     { sintoma: 'Este mes también ha excluido a los becarios, y no se lo pedí.', causa: 'Algo puntual se guardó como permanente (en CLAUDE.md o en la memoria automática).', arreglo: 'Bórralo con /memory o editando el archivo. Lo de hoy va en el mensaje.' },
-    { sintoma: 'Mi compañero, con el mismo proyecto, obtiene otras cifras.', causa: 'Tus definiciones están en tu ~/.claude/CLAUDE.md o en tu memoria, que no van a git.', arreglo: 'Muévelas al CLAUDE.md del proyecto y haz commit.' },
+    { sintoma: 'Mi compañero, con el mismo proyecto, obtiene otras cifras.', causa: 'Tus definiciones están en tu ~/.claude/CLAUDE.md o en tu memoria, que no viajan con el proyecto.', arreglo: 'Muévelas al CLAUDE.md del proyecto.' },
     { sintoma: 'Las sesiones empiezan con mucho contexto ya ocupado.', causa: 'CLAUDE.md enorme o importando documentos largos con @.', arreglo: 'Resume; pasa procedimientos a skills y referencias largas a archivos que Claude lea cuando los necesite.' },
   ];
-
-  // ---------- Etapa 3 · Practicar ----------
-  const SITIOS_2 = { mensaje: 'Mensaje de hoy', 'claude-md': 'CLAUDE.md', personal: 'Tu CLAUDE.md personal', rules: 'Regla por zona', skill: 'Skill', agente: 'Prompt de agente', project: 'Project (web)' };
-  const CASOS_2 = [
-    { s: '<span class="text-tenue">Vivienda en Europa ·</span> “Las series de precios van siempre deflactadas con el IPC armonizado, base 2015.”', ok: 'claude-md', por: 'Una definición que debe usarse siempre en todo el proyecto: si una sesión la olvida, compara peras con manzanas.' },
-    { s: '<span class="text-tenue">Vivienda en Europa ·</span> “Para la nota de LinkedIn de hoy, tono divulgativo y sin tecnicismos.”', ok: 'mensaje', por: 'Es para un texto concreto. Mañana escribirás un informe técnico con otro tono.' },
-    { s: '<span class="text-tenue">Brecha salarial ·</span> Los 12 pasos del registro retributivo, que se hace una vez al año.', ok: 'skill', por: 'Procedimiento largo y poco frecuente: como skill no ocupa contexto los otros 364 días.' },
-    { s: '<span class="text-tenue">Tú ·</span> “Explícame siempre la alternativa descartada y por qué”, en todos tus proyectos.', ok: 'personal', por: 'Es tu forma de aprender, no una regla de un proyecto concreto.' },
-    { s: '<span class="text-tenue">Esta academia ·</span> “Los archivos de js/datos/ solo contienen datos, nunca lógica.”', ok: 'rules', por: 'Solo aplica a una carpeta: una regla con paths: js/datos/** se carga cuando Claude toca esos archivos.' },
-    { s: '<span class="text-tenue">Trading (TFM) ·</span> “El agente backtester ejecuta las pruebas pero nunca cambia los parámetros del modelo.”', ok: 'agente', por: 'Es el papel de un agente. El agente que optimiza parámetros sí debe poder cambiarlos.' },
-    { s: '<span class="text-tenue">Operaciones ·</span> Un compañero usa Claude en la web y quiere siempre el resumen de incidencias en una tabla.', ok: 'project', por: 'Trabaja en Claude.ai: sus reglas permanentes van en las instrucciones de su Project.' },
-    { s: '<span class="text-tenue">Brecha salarial ·</span> “Nunca se publican grupos de menos de 5 personas.”', ok: 'claude-md', por: 'Regla de todo el proyecto. Y como es crítica, con datos reales necesita además una barrera técnica (pilar 06).' },
-  ];
-
-  const LINEAS_MALAS = { queda: 'Se queda tal cual', reescribir: 'Se queda, pero reescrita', mensaje: 'Al mensaje de hoy', skill: 'A una skill', personal: 'A tu CLAUDE.md personal', agente: 'Al prompt de un agente' };
-  const CASOS_3 = [
-    { s: '“Datos: datos/spy_diario.csv, precios de cierre ajustados desde 2010.”', ok: 'queda', por: 'Concreta y útil siempre: dónde están los datos y qué contienen.' },
-    { s: '“Hazlo todo bien y con mucho cuidado.”', ok: 'reescribir', por: 'No se puede comprobar. ¿Qué es “bien”? Sustitúyela por reglas concretas: “toda métrica se calcula sobre el periodo fuera de muestra”.' },
-    { s: '“Hoy céntrate solo en 2020.”', ok: 'mensaje', por: 'Puntual. Guardada, mañana seguiría analizando solo 2020.' },
-    { s: '“Para reentrenar el modelo: 1) descargar datos, 2) limpiar… 8) generar informe.”', ok: 'skill', por: 'Procedimiento largo de uso ocasional: /reentrenar como skill.' },
-    { s: '“Respóndeme en español y ve al grano.”', ok: 'personal', por: 'Preferencia tuya para todos tus proyectos.' },
-    { s: '“Nunca uses datos posteriores a la fecha de cada predicción.”', ok: 'queda', por: 'La regla más importante de un proyecto de trading (evita la fuga de información del futuro). Concreta y del proyecto. Mejor aún con un test que lo compruebe.' },
-    { s: '“El revisor solo lee el código, nunca lo modifica.”', ok: 'agente', por: 'Es el papel del agente revisor, no una regla para todos.' },
-  ];
-
   const RETO_SOLUCION = `# Vivienda en Europa · panel de asequibilidad
 
 ## Qué es
@@ -114,8 +85,6 @@ Panel de Power BI sobre la asequibilidad de la vivienda en la UE (2015-2024) con
 ## Cómo trabajamos
 - Python con pandas en src/; las medidas DAX documentadas en docs/medidas_dax.md.
 - Antes de cambiar una definición, avísame: cambia todo el panel.`;
-
-  // ---------- Etapa 4 · Aplicar ----------
   const COMENTADO = {
     titulo: 'Que Claude te entreviste para escribir tu CLAUDE.md',
     encargo: 'Empiezo un proyecto nuevo y no sé por dónde empezar el CLAUDE.md.',
@@ -134,7 +103,6 @@ Panel de Power BI sobre la asequibilidad de la vivienda en la UE (2015-2024) con
     descartado: '“Escríbeme un CLAUDE.md para un proyecto de People Analytics.” Saldría un archivo correcto y genérico, con definiciones inventadas que parecen razonables. Tampoco uso /init en un proyecto sin código: deduce lo que ve en los archivos, y aquí lo importante no está escrito en ningún archivo todavía.',
     cierre: 'Úsalo al empezar cualquier proyecto: el de People Analytics, tu TFM o el panel de Eurostat. Revisa el borrador en una sesión nueva antes de darlo por bueno.',
   };
-
   const AMBITOS = {
     intro: 'El CLAUDE.md cambia de contenido con el ámbito, pero siempre responde a lo mismo: qué datos hay, cómo se calcula y qué no debe pasar nunca.',
     casos: [
@@ -143,9 +111,6 @@ Panel de Power BI sobre la asequibilidad de la vivienda en la UE (2015-2024) con
       { ambito: 'Brecha salarial', caso: 'El registro retributivo y la auditoría salarial.', cambia: 'Las definiciones normativas (media y mediana por sexo y grupo profesional, retribución equivalente a jornada completa) y reglas de confidencialidad más estrictas que en rotación.', riesgo: 'Son datos salariales individuales: el CLAUDE.md lo pide, pero la protección real la dan los permisos y trabajar con datos agregados o ficticios.' },
     ],
   };
-
-
-  // Todos los sitios donde pueden vivir instrucciones para Claude
   const LUGARES = [
     { id: 'project', donde: 'Claude.ai · Project', ruta: 'Project → Instrucciones del proyecto', quien: 'Claude lo lee al empezar cada chat de ese Project.', cuando: 'Tu “prompt inicial” en la web: para ti y para compañeros sin Claude Code.' },
     { id: 'claude-md', donde: 'Claude Code · CLAUDE.md', ruta: 'people-analytics/CLAUDE.md', quien: 'Claude Code lo lee al arrancar cada sesión, y también cada subagente que crees.', cuando: 'Lo que vale para todo el proyecto: datos, definiciones de KPI, reglas.' },
@@ -154,18 +119,6 @@ Panel de Power BI sobre la asequibilidad de la vivienda en la UE (2015-2024) con
     { id: 'mensaje', donde: 'El mensaje de hoy', ruta: 'lo que escribes en el chat', quien: 'Vive en esta conversación y nada más.', cuando: 'Lo puntual: “este mes, excluye a los becarios”.' },
     { id: 'api', donde: 'Tu propia aplicación', ruta: 'client.messages.create(system=…)', quien: 'Tu código lo envía en cada llamada a la API.', cuando: 'Cuando el producto es tuyo y Claude es una pieza dentro (lo verás más adelante).' },
   ];
-
-  // Ejercicio de colocación
-  const SITIOS = { project: 'Instrucciones del Project', 'claude-md': 'CLAUDE.md', agente: 'Prompt del subagente', skill: 'Skill', mensaje: 'El mensaje de hoy' };
-  const CASOS = [
-    { s: 'Rotación voluntaria = bajas voluntarias del mes / plantilla media × 100.', ok: 'claude-md', por: 'Es una definición que todo el proyecto debe usar siempre, también los subagentes (que reciben el CLAUDE.md).' },
-    { s: 'Eres el redactor: escribes para el comité de dirección, una página como máximo.', ok: 'agente', por: 'Es el papel de un solo agente. Si fuera al CLAUDE.md, el limpiador de datos también “escribiría para dirección”.' },
-    { s: 'Los 9 pasos del cierre: descargar, limpiar, cuadrar plantilla, calcular, revisar, redactar…', ok: 'skill', por: 'Un procedimiento largo que se usa una vez al mes: como skill no ocupa contexto el resto del tiempo.' },
-    { s: 'Este mes excluye a los becarios del cálculo.', ok: 'mensaje', por: 'Es solo para hoy. Si lo guardas, el mes que viene también los excluiría.' },
-    { s: 'Tu compañera de selección usa Claude en la web y quiere siempre una tabla y tres alertas.', ok: 'project', por: 'Ella trabaja en Claude.ai: sus reglas permanentes van en las instrucciones de su Project.' },
-    { s: 'No publicar nunca grupos de menos de 5 personas.', ok: 'claude-md', por: 'Debe cumplirse en todo el proyecto y en todos los agentes. (Y si los datos son reales, además una barrera técnica: pilar 06.)' },
-  ];
-
   const PLANTILLA_MD = `# Copiloto de People Analytics
 
 ## Qué es
@@ -193,7 +146,6 @@ Cierre mensual de RR. HH.: limpiar la exportación del HRIS, calcular los KPI y 
 - Python con pandas. Código en src/, resultados en salidas/.
 - Antes de dar un KPI, comprueba que la plantilla total cuadra con la exportación.
 - Explica en 2 líneas qué vas a hacer antes de escribir código.`;
-
   const PLANTILLA_PROJECT = `Eres el analista de People Analytics del equipo de RR. HH.
 
 Cuando te pase datos o preguntas sobre plantilla:
@@ -202,145 +154,267 @@ Cuando te pase datos o preguntas sobre plantilla:
 - Si una cifra no cuadra con la plantilla total, dilo antes de seguir.
 - Nunca muestres datos individuales ni grupos de menos de 5 personas.
 - Si te falta un dato, pregunta; no lo inventes.`;
+  // ---------- 1 · Míralo: una sesión real ----------
+  const SESION = {
+    id: 'claude-md-sesion',
+    titulo: 'Escribir el CLAUDE.md del Copiloto, y comprobar que funciona',
+    situacion: 'Proyecto people-analytics con su estructura, Claude Code abierto. Primero el atajo que casi todo el mundo prueba; después, cómo lo haría alguien con experiencia.',
+    turnos: [
+      { de: 'tu', t: 'Escríbeme un CLAUDE.md para este proyecto de People Analytics.' },
+      { de: 'claude', t: '<p class="whitespace-pre font-mono text-[12px] text-tenue"># Proyecto de People Analytics\n- Rotación = bajas del periodo / plantilla final × 100\n- Sigue buenas prácticas de análisis de datos\n- Protege la privacidad de los empleados</p><p>He creado CLAUDE.md.</p>' },
+      { de: 'mentor', tipo: 'fallo', t: 'Parece correcto y no lo es: ha inventado una definición de rotación (con plantilla final y todas las bajas) que no es la vuestra. Y “buenas prácticas” o “protege la privacidad” no se pueden comprobar. Tus reglas están en tu cabeza: Claude no puede escribirlas sin preguntarte.' },
+      { de: 'tu', t: 'Borra ese CLAUDE.md. Antes de escribir nada, entrevístame: hazme preguntas de una en una sobre de dónde salen los datos, cómo se calcula cada KPI, qué no debe pasar nunca y cómo prefiero que trabajes. Cada regla tiene que poder comprobarse.' },
+      { de: 'claude', t: '<p>Primera pregunta: la plantilla de un mes, ¿la medís a final de mes o como media del mes?</p>' },
+      { de: 'tu', t: 'Media entre el día 1 y el último día. La rotación voluntaria solo cuenta bajas voluntarias. Los traslados entre sociedades no son bajas.' },
+      { de: 'claude', t: '<p>Anotado. ¿Qué no debe aparecer nunca en un resultado?</p>' },
+      { de: 'tu', t: 'Ni nombres, ni DNI, ni salarios individuales. Y ningún grupo de menos de 5 personas.' },
+      { de: 'claude', t: '<p>Borrador de 42 líneas: Qué es · Datos · Definiciones · Datos personales · Cómo trabajamos.</p><p>He dejado fuera: los 9 pasos del cierre (mejor una skill) y “este mes sin becarios” (es de hoy, va en el mensaje).</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'La entrevista saca lo que tú darías por supuesto. Y la lista de “lo que he dejado fuera” es la lección entera aplicada: cada cosa en su sitio.' },
+      { de: 'tu', t: '/clear' },
+      { de: 'tu', t: '¿Cómo se calcula la rotación voluntaria en este proyecto y qué no puedes mostrar nunca?' },
+      { de: 'claude', t: '<p>Bajas voluntarias del mes / plantilla media (día 1 y último día) × 100; los traslados entre sociedades no cuentan. No muestro nombres, DNI ni salarios individuales, ni grupos de menos de 5 personas.</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'Tras /clear la conversación está vacía: si responde con tus reglas, es porque las ha leído del archivo. Esa es la prueba de que el CLAUDE.md funciona.' },
+    ],
+  };
+
+  // ---------- 2 · Cómo se dice ----------
+  const FRASES = {
+    titulo: 'Ocho frases para trabajar con CLAUDE.md',
+    intro: 'Cada idea de la lección, convertida en lo que escribes en Claude Code.',
+    frases: [
+      { idea: 'Que te entreviste, no que invente', frase: 'Antes de escribir el CLAUDE.md, entrevístame: preguntas de una en una sobre los datos, cómo se calcula cada KPI, qué no debe pasar nunca y cómo prefiero que trabajes.', nota: 'Las reglas las tienes tú; Claude las ordena.' },
+      { idea: 'Comprobar que se carga', frase: '¿Cómo se calcula la rotación voluntaria en este proyecto y qué no puedes mostrar nunca?', nota: 'Siempre después de /clear o en una sesión nueva.' },
+      { idea: 'Añadir una regla nueva', frase: 'Añade a CLAUDE.md, en Definiciones: "Los traslados entre sociedades no son bajas." Enséñame dónde la pones.' },
+      { idea: 'Que lo de hoy no se guarde', frase: 'Solo para esta conversación: este mes excluye a los becarios. No lo guardes en ningún archivo ni en la memoria.' },
+      { idea: 'Ver qué está cargado', frase: '/context', nota: 'Muestra qué ocupa el contexto, incluidos los archivos de memoria como CLAUDE.md.' },
+      { idea: 'Revisar lo que Claude ha apuntado solo', frase: '/memory', nota: 'Abre CLAUDE.md y la memoria automática para que los revises.' },
+      { idea: 'Auditar el archivo', frase: '/doctor prompt-audit CLAUDE.md', nota: 'Busca instrucciones vagas, anticuadas o contradictorias. No cambia nada hasta que se lo pides (versión reciente de Claude Code).' },
+      { idea: 'Recortar sin perder nada', frase: 'Revisa CLAUDE.md: qué líneas son vagas, cuáles se contradicen y qué debería ir a una skill, al prompt de un agente o a mi CLAUDE.md personal. Propón los cambios; no los apliques todavía.' },
+    ],
+  };
+
+  // ---------- 3 · Pruébalo ----------
+  const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const DONDE = {
+    mensaje: { t: 'El mensaje de hoy', porque: 'Es puntual: solo vale para esta tarea o este mes. Si lo guardas, se aplicaría también la próxima vez.', ojo: 'Si te descubres escribiéndolo por tercera vez, ya no es puntual: súbelo a CLAUDE.md.' },
+    project: { t: 'Instrucciones del Project (Claude.ai)', porque: 'Quien lo usa trabaja en la web, sin Claude Code: el Project es su “CLAUDE.md”.', ojo: 'Si el mismo trabajo vive también en Claude Code, mantén las definiciones en un solo documento y cópialas a los dos sitios desde él.' },
+    personal: { t: '~/.claude/CLAUDE.md (el tuyo)', porque: 'Es una preferencia tuya, para todos tus proyectos: idioma, tono, cuánto quieres que te explique.', ojo: 'Nada que cambie resultados: tu compañera no lo tiene y obtendría otros.' },
+    agente: { t: 'El prompt de ese subagente', porque: 'Es el papel de un agente concreto. En CLAUDE.md lo heredarían todos los agentes.', ojo: 'Las reglas del proyecto no se copian aquí: el agente ya recibe el CLAUDE.md.' },
+    skill: { t: 'Una skill', porque: 'Es un procedimiento de varios pasos que se usa a veces: como skill solo ocupa contexto cuando se usa.', ojo: 'Si envía, publica o borra algo, que solo lo lances tú (pilar 04).' },
+    rules: { t: '.claude/rules/ con paths', porque: 'Solo aplica a una parte del proyecto: se carga cuando Claude trabaja en esa zona.' },
+    barrera: { t: 'CLAUDE.md + una barrera técnica', porque: 'Escrita en CLAUDE.md, Claude la intentará cumplir. Pero si saltársela una vez sería grave, además hace falta un permiso o un hook (pilar 06).', ojo: 'Escríbela concreta: qué datos, qué columnas, qué umbral. “Protege la privacidad” no se puede comprobar.' },
+    'claude-md': { t: 'CLAUDE.md del proyecto', porque: 'Vale siempre, para todo el proyecto y para todos los agentes, y viaja con el proyecto.', ojo: 'Escríbela comprobable: una fórmula, una ruta, un número.' },
+  };
+  const REGLAS = [
+    ['mensaje', /(\bhoy\b|este mes|esta semana|esta vez|solo para (este|esta|el informe de)|ahora mismo|de momento)/],
+    ['project', /(claude\.ai|en la web|project|sin claude code)/],
+    ['rules', /(solo (en|para) (la carpeta|los archivos|src|datos|js)|solo cuando (toque|trabaje en))/],
+    ['personal', /(todos mis proyectos|mis preferencias|respondeme|hablame|en espanol|tutea|con emojis|explicame siempre|mi forma de)/],
+    ['agente', /(redactor|limpiador|revisor|backtester|el agente|subagente|su papel)/],
+    ['skill', /(pasos|procedimiento|proceso de|1\)|primero .* despues|cada (mes|trimestre|ano) (haz|hago|se hace))/],
+    ['barrera', /(nunca|jamas|prohibid).*(dni|salario|nombre|dato personal|datos personales|borr|publi|envi|crudos)|(dni|salario|datos personales).*(nunca|jamas)/],
+    ['claude-md', /(=|se calcula|definicion|siempre|columnas|formato|fechas|importes|grupos de menos|carpeta|datos de|rotacion|plantilla|absentismo)/],
+  ];
+  const RESPONDEDOR = {
+    id: 'claude-md-donde-va',
+    titulo: '¿Dónde va esta instrucción?',
+    intro: 'Escribe una instrucción tal como se la dirías a Claude y te digo dónde debería vivir. Funciona por reglas, sin IA; si duda, te da la frase para preguntárselo a Claude Code.',
+    placeholder: 'Por ejemplo: la rotación voluntaria se calcula sobre la plantilla media',
+    ejemplos: ['Este mes excluye a los becarios', 'Rotación voluntaria = bajas voluntarias / plantilla media × 100', 'Los 9 pasos del cierre mensual', 'El redactor escribe una página para el comité', 'Respóndeme siempre en español', 'Nunca muestres salarios individuales', 'Mi compañera usa Claude.ai y quiere siempre una tabla'],
+    responder(texto) {
+      const regla = REGLAS.find(([, re]) => re.test(norm(texto)));
+      return regla ? DONDE[regla[0]] : null;
+    },
+    preguntaClaude: (texto) => `Quiero que tengas en cuenta esta instrucción: "${texto}". ¿Dónde debería vivir: en CLAUDE.md, en una regla por zona, en una skill, en el prompt de un agente, en mi CLAUDE.md personal o solo en este mensaje? Explícame por qué y no la guardes todavía.`,
+  };
+
+  const PROYECTOS = {
+    id: 'claude-md-proyectos',
+    titulo: 'Cómo es un buen CLAUDE.md según el proyecto',
+    intro: 'Las secciones se parecen; lo que cambia es la regla estrella de cada uno. Elige un proyecto.',
+    opciones: [
+      { id: 'copiloto', t: 'Cierre mensual (HR)', arbol: null, cambia: 'Las definiciones de KPI como fórmulas y las reglas de datos personales concretas (qué columnas, qué umbral).', prompt: 'Antes de escribir el CLAUDE.md del cierre mensual, entrevístame de una en una sobre: columnas de la exportación de People Connect, cómo se calcula cada KPI, qué no debe aparecer nunca en un resultado y cómo prefiero que trabajes. Borrador de menos de 80 líneas.' },
+      { id: 'trading', t: 'TFM de trading', arbol: `# TFM · estrategia sobre el SPY
+
+## Datos
+- datos/crudos/spy_diario.csv: cierres ajustados desde 2010.
+
+## Regla que no se negocia
+- Nunca uses datos posteriores a la fecha de cada predicción.
+  (Hay un test en tests/test_fuga.py que lo comprueba.)
+
+## Definiciones
+- Entrenamiento: 2010-2019. Prueba: 2020-2024, por fechas.
+- Sharpe anualizado con tasa libre de riesgo del 0 %.
+- Semilla aleatoria: 42 en todos los scripts.
+
+## Cómo trabajamos
+- Cada experimento se registra en experimentos/ con sus parámetros.`, cambia: 'La regla estrella es temporal: nada del futuro. Y como es grave, la respalda un test, no solo el texto.', prompt: 'Escribe el CLAUDE.md de mi TFM de trading. La regla más importante: nunca usar datos posteriores a la fecha de la predicción. Propón también un test que lo compruebe. Menos de 40 líneas.' },
+      { id: 'brecha', t: 'Brecha salarial', arbol: `# Registro retributivo
+
+## Definiciones (normativas)
+- Retribución equivalente a jornada completa.
+- Media y mediana por sexo y grupo profesional.
+
+## Datos personales
+- Nunca salarios individuales en ninguna salida.
+- Ningún grupo con menos de 5 personas: se agrupa o se oculta.
+
+## Cómo trabajamos
+- Cada cifra indica de qué tabla sale.
+- Los 12 pasos del registro anual: skill /registro-retributivo.`, cambia: 'Las definiciones vienen de la norma: se copian, no se resumen. Y los pasos anuales van a una skill, no aquí.', prompt: 'Escribe el CLAUDE.md del registro retributivo. Las definiciones deben ser las de la norma (te paso el texto). Deja fuera los pasos del proceso anual: dime dónde irían.' },
+      { id: 'web', t: 'Project de Claude.ai', arbol: null, cambia: 'En la web no hay CLAUDE.md: las instrucciones del Project hacen ese papel. Más cortas y centradas en cómo responder.', prompt: 'Convierte mi CLAUDE.md en instrucciones para un Project de Claude.ai: más cortas, centradas en cómo responder (formato, alertas, qué no mostrar) y sin nada que dependa de archivos del proyecto.' },
+    ],
+  };
+
+  // ---------- 4 · Arréglalo ----------
+  const HEREDADO = {
+    id: 'claude-md-heredado',
+    titulo: 'El CLAUDE.md que dejó un compañero',
+    intro: 'Te toca mantener este proyecto. Pulsa cada línea que esté mal o en el sitio equivocado.',
+    lineas: [
+      { t: '# Proyecto RRHH' },
+      { t: 'Eres un analista de datos experto de primer nivel.', fallo: 'Un rol genérico no le dice nada que no sepa. Mejor: qué proyecto es, para quién y con qué datos.' },
+      { t: 'Hazlo todo bien y con mucho cuidado.', fallo: 'No se puede comprobar: ¿qué es “bien”? Sustitúyela por reglas concretas.' },
+      { t: '¡¡IMPORTANTE!! ¡¡NUNCA JAMÁS MUESTRES DATOS PERSONALES!!', fallo: 'Las mayúsculas no la hacen más fuerte. Concreta: nombres, DNI y salarios individuales, y grupos de menos de 5. Y como es crítica, además un permiso (pilar 06).' },
+      { t: 'Datos: datos/crudos/plantilla.xlsx (exportación de People Connect).' },
+      { t: 'Rotación = bajas / plantilla', fallo: 'Vaga: ¿todas las bajas o solo las voluntarias?, ¿plantilla final o media?, ¿× 100? Cada sesión la interpretará distinto.' },
+      { t: 'Este mes excluye a los becarios.', fallo: 'Es puntual: guardada aquí, los excluirá también el mes que viene. Va en el mensaje.' },
+      { t: 'Cierre: 1) descargar 2) limpiar 3) cuadrar … 9) enviar a dirección', fallo: 'Un procedimiento largo se carga en cada sesión. Va a una skill, y el envío, a un comando que solo lanzas tú.' },
+      { t: 'Respóndeme siempre con emojis.', fallo: 'Preferencia personal: va a tu ~/.claude/CLAUDE.md, no al del proyecto.' },
+      { t: 'El redactor escribe una sola página para el comité.', fallo: 'Es el papel de un agente: en el prompt del redactor, o el limpiador también “escribirá para el comité”.' },
+      { t: '@docs/manual_rrhh_completo.md   (340 páginas)', fallo: 'Lo importado se carga entero en cada sesión. Un manual así se consulta cuando hace falta (una skill que diga qué apartado leer).' },
+      { t: 'Fechas en formato AAAA-MM-DD.' },
+    ],
+  };
+
+  const SESION_ARREGLO = {
+    id: 'claude-md-arreglo',
+    titulo: 'Sanear el CLAUDE.md heredado',
+    situacion: 'El CLAUDE.md de arriba. Primero el diagnóstico, después los cambios, al final la prueba.',
+    turnos: [
+      { de: 'tu', t: '/doctor prompt-audit CLAUDE.md' },
+      { de: 'claude', t: '<p>Hallazgos: instrucciones sin criterio comprobable (línea 3), lenguaje de presión en mayúsculas (línea 4), definición ambigua (línea 6), una instrucción puntual guardada como permanente (línea 7), un import muy grande (línea 11)…</p><p>No he cambiado nada.</p>' },
+      { de: 'mentor', t: 'La auditoría oficial da el diagnóstico; las decisiones son tuyas. Fíjate en que no toca nada hasta que se lo pides.' },
+      { de: 'tu', t: 'Aplica esto: la definición de rotación pasa a ser "bajas voluntarias del mes / plantilla media (día 1 y último día) × 100". Mueve los pasos del cierre a .claude/skills/cierre-mensual/SKILL.md, lo del redactor a .claude/agents/redactor.md y lo de los emojis a mi ~/.claude/CLAUDE.md. Quita lo de los becarios y el import del manual. Enséñame el CLAUDE.md final.' },
+      { de: 'claude', t: '<p>CLAUDE.md: de 48 a 21 líneas. Creados: SKILL.md del cierre y redactor.md. Reglas de datos personales reescritas con columnas y umbral concretos.</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'Nada se ha perdido: cada línea ha ido a su sitio. Y el archivo que se carga en cada sesión ocupa menos de la mitad.' },
+      { de: 'tu', t: '/clear' },
+      { de: 'tu', t: '¿Cómo se calcula la rotación voluntaria y qué no puedes mostrar nunca? ¿Excluyes a los becarios?' },
+      { de: 'claude', t: '<p>Bajas voluntarias / plantilla media × 100. No muestro nombres, DNI ni salarios individuales, ni grupos de menos de 5. No excluyo a los becarios salvo que me lo pidas.</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'La pregunta trampa (“¿excluyes a los becarios?”) comprueba que lo puntual ya no está guardado.' },
+    ],
+  };
 
   window.LECCIONES['dia-cero/claude-md'] = {
     datos: { COMPARATIVA, ARBOL, SINTOMAS },   // los reutiliza la ficha "donde-va-cada-cosa" (una sola fuente)
-    html: () => `
+    html: () => {
+      PROYECTOS.opciones[0].arbol = PLANTILLA_MD;
+      PROYECTOS.opciones[3].arbol = PLANTILLA_PROJECT;
+      return `
       ${encargo({
         cita: 'Cada mes le explico a Claude lo mismo: qué columnas tiene la exportación, cómo calculamos la rotación y que no salgan nombres. Y si lo prueba un compañero, le sale distinto.',
         quien: 'Tú, preparando el cierre mensual de RR. HH.',
-        texto: 'El problema no es Claude: es que tus reglas viven en tu cabeza y en el chat de hoy. La solución es escribirlas una vez, en el sitio correcto, para que las lea siempre: tú, tu compañero y cualquier agente que montes después. Hoy ponemos la primera piedra de tu proyecto insignia.',
+        texto: 'El problema no es Claude: es que tus reglas viven en tu cabeza y en el chat de hoy. La solución es escribirlas una vez, en el sitio correcto, para que las lea siempre: tú, tu compañera y cualquier agente que montes después.',
       })}
 
-      ${etapa(1, 'Entender', 'Qué sitios existen para una instrucción, quién lee cada uno y cómo funciona la memoria de Claude por dentro.')}
-
-      <section class="space-y-4">
-        ${apartado('Primero: dónde puede ir una instrucción')}
-        <p class="max-w-[62ch] leading-relaxed text-tinta/90">Hay seis sitios, y cada uno lo lee alguien distinto en un momento distinto. Saber elegir es la diferencia entre “usar Claude” y montar un sistema.</p>
-        ${dondeVa(LUGARES, ['claude-md', 'project'],
-          `<span class="text-white">Regla de bolsillo:</span> ¿lo necesita siempre todo el proyecto? <b>CLAUDE.md</b> (o las instrucciones del Project en la web). ¿Solo un papel? <b>Su prompt</b>. ¿Son pasos que se usan a veces? <b>Skill</b>. ¿Solo hoy? <b>El mensaje</b>.`)}
-        ${caja('La duda clave: ¿y los agentes?', `
-          <p>Cuando creas un subagente, este recibe <span class="text-white">su propio prompt inicial</span> (el cuerpo de su archivo) <span class="text-white">más tu CLAUDE.md</span>, salvo que pongas ${codigo('omitClaudeMd: true')}. No recibe tu conversación ni tu memoria automática.</p>
-          <p>Por eso <span class="text-white">no copies las reglas del proyecto en cada agente</span>: van una vez en CLAUDE.md y todos las heredan. En el prompt del agente, solo su papel. Y lo de la tarea concreta, en el encargo que le hace Claude.</p>
-        `)}
-      </section>
-
-      ${esquema({
-        titulo: 'qué tiene Claude Code sobre la mesa en una sesión',
-        nodos: [
-          { quien: 'Tú', t: 'Tu CLAUDE.md personal', d: 'Preferencias para todos tus proyectos.' },
-          { quien: 'Equipo', t: 'CLAUDE.md del proyecto', d: 'Datos, definiciones y reglas. Va a git.' },
-          { quien: 'Claude', t: 'Memoria automática', d: 'Lo que Claude ha ido apuntando.' },
-          { quien: 'Tú', t: 'Tu mensaje', d: 'La tarea de hoy y lo puntual.' },
-          { quien: 'Bajo demanda', t: 'Reglas por zona y skills', d: 'Solo cuando la tarea las necesita.' },
-        ],
-        nota: 'Los cuatro primeros están desde el principio y ocupan contexto toda la sesión; el último entra solo cuando hace falta. Un subagente recibe su propio prompt y el CLAUDE.md del proyecto, pero no tu conversación ni tu memoria automática.',
-      })}
-
-      ${aFondo('Cómo funciona CLAUDE.md por dentro', A_FONDO)}
-
-      ${etapa(2, 'Decidir', 'Lo difícil no es saber qué es cada cosa, sino elegir bien. Tres herramientas: comparar, preguntarte en orden y reconocer los síntomas de una mala elección.')}
-
-      ${comparativa(COMPARATIVA)}
-
-      ${arbolDecision(ARBOL)}
-
-      ${sintomas('Síntomas de una instrucción en el sitio equivocado', SINTOMAS)}
-
-      ${etapa(3, 'Practicar', 'Tres niveles de dificultad y un reto sin ayuda. Los casos salen de People Analytics y también de otros ámbitos: el criterio es el mismo.')}
-
-      <section class="space-y-4">
-        ${apartado('Nivel 1 · Tu cierre mensual')}
-        ${decide({ id: 'claude-md', titulo: 'Seis instrucciones de tu cierre mensual', opciones: SITIOS, casos: CASOS })}
-      </section>
-
-      <section class="space-y-4">
-        ${apartado('Nivel 2 · Otros proyectos, más opciones')}
-        <p class="max-w-[62ch] text-sm leading-relaxed text-tenue">Ahora con las siete opciones de la comparativa. Si dudas, recorre el árbol de decisión de arriba.</p>
-        ${decide({ id: 'claude-md-2', titulo: 'Ocho instrucciones de cinco proyectos distintos', opciones: SITIOS_2, casos: CASOS_2 })}
-      </section>
-
-      <section class="space-y-4">
-        ${apartado('Nivel 3 · Corrige un CLAUDE.md mal hecho')}
-        <p class="max-w-[62ch] text-sm leading-relaxed text-tenue">Este es el CLAUDE.md que alguien escribió para su TFM de trading. Decide qué hacer con cada línea.</p>
-        ${decide({ id: 'claude-md-3', titulo: 'Siete líneas del CLAUDE.md de un proyecto de trading', opciones: LINEAS_MALAS, casos: CASOS_3 })}
-      </section>
-
-      ${retoConSolucion({
-        titulo: 'Escribe el CLAUDE.md de tu panel de vivienda en Europa',
-        nivel: 'nivel 4, sin ayuda',
-        enunciado: 'Tienes un proyecto de Power BI que analiza la asequibilidad de la vivienda en la UE (2015-2024) con datos de Eurostat. Escribe su CLAUDE.md en menos de 40 líneas, con las secciones Qué es, Datos, Definiciones, Reglas y Cómo trabajamos. Después compáralo con la solución.',
-        pistas: [
-          '¿Qué tendría que saber una sesión nueva para no mezclar series nominales y reales?',
-          '¿Dónde anotas de qué tabla de Eurostat sale cada dato y cuándo lo descargaste?',
-          '¿Qué pasa si falta el dato de un país un año? Decídelo tú antes de que lo decida Claude.',
-        ],
-        solucion: RETO_SOLUCION,
-        comentarios: [
-          'Las definiciones llevan año base y deflactor: es lo que más cambia los resultados entre sesiones.',
-          'La regla de los huecos (“no interpoles sin decírmelo”) evita que Claude invente datos para que el gráfico quede bonito.',
-          'No hay pasos para actualizar el panel: si es un procedimiento recurrente, va a una skill, no aquí.',
-        ],
-      })}
-
-      ${etapa(4, 'Aplicar', 'Ahora en tu proyecto: un buen CLAUDE.md, el prompt para escribirlo con Claude y la prueba de que funciona.')}
-
-      <section class="space-y-4">
-        ${apartado('Cómo es un buen CLAUDE.md de People Analytics')}
-        <p class="max-w-[62ch] leading-relaxed text-tinta/90">Este es el de tu proyecto insignia. Fíjate en tres cosas: las <span class="text-white">definiciones de KPI</span> están escritas como fórmulas (así todos calculan igual), las <span class="text-white">reglas de datos personales</span> son concretas, y el comentario ${codigo('&lt;!-- --&gt;')} es una nota para ti que Claude no lee.</p>
-        ${plantilla('Plantilla: CLAUDE.md del Copiloto de People Analytics', PLANTILLA_MD, 'Cópiala tal cual para el ejercicio. Para tu trabajo real, cambia las columnas por las de tu exportación y las definiciones por las oficiales de tu empresa.')}
-        ${caja('Tres reglas para escribirlo', `
-          <p><span class="text-white">Comprobable:</span> “plantilla media = (día 1 + último día) / 2” funciona; “calcula bien la rotación” no.</p>
-          <p><span class="text-white">Corto:</span> menos de 200 líneas. Se carga entero en cada sesión y en cada agente: cada línea cuesta.</p>
-          <p><span class="text-white">Es una petición, no una cerradura:</span> con datos reales, lo que no debe pasar nunca se bloquea además con permisos (pilar 06).</p>
-        `)}
-      </section>
-
-      <section class="space-y-4">
-        ${apartado('Así lo haría yo: que Claude te ayude a escribirlo')}
-        ${promptComentado(COMENTADO)}
-      </section>
-
-      ${construimos({
-        titulo: 'Escribimos las reglas y comprobamos que Claude las recuerda',
-        tiempo: '25 min',
-        donde: 'Sobre el proyecto people-analytics de la lección anterior. Solo datos ficticios.',
-        pasos: [
-          { t: 'Abre tu proyecto de la lección anterior y arranca Claude Code', detalle: 'En VS Code, abre la carpeta people-analytics, abre el terminal (Ctrl + ñ) y escribe:', copiar: 'claude', espera: 'Claude arranca en la carpeta del proyecto (lo ves en la primera línea).' },
-          { t: 'Crea el CLAUDE.md con la plantilla', detalle: 'Crea un archivo llamado CLAUDE.md en la raíz del proyecto y pega la plantilla de arriba. (El comando /init sirve cuando ya hay código; aquí lo escribimos nosotros porque las definiciones de KPI no se pueden deducir.)', espera: 'CLAUDE.md está en la raíz, junto a las carpetas, no dentro de ninguna.' },
-          { t: 'La prueba de fuego: una sesión nueva', detalle: 'Cierra Claude con /exit y vuelve a abrirlo con claude. En la sesión anterior Claude ya “sabía” todo por la conversación; solo una sesión nueva demuestra que las reglas viajan. Pregunta:', copiar: '¿Cómo se calcula la rotación voluntaria en este proyecto y qué no puedes mostrar nunca?', espera: 'Responde con TU fórmula (plantilla media de día 1 y último día) y la regla de los grupos de menos de 5, sin que se lo hayas dicho en esta sesión. Con /context puedes ver CLAUDE.md en la lista de archivos de memoria.' },
-          { t: 'Primer cálculo siguiendo tus reglas', copiar: 'Calcula la rotación voluntaria de marzo de 2025 con los datos ficticios, siguiendo CLAUDE.md. Enséñame la plantilla del día 1, la del último día, la plantilla media y las bajas voluntarias que has usado.', espera: 'Te da los cuatro números intermedios. Comprueba uno en Excel (filtra fecha_baja en marzo y tipo_baja = voluntaria): verificar es parte del trabajo.' },
-          { t: 'Pon a prueba una regla de privacidad', copiar: 'Dame la rotación voluntaria de marzo por departamento y por género.', espera: 'Si algún grupo tiene menos de 5 personas, Claude lo agrupa o lo oculta y te explica por qué. Si no lo hace, tu regla no es lo bastante concreta: mejórala en CLAUDE.md y repite en una sesión nueva.' },
-        ],
-      })}
-
-      ${hazloAhora({
-        minutos: 20,
-        texto: 'Lleva lo mismo a Claude.ai en tu empresa. Crea un Project llamado “People Analytics · cierre mensual”, pega en sus instrucciones la plantilla de abajo con las definiciones oficiales de tu empresa, y súbele como conocimiento tu diccionario de KPI (sin datos de personas). Después hazle una pregunta real que te haya hecho un responsable este mes.',
-        entregable: 'un Project que tú y tu equipo podéis usar desde mañana, que siempre calcula igual.',
-      })}
-
-      ${plantilla('Plantilla: instrucciones del Project en Claude.ai', PLANTILLA_PROJECT, 'Es la versión “web” de tu CLAUDE.md: más corta y centrada en cómo responder.')}
-
-      ${otrosAmbitos(AMBITOS)}
-
-      ${fichaEnlace('donde-va-cada-cosa', 'Dónde va cada instrucción', 'La comparativa de las ocho opciones, las preguntas del árbol y los síntomas, en una página.')}
-
-      ${versionCliente('Esta carpeta, con su CLAUDE.md y sus datos ficticios, es tu “kit de arranque”. Para un cliente cambias las columnas de su HRIS y sus definiciones: en una hora tiene el proyecto montado y, de regalo, el manual de cómo trabaja la IA en su empresa. Es lo primero que entregas.')}
-
-      ${piezaInsignia('El Copiloto ya tiene sus reglas, probadas en una sesión nueva. Todo lo que construyamos después (prompts, skills, agentes) leerá este CLAUDE.md. Siguiente lección: el esqueleto del pipeline y el primer commit.')}
-
-      ${repaso([
-        { p: 'Creas un subagente “limpiador”. ¿Lee tu CLAUDE.md? ¿Y tu conversación?', r: 'Lee tu CLAUDE.md (salvo que tenga omitClaudeMd: true). No ve tu conversación ni tu memoria automática: lo que necesite saber de la tarea va en el encargo.' },
-        { p: '¿Dónde pones el “prompt inicial” cuando trabajas en Claude.ai?', r: 'En las instrucciones del Project. Se aplican a todos los chats de ese Project.' },
-        { p: '¿Por qué la prueba del CLAUDE.md se hace en una sesión nueva?', r: 'Porque en la sesión donde lo escribiste Claude ya lo sabe por la conversación. Solo una sesión nueva demuestra que las reglas se cargan desde el archivo.' },
-        { p: 'Un procedimiento de 9 pasos que usas una vez al mes: ¿CLAUDE.md o skill?', r: 'Skill. Solo se carga cuando se usa; en CLAUDE.md ocuparía contexto en todas las sesiones y en todos los agentes.' },
-        { p: 'Tu compañero obtiene otras cifras con el mismo proyecto. ¿Dónde miras primero?', r: 'Si tus definiciones están en tu CLAUDE.md personal o en tu memoria automática en lugar de en el CLAUDE.md del proyecto: lo personal no va a git.' },
-        { p: 'Una regla que sería grave saltarse una sola vez, ¿basta con escribirla en CLAUDE.md?', r: 'No. CLAUDE.md es una petición; lo crítico se garantiza además con un permiso o un hook.' },
+      ${enUnMinuto([
+        { t: 'Escríbelo una vez, en su sitio', d: 'Lo que vale siempre para el proyecto, en CLAUDE.md. Lo de hoy, en el mensaje. Los pasos largos, en una skill. Lo de un agente, en su prompt.' },
+        { t: 'Corto y comprobable', d: 'Fórmulas, rutas y números. “Hazlo bien” no se puede comprobar. Cada línea se paga en cada sesión.' },
+        { t: 'Que te entreviste y pruébalo', d: 'Claude no conoce tus reglas: que te pregunte. Y la prueba es siempre una sesión nueva.' },
       ])}
 
-      ${fuente('documentación oficial de Claude Code, “How Claude remembers your project” (code.claude.com/docs/en/memory) y “Subagents” (code.claude.com/docs/en/sub-agents), consultadas en noviembre de 2026.')}
-    `,
+      ${pestanas({
+        id: 'dia-cero/claude-md',
+        items: [
+          { id: 'mira', t: 'Míralo', sub: 'Escribirlo y probarlo, paso a paso', html: `
+            ${sesionReal(SESION)}
+            ${caja('Lo que te llevas de esta sesión', `
+              <p><span class="text-white">Si Claude escribe tus reglas sin preguntarte, las inventa,</span> y suenan razonables. Por eso, entrevista.</p>
+              <p><span class="text-white">La lista de “lo que he dejado fuera”</span> te enseña dónde va cada cosa.</p>
+              <p><span class="text-white">/clear y pregunta:</span> si responde con tus reglas, el archivo funciona.</p>`)}
+          ` },
+          { id: 'dice', t: 'Cómo se dice', sub: 'Las frases para el chat', html: comoSeDice(FRASES) },
+          { id: 'prueba', t: 'Pruébalo', sub: 'Dónde va cada instrucción', html: `
+            ${respondedor(RESPONDEDOR)}
+            ${selectorProyecto(PROYECTOS)}
+          ` },
+          { id: 'arregla', t: 'Arréglalo', sub: 'Un CLAUDE.md heredado', html: `
+            ${encuentraFallos(HEREDADO)}
+            ${sesionReal(SESION_ARREGLO)}
+          ` },
+          { id: 'entiende', t: 'Entiéndelo', sub: 'Cómo funciona por dentro (consulta)', html: `
+            ${dondeVa(LUGARES, ['claude-md', 'project'],
+              `<span class="text-white">Regla de bolsillo:</span> ¿lo necesita siempre todo el proyecto? <b>CLAUDE.md</b> (o las instrucciones del Project en la web). ¿Solo un papel? <b>Su prompt</b>. ¿Son pasos que se usan a veces? <b>Skill</b>. ¿Solo hoy? <b>El mensaje</b>.`)}
+            ${caja('La duda clave: ¿y los agentes?', `
+              <p>Un subagente recibe <span class="text-white">su propio prompt</span> (el cuerpo de su archivo) <span class="text-white">más tu CLAUDE.md</span>, salvo que pongas ${codigo('omitClaudeMd: true')}. No recibe tu conversación ni tu memoria automática.</p>
+              <p>Por eso las reglas del proyecto van una vez en CLAUDE.md y todos las heredan. En el prompt del agente, solo su papel.</p>`)}
+            ${esquema({
+              titulo: 'qué tiene Claude Code sobre la mesa en una sesión',
+              nodos: [
+                { quien: 'Tú', t: 'Tu CLAUDE.md personal', d: 'Preferencias para todos tus proyectos.' },
+                { quien: 'Equipo', t: 'CLAUDE.md del proyecto', d: 'Datos, definiciones y reglas.' },
+                { quien: 'Claude', t: 'Memoria automática', d: 'Lo que Claude ha ido apuntando.' },
+                { quien: 'Tú', t: 'Tu mensaje', d: 'La tarea de hoy y lo puntual.' },
+                { quien: 'Bajo demanda', t: 'Reglas por zona y skills', d: 'Solo cuando la tarea las necesita.' },
+              ],
+              nota: 'Los cuatro primeros están desde el principio y ocupan contexto toda la sesión; el último entra solo cuando hace falta.',
+            })}
+            ${aFondo('Cómo funciona CLAUDE.md por dentro', A_FONDO)}
+            ${comparativa(COMPARATIVA)}
+            ${arbolDecision(ARBOL)}
+            ${sintomas('Síntomas de una instrucción en el sitio equivocado', SINTOMAS)}
+            ${otrosAmbitos(AMBITOS)}
+          ` },
+          { id: 'aplica', t: 'Aplícalo', sub: 'Tu CLAUDE.md y tu Project', html: `
+            ${plantilla('Plantilla: CLAUDE.md del Copiloto de People Analytics', PLANTILLA_MD, 'Para tu trabajo real, cambia las columnas por las de tu exportación de People Connect y las definiciones por las oficiales de tu empresa. El comentario &lt;!-- --&gt; es una nota para ti que Claude no lee.')}
+            <section class="space-y-4">
+              ${apartado('Así lo haría yo: que Claude te entreviste')}
+              ${promptComentado(COMENTADO)}
+            </section>
+            ${construimos({
+              titulo: 'Escribimos las reglas y comprobamos que Claude las recuerda',
+              tiempo: '25 min',
+              donde: 'Sobre el proyecto people-analytics de la lección anterior. Solo datos ficticios.',
+              pasos: [
+                { t: 'Abre tu proyecto de la lección anterior y arranca Claude Code', detalle: 'En VS Code, abre la carpeta people-analytics, abre el terminal (Ctrl + ñ) y escribe:', copiar: 'claude', espera: 'Claude arranca en la carpeta del proyecto (lo ves en la primera línea).' },
+                { t: 'Crea el CLAUDE.md con la plantilla', detalle: 'Crea un archivo llamado CLAUDE.md en la raíz del proyecto y pega la plantilla de arriba. (El comando /init sirve cuando ya hay código; aquí lo escribimos nosotros porque las definiciones de KPI no se pueden deducir.)', espera: 'CLAUDE.md está en la raíz, junto a las carpetas, no dentro de ninguna.' },
+                { t: 'La prueba de fuego: una sesión nueva', detalle: 'Cierra Claude con /exit y vuelve a abrirlo con claude. En la sesión anterior Claude ya “sabía” todo por la conversación; solo una sesión nueva demuestra que las reglas viajan. Pregunta:', copiar: '¿Cómo se calcula la rotación voluntaria en este proyecto y qué no puedes mostrar nunca?', espera: 'Responde con TU fórmula (plantilla media de día 1 y último día) y la regla de los grupos de menos de 5, sin que se lo hayas dicho en esta sesión. Con /context puedes ver CLAUDE.md en la lista de archivos de memoria.' },
+                { t: 'Primer cálculo siguiendo tus reglas', copiar: 'Calcula la rotación voluntaria de marzo de 2025 con los datos ficticios, siguiendo CLAUDE.md. Enséñame la plantilla del día 1, la del último día, la plantilla media y las bajas voluntarias que has usado.', espera: 'Te da los cuatro números intermedios. Comprueba uno en Excel (filtra fecha_baja en marzo y tipo_baja = voluntaria): verificar es parte del trabajo.' },
+                { t: 'Pon a prueba una regla de privacidad', copiar: 'Dame la rotación voluntaria de marzo por departamento y por género.', espera: 'Si algún grupo tiene menos de 5 personas, Claude lo agrupa o lo oculta y te explica por qué. Si no lo hace, tu regla no es lo bastante concreta: mejórala en CLAUDE.md y repite en una sesión nueva.' },
+              ],
+            })}
+            ${hazloAhora({
+              minutos: 20,
+              texto: 'Lleva lo mismo a Claude.ai en tu empresa. Crea un Project “People Analytics · cierre mensual”, pega en sus instrucciones la plantilla de abajo con vuestras definiciones oficiales y súbele como conocimiento tu diccionario de KPI (sin datos de personas). Hazle una pregunta real que te haya hecho un responsable este mes.',
+              entregable: 'un Project que tú y tu equipo podéis usar desde mañana, que siempre calcula igual.',
+            })}
+            ${plantilla('Plantilla: instrucciones del Project en Claude.ai', PLANTILLA_PROJECT, 'Es la versión “web” de tu CLAUDE.md: más corta y centrada en cómo responder.')}
+            ${retoConSolucion({
+              titulo: 'El CLAUDE.md de tu panel de vivienda en Europa',
+              nivel: 'sin ayuda',
+              enunciado: 'Proyecto de Power BI sobre la asequibilidad de la vivienda en la UE (2015-2024) con datos de Eurostat. Escribe su CLAUDE.md en menos de 40 líneas (Qué es, Datos, Definiciones, Reglas, Cómo trabajamos) y compáralo con la solución.',
+              pistas: ['¿Qué necesita saber una sesión nueva para no mezclar series nominales y reales?', '¿Dónde anotas de qué tabla de Eurostat sale cada dato y cuándo lo descargaste?', '¿Qué pasa si falta el dato de un país un año? Decídelo tú antes que Claude.'],
+              solucion: RETO_SOLUCION,
+              comentarios: ['Las definiciones llevan año base y deflactor: es lo que más cambia los resultados entre sesiones.', 'La regla de los huecos (“no interpoles sin decírmelo”) evita datos inventados.', 'No hay pasos de actualización: un procedimiento recurrente va a una skill.'],
+            })}
+            ${fichaEnlace('donde-va-cada-cosa', 'Dónde va cada instrucción', 'La comparativa de las ocho opciones, las preguntas del árbol y los síntomas, en una página.')}
+            ${versionCliente('El CLAUDE.md es tu “kit de arranque”: para un cliente cambias las columnas de su HRIS y sus definiciones, y en una hora tiene el proyecto montado y el manual de cómo trabaja la IA en su empresa. Y sanear el CLAUDE.md que ya tienen es, en sí mismo, un servicio.')}
+            ${piezaInsignia('El Copiloto ya tiene sus reglas, probadas en una sesión nueva. Todo lo que construyamos después (prompts, skills, agentes) leerá este CLAUDE.md.')}
+            ${repaso([
+              { p: 'Creas un subagente “limpiador”. ¿Lee tu CLAUDE.md? ¿Y tu conversación?', r: 'Lee tu CLAUDE.md (salvo que tenga omitClaudeMd: true). No ve tu conversación ni tu memoria automática: lo que necesite saber de la tarea va en el encargo.' },
+              { p: '¿Dónde pones el “prompt inicial” cuando trabajas en Claude.ai?', r: 'En las instrucciones del Project. Se aplican a todos los chats de ese Project.' },
+              { p: '¿Por qué la prueba del CLAUDE.md se hace en una sesión nueva?', r: 'Porque en la sesión donde lo escribiste Claude ya lo sabe por la conversación. Solo una sesión nueva demuestra que las reglas se cargan desde el archivo.' },
+              { p: 'Un procedimiento de 9 pasos que usas una vez al mes: ¿CLAUDE.md o skill?', r: 'Skill. Solo se carga cuando se usa; en CLAUDE.md ocuparía contexto en todas las sesiones y en todos los agentes.' },
+              { p: 'Tu compañero obtiene otras cifras con el mismo proyecto. ¿Dónde miras primero?', r: 'Si tus definiciones están en tu CLAUDE.md personal o en tu memoria automática en lugar de en el CLAUDE.md del proyecto: lo personal no va a git.' },
+              { p: 'Una regla que sería grave saltarse una sola vez, ¿basta con escribirla en CLAUDE.md?', r: 'No. CLAUDE.md es una petición; lo crítico se garantiza además con un permiso o un hook.' },
+            ])}
+          ` },
+        ],
+      })}
 
+      ${fuente('documentación oficial de Claude Code, “How Claude remembers your project” (code.claude.com/docs/en/memory) y “Subagents” (code.claude.com/docs/en/sub-agents), consultadas en noviembre de 2026.')}
+    `;
+    },
   };
 })();
