@@ -26,6 +26,20 @@ function fichaDecision(clave, tituloSintomas) {
 
 const FICHAS = [
   {
+    id: 'aislar-trabajos',
+    titulo: 'Aislar trabajos: commit, rama o worktree',
+    resumen: 'Cuándo basta un commit, cuándo una rama y cuándo un worktree, las preguntas para decidir y los síntomas de un worktree mal montado.',
+    pilar: 'orquestacion', leccion: 'worktrees', actualizada: '2026-11-20',
+    cuerpo: () => fichaDecision('orquestacion/worktrees', 'Síntomas de un worktree mal montado'),
+  },
+  {
+    id: 'patrones-agentes',
+    titulo: 'Patrones de agentes: cuál elegir',
+    resumen: 'Una petición, en cadena, enrutar, en paralelo, orquestador o con revisor: cuándo usar cada uno, las preguntas para decidir y los síntomas de un patrón mal elegido.',
+    pilar: 'orquestacion', leccion: 'patrones', actualizada: '2026-11-20',
+    cuerpo: () => fichaDecision('orquestacion/patrones', 'Síntomas de un patrón mal elegido'),
+  },
+  {
     id: 'anatomia-prompt',
     titulo: 'Anatomía de un prompt profesional',
     resumen: 'Las cuatro preguntas antes de escribir, las seis piezas, el esqueleto copiable y lo que ya no se hace.',

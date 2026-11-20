@@ -434,4 +434,15 @@ const BITACORA = [
     porque: 'El test tiene que medir lo que harás de verdad: decidir y saber decirlo. Y el cierre del pilar deja una herramienta propia, la checklist, que sirve para cada proyecto nuevo.',
     concepto: 'Evaluar decisiones aplicadas, no definiciones', pilar: 'dia-cero',
   },
+  {
+    fecha: '2026-11-20', titulo: 'Ruta del arquitecto y pilar 05 completo',
+    hicimos: [
+      'Nueva sección “Ruta del arquitecto”: las diez competencias de un arquitecto de IA (con autoevaluación), un plan de 12 meses para dar el salto en la empresa, diez reglas para montar un buen agente y la prueba del arquitecto.',
+      'Lección nueva “Patrones: en cadena, en paralelo y con revisor” en formato academia: la encuesta de clima bien diseñada, el respondedor “¿qué patrón necesita?”, un equipo de agentes heredado con 12 fallos y el revisor de cifras del Copiloto.',
+      'Lección nueva de worktrees: probar una definición nueva sin romper el cierre, .worktreeinclude para que funcione sin copiar datos y agentes que editan sin pisarse.',
+      'Test y proyecto del pilar 05: el equipo de agentes del Copiloto diseñado, medido con un conjunto de referencia, probado en un worktree y documentado. Dos fichas nuevas y siete términos nuevos en el vocabulario.',
+    ],
+    porque: 'Montar agentes es fácil; montar un sistema que acierta, cuesta lo razonable y se puede revisar, no. Y ser referente exige un plan visible, no solo lecciones terminadas.',
+    concepto: 'El patrón más simple que funcione, medido antes de multiplicarlo', pilar: 'orquestacion',
+  },
 ];

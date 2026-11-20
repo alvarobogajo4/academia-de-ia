@@ -127,8 +127,9 @@ const PILARES = [
         ],
         casoPractico: 'Equipo que criba 300 currículums: el agente evaluador precarga “criterios-seleccion” (lo usa siempre); “redactar-informe” queda bajo demanda para el agente que escribe el resumen final.',
       },
-      { id: 'patrones', t: 'Patrones: en paralelo, en cadena y con revisor' },
+      { id: 'patrones', t: 'Patrones: en cadena, en paralelo y con revisor' },
       { id: 'worktrees', t: 'Aislar trabajos arriesgados en copias del proyecto (worktrees)' },
+      { id: 'test', t: 'Test y proyecto del pilar', test: true },
     ],
   },
   {
@@ -175,7 +176,7 @@ const INSIGNIA = {
     'economia': 'El presupuesto: cuánto cuesta analizar 3.000 comentarios, qué se criba con Python y qué modelo usar en cada paso.',
     'prompting': 'Los prompts del analista: el informe mensual con formato verificable y la clasificación de comentarios con ejemplos.',
     'conexiones': 'El kit del cierre: comando /cierre-mensual, skill con vuestras definiciones de KPI, un servidor MCP que solo devuelve agregados y el plugin para que tu equipo lo use igual.',
-    'orquestacion': 'El equipo de agentes: limpiador de datos, analista de KPI y redactor, coordinados por un orquestador.',
+    'orquestacion': 'El equipo de agentes: el código carga, limpia y calcula; un clasificador analiza los comentarios en paralelo, un redactor escribe y un revisor independiente comprueba cada cifra. Tú apruebas lo irreversible.',
     'infraestructura': 'Listo para producción: memoria del proyecto, permisos, hook de protección de datos personales y entorno aislado.',
   },
 };

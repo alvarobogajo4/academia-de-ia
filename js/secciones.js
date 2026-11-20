@@ -415,7 +415,7 @@ window.SECCIONES = (function () {
           <div class="space-y-4">
             ${todos.map(x => `<div data-rc-pilar="${x.pilar.id}">${promptRecamara(x, `<p class="text-xs text-tenue">Pilar ${x.pilar.num} · <a href="#${x.pilar.id}/${x.leccion.id}" class="hover:text-senal">${x.leccion.t}</a></p>`)}</div>`).join('')}
           </div>
-          <p class="text-sm text-tenue">La recámara crece con cada lección. Por ahora, los prompts de la lección de Carpetas.</p>
+          <p class="text-sm text-tenue">La recámara crece con cada lección renovada.</p>
         </div>`;
     },
     init(raiz) {
