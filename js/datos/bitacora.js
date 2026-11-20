@@ -455,4 +455,14 @@ const BITACORA = [
     porque: 'El pilar de orquestación es el que más se usa para montar proyectos grandes: tenía que ser igual de práctico de principio a fin.',
     concepto: 'Cada pieza, con su garantía y su medida', pilar: 'orquestacion',
   },
+  {
+    fecha: '2026-11-20', titulo: 'Pilar 06 en formato academia, con su test',
+    hicimos: [
+      'Memoria, permisos, hooks y sandbox pasan a pestañas, cada una con su sesión real: los becarios que vuelven por la memoria automática, la política de permisos antes de que llegue Marta, el hook que bloquea DNI en las salidas y /sandbox en un portátil con Windows.',
+      'Cuatro respondedores (¿dónde se recuerda?, ¿allow, ask o deny?, ¿hook, permiso o instrucción?, ¿qué capa me protege?), cuatro fichas y su recámara de prompts.',
+      'Test y proyecto del pilar: la política de producción del Copiloto, con memoria ordenada, permisos y barreras probados, inventario honesto de capas y la prueba de que otra persona puede usarlo.',
+    ],
+    porque: 'Un proyecto no está terminado hasta que otra persona puede usarlo sin depender de ti y sin riesgo. Y ante protección de datos, lo profesional es decir con exactitud qué está cubierto y qué no.',
+    concepto: 'Capas de protección: cada una cubre algo y ninguna lo cubre todo', pilar: 'infraestructura',
+  },
 ];

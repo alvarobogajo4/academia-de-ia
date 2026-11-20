@@ -161,6 +161,7 @@ const PILARES = [
       },
       { id: 'hooks', t: 'Hooks: reglas que se cumplen siempre' },
       { id: 'sandbox', t: 'Sandbox y datos sensibles' },
+      { id: 'test', t: 'Test y proyecto del pilar', test: true },
     ],
   },
 ];

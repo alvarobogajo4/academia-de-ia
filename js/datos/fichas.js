@@ -26,6 +26,34 @@ function fichaDecision(clave, tituloSintomas) {
 
 const FICHAS = [
   {
+    id: 'memoria-capas',
+    titulo: 'Las capas de memoria',
+    resumen: 'Conversación, CLAUDE.md, reglas por carpeta, archivo personal y memoria automática: qué va en cada una y los síntomas de una memoria desordenada.',
+    pilar: 'infraestructura', leccion: 'memoria', actualizada: '2026-11-20',
+    cuerpo: () => fichaDecision('infraestructura/memoria', 'Síntomas de una memoria desordenada'),
+  },
+  {
+    id: 'permisos-listas',
+    titulo: 'Permisos: allow, ask y deny',
+    resumen: 'Las tres listas, cómo se evalúan, sus límites y los síntomas de unos permisos mal puestos.',
+    pilar: 'infraestructura', leccion: 'permisos', actualizada: '2026-11-20',
+    cuerpo: () => fichaDecision('infraestructura/permisos', 'Síntomas de unos permisos mal puestos'),
+  },
+  {
+    id: 'hooks-regla',
+    titulo: 'Instrucción, permiso o hook',
+    resumen: 'Qué tipo de regla necesitas, los eventos y códigos de un hook y los síntomas de uno mal montado.',
+    pilar: 'infraestructura', leccion: 'hooks', actualizada: '2026-11-20',
+    cuerpo: () => fichaDecision('infraestructura/hooks', 'Síntomas de un hook mal montado'),
+  },
+  {
+    id: 'capas-proteccion',
+    titulo: 'Capas de protección de datos',
+    resumen: 'Minimizar, permisos, hooks, sandbox y entorno aislado: qué cubre cada capa y cuál necesita tu proyecto.',
+    pilar: 'infraestructura', leccion: 'sandbox', actualizada: '2026-11-20',
+    cuerpo: () => fichaDecision('infraestructura/sandbox', 'Síntomas de una protección mal planteada'),
+  },
+  {
     id: 'chat-agente-script',
     titulo: 'Chat, agente o script',
     resumen: 'Qué usar en cada caso, las preguntas para decidir y los síntomas de un agente mal encargado.',

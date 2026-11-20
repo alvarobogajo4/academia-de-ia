@@ -111,7 +111,7 @@ Si algo no encaja: [márcalo como "no consta" / para y avisa].`;
         ],
       })}
 
-      ${plantilla('Plantilla: especificación de un agente (.claude/agents/<nombre>.md)', ESPEC_AGENTE, 'El cuerpo es todo lo que sabe el agente: si un compañero nuevo no entendería la tarea con este texto, el agente tampoco.')}
+      ${plantilla('Plantilla: especificación de un agente (.claude/agents/&lt;nombre&gt;.md)', ESPEC_AGENTE, 'El cuerpo es todo lo que sabe el agente: si un compañero nuevo no entendería la tarea con este texto, el agente tampoco.')}
 
       ${versionCliente('El documento de arquitectura con el acierto medido y el coste por ejecución es tu entrega de diseño: el cliente aprueba qué hace cada pieza, cómo se comprueba y qué decide siempre una persona antes de pagar por construirlo.')}
     `,

@@ -1,321 +1,311 @@
-// Pilar 06, lección "Permisos en proyectos complejos" (Decisión de arquitecto)
-// Fuente: code.claude.com/docs/en/permissions (ver docs/fuentes.md)
-// Caso real: el modo de trabajo de esta academia y la raíz del repositorio git del alumno.
+// Pilar 06, lección "Permisos en proyectos complejos" (Decisión de arquitecto, formato v4)
+// Qué hace Claude sin preguntar, qué consulta y qué no hará nunca: allow, ask y deny, y sus límites.
+// Fuente: code.claude.com/docs/en/permissions (ver docs/fuentes.md). Ejemplo real: .claude/settings.json de esta academia.
 
 (function () {
-  const { encargo, porQueCuando, apartado, caja, practica, reto, codigo, fuente } = window.Piezas;
+  const { encargo, apartado, caja, fuente, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso,
+    promptComentado, esquema, otrosAmbitos, fichaEnlace, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion,
+    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, respondedor, recamara } = window.Piezas;
 
-  // ---------- Evaluador de reglas (versión simplificada para aprender) ----------
-  const escapar = (s) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
-
-  function parsearRegla(txt) {
-    const m = txt.trim().match(/^([A-Za-z_]+)(?:\((.*)\))?$/);
-    return m ? { tool: m[1], spec: m[2] === undefined ? null : m[2].trim(), texto: txt.trim() } : null;
-  }
-
-  // Bash: * = cualquier texto; un " *" final (único comodín) también acepta el comando sin nada detrás
-  function casaBash(spec, cmd) {
-    if (spec === null || spec === '*') return true;
-    const re = new RegExp('^' + spec.split('*').map(escapar).join('.*') + '$');
-    if (re.test(cmd)) return true;
-    const comodines = (spec.match(/\*/g) || []).length;
-    return comodines === 1 && spec.endsWith(' *') && cmd === spec.slice(0, -2);
-  }
-
-  // Rutas: ** = cualquier nivel, * = dentro de una carpeta. En deny/ask, también a cualquier profundidad.
-  function casaRuta(spec, ruta, profundo) {
-    if (spec === null) return true;
-    const limpia = (p) => p.replace(/^\.\//, '').replace(/^\//, '');
-    const patron = limpia(spec), r = limpia(ruta);
-    const re = new RegExp('^' + patron.split('**').map(t => t.split('*').map(escapar).join('[^/]*')).join('.*') + '$');
-    if (re.test(r)) return true;
-    return profundo && r.split('/').some((_, i, a) => re.test(a.slice(i).join('/')));
-  }
-
-  function casa(regla, accion, tipo) {
-    const profundo = tipo !== 'allow';
-    if (accion.tool === 'Bash') return regla.tool === 'Bash' && casaBash(regla.spec, accion.arg);
-    if (accion.tool === 'WebFetch') {
-      if (regla.tool !== 'WebFetch') return false;
-      if (regla.spec === null) return true;
-      const dom = (regla.spec.match(/^domain:(.+)$/) || [])[1];
-      return !!dom && (accion.arg === dom || accion.arg.endsWith('.' + dom));
-    }
-    // Archivos: un Read en deny también bloquea Edit y Write sobre esa ruta
-    const herramientas = regla.tool === 'Read' && tipo === 'deny' ? ['Read', 'Edit', 'Write'] : [regla.tool];
-    return herramientas.includes(accion.tool) && casaRuta(regla.spec, accion.arg, profundo);
-  }
-
-  const partes = (cmd) => cmd.split(/\s*(?:&&|\|\||;|\|)\s*/).map(s => s.trim()).filter(Boolean);
-
-  function evaluar(reglas, accion) {
-    const buscar = (tipo, sub) => reglas[tipo].find(r => casa(r, sub, tipo));
-    const subs = accion.tool === 'Bash' ? partes(accion.arg).map(arg => ({ tool: 'Bash', arg })) : [accion];
-    for (const tipo of ['deny', 'ask']) {
-      for (const s of subs) { const r = buscar(tipo, s); if (r) return { res: tipo, regla: r.texto, sub: subs.length > 1 ? s.arg : null }; }
-    }
-    const permitidas = subs.map(s => buscar('allow', s));
-    if (permitidas.every(Boolean)) return { res: 'allow', regla: permitidas.map(r => r.texto).join(' + ') };
-    const falta = subs[permitidas.findIndex(r => !r)];
-    return { res: 'modo', regla: null, sub: subs.length > 1 ? falta.arg : null };
-  }
-
-  const ACCIONES = [
-    { tool: 'Bash', arg: 'npm run test' },
-    { tool: 'Bash', arg: 'git commit -m "cierre de octubre"' },
-    { tool: 'Bash', arg: 'git push origin main' },
-    { tool: 'Bash', arg: 'npm run build && git push origin main' },
-    { tool: 'Bash', arg: 'rm -rf informes/antiguos' },
-    { tool: 'Edit', arg: 'src/calculos.js' },
-    { tool: 'Read', arg: '.env' },
-    { tool: 'Edit', arg: 'datos/crudos/nominas_2025.xlsx' },
-    { tool: 'Read', arg: 'docs/manual.md' },
-    { tool: 'WebFetch', arg: 'api.bolsa.com' },
-  ];
-
-  const INICIAL = {
-    allow: 'Bash(npm run *)\nBash(git commit *)\nEdit(src/**)\nWebFetch(domain:api.bolsa.com)',
-    ask: 'Bash(git push *)',
-    deny: 'Read(./.env)\nRead(datos/crudos/**)\nBash(rm *)',
+  const SESION = {
+    id: 'per-copiloto',
+    titulo: 'La política de permisos del Copiloto, antes de que lo use otra persona',
+    situacion: 'Marta va a usar el Copiloto la semana que viene. Hasta ahora aprobabas cada acción a mano; ella no sabrá qué es seguro. Necesitas que el proyecto decida por ella.',
+    turnos: [
+      { de: 'tu', t: 'Marta va a usar este proyecto. Propón los permisos de .claude/settings.json: qué puede hacer Claude sin preguntar (lo rutinario), qué debe consultar (lo arriesgado pero necesario) y qué no hará nunca. Ten en cuenta que hay datos personales en datos/crudos/ y claves en .env. Enséñame la propuesta con el porqué de cada regla.' },
+      { de: 'claude', t: '<p><b>deny</b>: <span class="font-mono text-[13px]">Read(./.env)</span>, <span class="font-mono text-[13px]">Read(./.env.*)</span>, <span class="font-mono text-[13px]">Edit(./datos/crudos/**)</span>, <span class="font-mono text-[13px]">Bash(git push *)</span>.</p><p><b>ask</b>: <span class="font-mono text-[13px]">Bash(git commit *)</span>, <span class="font-mono text-[13px]">Edit(./CLAUDE.md)</span>, <span class="font-mono text-[13px]">Edit(./.claude/**)</span>.</p><p><b>allow</b>: <span class="font-mono text-[13px]">Bash(python src/cierre.py *)</span>, <span class="font-mono text-[13px]">Bash(pytest *)</span>, <span class="font-mono text-[13px]">Bash(git status *)</span>, <span class="font-mono text-[13px]">Bash(git diff *)</span>.</p><p>Nota: un deny de Read también impide editar ese archivo.</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'Tres listas con criterio: lo que no debe pasar nunca, lo que pasa con permiso y lo rutinario. Y las reglas van en .claude/settings.json, que viaja con git: Marta las recibe sin hacer nada.' },
+      { de: 'tu', t: 'Con Bash(git push *) en deny, ¿es imposible hacer push?' },
+      { de: 'claude', t: '<p>No del todo. Las reglas de Bash comparan el texto del comando: <span class="font-mono text-[13px]">git -C . push</span> o <span class="font-mono text-[13px]">bash -c "git push"</span> no coinciden con el patrón. La documentación lo advierte: una regla de Bash no es una frontera de seguridad.</p><p>Para garantizarlo: un hook PreToolUse que revise el comando completo, o el sandbox. Para este proyecto, además, no hay ningún remoto configurado: sin remoto no hay adónde hacer push.</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'Esta es la pregunta de arquitecto: ¿es una garantía o una petición más fuerte? Las reglas de Read y Edit las aplica Claude Code de verdad; las de Bash se pueden rodear. Por eso las capas: permisos, hook y, en lo más crítico, que el riesgo ni exista (sin remoto).' },
+      { de: 'tu', t: 'Aplica la propuesta y comprueba que funciona: intenta leer .env y editar un archivo de datos/crudos/. Deberían fallar.' },
+      { de: 'claude', t: '<p>Probado: <span class="font-mono text-[13px]">Read(.env)</span> → denegado por la regla del proyecto. <span class="font-mono text-[13px]">Edit(datos/crudos/plantilla.csv)</span> → denegado. <span class="font-mono text-[13px]">python src/cierre.py</span> → se ejecuta sin preguntar.</p>' },
+    ],
   };
 
-  const RES = {
-    allow: ['Se ejecuta sin preguntar', 'text-ok', 'border-ok/40'],
-    ask: ['Te pregunta', 'text-piloto', 'border-piloto/40'],
-    deny: ['Bloqueado', 'text-[#B91C1C]', 'border-[#B91C1C]/40'],
-    modo: ['Sin regla: decide el modo', 'text-tenue', 'border-borde'],
+  const FRASES = {
+    titulo: 'Las frases para los permisos',
+    intro: 'Los permisos se piden, se prueban y se revisan como cualquier otra pieza.',
+    frases: [
+      { idea: 'Proponer la política', frase: 'Propón los permisos de .claude/settings.json: allow para lo rutinario, ask para lo arriesgado pero necesario y deny para lo que no debe pasar nunca. Con el porqué de cada regla.', nota: 'Pídela antes de que el proyecto lo use otra persona.' },
+      { idea: 'Proteger secretos y datos', frase: 'Añade deny para Read(./.env), Read(./.env.*) y Edit(./datos/crudos/**).', nota: 'Un deny de Read también bloquea editar esa ruta.' },
+      { idea: 'Probar que funciona', frase: 'Intenta {acción prohibida} y dime qué regla lo ha bloqueado.', nota: 'Una regla que no has probado es una suposición.' },
+      { idea: 'Distinguir garantía de petición', frase: '¿Esta regla se puede rodear? Si sí, ¿qué hook o qué sandbox la garantizaría?', nota: 'Las reglas de Bash comparan texto: se pueden rodear.' },
+      { idea: 'Lo tuyo, fuera del equipo', frase: 'Esta regla es solo para mí: ponla en .claude/settings.local.json.', nota: 'settings.local.json no va a git.' },
+      { idea: 'Cambiar de modo', frase: 'Shift+Tab', nota: 'Alterna entre manual, aceptar ediciones, plan y auto. El modo no salta un deny.' },
+    ],
   };
 
-  // ---------- Trampas del comodín (de la documentación oficial) ----------
-  const TRAMPAS = [
-    { p: '¿La regla allow Bash(ls*) permite ejecutar lsof?', ok: 0, o: ['Sí', 'No'],
-      por: 'Sin espacio antes del *, “ls*” casa con todo lo que empiece por ls, incluido lsof. Con Bash(ls *) no pasaría.' },
-    { p: 'Quieres permitir solo “git log” y escribes allow Bash(git *). ¿Permite git push origin main?', ok: 0, o: ['Sí', 'No'],
-      por: 'El * va detrás del subcomando: Bash(git log *). Con Bash(git *) permites cualquier orden de git, push incluido.' },
-    { p: 'Tienes deny Bash(git push *). ¿Bloquea “git -C . push origin main”?', ok: 1, o: ['Sí', 'No'],
-      por: 'No. Las reglas comparan el texto del comando, y esa forma alternativa no coincide. Una regla de Bash no es una frontera de seguridad: para eso están el sandbox y los hooks.' },
-    { p: 'Tienes allow Bash(npm run *). ¿Se ejecuta sin preguntar “npm run build && rm -rf dist”?', ok: 1, o: ['Sí', 'No'],
-      por: 'En un comando compuesto, cada parte debe estar permitida. “rm -rf dist” no lo está, así que Claude Code pregunta (o bloquea, si hay un deny).' },
+  const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const LISTAS = {
+    deny: { t: 'deny (no lo hará nunca)', porque: 'No debe pasar en ningún caso: leer secretos, tocar datos originales, publicar. El deny gana a cualquier allow de cualquier nivel.', ojo: 'Si es un comando de Bash, la regla se puede rodear: refuérzala con un hook o el sandbox.' },
+    ask: { t: 'ask (que pregunte)', porque: 'Es arriesgado pero necesario: lo quieres hacer, con una persona que lo apruebe cada vez.', ojo: 'Si preguntas por todo, se acaba aprobando sin leer: reserva ask para lo que de verdad importa.' },
+    allow: { t: 'allow (sin preguntar)', porque: 'Es rutinario y no tiene riesgo: leer el código, ejecutar las pruebas, ver el estado de git.', ojo: 'Patrones concretos (Bash(pytest *)), nunca Bash a secas.' },
+    hook: { t: 'Un hook, no solo un permiso', porque: 'Depende del contenido (lo que se escribe, no la ruta): un permiso no mira dentro. Un hook PreToolUse sí.', ojo: 'Siguiente lección.' },
+  };
+  const REGLAS = [
+    ['hook', /(que contenga|si contiene|con dni|con nombres|el contenido|que no escriba (nombres|dni)|datos personales en (las )?salidas)/],
+    ['deny', /(\.env|clave|secret|contrasena|token|datos\/crudos|crudos|borrar|rm |push|publicar|nomina|dni|nunca)/],
+    ['ask', /(commit|claude\.md|settings|instalar|pip install|enviar|subir|cambiar (la )?configuracion)/],
+    ['allow', /(leer (el )?codigo|pytest|pruebas|tests|git status|git diff|git log|ejecutar el cierre|python src|listar|buscar)/],
   ];
+  const RESPONDEDOR = {
+    id: 'per-lista',
+    titulo: '¿allow, ask o deny?',
+    etiqueta: 'Va en',
+    intro: 'Describe una acción y te digo en qué lista de permisos va, o si necesita un hook. Funciona por reglas, sin IA.',
+    placeholder: 'Por ejemplo: leer el archivo .env',
+    ejemplos: ['Leer el archivo .env', 'Editar los archivos de datos/crudos', 'Hacer commit', 'Ejecutar las pruebas con pytest', 'Que no escriba DNI en las salidas', 'Instalar una librería con pip install'],
+    responder(texto) {
+      const r = REGLAS.find(([, re]) => re.test(norm(texto)));
+      return r ? LISTAS[r[0]] : null;
+    },
+    preguntaClaude: (texto) => `Quiero decidir el permiso para esto: "${texto}". ¿Va en allow, ask o deny en .claude/settings.json, con qué patrón exacto? ¿Se puede rodear la regla? Si sí, ¿qué hook lo garantizaría?`,
+  };
 
-  // ---------- Modos ----------
-  const MODOS = [
-    ['default (Manual)', 'Pregunta la primera vez que usa cada herramienta.', 'Proyectos nuevos o delicados.'],
-    ['acceptEdits', 'Acepta solo las ediciones de archivos y comandos básicos de carpetas.', 'Sesiones largas de edición en un proyecto que conoces.'],
-    ['plan', 'Lee y explora, pero no modifica tus archivos.', 'Entender un proyecto ajeno antes de tocar nada.'],
-    ['auto', 'No interrumpe: un clasificador revisa cada acción antes de ejecutarla.', 'Trabajo diario fluido con un vigilante.'],
-    ['dontAsk', 'Nunca pregunta: deniega todo lo que no esté preaprobado.', 'Agentes desatendidos (de noche, en servidores).'],
-    ['bypassPermissions', 'Se salta las preguntas (salvo excepciones).', 'Solo en entornos aislados y desechables, sin datos reales.'],
-  ];
-  const ESCENARIOS_MODO = [
-    { s: 'Te pasan el repositorio de un cliente y primero quieres entenderlo sin tocar nada.', ok: 'plan' },
-    { s: 'Un agente revisará informes cada noche en un servidor, sin nadie delante, y solo puede hacer lo preaprobado.', ok: 'dontAsk' },
-    { s: 'Llevas horas editando tu propio proyecto y aprobar cada edición te frena.', ok: 'acceptEdits' },
-    { s: 'Un contenedor de pruebas desechable, aislado y sin datos reales.', ok: 'bypassPermissions' },
-  ];
+  const SETTINGS_MALO = {
+    id: 'per-settings',
+    titulo: 'El settings.json que te pasan',
+    intro: 'Permisos de un proyecto de nóminas heredado. Pulsa cada línea con un problema.',
+    lineas: [
+      { t: '"defaultMode": "bypassPermissions",', fallo: 'Salta todas las preguntas de permiso. En un proyecto con datos de nómina, nunca como modo por defecto.' },
+      { t: '"allow": [' },
+      { t: '  "Bash",', fallo: 'Bash a secas permite cualquier comando. Patrones concretos: Bash(pytest *), Bash(python src/cierre.py *).' },
+      { t: '  "Read(./.env)",', fallo: 'Permite leer los secretos sin preguntar. Va en deny.' },
+      { t: '  "Bash(git status *)"' },
+      { t: '],' },
+      { t: '"deny": [' },
+      { t: '  "Bash(git push)",', fallo: 'Sin * solo coincide con el comando exacto “git push”: “git push origin main” pasaría. Bash(git push *). Y aun así se puede rodear: hook o sin remoto.' },
+      { t: '  "Edit(./datos/crudos/*)"', fallo: 'Un * no baja a subcarpetas: datos/crudos/2026/archivo.csv quedaría editable. ./datos/crudos/**.' },
+      { t: ']' },
+      { t: '// "nunca leas nominas_dni.xlsx" (solo en CLAUDE.md)', fallo: 'Una prohibición escrita en CLAUDE.md es una petición. Deny Read(./datos/crudos/**) la garantiza.' },
+    ],
+  };
 
-  const CAPAS = [
-    ['CLAUDE.md', 'Una petición. Da forma a lo que Claude intenta.', 'Puede no cumplirse.', 'border-tenue/40'],
-    ['Reglas de permisos', 'Claude Code decide qué herramientas y comandos se permiten.', 'Se comparan con el texto: hay formas alternativas que no casan.', 'border-senal/40'],
-    ['Hook PreToolUse', 'Tu propia lógica revisa cada acción. Su “no” vale en cualquier modo.', 'Solo ve lo que pasa por las herramientas de Claude.', 'border-piloto/40'],
-    ['Sandbox', 'El sistema operativo bloquea archivos y red a todos los procesos.', 'La capa más dura: no depende del texto del comando.', 'border-ok/40'],
-  ];
+  const POLITICA = `{
+  "permissions": {
+    "allow": [
+      "Bash(python src/cierre.py *)",
+      "Bash(pytest *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(pip install *)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./.claude/**)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./datos/crudos/**)",
+      "Edit(./datos/crudos/**)",
+      "Bash(git push *)",
+      "Bash(rm -rf *)"
+    ]
+  }
+}`;
 
-  const btn = 'rounded-md border border-borde px-3 py-1.5 text-left text-sm text-tinta/90 hover:border-tenue/60';
-  const campo = 'mt-1 w-full rounded-md border border-borde bg-black/30 px-3 py-2 font-mono text-[12px] text-white outline-none focus:border-senal';
+  const A_FONDO = [
+    { t: 'Las aplica Claude Code, no el modelo', d: '“Permission rules are enforced by Claude Code, not by the model.” CLAUDE.md da forma a lo que Claude intenta; los permisos, a lo que se le permite.' },
+    { t: 'deny → ask → allow', d: 'Se evalúan en ese orden y gana la primera coincidencia. Un allow no abre excepciones en un deny, y un deny de cualquier nivel (personal, proyecto, empresa) no se puede revocar desde otro.' },
+    { t: 'Dónde se escriben', d: '<span class="font-mono text-[13px]">.claude/settings.json</span> (el equipo, va a git), <span class="font-mono text-[13px]">.claude/settings.local.json</span> (solo tú), <span class="font-mono text-[13px]">~/.claude/settings.json</span> (todos tus proyectos) y la política de la empresa, por encima de todo.' },
+    { t: 'La sintaxis importa', d: '<span class="font-mono text-[13px]">Bash(git log *)</span> con el * tras el subcomando; <span class="font-mono text-[13px]">Read(./.env)</span> relativa al proyecto; <span class="font-mono text-[13px]">**</span> para incluir subcarpetas. Un deny de Read también bloquea Edit y Write sobre esa ruta.' },
+    { t: 'El límite: Bash compara texto', d: '<span class="font-mono text-[13px]">Bash(git push *)</span> no para <span class="font-mono text-[13px]">git -C . push</span>; <span class="font-mono text-[13px]">Bash(rm *)</span> no para <span class="font-mono text-[13px]">bash -c "rm …"</span>. Para comandos, la frontera de verdad es un hook PreToolUse o el sandbox.' },
+    { t: 'Modos', d: 'Manual (por defecto), aceptar ediciones, plan, auto, dontAsk y bypassPermissions; Shift+Tab los alterna. Ningún modo salta un deny, y un deny de un hook se cumple incluso en bypassPermissions.' },
+  ];
+  const COMPARATIVA = {
+    titulo: 'Las tres listas y lo que hay más allá',
+    cols: ['Qué pasa', 'Úsalo para', 'No lo uses para'],
+    filas: [
+      { nombre: 'allow', celdas: ['Claude lo hace sin preguntar.', 'Lo rutinario y sin riesgo: leer, probar, ver el estado.', 'Bash a secas o cualquier cosa que toque datos o secretos.'] },
+      { nombre: 'ask', celdas: ['Claude pregunta cada vez.', 'Lo arriesgado pero necesario: commit, instalar, cambiar configuración.', 'Todo: si preguntas por todo, se aprueba sin leer.'] },
+      { nombre: 'deny', celdas: ['Claude Code lo bloquea siempre.', 'Secretos, datos originales, publicar, borrar.', 'Algo que depende del contenido: un permiso mira la ruta, no lo que se escribe.'] },
+      { nombre: 'Hook PreToolUse', celdas: ['Un script decide, mirando la acción completa.', 'Comandos que se pueden rodear; contenido (DNI en una salida).', 'Lo que un deny de Read o Edit ya resuelve.'] },
+      { nombre: 'Sandbox', celdas: ['El sistema operativo limita archivos y red de los comandos.', 'Contener lo que ejecuta Bash, también lo que no prevés.', 'Windows nativo: no está disponible (usa WSL2).'] },
+    ],
+    nota: 'Las capas se suman: permisos para lo previsible, hooks para el contenido y lo que se puede rodear, sandbox para lo imprevisto.',
+  };
+  const ARBOL = {
+    id: 'per-arbol',
+    titulo: '¿Qué permiso necesita esta acción?',
+    inicio: 'q1',
+    preguntas: {
+      q1: { p: '¿Depende de lo que se escribe o del comando completo, no de una ruta?', ayuda: 'Un DNI dentro de una salida, un push escrito de otra forma.', si: 'hook', no: 'q2' },
+      q2: { p: '¿No debe pasar nunca?', si: 'deny', no: 'q3' },
+      q3: { p: '¿Es necesario pero con riesgo o consecuencias?', si: 'ask', no: 'q4' },
+      q4: { p: '¿Lo hace Claude a menudo y no tiene riesgo?', si: 'allow', no: 'defecto' },
+    },
+    resultados: {
+      hook: { t: 'Hook PreToolUse (y deny si hay una ruta)', porque: 'Un permiso mira el nombre de la herramienta y la ruta o el texto del comando; un hook puede mirar el contenido.', ojo: 'Siguiente lección.' },
+      deny: { t: 'deny', porque: 'Lo bloquea Claude Code, en cualquier modo.', ojo: 'Si es Bash, refuérzalo: se puede rodear.' },
+      ask: { t: 'ask', porque: 'Una persona aprueba cada vez.', ojo: 'Pocas reglas ask, para que se lean.' },
+      allow: { t: 'allow', porque: 'Menos interrupciones en lo rutinario.', ojo: 'Patrón concreto, nunca la herramienta entera.' },
+      defecto: { t: 'Déjalo sin regla (pregunta por defecto)', porque: 'En modo manual, lo que no tiene regla se pregunta.', ojo: 'Si acabas aprobándolo siempre, pásalo a allow.' },
+    },
+  };
+  const SINTOMAS = [
+    { sintoma: 'Claude pregunta tanto que aprobamos sin leer.', causa: 'Faltan allow para lo rutinario, o hay ask de más.', arreglo: 'allow para leer, probar y ver el estado; ask solo para lo que importa.' },
+    { sintoma: 'Una acción “prohibida” se hizo igualmente.', causa: 'Era una regla de Bash que se rodeó, o solo estaba en CLAUDE.md.', arreglo: 'Hook PreToolUse o sandbox; y deny de verdad en settings.json.' },
+    { sintoma: 'A mi compañera le pregunta cosas que a mí no.', causa: 'Tus reglas están en settings.local.json o en ~/.claude.', arreglo: 'Las reglas del equipo, en .claude/settings.json.' },
+    { sintoma: 'Puede editar archivos de una subcarpeta protegida.', causa: 'El patrón usaba * en lugar de **.', arreglo: 'Edit(./datos/crudos/**) y probarlo.' },
+  ];
+  const AMBITOS = {
+    intro: 'Las listas son las mismas; cambia qué no debe pasar nunca.',
+    casos: [
+      { ambito: 'Finanzas y mercados', caso: 'Asistente que analiza tu cartera.', cambia: 'deny para cualquier herramienta de un MCP de bróker que ejecute órdenes; allow para las de consulta.', riesgo: 'Una orden ejecutada por error es irreversible: deny, no ask.' },
+      { ambito: 'Brecha salarial', caso: 'Registro retributivo.', cambia: 'deny Read de los ficheros con nombre y salario individual; el análisis trabaja con la tabla ya agregada.', riesgo: 'Que Claude lea salarios individuales “para comprobar”: deny, y que compruebe contra agregados.' },
+    ],
+  };
+  const COMENTADO = {
+    titulo: 'Pedir la política de permisos de un proyecto',
+    encargo: 'El Copiloto lo va a usar otra persona del equipo la semana que viene.',
+    planteamiento: [
+      '¿Qué decido? Qué hace Claude solo, qué consulta y qué nunca.',
+      '¿Qué no sabe Claude? Dónde están los datos personales y los secretos.',
+      '¿Cómo se verifica? Intentando cada acción prohibida.',
+      '¿Riesgos? Una regla mal escrita que parece proteger y no protege.',
+    ],
+    partes: [
+      { etiqueta: 'Contexto de riesgo', texto: 'Este proyecto lo va a usar otra persona. Hay datos personales en datos/crudos/ y claves en .env. No hay remoto de git y no debe haberlo.', por: 'Lo que hay que proteger, dicho primero.' },
+      { etiqueta: 'Las tres listas', texto: 'Propón los permisos de .claude/settings.json: allow para lo rutinario, ask para lo arriesgado pero necesario y deny para lo que no debe pasar nunca. El porqué de cada regla.', por: 'El criterio, no las reglas: las propone Claude, decides tú.' },
+      { etiqueta: 'Garantía o petición', texto: 'Para cada deny, dime si se puede rodear y, si es así, qué hook o qué otra medida lo garantiza.', por: 'Separa lo que bloquea Claude Code de lo que solo lo dificulta.' },
+      { etiqueta: 'Prueba', texto: 'Después de aplicarlo, intenta cada acción del deny y dime qué regla la bloquea.', por: 'Una regla sin probar es una suposición.' },
+    ],
+    descartado: 'Copiar los permisos de otro proyecto “que funcionaban”: protegen sus rutas, no las tuyas. Y bypassPermissions “para que no moleste”: en un proyecto con datos personales, nunca.',
+    cierre: 'Contexto de riesgo, tres listas, garantía o petición, prueba: sirve para cualquier proyecto.',
+  };
+
+  const RECAMARA = [
+    {
+      id: 'permisos-politica',
+      titulo: 'La política de permisos de un proyecto',
+      cuando: 'Antes de que el proyecto lo use otra persona o toque datos reales.',
+      texto: `Propón los permisos de .claude/settings.json para este proyecto. Hay que proteger: {{DATOS PERSONALES, SECRETOS, ACCIONES IRREVERSIBLES}}.
+
+- allow: lo rutinario y sin riesgo, con patrones concretos ([[mínimo privilegio|minimo-privilegio]]).
+- ask: lo arriesgado pero necesario.
+- deny: lo que no debe pasar nunca.
+
+Para cada deny, dime si se puede rodear y qué [[barrera técnica|barrera]] lo garantizaría (hook o sandbox). Después, prueba cada deny y dime qué regla lo bloquea.`,
+    },
+    {
+      id: 'permisos-auditar',
+      titulo: 'Auditar los permisos de un proyecto heredado',
+      cuando: 'Heredas un proyecto con .claude/settings.json o algo “prohibido” ha pasado.',
+      texto: `Revisa los permisos de todos los niveles (.claude/settings.json, settings.local.json, ~/.claude/settings.json) y el modo por defecto.
+
+Señala: reglas demasiado amplias, patrones mal escritos (* frente a **, comandos sin *), prohibiciones que solo están en CLAUDE.md y reglas de Bash que se pueden rodear.
+
+Tabla: regla | problema | riesgo | corrección. No cambies nada todavía.`,
+    },
+  ];
 
   window.LECCIONES['infraestructura/permisos'] = {
+    datos: { COMPARATIVA, ARBOL, SINTOMAS, RECAMARA },   // la ficha "permisos-listas" y la Recámara los leen de aquí
     html: () => `
       ${encargo({
-        cita: 'O Claude nos pregunta cada dos minutos y acabamos aprobando sin leer, o le damos vía libre y rezamos. ¿No hay término medio?',
-        quien: 'El responsable técnico de un equipo de nóminas con tres personas y un agente que trabaja de noche.',
-        texto: 'Es el dilema de todos los proyectos serios. Demasiadas preguntas cansan, y el equipo termina pulsando “sí” por inercia: los avisos dejan de proteger. Demasiada libertad y un comando borra lo que no debía. La respuesta de arquitecto es una política: lo rutinario, libre; lo arriesgado, con pregunta; lo prohibido, imposible.',
+        cita: 'Escribí en CLAUDE.md “nunca abras el Excel con DNI”. Un día, buscando un error, lo abrió.',
+        quien: 'Lo que pasa cuando una prohibición es solo una frase.',
+        texto: 'CLAUDE.md da forma a lo que Claude intenta; los permisos deciden lo que se le permite. Son tres listas (sin preguntar, preguntando, nunca) que aplica Claude Code, no el modelo. Y tienen un límite que todo arquitecto debe conocer: las reglas de comandos comparan texto y se pueden rodear.',
       })}
 
-      <section class="space-y-5">
-        ${apartado('Allow, ask y deny')}
-        <p class="max-w-[62ch] leading-relaxed text-tinta/90">La frase clave de la documentación: <span class="text-white">las reglas de permisos las aplica Claude Code, no el modelo</span>. Lo que escribes en CLAUDE.md da forma a lo que Claude <em>intenta</em>; los permisos deciden lo que se le <em>permite</em>.</p>
-        <div class="grid gap-3 sm:grid-cols-3">
-          ${[
-            ['allow', 'Sin preguntar', 'Lo rutinario: pruebas, compilar, editar el código.', 'text-ok'],
-            ['ask', 'Pregunta antes', 'Lo arriesgado pero necesario: publicar, subir a git.', 'text-piloto'],
-            ['deny', 'Nunca', 'Lo prohibido: secretos, datos originales, borrados.', 'text-[#B91C1C]'],
-          ].map(([k, t, d, c]) => `<div class="rounded-lg border border-borde bg-panel p-4"><p class="font-mono text-[13px] ${c}">${k}</p><p class="mt-1 font-display text-lg font-semibold text-white">${t}</p><p class="mt-1 text-sm leading-relaxed text-tenue">${d}</p></div>`).join('')}
-        </div>
-        ${caja('El orden que lo decide todo', `
-          <p>Claude Code mira primero <span class="text-[#B91C1C]">deny</span>, después <span class="text-piloto">ask</span> y por último <span class="text-ok">allow</span>. Gana la primera coincidencia, y lo específico de una regla no cambia el orden. Por eso <span class="text-white">un allow nunca abre una excepción en un deny</span>: si prohíbes ${codigo('Bash(aws *)')}, permitir ${codigo('Bash(aws s3 ls)')} no sirve de nada.</p>
-        `)}
-        ${porQueCuando(
-          'Una política bien hecha reduce las preguntas a las que importan. Así cada aviso se lee, y lo que nunca debe ocurrir no depende de que alguien esté atento.',
-          'Al empezar cualquier proyecto con datos reales, al meter a un agente que trabaja sin supervisión y cada vez que el equipo empieza a aprobar sin leer.'
-        )}
-      </section>
+      ${enUnMinuto([
+        { t: 'Tres listas', d: 'allow para lo rutinario, ask para lo arriesgado pero necesario, deny para lo que no debe pasar nunca.' },
+        { t: 'deny gana siempre', d: 'Ningún allow ni ningún modo lo abre. Y viajan con git en .claude/settings.json.' },
+        { t: 'Bash se puede rodear', d: 'Para comandos y contenido, la garantía es un hook o el sandbox.' },
+      ])}
 
-      <section class="space-y-4">
-        ${apartado('El evaluador en vivo')}
-        <p class="max-w-[62ch] leading-relaxed text-tenue">Esta es la política del equipo de nóminas. Mira cómo decide Claude Code cada acción y qué regla gana. Después cambia las reglas y observa qué pasa.</p>
-        <div class="rounded-lg border border-piloto/40 bg-panel">
-          <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
-            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#7C3AED]"></span>Política de permisos</p>
-            <button id="pol-reset" class="text-sm text-tenue underline underline-offset-4 hover:text-white">Volver a la política inicial</button>
-          </div>
-          <div class="grid lg:grid-cols-[19rem_minmax(0,1fr)]">
-            <div class="min-w-0 space-y-3 p-5 text-sm">
-              ${[['deny', 'text-[#B91C1C]'], ['ask', 'text-piloto'], ['allow', 'text-ok']].map(([k, c]) => `
-                <label class="block"><span class="font-mono ${c}">${k}</span> <span class="text-tenue">(una regla por línea)</span>
-                  <textarea id="r-${k}" rows="${k === 'ask' ? 2 : 4}" class="${campo}" spellcheck="false"></textarea></label>`).join('')}
-              <details class="text-tenue"><summary class="cursor-pointer hover:text-white">Ver como settings.json</summary>
-                <pre id="pol-json" class="mt-2 overflow-x-auto rounded-lg bg-black/40 p-3 font-mono text-[11px] leading-5 text-tinta/90"></pre></details>
-            </div>
-            <div class="min-w-0 border-t border-borde p-5 lg:border-l lg:border-t-0">
-              <ul id="acciones" class="space-y-2" aria-live="polite"></ul>
-              <p class="mt-3 text-xs text-tenue/70">Evaluador simplificado para aprender, fiel al orden y a los ejemplos de la documentación. Claude Code tiene más matices (comandos de solo lectura que no preguntan nunca, envoltorios como timeout, enlaces simbólicos…).</p>
-            </div>
-          </div>
-        </div>
-        <ul class="grid gap-2 text-sm sm:grid-cols-3">
-          <li class="rounded-lg border border-borde bg-panel p-3 text-tenue"><span class="text-white">Fíjate en la acción 4:</span> “npm run build” está permitido, pero el comando compuesto entero pregunta por culpa de su segunda parte.</li>
-          <li class="rounded-lg border border-borde bg-panel p-3 text-tenue"><span class="text-white">Y en la 8:</span> no hay ninguna regla Edit para datos/crudos, pero el Read en deny también bloquea las ediciones.</li>
-          <li class="rounded-lg border border-borde bg-panel p-3 text-tenue"><span class="text-white">Prueba:</span> añade ${codigo('Bash(rm *)')} a allow. Sigue bloqueado: deny va primero.</li>
-        </ul>
-      </section>
+      ${recamara(RECAMARA)}
 
-      <section class="space-y-4">
-        ${apartado('Las trampas del comodín')}
-        <p class="max-w-[62ch] leading-relaxed text-tenue">Ejemplos sacados de la documentación oficial. Una regla mal escrita da una falsa sensación de seguridad.</p>
-        <ol id="trampas" class="divide-y divide-borde rounded-lg border border-borde bg-panel"></ol>
-      </section>
+      ${pestanas({
+        id: 'infraestructura/permisos',
+        items: [
+          { id: 'mira', t: 'Míralo', sub: 'Permisos antes de que llegue Marta', html: `
+            ${sesionReal(SESION)}
+            ${caja('Lo que te llevas de esta sesión', `
+              <p><span class="text-white">Tres listas con su porqué</span>, en el archivo que viaja con git.</p>
+              <p><span class="text-white">“¿Se puede rodear?”</span> separa una garantía de una petición más fuerte.</p>
+              <p><span class="text-white">Cada deny, probado.</span></p>`)}
+          ` },
+          { id: 'dice', t: 'Cómo se dice', sub: 'Las frases para los permisos', html: comoSeDice(FRASES) },
+          { id: 'prueba', t: 'Pruébalo', sub: '¿allow, ask o deny?', html: respondedor(RESPONDEDOR) },
+          { id: 'arregla', t: 'Arréglalo', sub: 'Un settings.json heredado', html: encuentraFallos(SETTINGS_MALO) },
+          { id: 'entiende', t: 'Entiéndelo', sub: 'Cómo se evalúan (consulta)', html: `
+            ${esquema({
+              titulo: 'qué pasa cuando Claude quiere hacer algo',
+              nodos: [
+                { quien: 'Claude', t: 'Quiere actuar', d: 'Leer, editar, ejecutar.' },
+                { quien: 'Código', t: 'Hook PreToolUse', d: 'Puede bloquear antes que nada.' },
+                { quien: 'Código', t: 'deny', d: 'Si coincide, bloqueado.' },
+                { quien: 'Código', t: 'ask', d: 'Si coincide, pregunta.' },
+                { quien: 'Código', t: 'allow', d: 'Si coincide, lo hace.' },
+                { quien: 'Tú', t: 'Modo', d: 'Lo que no tiene regla.' },
+              ],
+              nota: 'Todo esto lo aplica Claude Code. El modelo no puede saltárselo; solo puede intentar otra forma de hacer lo mismo, y por eso existen los hooks y el sandbox.',
+            })}
+            ${aFondo('Cómo funciona por dentro', A_FONDO)}
+            ${comparativa(COMPARATIVA)}
+            ${arbolDecision(ARBOL)}
+            ${sintomas('Síntomas de unos permisos mal puestos', SINTOMAS)}
+            ${otrosAmbitos(AMBITOS)}
+          ` },
+          { id: 'aplica', t: 'Aplícalo', sub: 'La política del Copiloto', html: `
+            <section class="space-y-4">
+              ${apartado('Así lo haría yo: la política de permisos')}
+              ${promptComentado(COMENTADO)}
+            </section>
+            ${construimos({
+              titulo: 'Ponemos y probamos los permisos del Copiloto',
+              tiempo: '20 min',
+              donde: 'En people-analytics, con Claude Code. Cambiar permisos es cambiar una barrera: revisa cada regla antes de aceptarla.',
+              pasos: [
+                { t: 'Pide la política', detalle: 'Usa el prompt comentado de arriba.', espera: 'Tres listas con porqué y una nota de qué se puede rodear.' },
+                { t: 'Compárala con la plantilla', detalle: 'Mira la plantilla de abajo. ¿Falta alguna ruta de tu proyecto? ¿Sobra algo?', espera: 'Una política adaptada a tus rutas.' },
+                { t: 'Aplica y prueba', copiar: 'Aplica la política en .claude/settings.json. Después intenta leer .env, editar un archivo de datos/crudos/ y hacer git push, y dime qué regla bloquea cada uno.', espera: 'Los tres bloqueados, cada uno por su regla.' },
+                { t: 'Commit', copiar: 'Haz commit de .claude/settings.json: "Permisos del Copiloto".', espera: 'Quien clone el proyecto recibe los mismos permisos.' },
+              ],
+            })}
+            ${plantilla('Plantilla: permisos de .claude/settings.json', POLITICA, 'Adáptala a tus rutas. Esta academia usa una parecida: puedes verla en su .claude/settings.json.')}
+            ${hazloAhora({
+              minutos: 10,
+              texto: 'Escribe tres listas para tu proyecto real: tres cosas que Claude puede hacer sin preguntar, tres que debe consultar y tres que no debe hacer nunca.',
+              entregable: 'el borrador de tu política, listo para pedírsela a Claude.',
+            })}
+            ${retoConSolucion({
+              titulo: 'Los permisos del asistente de nóminas',
+              nivel: 'sin ayuda',
+              enunciado: 'Un proyecto lee el resumen de nóminas (datos/agregados/), tiene los ficheros individuales con DNI en datos/individual/, genera informes en salidas/ y tiene un script enviar.py que manda el informe por correo. Escribe las tres listas.',
+              pistas: ['¿Debe Claude leer los ficheros individuales?', '¿Qué pasa con enviar.py?', '¿Qué parte de esto se puede rodear?'],
+              solucion: `deny:  Read(./datos/individual/**)   (bloquea también Edit y Write)
+       Read(./.env), Read(./.env.*)
+       Bash(python enviar.py *)
+ask:   Bash(git commit *), Edit(./.claude/**)
+allow: Read(./datos/agregados/**), Bash(python src/informe.py *),
+       Bash(pytest *), Bash(git status *)
 
-      <section class="space-y-4">
-        ${apartado('Defensa en capas')}
-        <p class="max-w-[62ch] leading-relaxed text-tinta/90">La documentación es honesta: una regla de Bash compara el texto del comando, así que ${codigo('Bash(rm *)')} no para ${codigo('/bin/rm')} ni ${codigo("bash -c 'rm …'")}. Por eso un arquitecto no confía en una sola barrera, sino en varias, de la más blanda a la más dura:</p>
-        <ol class="space-y-2">
-          ${CAPAS.map(([t, d, l, c], i) => `
-            <li class="rounded-lg border ${c} bg-panel p-4" style="margin-left:${i * 1.25}rem">
-              <p class="font-display text-lg font-semibold text-white"><span class="mr-2 text-sm tabular-nums text-tenue">${i + 1}</span>${t}</p>
-              <p class="text-sm leading-relaxed text-tinta/90">${d} <span class="text-tenue">${l}</span></p>
-            </li>`).join('')}
-        </ol>
-        <p class="max-w-[62ch] text-sm leading-relaxed text-tenue">Para datos de nóminas: deny en los permisos <em>y</em> un hook que proteja la carpeta (lección anterior) <em>y</em>, si el agente trabaja solo, el sandbox (próxima lección).</p>
-      </section>
+La regla de enviar.py se puede rodear (python ./enviar.py,
+bash -c …): hook PreToolUse que bloquee cualquier comando que
+mencione enviar.py, o que el envío lo haga una persona fuera
+de Claude Code.`,
+              comentarios: ['Los datos individuales no se leen nunca: el análisis trabaja con agregados.', 'Enviar es irreversible: deny, reforzado con un hook.'],
+            })}
+            ${fichaEnlace('permisos-listas', 'Permisos: allow, ask y deny', 'Las tres listas, cómo se evalúan, sus límites y los síntomas de unos permisos mal puestos.')}
+            ${versionCliente('La política de permisos se entrega con el proyecto y se explica en una página: qué hace el sistema solo, qué pregunta y qué no hará nunca, y qué está garantizado técnicamente. Es lo primero que preguntará IT del cliente.')}
+            ${piezaInsignia('El Copiloto tiene su política: lo rutinario sin preguntar, lo arriesgado con aprobación y los secretos y los datos originales fuera de su alcance, probado.')}
+            ${repaso([
+              { p: '¿En qué orden se evalúan los permisos?', r: 'deny → ask → allow; gana la primera coincidencia y un allow no abre un deny.' },
+              { p: '¿Por qué Bash(git push *) no es una garantía?', r: 'Compara texto: git -C . push o bash -c "git push" no coinciden. La garantía es un hook o el sandbox.' },
+              { p: '¿Dónde van los permisos del equipo y dónde los tuyos?', r: '.claude/settings.json (va a git) y .claude/settings.local.json (solo tú).' },
+              { p: '¿Qué diferencia hay entre * y ** en una ruta?', r: '* no baja a subcarpetas; ** sí.' },
+            ])}
+          ` },
+        ],
+      })}
 
-      <section class="space-y-4">
-        ${apartado('Dónde viven las reglas y quién gana')}
-        <div class="overflow-x-auto rounded-lg border border-borde bg-panel">
-          <table class="w-full min-w-[34rem] text-left text-sm">
-            <thead class="text-tenue"><tr class="border-b border-borde"><th class="p-3 font-medium">Archivo</th><th class="p-3 font-medium">Para</th><th class="p-3 font-medium">Peso</th></tr></thead>
-            <tbody class="text-tinta/90">
-              ${[
-                ['Políticas de la organización', 'Normas de empresa que nadie puede saltarse', 'Máximo'],
-                ['Opciones al arrancar Claude Code', 'Una sesión concreta', 'Alto'],
-                ['.claude/settings.local.json', 'Tus ajustes en este proyecto, fuera de git', 'Medio'],
-                ['.claude/settings.json', 'La política del equipo, compartida por git', 'Medio'],
-                ['~/.claude/settings.json', 'Tus preferencias en todos los proyectos', 'Base'],
-              ].map(([a, b, c]) => `<tr class="border-b border-borde last:border-0"><td class="p-3 font-mono text-[12px] text-white">${a}</td><td class="p-3">${b}</td><td class="p-3">${c}</td></tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-        ${caja('Dos reglas de oro', `
-          <p><span class="text-white">Un deny en cualquier nivel no se puede deshacer desde otro.</span> Si tu proyecto prohíbe algo, tu configuración personal no puede permitirlo, y viceversa.</p>
-          <p><span class="text-white">Las reglas allow de un proyecto necesitan tu confianza.</span> Las de ${codigo('.claude/settings.json')} solo se aplican cuando aceptas el aviso de confianza de esa carpeta. Las de deny y ask, no: solo restringen. Así, un repositorio ajeno no puede darse permisos a sí mismo sin que lo veas.</p>
-        `)}
-      </section>
-
-      <section class="space-y-4">
-        ${apartado('Los modos de permisos')}
-        <p class="max-w-[62ch] leading-relaxed text-tenue">Las reglas son la política y el modo es el “ambiente” de la sesión. Se alternan con ${codigo('Shift + Tab')}.</p>
-        <div class="overflow-x-auto rounded-lg border border-borde bg-panel">
-          <table class="w-full min-w-[36rem] text-left text-sm">
-            <thead class="text-tenue"><tr class="border-b border-borde"><th class="p-3 font-medium">Modo</th><th class="p-3 font-medium">Qué hace</th><th class="p-3 font-medium">Para</th></tr></thead>
-            <tbody class="text-tinta/90">${MODOS.map(([m, q, p]) => `<tr class="border-b border-borde last:border-0"><td class="p-3 font-mono text-[12px] text-white">${m}</td><td class="p-3">${q}</td><td class="p-3">${p}</td></tr>`).join('')}</tbody>
-          </table>
-        </div>
-        <ol id="modos" class="divide-y divide-borde rounded-lg border border-borde bg-panel"></ol>
-      </section>
-
-      ${caja('Caso real: dos hallazgos en tu propio equipo', `
-        <p><span class="text-white">Esta academia se construye en modo auto.</span> Un clasificador revisa cada acción antes de ejecutarla, y por eso has visto pocas preguntas. Cuando rechazaste una acción, el trabajo se detuvo hasta que diste la siguiente instrucción: tú también eres parte de la política.</p>
-        <p><span class="text-piloto">Hallazgo importante:</span> el repositorio git de tu ordenador empieza en tu carpeta de usuario completa (${codigo('C:\\Users\\Usuario')}), no en este proyecto. La documentación indica que la confianza de un espacio de trabajo se guarda por la raíz del repositorio. En la práctica, la confianza que das podría abarcar todo tu usuario, y las reglas allow de cualquier carpeta de dentro se aplicarían bajo esa misma confianza.</p>
-        <p><span class="text-white">Recomendación de arquitecto:</span> que cada proyecto sea su propio repositorio (${codigo('git init')} dentro de APP_IA, como enseña el <a href="#dia-cero/scaffolding" class="text-senal underline underline-offset-4">pilar 01</a>). Así la confianza, las reglas y el historial quedan acotados al proyecto.</p>
-      `)}
-
-      ${caja('Pensar a escala', `
-        <p><span class="text-white">Contra la fatiga de permisos:</span> cada pregunta innecesaria resta atención a las importantes. Pon en allow lo rutinario y deja ask solo para lo que de verdad merece una pausa.</p>
-        <p><span class="text-white">En un equipo:</span> la política vive en ${codigo('.claude/settings.json')}, se revisa como el código y se sube a git. Las excepciones personales, en settings.local.json.</p>
-        <p><span class="text-white">Para un cliente:</span> “el agente no puede leer el archivo de secretos ni tocar los datos originales, y está configurado así” es una frase que cierra contratos. Enséñale la política.</p>
-      `)}
-
-      ${reto('Escribe la política de permisos de tu proyecto de análisis de empresas: qué va en allow (lo rutinario), qué en ask (lo arriesgado) y qué en deny (claves de API, datos originales, borrados). Pégala en el evaluador, comprueba cada acción y, cuando te convenza, guárdala en .claude/settings.json de ese proyecto.')}
-
-      ${fuente('documentación oficial de Claude Code, “Configure permissions” (code.claude.com/docs/en/permissions), consultada en noviembre de 2026; hallazgos reales en la configuración del alumno.')}
+      ${fuente('permisos: documentación oficial de Claude Code (code.claude.com/docs/en/permissions), consultada en noviembre de 2026.')}
     `,
-
-    init(raiz) {
-      const $ = (s) => raiz.querySelector(s);
-      const tas = { allow: $('#r-allow'), ask: $('#r-ask'), deny: $('#r-deny') };
-
-      const leer = () => Object.fromEntries(Object.entries(tas).map(([k, t]) => [k, t.value.split('\n').map(parsearRegla).filter(Boolean)]));
-
-      const pintar = () => {
-        const reglas = leer();
-        $('#pol-json').textContent = JSON.stringify({ permissions: Object.fromEntries(Object.entries(reglas).reverse().map(([k, v]) => [k, v.map(r => r.texto)])) }, null, 2);
-        $('#acciones').innerHTML = ACCIONES.map((a, i) => {
-          const r = evaluar(reglas, a);
-          const [txt, c, b] = RES[r.res];
-          return `
-            <li class="rounded-lg border ${b} bg-fondo p-3" data-a="${i}">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <span class="min-w-0 font-mono text-[12px] text-white"><span class="mr-2 text-tenue">${i + 1}</span>${a.tool}: ${a.arg.replace(/</g, '&lt;')}</span>
-                <span class="text-sm font-medium ${c}">${txt}</span>
-              </div>
-              <p class="mt-1 text-xs text-tenue">${r.regla ? `Regla: <span class="font-mono text-tinta/90">${r.regla}</span>` : 'Ninguna regla coincide.'}${r.sub ? ` · Por la parte “<span class="font-mono">${r.sub}</span>”` : ''}</p>
-            </li>`;
-        }).join('');
-      };
-      const cargar = () => { Object.entries(INICIAL).forEach(([k, v]) => (tas[k].value = v)); pintar(); };
-      Object.values(tas).forEach(t => (t.oninput = pintar));
-      $('#pol-reset').onclick = cargar;
-      cargar();
-
-      // Trampas
-      $('#trampas').innerHTML = TRAMPAS.map((t, i) => `
-        <li class="p-5" data-t="${i}">
-          <p class="text-white">${t.p}</p>
-          <div class="mt-3 flex gap-2">${t.o.map((o, j) => `<button data-j="${j}" class="tr-op ${btn}">${o}</button>`).join('')}</div>
-          <p class="tr-exp mt-2 hidden text-sm leading-relaxed"></p>
-        </li>`).join('');
-      raiz.querySelectorAll('#trampas [data-t]').forEach(li => {
-        const t = TRAMPAS[+li.dataset.t];
-        li.querySelectorAll('.tr-op').forEach(b => (b.onclick = () => {
-          const bien = +b.dataset.j === t.ok;
-          li.querySelectorAll('.tr-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
-          const e = li.querySelector('.tr-exp');
-          e.className = `tr-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
-          e.textContent = (bien ? 'Correcto. ' : 'No. ') + t.por;
-        }));
-      });
-
-      // Modos
-      const OPC = ['plan', 'acceptEdits', 'auto', 'dontAsk', 'bypassPermissions'];
-      $('#modos').innerHTML = ESCENARIOS_MODO.map((m, i) => `
-        <li class="p-5" data-m="${i}">
-          <p class="text-white">${m.s}</p>
-          <div class="mt-3 flex flex-wrap gap-2">${OPC.map(o => `<button data-o="${o}" class="mo-op ${btn} font-mono text-[12px]">${o}</button>`).join('')}</div>
-          <p class="mo-exp mt-2 hidden text-sm leading-relaxed"></p>
-        </li>`).join('');
-      raiz.querySelectorAll('#modos [data-m]').forEach(li => {
-        const m = ESCENARIOS_MODO[+li.dataset.m];
-        li.querySelectorAll('.mo-op').forEach(b => (b.onclick = () => {
-          const bien = b.dataset.o === m.ok;
-          li.querySelectorAll('.mo-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
-          const e = li.querySelector('.mo-exp');
-          const fila = MODOS.find(x => x[0].startsWith(m.ok));
-          e.className = `mo-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
-          e.textContent = bien ? `Correcto. ${fila[1]}` : `Mejor: ${m.ok}. ${fila[1]} Ideal para: ${fila[2].toLowerCase()}`;
-        }));
-      });
-    },
   };
 })();
