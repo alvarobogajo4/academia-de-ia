@@ -1,248 +1,297 @@
-// Pilar 05, lección "Equipar a tus agentes con skills" (Decisión de arquitecto)
-// Fuente: code.claude.com/docs/en/sub-agents (campo skills, herramienta Skill, context: fork). Ver docs/fuentes.md
-// Caso real: el agente market-researcher del plugin instalado en el equipo del alumno.
+// Pilar 05, lección "Equipar a tus agentes con skills" (Decisión de arquitecto, formato v4)
+// Precargar (campo skills:) lo que el agente usa siempre; bajo demanda lo ocasional; quitar la herramienta Skill si no debe usarlas.
+// Fuente: code.claude.com/docs/en/sub-agents (campo skills, herramienta Skill) y /skills (context: fork). Ver docs/fuentes.md
 
 (function () {
-  const { encargo, porQueCuando, apartado, caja, practica, reto, codigo, fuente } = window.Piezas;
+  const { encargo, apartado, caja, fuente, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso,
+    promptComentado, esquema, otrosAmbitos, fichaEnlace, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion,
+    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, respondedor, recamara } = window.Piezas;
 
-  // ---------- Calculadora de equipaje ----------
-  // uso = % de currículums en los que el agente evaluador necesita la skill; tokens = coste aproximado al cargarla
-  const MALETA = [
-    { id: 'criterios', n: 'criterios-seleccion', d: 'Los criterios confidenciales del cliente para puntuar.', uso: 100, tokens: 4000, mejor: 'pre' },
-    { id: 'anonimizar', n: 'anonimizar-cv', d: 'Quita nombre, foto, edad y datos personales antes de evaluar.', uso: 100, tokens: 1500, mejor: 'pre' },
-    { id: 'idiomas', n: 'evaluar-cv-en-ingles', d: 'Pautas para currículums en inglés.', uso: 15, tokens: 2000, mejor: 'demanda' },
-    { id: 'informe', n: 'redactar-informe', d: 'Escribe el informe final para el cliente. Es trabajo de otro agente.', uso: 0, tokens: 3000, mejor: 'no', otro: true },
-    { id: 'enviar', n: 'enviar-resultados', d: 'Envía los resultados al cliente. Tiene disable-model-invocation: true.', uso: 0, tokens: 800, mejor: 'no', soloTu: true },
-  ];
-  const MODOS = [
-    { id: 'pre', t: 'Precargar' },
-    { id: 'demanda', t: 'Bajo demanda' },
-    { id: 'no', t: 'No la usa' },
-  ];
-  const coste = (s, modo) => modo === 'pre' ? s.tokens : modo === 'demanda' ? Math.round(s.tokens * s.uso / 100) : 0;
+  const SESION = {
+    id: 'ska-clima',
+    titulo: 'El clasificador que no conocía los temas',
+    situacion: 'Creaste el subagente clasificador-clima y, en la primera prueba, inventó sus propios temas aunque la skill “temas-clima” existe en el proyecto. Lo usaste tú en la conversación ayer, pero el agente no lo sabe.',
+    turnos: [
+      { de: 'tu', t: 'El subagente clasificador-clima ha usado temas distintos de los de la skill temas-clima. ¿Por qué no la ha usado, si está en el proyecto?' },
+      { de: 'claude', t: '<p>Un subagente no hereda las skills que se usaron en tu conversación. Sin el campo <span class="font-mono text-[13px]">skills:</span>, puede descubrirlas y cargarlas cuando cree que encajan, pero su encargo decía “clasifica estos comentarios” y no ha relacionado la tarea con la skill.</p>' },
+      { de: 'mentor', tipo: 'fallo', t: 'Aquí está el error de diseño: el clasificador usa temas-clima en todas sus tareas, sin excepción. Lo que un agente usa siempre no se deja a que lo descubra: se precarga.' },
+      { de: 'tu', t: 'Precarga temas-clima en el clasificador. La skill redactar-informe déjala bajo demanda para el redactor. Y enviar-resultados que no la pueda usar ningún agente.' },
+      { de: 'claude', t: '<p>Cambios:</p><p>· clasificador-clima: <span class="font-mono text-[13px]">skills: [temas-clima]</span>. Se le inyecta completa al arrancar.</p><p>· redactor-informe: sin <span class="font-mono text-[13px]">skills:</span>; cargará redactar-informe cuando toque.</p><p>· enviar-resultados ya tiene <span class="font-mono text-[13px]">disable-model-invocation: true</span>: ningún agente puede lanzarla ni precargarla. Solo tú, con /enviar-resultados.</p>' },
+      { de: 'tu', t: 'Vuelve a medir el clasificador con datos/referencia/clima_50.csv.' },
+      { de: 'claude', t: '<p>Acierto: <b>47 de 50</b>, todos con los 8 temas de la skill. Antes: 31 de 50, con 13 temas inventados.</p>' },
+      { de: 'mentor', tipo: 'bien', t: 'Precargar tiene un coste (la skill entera en cada uso), pero aquí es justo lo que necesita en cada tarea. Y la medición lo confirma con una cifra, no con una impresión.' },
+    ],
+  };
 
-  function avisos(cfg) {
-    const r = [];
-    MALETA.forEach(s => {
-      const m = cfg[s.id];
-      if (s.soloTu && m === 'pre') r.push(['error', `${s.n}: no se puede precargar. La documentación lo impide para skills con disable-model-invocation: true.`]);
-      else if (s.soloTu && m === 'demanda') r.push(['error', `${s.n}: con disable-model-invocation: true ningún agente puede lanzarla. Enviar es decisión tuya: márcala como “No la usa”.`]);
-      else if (s.otro && m !== 'no') r.push(['consejo', `${s.n}: es trabajo del agente redactor. Al evaluador no le sirve y solo añade ruido.`]);
-      else if (s.uso === 100 && m === 'demanda') r.push(['consejo', `${s.n}: la necesita en cada currículum. Precárgala: así no depende de que el agente la descubra, y el coste es el mismo.`]);
-      else if (s.uso < 50 && s.uso > 0 && m === 'pre') r.push(['consejo', `${s.n}: solo se usa en el ${s.uso} % de los casos. Precargada, la pagas en todos.`]);
-      else if (s.uso === 100 && m === 'no') r.push(['error', `${s.n}: sin ella el agente no puede hacer bien su trabajo.`]);
-    });
-    return r;
-  }
+  const FRASES = {
+    titulo: 'Las frases para equipar a un agente',
+    intro: 'Cada agente lleva su propio equipaje: no hereda el tuyo.',
+    frases: [
+      { idea: 'Precargar lo de siempre', frase: 'Precarga la skill {nombre} en el agente {agente}: la usa en todas sus tareas.', nota: 'Campo skills: en su archivo. Entra completa al arrancar.' },
+      { idea: 'Dejar bajo demanda', frase: 'No le precargues {skill}: solo la necesita a veces. Que la cargue cuando toque.', nota: 'Así no paga su coste en cada uso.' },
+      { idea: 'Prohibir skills a un agente', frase: 'El agente {agente} no debe usar skills: quítale la herramienta Skill.', nota: 'Con disallowedTools: Skill. Útil para un revisor que debe ceñirse a sus criterios.' },
+      { idea: 'Lo que solo lanzas tú', frase: 'La skill {enviar} no la puede usar ningún agente: márcala con disable-model-invocation: true.', nota: 'Ningún agente puede lanzarla ni precargarla.' },
+      { idea: 'Una skill pesada, aislada', frase: 'Haz que la skill {investigar} se ejecute en un subagente (context: fork) y me devuelva solo el resultado.', nota: 'El camino inverso: la skill crea su propio agente.' },
+      { idea: 'Revisar el equipaje', frase: 'Para cada agente de .claude/agents/, dime qué skills precarga, cuáles usa de verdad y cuánto ocupan.', nota: 'Una skill precargada que no se usa es coste fijo sin retorno.' },
+    ],
+  };
 
-  // ---------- Decisiones ----------
-  const OPC = [
-    { id: 'pre', t: 'Precargarla en el agente (skills:)' },
-    { id: 'demanda', t: 'Dejarla bajo demanda' },
-    { id: 'quitar', t: 'Quitar al agente la herramienta Skill' },
-    { id: 'fork', t: 'Usar context: fork en la skill' },
+  const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const SALIDAS = {
+    soloTu: { t: 'Ni precargada ni bajo demanda: solo la lanzas tú', porque: 'Tiene consecuencias (enviar, publicar, borrar): disable-model-invocation: true. Ningún agente puede lanzarla ni precargarla.', ojo: 'Si un agente la “necesita”, el diseño está mal: ese paso es de una persona.' },
+    precargar: { t: 'Precárgala (skills:)', porque: 'El agente la usa en todas sus tareas: es su formación de base. Así no depende de que la descubra.', ojo: 'Entra completa en cada uso: coste fijo. Máximo 32 por agente, y con 2 o 3 suele bastar.' },
+    demanda: { t: 'Bajo demanda', porque: 'La usa solo en algunas tareas: que la cargue cuando encaje. No paga su coste el resto de las veces.', ojo: 'Su descripción tiene que decir cuándo usarla, o no la encontrará.' },
+    quitar: { t: 'Quítale la herramienta Skill', porque: 'Este agente debe ceñirse a sus instrucciones: sin la herramienta Skill no puede cargar ninguna.', ojo: 'disallowedTools: Skill. Si aun así necesita una concreta, precárgala.' },
+    fork: { t: 'Skill con context: fork', porque: 'Es una skill pesada que quieres ejecutar aislada: se ejecuta en un subagente y te devuelve el resultado.', ojo: 'Es el camino inverso: no equipas un agente, la skill crea el suyo.' },
+  };
+  const REGLAS = [
+    ['soloTu', /(enviar|envia|publicar|borrar|mandar|correo a|pagar)/],
+    ['fork', /(pesad|aislad|sin llenar|en su propio contexto|investigar (el )?sector)/],
+    ['quitar', /(no debe usar|ninguna skill|solo sus criterios|cenirse|sin skills|revisor independiente)/],
+    ['precargar', /(siempre|todas (sus|las) tareas|en cada|cada vez|todos los (comentarios|cv|archivos))/],
+    ['demanda', /(a veces|solo (si|cuando)|de vez en cuando|algunas|ocasional|depende)/],
   ];
-  const CASOS = [
-    { s: 'Un agente revisor de informes aplica la guía de estilo de la empresa en todas sus revisiones.', ok: 'pre',
-      por: 'La usa siempre: es su formación de base. Precargada, nunca trabaja sin ella.' },
-    { s: 'Un agente investigador necesita, de vez en cuando, la skill de crear gráficos.', ok: 'demanda',
-      por: 'Uso ocasional: que la cargue solo cuando la necesite. Precargarla sería pagarla en cada arranque.' },
-    { s: 'Un agente auditor de seguridad, de solo lectura, no debe desviarse usando skills que no son suyas.', ok: 'quitar',
-      por: 'La documentación indica cómo impedirlo: quitar Skill de su lista de herramientas (o ponerla en disallowedTools).' },
-    { s: 'Tienes una skill “investigar-sector” muy pesada y quieres que se ejecute aislada, sin llenar tu conversación.', ok: 'fork',
-      por: 'Es el mecanismo inverso: con context: fork, la skill se ejecuta dentro de un subagente y te devuelve el resultado.' },
-    { s: 'Un agente nuevo tiene 12 skills útiles, pero cada una se usa en un 10 % de sus tareas.', ok: 'demanda',
-      por: 'Precargar 12 skills de uso ocasional dispara el coste de cada arranque. Bajo demanda, cada tarea carga solo la que toca.' },
-  ];
+  const RESPONDEDOR = {
+    id: 'ska-equipar',
+    titulo: '¿Cómo le doy esta skill al agente?',
+    etiqueta: 'Cómo equiparlo',
+    intro: 'Describe la skill y cómo la usa el agente, y te digo si precargarla, dejarla bajo demanda, quitarle las skills o que solo la lances tú. Funciona por reglas, sin IA.',
+    placeholder: 'Por ejemplo: el clasificador usa temas-clima en todos los comentarios',
+    ejemplos: ['El clasificador usa temas-clima en todos los comentarios', 'El redactor usa la guía de gráficos solo si el informe lleva gráficos', 'Una skill que envía el informe a dirección', 'El revisor debe ceñirse solo a sus criterios', 'Una skill pesada de investigar el sector, sin llenar mi conversación'],
+    responder(texto) {
+      const r = REGLAS.find(([, re]) => re.test(norm(texto)));
+      return r ? SALIDAS[r[0]] : null;
+    },
+    preguntaClaude: (texto) => `Tengo esta situación: "${texto}". ¿Precargo la skill en el agente (skills:), la dejo bajo demanda, le quito la herramienta Skill o la marco para que solo la lance yo? Ten en cuenta cuántas tareas del agente la necesitan y cuánto ocupa.`,
+  };
 
-  const EJEMPLO = `---
-name: evaluador-cv
-description: Puntúa currículums anonimizados con los criterios
-  del cliente. Úsalo para cada candidato del proceso.
-tools: Read, Skill
+  const EQUIPO_MALO = {
+    id: 'ska-equipo',
+    titulo: 'El equipaje de los agentes de la encuesta',
+    intro: 'Así estaban configurados los agentes del análisis de clima. Pulsa lo que esté mal.',
+    lineas: [
+      { t: 'clasificador-clima' },
+      { t: '  skills: [temas-clima, redactar-informe, graficos, politicas-rrhh,', fallo: 'Precarga cuatro skills y solo usa una en cada tarea: las otras tres son coste fijo en cada uno de los 12 agentes, sin retorno.' },
+      { t: '           enviar-resultados]', fallo: 'enviar-resultados tiene disable-model-invocation: true: no se puede precargar. Y un clasificador no envía nada.' },
+      { t: 'redactor-informe' },
+      { t: '  skills: (ninguna)  ·  encargo: "usa la misma guía que yo"', fallo: '“La misma guía que yo”: no hereda tus skills ni tu conversación. O se precarga redactar-informe (la usa siempre), o se nombra en el encargo.' },
+      { t: 'revisor-cifras' },
+      { t: '  tools: Read, Grep, Glob, Skill', fallo: 'Un revisor que debe ceñirse a sus criterios no necesita cargar skills: sin la herramienta Skill no se “inspira” en otras guías.' },
+      { t: 'skill temas-clima' },
+      { t: '  description: "Temas."', fallo: 'Si algún agente la usa bajo demanda, la descripción tiene que decir qué es y cuándo usarla; con una palabra, no la encontrará.' },
+      { t: 'skill enviar-resultados: disable-model-invocation: true' },
+    ],
+  };
+
+  const A_FONDO = [
+    { t: 'Cada agente lleva su propio equipaje', d: 'Un subagente no hereda las skills que usaste en tu conversación. Las suyas llegan por dos caminos: precargadas con el campo <span class="font-mono text-[13px]">skills:</span>, o bajo demanda con la herramienta Skill, cuando cree que encajan.' },
+    { t: 'Precargar: entera, desde el principio', d: 'Con <span class="font-mono text-[13px]">skills:</span>, el contenido completo de cada skill se inyecta al arrancar el agente. Hasta 32 por agente. Es lo más fiable para lo que usa siempre, y lo más caro si no lo usa.' },
+    { t: 'Bajo demanda: por capas', d: 'Sin <span class="font-mono text-[13px]">skills:</span>, el agente ve los nombres y descripciones de las skills del proyecto, del usuario y de los plugins, y carga una cuando encaja. Depende de que la descripción diga cuándo usarla.' },
+    { t: 'Lo que ningún agente puede usar', d: 'Una skill con <span class="font-mono text-[13px]">disable-model-invocation: true</span> no se puede precargar ni lanzar por el modelo: solo tú, con su comando. Es el sitio para enviar, publicar o borrar.' },
+    { t: 'Quitar skills a un agente', d: 'Con <span class="font-mono text-[13px]">disallowedTools: Skill</span> el agente no puede cargar ninguna. Útil para revisores que deben aplicar solo sus criterios.' },
+    { t: 'El camino inverso: context: fork', d: 'Una skill puede ejecutarse dentro de su propio subagente con <span class="font-mono text-[13px]">context: fork</span>: no equipas un agente con la skill, la skill crea el agente. Para skills pesadas que no quieres en tu conversación.' },
+  ];
+  const COMPARATIVA = {
+    titulo: 'Cuatro formas de dar (o no) una skill a un agente',
+    cols: ['Cómo', 'Úsalo cuando', 'No lo uses cuando'],
+    filas: [
+      { nombre: 'Precargar', celdas: ['skills: [nombre] en el archivo del agente.', 'La usa en todas sus tareas.', 'La usa a veces: pagas su coste en cada uso.'] },
+      { nombre: 'Bajo demanda', celdas: ['Sin skills:, con la herramienta Skill disponible.', 'La usa solo en algunas tareas.', 'La necesita siempre: puede no descubrirla.'] },
+      { nombre: 'Quitar la herramienta Skill', celdas: ['disallowedTools: Skill.', 'Debe ceñirse a sus instrucciones (un revisor).', 'Necesita alguna: precárgala y quita el resto.'] },
+      { nombre: 'Solo la lanzas tú', celdas: ['disable-model-invocation: true en la skill.', 'Tiene consecuencias: enviar, publicar, borrar.', 'Es conocimiento sin consecuencias: los agentes la necesitan.'] },
+    ],
+    nota: 'Y al revés: una skill pesada con context: fork se ejecuta en su propio subagente.',
+  };
+  const ARBOL = {
+    id: 'ska-arbol',
+    titulo: '¿Cómo equipo a este agente con esta skill?',
+    inicio: 'q1',
+    preguntas: {
+      q1: { p: '¿La skill tiene consecuencias (enviar, publicar, borrar)?', si: 'soloTu', no: 'q2' },
+      q2: { p: '¿El agente debe ceñirse solo a sus instrucciones, sin otras guías?', si: 'quitar', no: 'q3' },
+      q3: { p: '¿La usa en todas sus tareas?', si: 'precargar', no: 'q4' },
+      q4: { p: '¿La usa en algunas tareas?', si: 'demanda', no: 'nada' },
+    },
+    resultados: {
+      soloTu: { t: 'Solo la lanzas tú', porque: 'disable-model-invocation: true: ningún agente puede precargarla ni lanzarla.', ojo: 'Si el diseño necesita que un agente la use, revisa el diseño: ese paso es de una persona.' },
+      quitar: { t: 'Sin skills: quítale la herramienta Skill', porque: 'Garantiza que aplica solo sus criterios.', ojo: 'Si necesita una concreta, precárgala.' },
+      precargar: { t: 'Precárgala', porque: 'Formación de base: no depende de que la descubra.', ojo: 'Coste fijo en cada uso: solo lo imprescindible.' },
+      demanda: { t: 'Bajo demanda', porque: 'Solo paga su coste cuando la usa.', ojo: 'Descripción con qué hace y cuándo usarla.' },
+      nada: { t: 'No le hace falta', porque: 'Si no la usa nunca, no la lleva.', ojo: 'Menos equipaje, menos coste y menos distracción.' },
+    },
+  };
+  const SINTOMAS = [
+    { sintoma: 'El agente ignora el método de la casa.', causa: 'Esperabas que heredara la skill de tu conversación.', arreglo: 'Precárgala si la usa siempre; si no, nómbrala en el encargo.' },
+    { sintoma: 'Los agentes en paralelo cuestan mucho más de lo previsto.', causa: 'Skills precargadas que no usan, multiplicadas por cada agente.', arreglo: 'Precarga solo lo que usan en todas las tareas.' },
+    { sintoma: 'El revisor aplica criterios que no le di.', causa: 'Carga otras skills bajo demanda.', arreglo: 'disallowedTools: Skill y sus criterios en el cuerpo.' },
+    { sintoma: 'Error al precargar una skill.', causa: 'Tiene disable-model-invocation: true.', arreglo: 'Es una skill que solo lanzas tú: quítala del agente.' },
+  ];
+  const AMBITOS = {
+    intro: 'El criterio es el mismo: siempre → precargar; a veces → bajo demanda; con consecuencias → solo tú.',
+    casos: [
+      { ambito: 'Selección', caso: 'Agente que ordena candidaturas para 6 puestos.', cambia: 'Precarga criterios-seleccion (lo usa en cada CV); redactar-informe bajo demanda; ninguna skill para descartar candidatos.', riesgo: 'Alto riesgo según el Reglamento europeo de IA: la skill ordena y justifica, decide una persona.' },
+      { ambito: 'Finanzas y mercados', caso: 'Analista de cartera con 100 empresas.', cambia: 'Precarga valorando-empresas; usando-api-datos bajo demanda solo en el agente que consulta el MCP.', riesgo: 'Una skill de valoración desactualizada se aplica a las 100 a la vez: versiónala.' },
+    ],
+  };
+  const COMENTADO = {
+    titulo: 'Revisar el equipaje de un equipo de agentes',
+    encargo: 'El análisis de clima con 12 agentes cuesta el doble de lo previsto.',
+    planteamiento: [
+      '¿Qué decido? Qué skills lleva cada agente y cómo.',
+      '¿Qué no sabe Claude? Qué tareas hace cada agente de verdad.',
+      '¿Cómo se verifica? Acierto con la referencia igual o mejor, y coste menor.',
+      '¿Riesgos? Quitar una skill que sí se necesita.',
+    ],
+    partes: [
+      { etiqueta: 'Inventario', texto: 'Para cada agente de .claude/agents/, dime qué skills precarga, cuáles carga bajo demanda en una ejecución normal y cuántos tokens ocupa cada una.', por: 'Decides con datos de uso real, no con la configuración.' },
+      { etiqueta: 'Criterio', texto: 'Criterio: precargar solo lo que el agente usa en todas sus tareas; bajo demanda lo ocasional; nada que tenga consecuencias. Si un agente debe ceñirse a sus criterios, sin herramienta Skill.', por: 'Le das la regla, no la respuesta: la aplica a cada agente.' },
+      { etiqueta: 'Verificación', texto: 'Propón los cambios en una tabla con el ahorro estimado. Después de aplicarlos, mide el clasificador con datos/referencia/clima_50.csv: el acierto no puede bajar.', por: 'Ahorrar sin medir puede romper la calidad.' },
+    ],
+    descartado: 'Quitar todas las skills precargadas para ahorrar: el clasificador volvería a inventar temas. El ahorro se busca en lo que no se usa, no en lo que sostiene la calidad.',
+    cierre: 'Inventario de uso, criterio y medición: sirve para revisar cualquier equipo de agentes.',
+  };
+  const AGENTE = `---
+name: clasificador-clima
+description: Clasifica comentarios de la encuesta de clima en los
+  temas cerrados del proyecto. Úsalo para cada bloque de
+  comentarios ya anonimizados.
+tools: Read, Write
+model: haiku
 skills:
-  - criterios-seleccion
-  - anonimizar-cv
+  - temas-clima
 ---
 
-Eres el evaluador del proceso de selección.
-Para cada currículum:
-1. Anonimízalo antes de leer nada más.
-2. Puntúa con los criterios, justificando cada nota.
-3. Devuelve solo la ficha de puntuación.
-Si el currículum está en inglés, usa la skill de idiomas.`;
+Clasificas comentarios anonimizados de la encuesta de clima.
+Usa solo los temas de la skill temas-clima.
 
-  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  const btn = 'rounded-md border border-borde px-3 py-1.5 text-left text-sm text-tinta/90 hover:border-tenue/60';
+Para cada comentario: tema, tono (positivo / neutro / negativo)
+y una cita de 15 palabras como máximo.
+Escribe solo el JSON en la ruta que te indiquen.
+Si un comentario no encaja en ningún tema: "otros".
+Nunca reproduzcas nombres aunque aparezcan.`;
+
+  const RECAMARA = [
+    {
+      id: 'skills-equipar',
+      titulo: 'Equipar a un agente con sus skills',
+      cuando: 'Al crear un subagente que aplica un método de la casa.',
+      texto: `Configura las skills del agente {{AGENTE}}:
+
+- [[Precarga|precargar]] solo las que usa en todas sus tareas: {{SKILLS}}. Recuerda que es [[coste fijo de contexto|coste-fijo]] en cada uso.
+- Las que usa a veces, bajo demanda, con una descripción que diga cuándo usarlas.
+- Nada que tenga consecuencias: esas solo las lanzo yo.
+
+[[Criterio de aceptación|aceptacion]]: mide el agente con el [[conjunto de referencia|referencia]] antes y después del cambio.`,
+    },
+    {
+      id: 'skills-revisar',
+      titulo: 'Revisar el equipaje de todos los agentes',
+      cuando: 'Un equipo de agentes cuesta más de lo previsto o “ignora” el método.',
+      texto: `Para cada agente de .claude/agents/: skills que [[precarga|precargar]], skills que carga bajo demanda en una ejecución normal y tokens de cada una.
+
+Propón cambios con este criterio: precargar solo lo que usa siempre; bajo demanda lo ocasional; sin herramienta Skill si debe ceñirse a sus criterios ([[mínimo privilegio|minimo-privilegio]]).
+
+Tabla con el ahorro estimado. No cambies nada hasta que lo apruebe.`,
+    },
+  ];
 
   window.LECCIONES['orquestacion/skills-agentes'] = {
+    datos: { COMPARATIVA, ARBOL, SINTOMAS, RECAMARA },   // la ficha "skills-agentes" y la Recámara los leen de aquí
     html: () => `
       ${encargo({
-        cita: 'El proceso de selección automático cuesta el triple de lo presupuestado.',
-        quien: 'La socia de una consultora de selección, revisando la factura del mes.',
-        texto: 'El equipo de agentes criba 300 currículums por oferta. Al agente evaluador le precargaron las cinco skills del proyecto “por si acaso”, y las paga enteras en cada currículum, incluida la de redactar el informe final, que nunca usa. Decidir qué lleva cada agente, y cuándo lo carga, es diseño de arquitectura… y dinero.',
+        cita: 'El agente clasificador se inventó sus propios temas. La skill con los temas estaba ahí mismo, en el proyecto.',
+        quien: 'Lo que pasa la primera vez que equipas a un agente.',
+        texto: 'Un subagente no hereda tus skills. Decidir qué lleva cada agente, y cómo, es una decisión de arquitecto con consecuencias directas: en la calidad (si no la lleva, improvisa) y en el coste (si lleva de más, paga en cada uso, multiplicado por cada agente).',
       })}
 
-      <section class="space-y-5">
-        ${apartado('Recordatorio: cada agente tiene su propia mesa')}
-        <p class="max-w-[62ch] leading-relaxed text-tinta/90">Un subagente trabaja en su propio contexto y te devuelve un resumen. Empieza <span class="text-white">sin</span> tu conversación y sin las skills que ya hayas usado tú: no hereda nada. Lo que necesite saber tiene que llevarlo en su equipaje. Lo verás a fondo en <a href="#orquestacion/subagentes" class="text-senal underline underline-offset-4">Subagentes y contexto aislado</a>.</p>
-        ${porQueCuando(
-          'Lo que precargas lo pagas en cada arranque del agente. En un equipo que se lanza cientos de veces, una mala decisión se multiplica por cientos. Y lo que no lleva, puede no encontrarlo.',
-          'Cada vez que diseñes un agente o un equipo de agentes, y cada vez que añadas una skill nueva a un proyecto que ya tiene agentes.'
-        )}
-      </section>
+      ${enUnMinuto([
+        { t: 'Siempre → precargada', d: 'skills: en su archivo. Entra entera al arrancar: es su formación de base.' },
+        { t: 'A veces → bajo demanda', d: 'La carga cuando encaja, si su descripción dice cuándo.' },
+        { t: 'Con consecuencias → solo tú', d: 'disable-model-invocation: true. Y a un revisor, sin herramienta Skill.' },
+      ])}
 
-      <section class="space-y-4">
-        ${apartado('¿En el prompt inicial o poco a poco?')}
-        <p class="max-w-[62ch] leading-relaxed text-tenue">Hay tres formas de equipar a un agente. Las dos primeras responden exactamente a esa pregunta.</p>
-        <div class="overflow-x-auto rounded-lg border border-borde bg-panel">
-          <table class="w-full min-w-[40rem] text-left text-sm">
-            <thead class="text-tenue"><tr class="border-b border-borde"><th class="p-3 font-medium"></th><th class="p-3 font-medium text-white">Precargar<br><span class="font-normal text-tenue">“en el prompt inicial”</span></th><th class="p-3 font-medium text-white">Bajo demanda<br><span class="font-normal text-tenue">“poco a poco”</span></th><th class="p-3 font-medium text-white">Sin skills</th></tr></thead>
-            <tbody class="text-tinta/90">
-              <tr class="border-b border-borde"><td class="p-3 text-tenue">Cómo</td><td class="p-3">${codigo('skills:')} en el archivo del agente</td><td class="p-3">Sin ${codigo('skills:')}, con la herramienta ${codigo('Skill')} disponible</td><td class="p-3">Quitar ${codigo('Skill')} de ${codigo('tools')}</td></tr>
-              <tr class="border-b border-borde"><td class="p-3 text-tenue">Qué entra</td><td class="p-3">La skill <span class="text-white">completa</span>, al arrancar</td><td class="p-3">La descripción; el resto, solo si encaja</td><td class="p-3">Nada</td></tr>
-              <tr class="border-b border-borde"><td class="p-3 text-tenue">Coste</td><td class="p-3">Fijo, en cada arranque</td><td class="p-3">Solo cuando se usa</td><td class="p-3">Cero</td></tr>
-              <tr class="border-b border-borde"><td class="p-3 text-tenue">Fiabilidad</td><td class="p-3 text-ok">Siempre la tiene</td><td class="p-3">Depende de que la descripción encaje</td><td class="p-3">No se desvía</td></tr>
-              <tr><td class="p-3 text-tenue">Para</td><td class="p-3">La formación de base de su rol</td><td class="p-3">Conocimiento ocasional</td><td class="p-3">Agentes de tarea cerrada (auditar, revisar)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        ${caja('Rol del agente frente a skills', `
-          <p>El texto del propio archivo del agente es su <span class="text-white">rol</span>: quién es, qué hace, qué devuelve y qué no debe hacer nunca. Las skills son <span class="text-white">conocimiento reutilizable</span> que pueden compartir varios agentes. Si un método lo usan dos agentes, va en una skill (una sola fuente de verdad), no copiado en el rol de cada uno.</p>
-          <p>Límites oficiales: se precargan hasta 32 skills por agente, y no se puede precargar una skill con ${codigo('disable-model-invocation: true')}.</p>
-        `)}
-      </section>
+      ${recamara(RECAMARA)}
 
-      <section class="space-y-4">
-        ${apartado('La calculadora de equipaje')}
-        <p class="max-w-[62ch] leading-relaxed text-tenue">Configura al agente evaluador del encargo. Para cada skill, decide si la precarga, la carga bajo demanda o no la usa. Mira el coste y los avisos.</p>
-        ${practica('Equipa al agente evaluador de currículums', `
-          <div class="p-5">
-            <ul id="maleta" class="space-y-3"></ul>
-            <label class="mt-5 block max-w-sm text-sm"><span class="text-tenue">Currículums por oferta: <span id="n-cv" class="tabular-nums text-white"></span></span>
-              <input id="cv" type="range" min="50" max="1000" step="50" value="300" class="mt-2 w-full accent-[#C2410C]"></label>
-            <div class="mt-5 grid gap-4 border-t border-borde pt-4 sm:grid-cols-3">
-              <div><p class="text-sm text-tenue">Por currículum</p><p id="t-cv" class="font-display text-2xl font-semibold tabular-nums text-white"></p></div>
-              <div><p class="text-sm text-tenue">Por oferta</p><p id="t-total" class="font-display text-2xl font-semibold tabular-nums text-white"></p></div>
-              <div><p class="text-sm text-tenue">Si se precarga todo</p><p id="t-todo" class="font-display text-2xl font-semibold tabular-nums text-tenue"></p></div>
-            </div>
-            <ul id="maleta-avisos" class="mt-4 space-y-1.5 text-sm" aria-live="polite"></ul>
-            <p class="mt-3 text-xs text-tenue/70">Cifras orientativas: no incluyen el rol del agente ni el propio currículum, y cada skill disponible añade además unos 100 tokens por su descripción.</p>
-          </div>`)}
-      </section>
+      ${pestanas({
+        id: 'orquestacion/skills-agentes',
+        items: [
+          { id: 'mira', t: 'Míralo', sub: 'El clasificador sin temas', html: `
+            ${sesionReal(SESION)}
+            ${caja('Lo que te llevas de esta sesión', `
+              <p><span class="text-white">No hereda nada</span>: ni tu conversación ni tus skills.</p>
+              <p><span class="text-white">Lo que usa siempre, precargado</span>; lo ocasional, bajo demanda.</p>
+              <p><span class="text-white">Medir después del cambio</span>: 31 → 47 de 50.</p>`)}
+          ` },
+          { id: 'dice', t: 'Cómo se dice', sub: 'Las frases para equipar', html: comoSeDice(FRASES) },
+          { id: 'prueba', t: 'Pruébalo', sub: '¿Cómo le doy esta skill?', html: respondedor(RESPONDEDOR) },
+          { id: 'arregla', t: 'Arréglalo', sub: 'Equipaje de más y de menos', html: encuentraFallos(EQUIPO_MALO) },
+          { id: 'entiende', t: 'Entiéndelo', sub: 'Precargar o bajo demanda (consulta)', html: `
+            ${esquema({
+              titulo: 'el equipaje del equipo de clima',
+              nodos: [
+                { quien: 'Claude', t: 'Clasificador ×12', d: 'Precarga temas-clima.' },
+                { quien: 'Código', t: 'Recuento', d: 'Sin skills: es código.' },
+                { quien: 'Claude', t: 'Redactor', d: 'redactar-informe precargada.' },
+                { quien: 'Claude', t: 'Revisor', d: 'Sin herramienta Skill.' },
+                { quien: 'Tú', t: '/enviar-resultados', d: 'Solo tú la lanzas.' },
+              ],
+              nota: 'Una skill precargada que no se usa se paga 12 veces en el clasificador.',
+            })}
+            ${aFondo('Cómo funciona por dentro', A_FONDO)}
+            ${comparativa(COMPARATIVA)}
+            ${arbolDecision(ARBOL)}
+            ${sintomas('Síntomas de un agente mal equipado', SINTOMAS)}
+            ${otrosAmbitos(AMBITOS)}
+          ` },
+          { id: 'aplica', t: 'Aplícalo', sub: 'Equipa al clasificador', html: `
+            <section class="space-y-4">
+              ${apartado('Así lo haría yo: revisar el equipaje de un equipo')}
+              ${promptComentado(COMENTADO)}
+            </section>
+            ${construimos({
+              titulo: 'Equipamos al clasificador de clima',
+              tiempo: '20 min',
+              donde: 'En people-analytics, con la skill temas-clima del pilar 04 (o créala con 8 temas ficticios).',
+              pasos: [
+                { t: 'Crea el agente sin skills', copiar: 'Crea .claude/agents/clasificador-clima.md con la plantilla que te pego, pero sin el campo skills.', espera: 'El agente existe sin equipaje.' },
+                { t: 'Mide sin precargar', copiar: 'Usa el clasificador-clima con datos/referencia/clima_50.csv y dame el acierto y los temas que ha usado.', espera: 'Probablemente temas que no están en la skill.' },
+                { t: 'Precarga y vuelve a medir', copiar: 'Añade skills: [temas-clima] al clasificador y repite la medición.', espera: 'Más acierto y solo los 8 temas.' },
+                { t: 'Anótalo', copiar: 'Añade a docs/arquitectura-agentes.md el acierto antes y después y por qué se precarga. Haz commit.', espera: 'La decisión documentada con su cifra.' },
+              ],
+            })}
+            ${plantilla('Plantilla: .claude/agents/clasificador-clima.md', AGENTE, 'skills: precarga temas-clima entera al arrancar: la usa en cada comentario.')}
+            ${hazloAhora({
+              minutos: 10,
+              texto: 'Para cada agente o skill que tengas, escribe en una línea: ¿qué agente la usa?, ¿siempre o a veces?, ¿tiene consecuencias?',
+              entregable: 'la tabla de equipaje de tus agentes.',
+            })}
+            ${retoConSolucion({
+              titulo: 'Equipa al equipo de onboarding',
+              nivel: 'sin ayuda',
+              enunciado: 'Tres agentes: preparador (hace el plan de acogida de cada persona), revisor (comprueba que el plan cumple la guía) y avisador (prepara el correo al responsable). Skills disponibles: guia-acogida, formato-plan, politicas-rrhh y enviar-correo. Decide qué lleva cada uno y cómo.',
+              pistas: ['¿Qué skill usa el preparador en cada plan?', '¿Debe el revisor cargar otras guías?', '¿Quién envía el correo?'],
+              solucion: `preparador   skills: [guia-acogida, formato-plan]  (siempre)
+             politicas-rrhh bajo demanda (solo si hay dudas)
+revisor      sin herramienta Skill; los criterios de la guía
+             copiados en su cuerpo, para aplicarlos tal cual
+avisador     prepara el borrador del correo; sin enviar-correo
+enviar-correo  disable-model-invocation: true → solo RR. HH.`,
+              comentarios: ['El preparador usa la guía y el formato en cada plan: se precargan.', 'El revisor aplica sus criterios y nada más.', 'Enviar es irreversible: lo lanza una persona.'],
+            })}
+            ${fichaEnlace('skills-agentes', 'Equipar agentes con skills', 'Precargar, bajo demanda, sin skills o solo tú: cuándo usar cada uno y los síntomas de un agente mal equipado.')}
+            ${versionCliente('En un sistema para un cliente, el equipaje de cada agente se documenta y se mide: qué skills lleva, por qué y qué acierto da. Si mañana cambia su método, sabe qué skill actualizar y qué agentes se ven afectados.')}
+            ${piezaInsignia('Los agentes del Copiloto llevan el equipaje justo: el clasificador precarga los temas, el revisor solo sus criterios y el envío sigue siendo tuyo.')}
+            ${repaso([
+              { p: '¿Hereda un subagente las skills que usaste en tu conversación?', r: 'No. Las suyas llegan precargadas (skills:) o las carga bajo demanda.' },
+              { p: '¿Cuándo precargas una skill?', r: 'Cuando el agente la usa en todas sus tareas. Entra completa en cada uso: coste fijo.' },
+              { p: '¿Se puede precargar una skill con disable-model-invocation: true?', r: 'No: esas solo las lanzas tú.' },
+              { p: '¿Cómo impides que un revisor cargue skills?', r: 'Quitándole la herramienta Skill (disallowedTools: Skill).' },
+            ])}
+          ` },
+        ],
+      })}
 
-      <section class="space-y-4">
-        ${apartado('La decisión, caso a caso')}
-        <div class="rounded-lg border border-piloto/40 bg-panel">
-          <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-borde px-5 py-3">
-            <p class="inline-flex items-center gap-2 text-sm font-medium text-piloto"><span class="h-1.5 w-1.5 rounded-full bg-piloto shadow-[0_0_6px_#7C3AED]"></span>¿Cómo equipas a este agente?</p>
-            <p id="dec-marcador" class="text-sm tabular-nums text-tenue"></p>
-          </div>
-          <ol id="dec" class="divide-y divide-borde"></ol>
-        </div>
-      </section>
-
-      <section class="space-y-4">
-        ${apartado('Así queda el archivo del agente')}
-        <div class="grid gap-4 lg:grid-cols-[1fr_18rem]">
-          <pre class="overflow-x-auto whitespace-pre-wrap rounded-lg border border-borde bg-black/40 p-4 font-mono text-[12px] leading-5 text-tinta/90">${EJEMPLO}</pre>
-          <div class="space-y-3 text-sm leading-relaxed text-tenue">
-            <p><span class="text-white">skills:</span> las dos que usa en cada currículum, precargadas.</p>
-            <p><span class="text-white">tools: Read, Skill</span>: puede leer y cargar skills bajo demanda, como la de inglés cuando haga falta.</p>
-            <p><span class="text-white">Ni informe ni envío:</span> el informe es de otro agente y el envío lo decides tú.</p>
-            <p><span class="text-white">El cuerpo</span> es su rol: qué hace, en qué orden y qué devuelve.</p>
-          </div>
-        </div>
-      </section>
-
-      ${caja('Caso real: el agente market-researcher que tienes instalado', `
-        <p>Tu plugin market-researcher trae un agente con un flujo de seis pasos que nombra cinco skills: sector-overview, competitive-analysis, comps-analysis, idea-generation y pptx-author. Léelo como un arquitecto:</p>
-        <ul class="list-disc space-y-1.5 pl-5 marker:text-borde">
-          <li><span class="text-white">Bajo demanda:</span> no tiene campo ${codigo('skills:')}. Las carga en el paso que toca, que es razonable: comps-analysis cuesta unos 11.400 tokens y no siempre se usa.</li>
-          <li><span class="text-piloto">A comprobar:</span> su lista de herramientas es ${codigo('Read, Write, Edit, mcp__capiq__*, mcp__factset__*')} y no incluye ${codigo('Skill')}. Según la documentación, sin esa herramienta un subagente no puede invocar skills. Antes de confiar en él, pruébalo: puede que no consiga usar las skills que su propio flujo le pide.</li>
-          <li><span class="text-white">Dependencias:</span> necesita los servidores MCP de CapIQ y FactSet, que son de pago y no tienes conectados. Sin ellos, el paso de múltiplos no tiene datos.</li>
-          <li><span class="text-ok">Bien resuelto:</span> su descripción dice para qué <em>no</em> sirve, trata los informes de terceros como datos no fiables, exige citar cada cifra, se detiene para que un analista revise y no distribuye nada por su cuenta.</li>
-        </ul>
-        <p>Esta es la lección más valiosa: incluso un agente profesional y bien escrito merece una auditoría de su equipaje antes de meterlo en tu sistema.</p>
-      `)}
-
-      ${caja('Pensar a escala', `
-        <p><span class="text-white">Una fuente de verdad:</span> si tres agentes aplican los mismos criterios, es una skill compartida. Cambias los criterios una vez y los tres se actualizan.</p>
-        <p><span class="text-white">Coste por ejecución:</span> en un sistema que vende a clientes, calcula lo que cuesta cada ejecución de cada agente, como en la calculadora. Es tu margen.</p>
-        <p><span class="text-white">Fuera de Claude Code:</span> con la API de Claude y los agentes gestionados también se asignan skills a cada agente (en su lista de skills). La decisión es la misma: qué lleva siempre y qué carga cuando hace falta.</p>
-      `)}
-
-      ${reto('Diseña el equipo de tu proyecto de análisis de empresas: un agente que criba, uno que analiza a los finalistas y uno que redacta el informe. Para cada uno, escribe qué skills precarga, cuáles quedan bajo demanda y cuáles no debe usar, y calcula qué cuesta analizar 100 empresas. Esa hoja es el plano de tu producto.')}
-
-      ${fuente('documentación oficial de Claude Code, “Create custom subagents” (code.claude.com/docs/en/sub-agents): campo skills, herramienta Skill y context: fork, consultada en noviembre de 2026; caso real del plugin market-researcher instalado en el equipo del alumno.')}
+      ${fuente('documentación oficial de Claude Code (code.claude.com/docs/en/sub-agents: campo skills, herramienta Skill, disallowedTools; /skills: context: fork y disable-model-invocation), consultada en noviembre de 2026. Las cifras de la sesión son ilustrativas.')}
     `,
-
-    init(raiz) {
-      const $ = (s) => raiz.querySelector(s);
-      const cfg = { criterios: 'pre', anonimizar: 'pre', idiomas: 'pre', informe: 'pre', enviar: 'demanda' }; // el error del encargo: todo “por si acaso”
-
-      $('#maleta').innerHTML = MALETA.map(s => `
-        <li class="grid gap-3 rounded-lg border border-borde bg-fondo p-3 md:grid-cols-[1fr_auto] md:items-center" data-s="${s.id}">
-          <div>
-            <p class="font-mono text-[13px] text-white">${s.n}</p>
-            <p class="text-sm text-tenue">${s.d} <span class="whitespace-nowrap tabular-nums">Uso: ${s.uso} %. Peso: ~${fmt(s.tokens)} tokens.</span></p>
-          </div>
-          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Modo para ${s.n}">
-            ${MODOS.map(m => `<button data-m="${m.id}" class="modo rounded-md border px-2.5 py-1 text-sm">${m.t}</button>`).join('')}
-          </div>
-        </li>`).join('');
-
-      const pintar = () => {
-        const n = +$('#cv').value;
-        raiz.querySelectorAll('#maleta [data-s]').forEach(li => {
-          li.querySelectorAll('.modo').forEach(b => {
-            const on = cfg[li.dataset.s] === b.dataset.m;
-            b.className = `modo rounded-md border px-2.5 py-1 text-sm ${on ? 'border-senal bg-senal/10 text-white' : 'border-borde text-tenue hover:text-white'}`;
-            b.setAttribute('aria-pressed', on);
-          });
-        });
-        const porCv = MALETA.reduce((t, s) => t + coste(s, cfg[s.id]), 0);
-        const todo = MALETA.reduce((t, s) => t + s.tokens, 0);
-        $('#n-cv').textContent = fmt(n);
-        $('#t-cv').textContent = `${fmt(porCv)} tokens`;
-        $('#t-total').textContent = `${fmt(porCv * n)} tokens`;
-        $('#t-todo').textContent = `${fmt(todo * n)} tokens`;
-        const av = avisos(cfg);
-        const optimo = MALETA.every(s => cfg[s.id] === s.mejor);
-        $('#maleta-avisos').innerHTML = optimo
-          ? `<li class="text-ok">Equipaje óptimo: ${Math.round((1 - porCv / todo) * 100)} % menos que precargarlo todo, y el agente tiene siempre lo que usa en cada currículum.</li>`
-          : av.map(([k, m]) => `<li class="${k === 'error' ? 'text-[#B91C1C]' : 'text-tenue'}">${m}</li>`).join('');
-      };
-      raiz.querySelectorAll('#maleta [data-s]').forEach(li => li.querySelectorAll('.modo').forEach(b => (b.onclick = () => { cfg[li.dataset.s] = b.dataset.m; pintar(); })));
-      $('#cv').oninput = pintar;
-      pintar();
-
-      // Decisiones
-      const resp = {};
-      const marcador = () => {
-        const n = Object.keys(resp).length, bien = Object.entries(resp).filter(([i, r]) => CASOS[i].ok === r).length;
-        $('#dec-marcador').textContent = n ? `${bien} de ${CASOS.length} decisiones acertadas` : `${CASOS.length} agentes`;
-      };
-      $('#dec').innerHTML = CASOS.map((c, i) => `
-        <li class="p-5" data-c="${i}">
-          <p class="text-white"><span class="mr-2 tabular-nums text-tenue">${i + 1}</span>${c.s}</p>
-          <div class="mt-3 flex flex-wrap gap-2">${OPC.map(o => `<button data-o="${o.id}" class="dec-op ${btn}">${o.t}</button>`).join('')}</div>
-          <p class="dec-exp mt-2 hidden text-sm leading-relaxed"></p>
-        </li>`).join('');
-      raiz.querySelectorAll('[data-c]').forEach(li => {
-        const i = +li.dataset.c, c = CASOS[i];
-        li.querySelectorAll('.dec-op').forEach(b => (b.onclick = () => {
-          const bien = b.dataset.o === c.ok;
-          resp[i] = b.dataset.o;
-          li.querySelectorAll('.dec-op').forEach(x => x.classList.remove('border-ok', 'border-[#B91C1C]'));
-          b.classList.add(bien ? 'border-ok' : 'border-[#B91C1C]');
-          const e = li.querySelector('.dec-exp');
-          e.className = `dec-exp mt-2 text-sm leading-relaxed ${bien ? 'text-ok' : 'text-[#B91C1C]'}`;
-          e.textContent = (bien ? 'Correcto. ' : `Mejor: ${OPC.find(o => o.id === c.ok).t.toLowerCase()}. `) + c.por;
-          marcador();
-        }));
-      });
-      marcador();
-    },
   };
 })();

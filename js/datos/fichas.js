@@ -26,6 +26,34 @@ function fichaDecision(clave, tituloSintomas) {
 
 const FICHAS = [
   {
+    id: 'chat-agente-script',
+    titulo: 'Chat, agente o script',
+    resumen: 'Qué usar en cada caso, las preguntas para decidir y los síntomas de un agente mal encargado.',
+    pilar: 'orquestacion', leccion: 'agente', actualizada: '2026-11-20',
+    cuerpo: () => fichaDecision('orquestacion/agente', 'Síntomas de un agente mal encargado'),
+  },
+  {
+    id: 'subagentes',
+    titulo: 'Subagentes: cuándo delegar',
+    resumen: 'Tu conversación, un subagente puntual, uno del proyecto o varios en paralelo: cuándo usar cada uno y los síntomas de delegar mal.',
+    pilar: 'orquestacion', leccion: 'subagentes', actualizada: '2026-11-20',
+    cuerpo: () => fichaDecision('orquestacion/subagentes', 'Síntomas de delegar mal (o no delegar)'),
+  },
+  {
+    id: 'que-pieza',
+    titulo: '¿Qué pieza necesito?',
+    resumen: 'CLAUDE.md, skill, comando, subagente, MCP, hook o nada: frente a frente, el orden de las preguntas y los síntomas de una pieza en el sitio equivocado.',
+    pilar: 'orquestacion', leccion: 'decidir', actualizada: '2026-11-20',
+    cuerpo: () => fichaDecision('orquestacion/decidir', 'Síntomas de una pieza en el sitio equivocado'),
+  },
+  {
+    id: 'skills-agentes',
+    titulo: 'Equipar agentes con skills',
+    resumen: 'Precargar, bajo demanda, sin skills o solo tú: cuándo usar cada uno y los síntomas de un agente mal equipado.',
+    pilar: 'orquestacion', leccion: 'skills-agentes', actualizada: '2026-11-20',
+    cuerpo: () => fichaDecision('orquestacion/skills-agentes', 'Síntomas de un agente mal equipado'),
+  },
+  {
     id: 'aislar-trabajos',
     titulo: 'Aislar trabajos: commit, rama o worktree',
     resumen: 'Cuándo basta un commit, cuándo una rama y cuándo un worktree, las preguntas para decidir y los síntomas de un worktree mal montado.',

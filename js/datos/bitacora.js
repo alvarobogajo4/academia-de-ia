@@ -445,4 +445,14 @@ const BITACORA = [
     porque: 'Montar agentes es fácil; montar un sistema que acierta, cuesta lo razonable y se puede revisar, no. Y ser referente exige un plan visible, no solo lecciones terminadas.',
     concepto: 'El patrón más simple que funcione, medido antes de multiplicarlo', pilar: 'orquestacion',
   },
+  {
+    fecha: '2026-11-20', titulo: 'Pilar 05 entero en formato academia',
+    hicimos: [
+      'Las cuatro lecciones que quedaban en el formato antiguo (qué es un agente, subagentes, subagente/skill/MCP y equipar agentes con skills) pasan a pestañas: sesión real, frases para el chat, respondedor, algo heredado que arreglar, consulta y aplicación.',
+      'Cada una con su recámara de prompts y su ficha en PDF. Tres términos nuevos en el vocabulario: criterio de terminado, contexto aislado y precargar una skill.',
+      'Hilo común: el criterio de terminado de un agente, el encargo autosuficiente de un subagente, “dónde se garantiza” cada pieza y medir el agente antes y después de cambiar su equipaje.',
+    ],
+    porque: 'El pilar de orquestación es el que más se usa para montar proyectos grandes: tenía que ser igual de práctico de principio a fin.',
+    concepto: 'Cada pieza, con su garantía y su medida', pilar: 'orquestacion',
+  },
 ];
