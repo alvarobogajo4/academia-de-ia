@@ -394,4 +394,14 @@ const BITACORA = [
     porque: 'Escribir un CLAUDE.md lleva cinco minutos; lo difícil es que no invente tus reglas, que esté en el sitio correcto y que siga funcionando cuando lo hereda otra persona.',
     concepto: 'Instrucciones persistentes: escribir, probar y sanear', pilar: 'dia-cero',
   },
+  {
+    fecha: '2026-11-20', titulo: 'El progreso, sin comandos, y la Recámara de prompts',
+    hicimos: [
+      'Diagnóstico: el progreso de un día de estudio no llegó a GitHub porque ese navegador no estaba conectado a progreso.json. La web ahora lo avisa arriba, con un botón para conectarlo.',
+      'Dos accesos directos: “Abrir academia” (trae el progreso y abre la web) y “Guardar progreso” (lo sube). Si los dos ordenadores tienen progreso nuevo, se juntan lecciones y pasos de ambos. Probados con un GitHub simulado y dos ordenadores: guardado, conflicto, sin cambios y sin internet.',
+      'Recámara de prompts: en cada lección, un desplegable con prompts de arquitecto listos para copiar, con el vocabulario profesional resaltado y explicado; y una sección propia en el menú con todos los prompts y el glosario. Piloto con los cuatro prompts de Carpetas y diez términos.',
+    ],
+    porque: 'Una herramienta que depende de acordarse de dos comandos acaba fallando el día que más importa. Y el vocabulario de arquitecto se aprende usándolo: tenerlo a mano en cada proyecto lo convierte en costumbre.',
+    concepto: 'Quitar fricción del proceso y aprender el lenguaje del oficio usándolo', pilar: 'dia-cero',
+  },
 ];

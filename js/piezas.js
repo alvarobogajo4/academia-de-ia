@@ -732,6 +732,51 @@ window.Piezas = (function () {
     });
   }
 
+  // ================= Recámara de prompts =================
+  // Prompts de arquitecto listos para reutilizar. En el texto, [[frase|id]] marca vocabulario del glosario
+  // (js/datos/glosario.js): se resalta al mostrarlo y desaparece al copiar.
+  // prompt: { id, titulo, cuando, texto }
+  const MARCA = /\[\[([^\]|]+)\|([^\]]+)\]\]/g;
+  const glosarioPor = (id) => (typeof GLOSARIO !== 'undefined' ? GLOSARIO : []).find(g => g.id === id);
+  const vocabularioDe = (texto) => [...new Set([...texto.matchAll(MARCA)].map(m => m[2]))].map(glosarioPor).filter(Boolean);
+  const textoMarcado = (texto) => esc(texto).replace(MARCA, (_, frase, id) => {
+    const g = glosarioPor(id);
+    return `<mark class="rounded-sm bg-[#FEF7E0] px-0.5 text-white ring-1 ring-[#E9D9A6]"${g ? ` title="${esc(g.t)}: ${esc(g.significa)}"` : ''}>${frase}</mark>`;
+  });
+  const promptRecamara = (p, encabezado = '') => {
+    const vocab = vocabularioDe(p.texto);
+    return `
+    <article class="min-w-0 space-y-3 rounded-lg border border-borde bg-panel p-4" data-prompt-recamara="${p.id}">
+      ${encabezado}
+      <p class="font-display text-lg font-semibold leading-tight text-white">${p.titulo}</p>
+      <p class="text-sm leading-relaxed text-tinta/90"><span class="font-medium text-white">Cuándo:</span> ${p.cuando}</p>
+      <div class="relative min-w-0">
+        <pre class="overflow-x-auto whitespace-pre-wrap rounded-lg border border-borde bg-black/40 p-4 pr-20 font-mono text-[12.5px] leading-6 text-white">${textoMarcado(p.texto)}</pre>
+        <button type="button" data-copiar class="absolute right-2 top-2 rounded-md border border-borde bg-panel px-2.5 py-1 text-xs text-tenue hover:border-senal hover:text-senal">Copiar</button>
+      </div>
+      ${vocab.length ? `
+      <div class="text-sm">
+        <p class="font-medium text-white">Vocabulario de arquitecto</p>
+        <ul class="mt-1 space-y-1">${vocab.map(g => `<li class="leading-relaxed text-tinta/90"><span class="rounded-sm bg-[#FEF7E0] px-1 text-white">${g.t}</span> ${g.significa}</li>`).join('')}</ul>
+      </div>` : ''}
+    </article>`;
+  };
+  // Desplegable de la lección: cerrado por defecto, se abre tocando el título
+  const recamara = (prompts) => `
+    <details class="group rounded-lg border border-borde bg-panel" data-recamara>
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-fondo">
+        <span>
+          <span class="block text-sm font-medium text-senal">Recámara de prompts</span>
+          <span class="block font-display text-xl font-semibold leading-tight text-white">${prompts.length} prompts de arquitecto para reutilizar</span>
+        </span>
+        <span class="shrink-0 text-sm"><span class="text-senal group-open:hidden">Abrir</span><span class="hidden text-tenue group-open:inline">Cerrar</span></span>
+      </summary>
+      <div class="space-y-4 border-t border-borde p-5">
+        <p class="max-w-[64ch] text-sm leading-relaxed text-tenue">Listos para copiar cuando empieces un proyecto real. Lo resaltado es vocabulario de arquitecto: fíjate en cómo se dice, y poco a poco escribirás así sin mirar. Todos están también en la <a href="#recamara" class="text-senal underline underline-offset-4">Recámara</a> del menú.</p>
+        <div class="grid gap-4 xl:grid-cols-2">${prompts.map(p => promptRecamara(p)).join('')}</div>
+      </div>
+    </details>`;
+
   // Activa botones de copiar y pasos marcables dentro de una lección (lo llama app.js)
   const CLAVE_PASOS = 'curso-claude-pasos';
   const leerPasos = () => { try { return JSON.parse(localStorage.getItem(CLAVE_PASOS)) || {}; } catch { return {}; } };
@@ -781,6 +826,7 @@ window.Piezas = (function () {
     promptComentado, esquema, otrosAmbitos, fichaEnlace,
     etapa, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion,
     pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, selectorProyecto, respondedor,
+    recamara, promptRecamara,
   };
 })();
 

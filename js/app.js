@@ -90,6 +90,7 @@ const ICONOS = {
   chuleta: '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>',
   bitacora: '<path d="M5 3h11l3 3v15H5zM9 8h6M9 12h6M9 16h4"/>',
   fichas: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',
+  recamara: '<path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/>',
 };
 
 function enlaceMenu(href, texto, id) {
@@ -137,7 +138,7 @@ function pintarMenu() {
     ${titulo('Proyectos')}
     <ul>${enlaceMenu('#proyectos', 'Mis proyectos', 'proyectos')}${enlaceMenu('#laboratorio', 'Laboratorio', 'laboratorio')}</ul>
     ${titulo('Consulta')}
-    <ul>${enlaceMenu('#fichas', 'Fichas en PDF', 'fichas')}${enlaceMenu('#chuleta', 'Chuleta de comandos', 'chuleta')}${enlaceMenu('#bitacora', 'Bitácora', 'bitacora')}</ul>`;
+    <ul>${enlaceMenu('#recamara', 'Recámara de prompts', 'recamara')}${enlaceMenu('#fichas', 'Fichas en PDF', 'fichas')}${enlaceMenu('#chuleta', 'Chuleta de comandos', 'chuleta')}${enlaceMenu('#bitacora', 'Bitácora', 'bitacora')}</ul>`;
 
   document.querySelectorAll('[data-plegar]').forEach(b => (b.onclick = () => {
     const id = b.dataset.plegar;
@@ -210,6 +211,7 @@ function vistaInicio() {
   const apoyo = [
     ['#tecnologias', 'Tecnologías', `${TECNOLOGIAS.length} tecnologías explicadas: qué son, cuándo usarlas y cómo pedirlas.`],
     ['#proyectos', 'Mis proyectos', `${PROYECTOS.length} proyectos vendibles para construir aplicando el curso.`],
+    ['#recamara', 'Recámara de prompts', 'Prompts de arquitecto listos para copiar y el vocabulario para escribirlos tú.'],
     ['#fichas', 'Fichas en PDF', 'Resúmenes de una página con esquemas, para descargar y tener a mano.'],
     ['#chuleta', 'Chuleta de comandos', 'Comandos, atajos y archivos de Claude Code a mano.'],
     ['#bitacora', 'Bitácora', 'Cómo estamos construyendo esta academia, paso a paso.'],
@@ -455,7 +457,30 @@ const TEXTO_SYNC = {
   'no-disponible': ['Solo en este navegador', 'text-tenue'],
   'error': ['No se pudo sincronizar · Ver', 'text-[#B91C1C]'],
 };
+// Aviso visible cuando el progreso solo vive en este navegador (no viajará al otro ordenador)
+const AVISO_SYNC = {
+  'sin-conectar': ['Tu progreso solo se guarda en este navegador: en el otro ordenador no lo verás.', 'Conectar progreso.json', () => (location.hash = '#progreso')],
+  'reconectar': ['Tu progreso no se está guardando en progreso.json: falta confirmar el permiso de este navegador.', 'Reconectar', () => window.Sync.reconectar()],
+  'error': ['No se pudo escribir en progreso.json.', 'Ver qué pasa', () => (location.hash = '#progreso')],
+  'no-disponible': ['Este navegador no puede guardar en progreso.json: usa Chrome o Edge para que tu progreso viaje entre ordenadores.', 'Mi progreso', () => (location.hash = '#progreso')],
+};
+let avisoCerrado = false;   // "Ahora no": se oculta hasta recargar la página
+function pintarAvisoSync() {
+  const el = document.getElementById('aviso-sync');
+  if (!el) return;
+  const a = AVISO_SYNC[window.Sync.estado];
+  if (!a || avisoCerrado) { el.className = 'hidden'; return; }
+  el.className = 'flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-senal/40 bg-senal/[.06] px-4 py-2.5 text-sm text-tinta sm:px-8';
+  el.innerHTML = `
+    <p class="min-w-0 flex-1">${a[0]}</p>
+    <button type="button" id="aviso-sync-ok" class="rounded-md bg-senal px-3 py-1.5 font-medium text-fondo hover:bg-white">${a[1]}</button>
+    <button type="button" id="aviso-sync-no" class="text-tenue hover:text-senal">Ahora no</button>`;
+  el.querySelector('#aviso-sync-ok').onclick = a[2];
+  el.querySelector('#aviso-sync-no').onclick = () => { avisoCerrado = true; pintarAvisoSync(); };
+}
+
 function pintarSync() {
+  pintarAvisoSync();
   const el = document.getElementById('sync-estado');
   if (!el) return;
   const [texto, color] = TEXTO_SYNC[window.Sync.estado] || TEXTO_SYNC['sin-conectar'];

@@ -366,5 +366,66 @@ window.SECCIONES = (function () {
     },
   };
 
-  return { progreso, tecnologias, proyectos, laboratorio, chuleta, bitacora, fichas };
+  // ---------- Recámara: todos los prompts de arquitecto y su vocabulario ----------
+  // Lee los prompts de cada lección (window.LECCIONES[clave].datos.RECAMARA): una sola fuente.
+  const promptsRecamara = () => PILARES.flatMap(p => p.lecciones.flatMap(l => {
+    const r = window.LECCIONES[`${p.id}/${l.id}`]?.datos?.RECAMARA || [];
+    return r.map(x => ({ ...x, pilar: p, leccion: l }));
+  }));
+  const recamaraSeccion = {
+    titulo: 'Recámara de prompts',
+    html(sub) {
+      const { promptRecamara } = window.Piezas;
+      const todos = promptsRecamara();
+      const pestana = (href, texto, on) => `<a href="${href}" class="rounded-md px-3 py-1.5 text-sm ${on ? 'bg-senal text-fondo' : 'border border-borde text-tinta hover:border-senal/60'}">${texto}</a>`;
+      const barra = `<nav class="flex flex-wrap gap-2" aria-label="Recámara">${pestana('#recamara', `Prompts (${todos.length})`, sub !== 'vocabulario')}${pestana('#recamara/vocabulario', `Vocabulario (${GLOSARIO.length})`, sub === 'vocabulario')}</nav>`;
+      const intro = cabecera('Recámara de prompts', 'Los prompts de arquitecto de todas las lecciones, listos para copiar cuando empieces un proyecto real. Lo resaltado es vocabulario profesional: úsalo hasta que te salga solo.');
+
+      if (sub === 'vocabulario') {
+        const usos = (id) => todos.filter(p => p.texto.includes(`|${id}]]`));
+        const lista = [...GLOSARIO].sort((a, b) => a.t.localeCompare(b.t, 'es'));
+        return `
+          <div class="mx-auto max-w-4xl space-y-8 pb-16">
+            ${intro}
+            ${barra}
+            <ul class="divide-y divide-borde border-y border-borde">
+              ${lista.map(g => `
+                <li class="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[14rem_minmax(0,1fr)]">
+                  <p class="font-display text-xl font-semibold leading-tight text-white">${g.t}</p>
+                  <div class="space-y-1 text-sm leading-relaxed">
+                    <p class="text-tinta">${g.significa}</p>
+                    <p class="text-tinta/90"><span class="text-tenue">Así suena:</span> <span class="font-mono text-[12.5px] text-white">“${g.ejemplo}”</span></p>
+                    ${usos(g.id).length ? `<p class="text-tenue">Aparece en: ${usos(g.id).map(p => `<a href="#recamara" class="text-senal underline underline-offset-4">${p.titulo}</a>`).join(' · ')}</p>` : ''}
+                  </div>
+                </li>`).join('')}
+            </ul>
+          </div>`;
+      }
+
+      const pilares = PILARES.filter(p => todos.some(x => x.pilar === p));
+      return `
+        <div class="mx-auto max-w-4xl space-y-8 pb-16">
+          ${intro}
+          ${barra}
+          ${pilares.length > 1 ? `
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por pilar">
+            <button type="button" data-rc-filtro="" class="rc-filtro rounded-full border border-senal px-3 py-1 text-sm text-senal">Todos</button>
+            ${pilares.map(p => `<button type="button" data-rc-filtro="${p.id}" class="rc-filtro rounded-full border border-borde px-3 py-1 text-sm text-tinta hover:border-senal/60">${p.num} · ${p.titulo}</button>`).join('')}
+          </div>` : ''}
+          <div class="space-y-4">
+            ${todos.map(x => `<div data-rc-pilar="${x.pilar.id}">${promptRecamara(x, `<p class="text-xs text-tenue">Pilar ${x.pilar.num} · <a href="#${x.pilar.id}/${x.leccion.id}" class="hover:text-senal">${x.leccion.t}</a></p>`)}</div>`).join('')}
+          </div>
+          <p class="text-sm text-tenue">La recámara crece con cada lección. Por ahora, los prompts de la lección de Carpetas.</p>
+        </div>`;
+    },
+    init(raiz) {
+      window.Piezas.activar(raiz, 'recamara');
+      raiz.querySelectorAll('.rc-filtro').forEach(b => (b.onclick = () => {
+        raiz.querySelectorAll('.rc-filtro').forEach(x => { const on = x === b; x.classList.toggle('border-senal', on); x.classList.toggle('text-senal', on); x.classList.toggle('border-borde', !on); });
+        raiz.querySelectorAll('[data-rc-pilar]').forEach(c => c.classList.toggle('hidden', !!b.dataset.rcFiltro && c.dataset.rcPilar !== b.dataset.rcFiltro));
+      }));
+    },
+  };
+
+  return { progreso, tecnologias, proyectos, laboratorio, chuleta, bitacora, fichas, recamara: recamaraSeccion };
 })();

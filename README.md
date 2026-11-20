@@ -30,13 +30,18 @@ git push      # sube tus cambios
 
 ### Que tu progreso viaje entre ordenadores
 
-El progreso (lecciones completadas y pasos marcados) se guarda en **`progreso.json`**, dentro del repositorio, y viaja con git como todo lo demás. Funciona en **Chrome y Edge**.
+El progreso (lecciones completadas y pasos marcados) se guarda en **`progreso.json`**, dentro del repositorio. Funciona en **Chrome y Edge**.
 
-1. **Primer ordenador:** en la web, *Mi progreso → Crear progreso.json* y guárdalo en la raíz del proyecto (junto a `index.html`). Después, `git add -A`, `git commit` y `git push`.
-2. **Otro ordenador:** `git pull`, y en la web *Mi progreso → Abrir progreso.json*.
-3. **A partir de ahí es automático:** cada cosa que completas se escribe en el archivo, y al abrir la web gana la versión más reciente. En una sesión nueva del navegador puede pedirte un clic para confirmar el permiso (lo verás en el menú lateral).
+**Una vez en cada ordenador:** abre la web y conecta el archivo en *Mi progreso → Crear progreso.json* (el primero) o *Abrir progreso.json* (el otro), guardándolo en la raíz del proyecto, junto a `index.html`. Mientras no esté conectado, la web muestra un aviso arriba: lo que hagas solo quedaría en ese navegador.
 
-Tu rutina: **`git pull` al empezar; `git add -A`, `git commit` y `git push` al terminar.** Si usas otro navegador: *Mi progreso → Exportar / Importar*.
+**Cada día, sin escribir comandos:**
+
+- **`Abrir academia.bat`** (doble clic): trae el progreso del otro ordenador y abre la web.
+- **`Guardar progreso.bat`** (doble clic, al terminar): sube tu progreso a GitHub.
+
+Si estudiaste en los dos ordenadores sin guardar entre medias, el script junta el progreso de ambos: ninguna lección completada se pierde. Solo toca `progreso.json`; el resto de cambios se hacen con git como siempre. Puedes crear un acceso directo de los dos `.bat` en el escritorio.
+
+Si usas otro navegador: *Mi progreso → Exportar / Importar*.
 
 ## Colaborar (compañeros de equipo)
 
@@ -61,6 +66,7 @@ index.html            → la carcasa: menú y orden de carga
 js/datos/             → temario, tecnologías, proyectos, chuleta, bitácora, modelos y precios
 js/piezas.js          → piezas de lección (dónde va esto, construimos juntos, repaso…)
 js/app.js             → progreso, menú, portada, pilares y lecciones
+herramientas/         → sincronizar.bat (lo usan Abrir academia y Guardar progreso)
 modulos/<nn>-<pilar>/ → una lección por archivo
 docs/                 → fuentes oficiales y plan del máster
 ```

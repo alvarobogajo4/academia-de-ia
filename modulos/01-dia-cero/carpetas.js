@@ -5,7 +5,7 @@
 (function () {
   const { encargo, apartado, caja, fuente, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso,
     promptComentado, esquema, otrosAmbitos, fichaEnlace, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion,
-    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, selectorProyecto, respondedor } = window.Piezas;
+    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, selectorProyecto, respondedor, recamara } = window.Piezas;
 
   const CARPETAS = [
     { id: 'crudos', donde: 'datos/crudos/', quien: 'Las exportaciones originales del HRIS, tal cual llegan.', cuando: 'Nadie las modifica y no van a git. Si algo sale mal, se vuelve a ellas.' },
@@ -125,6 +125,51 @@
       { ambito: 'Brecha salarial', caso: 'El registro retributivo y la auditoría salarial.', cambia: 'Los crudos son salarios individuales: mejor fuera del proyecto, en una ubicación protegida que el script lee. En el proyecto, solo ficticios para desarrollar y salidas agregadas.', riesgo: 'Un CSV de salarios en una carpeta sincronizada o en un commit es una fuga de datos sensibles. La estructura es tu primera barrera.' },
     ],
   };
+  // ---------- Recámara de prompts: los de esta lección, listos para un proyecto real ----------
+  // [[frase|id]] = vocabulario de arquitecto (js/datos/glosario.js)
+  const RECAMARA = [
+    {
+      id: 'estructura-nueva',
+      titulo: 'Diseñar la estructura de un proyecto nuevo',
+      cuando: 'El primer día de cualquier proyecto de datos, antes de que exista ningún archivo.',
+      texto: `Voy a empezar {{PROYECTO}}: {{QUÉ HACE, EN DOS FRASES}}. Los datos de origen salen de {{People Connect / otra fuente}} y {{son / no son}} datos personales. Lo usaremos {{quién}} y se compartirá con las herramientas de la empresa (SharePoint y Teams), no con GitHub.
+
+[[Restricciones no negociables|restriccion]]: los originales nunca se modifican; nada con datos personales ni secretos entra en el repositorio; todo resultado tiene que ser [[regenerable|regenerable]] con un comando desde los originales.
+
+[[Propón antes de crear|proponer]]: la estructura como un árbol, con una línea por carpeta (qué contiene, si entra en el repositorio y por qué) y el .gitignore. Cada carpeta debe tener una regla distinta; si dos comparten regla, fusiónalas. No crees nada todavía.`,
+    },
+    {
+      id: 'reorganizar-heredado',
+      titulo: 'Reorganizar un proyecto heredado sin romper nada',
+      cuando: 'Te dejan una carpeta desordenada (o es la tuya de hace un año) y tiene que seguir funcionando.',
+      texto: `Antes de cambiar nada, haz un [[inventario|inventario]] y solo informa: ¿el proyecto está en git? ¿Hay datos personales, secretos o rutas de mi ordenador en algún archivo o en el historial?
+
+Después clasifica cada archivo contra esta estructura objetivo: {{PEGA EL ÁRBOL}}. Lo que no sepas clasificar, márcalo: no decidas por mí qué versión es la buena.
+
+Cuando lo apruebe, hazlo de forma [[reversible|reversible]]: rama nueva y git mv. No borres nada; lo dudoso va a revisar/.
+
+[[Criterio de aceptación|aceptacion]]: con los datos ficticios, el proceso da las mismas cifras antes y después. Si algo se convierte de notebook a script, haz una [[prueba de paridad|paridad]] antes de retirar el notebook.`,
+    },
+    {
+      id: 'revisar-antes-commit',
+      titulo: 'Revisar qué se sube antes del primer commit',
+      cuando: 'Antes del primer commit y cada vez que añadas una carpeta o un tipo de archivo nuevo.',
+      texto: `Antes de hacer commit, ejecuta git status y lista todo lo que entraría en el repositorio. Señala cualquier archivo con datos personales, secretos o rutas de mi ordenador, y cualquier resultado que no sea [[regenerable|regenerable]].
+
+Aplica [[minimización de datos|minimizacion]]: si algo no es imprescindible en el repositorio, propón sacarlo con el .gitignore. No hagas commit hasta que lo confirme.`,
+    },
+    {
+      id: 'adaptar-tipo',
+      titulo: 'Adaptar la estructura a otro tipo de proyecto',
+      cuando: 'El proyecto no es un pipeline de datos: un panel de Power BI, un modelo de machine learning, una app para el equipo.',
+      texto: `Adapta esta estructura base a {{TIPO DE PROYECTO}}: {{PEGA EL ÁRBOL BASE}}.
+
+Dime qué carpetas añades, cuáles sobran y por qué. Mantén una única [[fuente de verdad|fuente]] para cada dato: los originales en un solo sitio y todo lo demás derivado de ellos. Si los datos viven fuera del proyecto (SharePoint), [[apunta a ellos, no los copies|apuntar]].
+
+Señala los riesgos propios de este tipo de proyecto y cómo los cubre la estructura. [[Propón antes de crear|proponer]]: no crees nada todavía.`,
+    },
+  ];
+
   // ---------- 1 · Míralo: una sesión real ----------
   const SESION_ARRANQUE = {
     id: 'carpetas-arranque',
@@ -305,7 +350,7 @@
   };
 
   window.LECCIONES['dia-cero/carpetas'] = {
-    datos: { COMPARATIVA, ARBOL, SINTOMAS },   // los reutiliza la ficha "estructura-proyecto" (una sola fuente)
+    datos: { COMPARATIVA, ARBOL, SINTOMAS, RECAMARA },   // la ficha "estructura-proyecto" y la sección Recámara los leen de aquí
     html: ({ pilar }) => {
       PROYECTOS.opciones[0].arbol = ESTRUCTURA;
       PROYECTOS.opciones[2].arbol = RETO_SOLUCION;
@@ -317,6 +362,8 @@
         { t: 'Los datos reales, aparte', d: 'Los originales de People Connect en una sola carpeta, intactos y fuera de git. Para trabajar, datos inventados.' },
         { t: 'Claude crea; tú decides', d: 'Las carpetas las crea Claude en segundos. Tu trabajo es pedirlo con el contexto justo y comprobar antes del primer commit.' },
       ])}
+
+      ${recamara(RECAMARA)}
 
       ${pestanas({
         id: 'dia-cero/carpetas',
