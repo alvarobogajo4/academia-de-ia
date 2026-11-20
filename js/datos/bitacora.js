@@ -404,4 +404,14 @@ const BITACORA = [
     porque: 'Una herramienta que depende de acordarse de dos comandos acaba fallando el día que más importa. Y el vocabulario de arquitecto se aprende usándolo: tenerlo a mano en cada proyecto lo convierte en costumbre.',
     concepto: 'Quitar fricción del proceso y aprender el lenguaje del oficio usándolo', pilar: 'dia-cero',
   },
+  {
+    fecha: '2026-11-20', titulo: 'Scaffolding en formato academia',
+    hicimos: [
+      'Sesión real: “hazme el cierre” devuelve 412 líneas; después, el mismo trabajo con plan en una tabla, la duda que Claude saca a la luz (la validación con nómina) y una etapa cada vez probando también el error.',
+      'Respondedor “¿cómo arranco este trabajo?” (explorar, pedirlo de una vez, script, pipeline o partir algo existente), el juego de ordenar el Día Cero, etapas según el proyecto y un cierre.py monolítico con siete fallos que se parte en etapas con prueba de paridad.',
+      'Recámara con cuatro prompts (esqueleto con contratos, partir un monolito, validaciones en las fronteras, explorar una exportación nueva) y cinco términos nuevos en el glosario.',
+    ],
+    porque: 'Lo que hace profesional un proceso no es el código, sino que se pueda revisar, repartir y arreglar: etapas con contrato, fronteras validadas y una cifra de control.',
+    concepto: 'Diseñar el contrato antes que la lógica', pilar: 'dia-cero',
+  },
 ];

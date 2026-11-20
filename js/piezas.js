@@ -715,7 +715,7 @@ window.Piezas = (function () {
         const x = r.responder(texto);
         salida.innerHTML = (x ? `
           <div class="space-y-2 rounded-md border border-senal/40 bg-senal/[.04] p-4">
-            <p class="text-sm text-tenue">Va en</p>
+            <p class="text-sm text-tenue">${r.etiqueta || 'Va en'}</p>
             <p class="font-display text-2xl font-semibold text-white">${x.t}</p>
             ${x.git ? `<p class="text-sm text-tinta"><span class="font-medium text-white">¿A git?</span> ${x.git}</p>` : ''}
             <p class="text-sm leading-relaxed text-tinta"><span class="font-medium text-white">Por qué:</span> ${x.porque}</p>
