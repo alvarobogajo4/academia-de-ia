@@ -424,4 +424,14 @@ const BITACORA = [
     porque: 'Con las cinco lecciones del pilar 01, el arranque de cualquier proyecto (estructura, reglas, esqueleto y forma de compartirlo) queda cubierto por prompts listos para usar y por el vocabulario para escribir los tuyos.',
     concepto: 'Un repertorio profesional que se usa, no se memoriza', pilar: 'dia-cero',
   },
+  {
+    fecha: '2026-11-20', titulo: 'Test del pilar 01 renovado',
+    hicimos: [
+      'Diez casos que cubren las cinco lecciones, incluida la nueva de compartir en la empresa (git sin GitHub, apuntar en lugar de copiar, el riesgo de git dentro de OneDrive) y cómo se le pide cada cosa a Claude Code.',
+      'Ejercicio previo al proyecto: escribir tu propio prompt de arranque sin mirar la Recámara y compararlo.',
+      'El proyecto del pilar pasa a ser el repositorio auditado y listo para la empresa, con una checklist de arranque (docs/arranque.md) reutilizable en cualquier proyecto.',
+    ],
+    porque: 'El test tiene que medir lo que harás de verdad: decidir y saber decirlo. Y el cierre del pilar deja una herramienta propia, la checklist, que sirve para cada proyecto nuevo.',
+    concepto: 'Evaluar decisiones aplicadas, no definiciones', pilar: 'dia-cero',
+  },
 ];
