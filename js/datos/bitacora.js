@@ -414,4 +414,14 @@ const BITACORA = [
     porque: 'Lo que hace profesional un proceso no es el código, sino que se pueda revisar, repartir y arreglar: etapas con contrato, fronteras validadas y una cifra de control.',
     concepto: 'Diseñar el contrato antes que la lógica', pilar: 'dia-cero',
   },
+  {
+    fecha: '2026-11-20', titulo: 'Pilar 01 con su recámara completa',
+    hicimos: [
+      'Recámara en CLAUDE.md (escribirlo con una entrevista, comprobar que funciona tras /clear, sanearlo con /doctor prompt-audit y decidir dónde va una instrucción nueva) y en Compartir (plan para compartir en la empresa, desacoplar rutas y datos, preparar una versión para el equipo y el resumen para IT y protección de datos).',
+      'El glosario llega a 23 términos, todos usados en algún prompt: regla comprobable, coste fijo de contexto, alcance, barrera técnica, desacoplar, versión publicable, mínimo privilegio y trazabilidad.',
+      'La sección Recámara reúne ya 16 prompts del pilar 01, en el orden de las lecciones.',
+    ],
+    porque: 'Con las cinco lecciones del pilar 01, el arranque de cualquier proyecto (estructura, reglas, esqueleto y forma de compartirlo) queda cubierto por prompts listos para usar y por el vocabulario para escribir los tuyos.',
+    concepto: 'Un repertorio profesional que se usa, no se memoriza', pilar: 'dia-cero',
+  },
 ];

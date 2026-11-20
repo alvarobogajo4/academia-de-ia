@@ -5,7 +5,7 @@
 (function () {
   const { encargo, apartado, caja, codigo, fuente, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso,
     promptComentado, esquema, fichaEnlace, aFondo, comparativa, arbolDecision, sintomas,
-    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, selectorProyecto, respondedor, dondeVa } = window.Piezas;
+    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, selectorProyecto, respondedor, dondeVa, recamara } = window.Piezas;
 
   // ---------- Dónde vive cada cosa ----------
   const LUGARES = [
@@ -14,6 +14,56 @@
     { id: 'publicado', donde: 'Lo publicado', ruta: 'SharePoint · “Copiloto/versiones”', quien: 'Un .zip del método por versión (sin datos ni .env).', cuando: 'Es como lo recibe Marta. Cada versión con fecha y una nota de cambios.' },
     { id: 'entregables', donde: 'Los entregables', ruta: 'Teams · canal del equipo o SharePoint “Informes”', quien: 'El informe del cierre, agregado.', cuando: 'Donde dirección y el equipo ya leen las cosas.' },
     { id: 'secretos', donde: 'Los secretos', ruta: '.env en cada ordenador', quien: 'Claves de API, rutas personales.', cuando: 'Nunca se comparten por Teams ni por correo: cada persona tiene el suyo.' },
+  ];
+
+  // ---------- Recámara de prompts ([[frase|id]] = vocabulario de js/datos/glosario.js) ----------
+  const RECAMARA = [
+    {
+      id: 'compartir-plan',
+      titulo: 'Plan para compartir un proyecto dentro de la empresa',
+      cuando: 'Una compañera tiene que usar tu proyecto y no podéis usar GitHub.',
+      texto: `En mi empresa tenemos {{SharePoint, Teams y OneDrive}}; no podemos usar GitHub para proyectos internos y {{no sé si hay / hay}} servidor de código. Los datos de People Connect son personales y viven en una biblioteca de SharePoint con [[mínimo privilegio|minimo-privilegio]]: solo accede quien lo necesita.
+
+Propón cómo compartir este proyecto con {{QUIÉN}}: dónde vive el código, dónde los datos, cómo le llega cada [[versión publicable|version-publicable]] y cómo me devuelve sus cambios.
+
+[[Restricciones no negociables|restriccion]]: los datos no se copian al proyecto ni viajan en ninguna versión ([[apunta, no copies|apuntar]]); nada en cuentas personales; las claves no se comparten.
+
+Devuelve el circuito en pasos numerados y, aparte, las preguntas que debo hacer a IT antes de montarlo. No cambies nada todavía.`,
+    },
+    {
+      id: 'compartir-desacoplar',
+      titulo: 'Desacoplar rutas y datos del código',
+      cuando: 'El proyecto solo funciona en tu ordenador, o tiene rutas como C:/Users/tu-nombre escritas dentro.',
+      texto: `Revisa src/ y [[desacopla la configuración del código|desacoplar]]: cualquier ruta de mi ordenador, nombre de carpeta de SharePoint o parámetro que cambie entre personas pasa a .env.
+
+Crea un .env.ejemplo con cada variable, una línea que explique qué poner y ningún valor real. Los datos se leen desde RUTA_DATOS: [[apunta, no copies|apuntar]].
+
+[[Criterio de aceptación|aceptacion]]: con los datos ficticios, el proceso da las mismas cifras que antes del cambio, y una búsqueda de "C:/Users" en src/ no devuelve nada.`,
+    },
+    {
+      id: 'compartir-version',
+      titulo: 'Preparar una versión para el equipo',
+      cuando: 'Cada vez que quieras que otra persona use la última versión del método.',
+      texto: `Prepara una [[versión publicable|version-publicable]] del proyecto: un zip sin datos/, sin .env y sin .git, llamado {{nombre_AAAA-MM-DD}}.zip, con un CAMBIOS.md que diga qué cambia, por qué y qué tiene que hacer quien lo instale.
+
+Antes de crearlo, lista todos los archivos que entrarían y aplica [[minimización de datos|minimizacion]]: señala cualquiera con datos de personas, claves o rutas personales. No lo crees hasta que lo confirme.
+
+Para la [[trazabilidad|trazabilidad]], anota en CAMBIOS.md el commit del que sale la versión.`,
+    },
+    {
+      id: 'compartir-it',
+      titulo: 'Resumen del proyecto para IT y protección de datos',
+      cuando: 'Antes de que el proyecto use datos reales, o cuando IT pregunte qué es eso que estás montando.',
+      texto: `Redacta una página para IT y para la persona de protección de datos sobre {{PROYECTO}}, en lenguaje no técnico:
+
+- Qué hace y qué decisión apoya.
+- Qué datos usa, de dónde salen y dónde viven ([[mínimo privilegio|minimo-privilegio]]: quién accede y por qué).
+- Qué ve la IA y qué no ([[minimización de datos|minimizacion]]), y qué controles lo garantizan.
+- Cómo se comparte con el equipo y cómo se registra cada cambio ([[trazabilidad|trazabilidad]]).
+- Lo que necesito que me confirmen.
+
+No exageres los controles: si algo aún no está montado, dilo.`,
+    },
   ];
 
   // ---------- 1 · Míralo ----------
@@ -207,7 +257,7 @@ Almacenamiento del cliente   ← sus datos, nunca en tu repositorio`, cambia: 'F
   ];
 
   window.LECCIONES['dia-cero/compartir'] = {
-    datos: { COMPARATIVA, ARBOL, SINTOMAS },   // los reutiliza la ficha "compartir-empresa"
+    datos: { COMPARATIVA, ARBOL, SINTOMAS, RECAMARA },   // la ficha "compartir-empresa" y la Recámara los leen de aquí
     html: () => `
       ${encargo({
         cita: 'Nada de la empresa en cuentas personales, tampoco en un GitHub privado. ¿Cómo pensáis compartir esa herramienta?',
@@ -220,6 +270,8 @@ Almacenamiento del cliente   ← sus datos, nunca en tu repositorio`, cambia: 'F
         { t: 'Cada cosa en su sitio', d: 'Método con el código. Datos en SharePoint con permisos. Informes en Teams. Claves en .env, de cada uno.' },
         { t: 'Apuntar, no copiar', d: 'El proyecto lee los datos donde viven. Así hay una sola copia y el proyecto se comparte sin riesgo.' },
       ])}
+
+      ${recamara(RECAMARA)}
 
       ${pestanas({
         id: 'dia-cero/compartir',

@@ -5,7 +5,7 @@
 (function () {
   const { encargo, apartado, caja, codigo, fuente, dondeVa, construimos, hazloAhora, plantilla, versionCliente, piezaInsignia, repaso,
     promptComentado, esquema, otrosAmbitos, fichaEnlace, aFondo, comparativa, arbolDecision, sintomas, retoConSolucion,
-    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, selectorProyecto, respondedor } = window.Piezas;
+    pestanas, enUnMinuto, sesionReal, comoSeDice, encuentraFallos, selectorProyecto, respondedor, recamara } = window.Piezas;
 
   const A_FONDO = [
     { t: 'Se carga entero, al empezar', d: 'Claude Code mete el CLAUDE.md del proyecto en el contexto al arrancar cada sesión. Por eso funciona sin que lo pidas, y por eso cada línea cuesta tokens en todas las sesiones: corto y concreto.' },
@@ -154,6 +154,50 @@ Cuando te pase datos o preguntas sobre plantilla:
 - Si una cifra no cuadra con la plantilla total, dilo antes de seguir.
 - Nunca muestres datos individuales ni grupos de menos de 5 personas.
 - Si te falta un dato, pregunta; no lo inventes.`;
+  // ---------- Recámara de prompts ([[frase|id]] = vocabulario de js/datos/glosario.js) ----------
+  const RECAMARA = [
+    {
+      id: 'claudemd-entrevista',
+      titulo: 'Escribir el CLAUDE.md de un proyecto con una entrevista',
+      cuando: 'Al empezar cualquier proyecto, antes de pedir el primer cálculo.',
+      texto: `Voy a escribir el CLAUDE.md de {{PROYECTO}}: {{QUÉ HACE, EN DOS FRASES}}. Lo leerán cualquier sesión nueva, mis compañeros y los agentes que monte después.
+
+Antes de escribir nada, entrevístame: preguntas de una en una sobre de dónde salen los datos y qué columnas tienen, cómo se calcula cada métrica, qué no debe pasar nunca y cómo prefiero que trabajes. No completes con lo que “suele hacerse”: las reglas las pongo yo.
+
+Cada regla tiene que ser [[comprobable|comprobable]]: una fórmula, una ruta, un número. Si algo de lo que te digo es vago, repregunta.
+
+Borrador de menos de 80 líneas: Qué es, Datos, Definiciones, Datos personales, Cómo trabajamos. Recuerda que es un [[coste fijo de contexto|coste-fijo]]: al final, lista lo que has dejado fuera y en qué [[alcance|alcance]] iría (mensaje de hoy, skill, prompt de un agente, regla por carpeta o mi CLAUDE.md personal).`,
+    },
+    {
+      id: 'claudemd-probar',
+      titulo: 'Comprobar que el CLAUDE.md funciona de verdad',
+      cuando: 'Después de escribirlo o cambiarlo, y antes de que lo use otra persona.',
+      texto: `/clear
+
+Sin mirar nada más que tus instrucciones cargadas: ¿cómo se calcula {{KPI}} en este proyecto, qué no puedes mostrar nunca y {{PREGUNTA TRAMPA: ¿excluyes a los becarios?}}? Cita la parte de CLAUDE.md de la que sale cada respuesta.`,
+    },
+    {
+      id: 'claudemd-sanear',
+      titulo: 'Sanear un CLAUDE.md heredado sin perder nada',
+      cuando: 'Heredas un proyecto, el archivo pasa de 200 líneas o Claude “a veces” se salta reglas.',
+      texto: `/doctor prompt-audit CLAUDE.md
+
+Con ese diagnóstico, propón un CLAUDE.md saneado: cada regla [[comprobable|comprobable]], sin mayúsculas de alarma ni contradicciones. Para cada línea que salga, dime a qué [[alcance|alcance]] va (skill, prompt de agente, regla por carpeta, mi CLAUDE.md personal o nada, si era puntual): no se pierde nada, se recoloca.
+
+Señala aparte lo que no puede fallar nunca: eso necesita además una [[barrera técnica|barrera]] (permiso o hook), no solo texto. Enséñame el antes y el después antes de cambiar ningún archivo.`,
+    },
+    {
+      id: 'claudemd-donde-va',
+      titulo: 'Decidir dónde guardar una instrucción nueva',
+      cuando: 'Te descubres explicando lo mismo por segunda vez, o Claude acaba de cometer un error que no quieres que repita.',
+      texto: `Quiero que tengas en cuenta esta instrucción: "{{INSTRUCCIÓN}}".
+
+Antes de guardarla, dime su [[alcance|alcance]]: ¿vale solo para hoy, para todo el proyecto, para una carpeta, para un papel concreto o para todos mis proyectos? Ten en cuenta que lo que va a CLAUDE.md es un [[coste fijo de contexto|coste-fijo]] en cada sesión.
+
+Reescríbela para que sea [[comprobable|comprobable]] y, si saltársela una vez sería grave, dime qué [[barrera técnica|barrera]] haría falta. No la guardes hasta que lo apruebe.`,
+    },
+  ];
+
   // ---------- 1 · Míralo: una sesión real ----------
   const SESION = {
     id: 'claude-md-sesion',
@@ -307,7 +351,7 @@ Cuando te pase datos o preguntas sobre plantilla:
   };
 
   window.LECCIONES['dia-cero/claude-md'] = {
-    datos: { COMPARATIVA, ARBOL, SINTOMAS },   // los reutiliza la ficha "donde-va-cada-cosa" (una sola fuente)
+    datos: { COMPARATIVA, ARBOL, SINTOMAS, RECAMARA },   // la ficha "donde-va-cada-cosa" y la Recámara los leen de aquí
     html: () => {
       PROYECTOS.opciones[0].arbol = PLANTILLA_MD;
       PROYECTOS.opciones[3].arbol = PLANTILLA_PROJECT;
@@ -323,6 +367,8 @@ Cuando te pase datos o preguntas sobre plantilla:
         { t: 'Corto y comprobable', d: 'Fórmulas, rutas y números. “Hazlo bien” no se puede comprobar. Cada línea se paga en cada sesión.' },
         { t: 'Que te entreviste y pruébalo', d: 'Claude no conoce tus reglas: que te pregunte. Y la prueba es siempre una sesión nueva.' },
       ])}
+
+      ${recamara(RECAMARA)}
 
       ${pestanas({
         id: 'dia-cero/claude-md',
