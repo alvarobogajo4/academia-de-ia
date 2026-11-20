@@ -90,6 +90,7 @@ const ICONOS = {
   chuleta: '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>',
   bitacora: '<path d="M5 3h11l3 3v15H5zM9 8h6M9 12h6M9 16h4"/>',
   fichas: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',
+  formacion: '<path d="M3 4h18v12H3zM8 20h8M12 16v4M7 9h6M7 12h10"/>',
   ruta: '<path d="M5 21V4M5 5h11l-2 3.5L16 12H5"/>',
   recamara: '<path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/>',
 };
@@ -131,7 +132,7 @@ function itemPilar(p) {
 function pintarMenu() {
   const titulo = (t) => `<p class="px-3 pb-1.5 pt-6 text-xs font-medium text-tenue first:pt-0">${t}</p>`;
   document.getElementById('nav').innerHTML = `
-    <ul>${enlaceMenu('#', 'Inicio', '')}${enlaceMenu('#ruta', 'Ruta del arquitecto', 'ruta')}${enlaceMenu('#progreso', 'Mi progreso', 'progreso')}</ul>
+    <ul>${enlaceMenu('#', 'Inicio', '')}${enlaceMenu('#ruta', 'Ruta del arquitecto', 'ruta')}${enlaceMenu('#formacion', 'Kit de formación', 'formacion')}${enlaceMenu('#progreso', 'Mi progreso', 'progreso')}</ul>
     ${titulo('Pilares')}
     <ul>${PILARES.map(itemPilar).join('')}</ul>
     ${titulo('Saber elegir')}
@@ -211,6 +212,7 @@ function vistaInicio() {
 
   const apoyo = [
     ['#ruta', 'Ruta del arquitecto', 'Las diez competencias de un arquitecto de IA y el plan de 12 meses para tu empresa.'],
+    ['#formacion', 'Kit de formación', 'Todo para dar la formación de Claude al equipo: IT, manual previo, agenda, chuletas y preguntas difíciles.'],
     ['#tecnologias', 'Tecnologías', `${TECNOLOGIAS.length} tecnologías explicadas: qué son, cuándo usarlas y cómo pedirlas.`],
     ['#proyectos', 'Mis proyectos', `${PROYECTOS.length} proyectos vendibles para construir aplicando el curso.`],
     ['#recamara', 'Recámara de prompts', 'Prompts de arquitecto listos para copiar y el vocabulario para escribirlos tú.'],

@@ -101,6 +101,7 @@ js/datos/               → SOLO datos: curriculo, tecnologias, proyectos, chule
 js/piezas.js            → piezas visuales de lección (encargo, porQueCuando, practica, reto, test)
 js/secciones.js         → vistas de progreso, tecnologías, proyectos, laboratorio, chuleta, bitácora
 js/app.js               → progreso, menú, portada, página de pilar y de lección, enrutador
+js/formacion.js         → sección Kit de formación (Claude para el equipo de RR. HH.; datos en js/datos/formacion.js)
 js/ruta.js              → sección Ruta del arquitecto (competencias y plan de 12 meses; datos en js/datos/ruta.js)
 js/sincronizar.js       → progreso ↔ progreso.json (viaja con git; gana lo más reciente)
 herramientas/sincronizar.bat → lo llaman "Abrir academia.bat" y "Guardar progreso.bat": commit+pull+push solo de progreso.json (si hay conflicto, une lecciones y pasos)

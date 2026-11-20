@@ -465,4 +465,14 @@ const BITACORA = [
     porque: 'Un proyecto no está terminado hasta que otra persona puede usarlo sin depender de ti y sin riesgo. Y ante protección de datos, lo profesional es decir con exactitud qué está cubierto y qué no.',
     concepto: 'Capas de protección: cada una cubre algo y ninguna lo cubre todo', pilar: 'infraestructura',
   },
+  {
+    fecha: '2026-11-20', titulo: 'Kit de formación: Claude para el equipo de RR. HH.',
+    hicimos: [
+      'Sección nueva para preparar y dar una sesión de 2 horas (plan Enterprise): qué pedir a IT, manual previo con prompts para sacar la memoria de ChatGPT y Copilot, un test sobre el propio trabajo y un prompt para que Claude redacte las instrucciones de cada persona.',
+      'Agenda minuto a minuto con la demo del correo (conector de Microsoft 365) y un proyecto en directo; chuletas del prompt y de dónde va cada cosa, con respondedor y esquemas de pantalla dibujados.',
+      'Banco de preguntas difíciles, plan B por si algo falla y cuatro semanas de retos para que no se olvide.',
+    ],
+    porque: 'Ser referente de IA es también saber enseñarla: la formación se diseña para que cada persona salga con su Claude configurado y una victoria propia, no con una lista de botones.',
+    concepto: 'Diseñar una formación: llegar con algo propio, una victoria pronto y recuperar en lugar de releer', pilar: null,
+  },
 ];
