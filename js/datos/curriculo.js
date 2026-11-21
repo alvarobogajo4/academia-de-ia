@@ -5,6 +5,27 @@
 
 const PILARES = [
   {
+    id: 'claude', num: '00', titulo: 'Claude a fondo', tema: 'El Claude de cada día: prompts, instrucciones, proyectos, conectores y skills', nivel: 'Principiante',
+    caso: 'Dominar el Claude de cada día hasta poder enseñarlo a tu equipo sin que nada te sorprenda.',
+    encargo: {
+      cita: '¿Y por qué a mí me responde genérico y a ti no? ¿Dónde pongo esto para no repetirlo? ¿Esto es una skill o un proyecto?',
+      quien: 'Las preguntas que te hará tu equipo en la formación.',
+      texto: 'Antes de los agentes está el Claude que usa todo el mundo cada día: el chat, las instrucciones, la memoria, los proyectos, los conectores y las skills. Este pilar no te da respuestas para memorizar: te explica cómo funciona cada pieza por dentro, para que puedas razonar cualquier pregunta, también las que nadie ha previsto.',
+    },
+    proyecto: 'Tu Claude configurado como el de un experto (instrucciones, memoria revisada, un proyecto y una skill) y la capacidad de explicar el porqué de cada pieza en la formación.',
+    lecciones: [
+      { id: 'funciona', t: 'Cómo funciona Claude: lo que ve, lo que no y por qué se equivoca' },
+      { id: 'prompt', t: 'El prompt a fondo: cómo lee Claude lo que le escribes' },
+      { id: 'instrucciones', t: 'Instrucciones y memoria: qué sabe Claude de ti y dónde se guarda' },
+      { id: 'proyectos', t: 'Proyectos: un espacio de trabajo con sus reglas y sus documentos' },
+      { id: 'conectores', t: 'Conectores: Claude con tu correo, tu calendario y tus archivos' },
+      { id: 'skills', t: 'Skills en Claude: cuándo crear una y cuáles hay ya hechas' },
+      { id: 'documentos', t: 'Documentos y presentaciones con la marca de la empresa' },
+      { id: 'datos', t: 'Datos de personas y uso responsable en RR. HH.' },
+      { id: 'test', t: 'Test y proyecto del pilar', test: true },
+    ],
+  },
+  {
     id: 'dia-cero', num: '01', titulo: 'Día Cero y Estructura', tema: 'Carpetas, rules y scaffolding', nivel: 'Principiante',
     caso: 'Montar el repositorio del Copiloto de People Analytics, listo para construir.',
     encargo: {

@@ -26,6 +26,13 @@ function fichaDecision(clave, tituloSintomas) {
 
 const FICHAS = [
   {
+    id: 'prompt-a-fondo',
+    titulo: 'El prompt a fondo',
+    resumen: 'Cinco formas de empezar una conversación, las preguntas para decidir cómo y los síntomas de un prompt que falla, con su causa.',
+    pilar: 'claude', leccion: 'prompt', actualizada: '2026-11-21',
+    cuerpo: () => fichaDecision('claude/prompt', 'Síntomas de un prompt que falla, y su causa'),
+  },
+  {
     id: 'memoria-capas',
     titulo: 'Las capas de memoria',
     resumen: 'Conversación, CLAUDE.md, reglas por carpeta, archivo personal y memoria automática: qué va en cada una y los síntomas de una memoria desordenada.',

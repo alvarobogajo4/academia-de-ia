@@ -41,7 +41,8 @@ Después, actúa. Nada de pasos sin explicar.
 - Se puede consultar información actualizada de la web (documentación oficial de Anthropic, foros, repositorios). Citar la fuente cuando el dato sea concreto (precios, límites, nombres de modelos).
 - Idioma de la web: español.
 
-## Currículum (6 pilares + laboratorio)
+## Currículum (pilar 00 + 6 pilares + laboratorio)
+0. **Claude a fondo** — el Claude de cada día (chat, prompts, instrucciones, memoria, proyectos, conectores, skills, documentos): base para enseñarlo al equipo. Explicación primero (pestaña Entiéndelo delante), práctica después.
 1. **Día Cero y Estructura** — arrancar proyectos: carpetas, rules (CLAUDE.md), scaffolding.
 2. **Economía de la IA** — tokens y optimización de contexto.
 3. **Prompt Engineering Avanzado** — estructuras complejas y razonamiento.

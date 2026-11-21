@@ -293,7 +293,7 @@ window.Piezas = (function () {
         ${puntos.map(p => `
           <div class="grid gap-x-6 gap-y-1 md:grid-cols-[14rem_minmax(0,1fr)]">
             <dt class="font-medium text-white">${p.t}</dt>
-            <dd class="leading-relaxed text-tinta/90">${p.d}</dd>
+            <dd class="space-y-2 leading-relaxed text-tinta/90">${p.d}</dd>
           </div>`).join('')}
       </dl>
     </section>`;
@@ -529,11 +529,12 @@ window.Piezas = (function () {
     </section>`;
 
   // Sesión real de Claude Code, que se reproduce paso a paso.
-  // sesionReal({ id, titulo, situacion, turnos: [{ de: 'tu' | 'claude' | 'mentor', t, tipo: 'fallo' | 'bien' }] })
-  const sesionReal = ({ id, titulo, situacion, turnos }) => `
+  // sesionReal({ id, titulo, situacion, donde, turnos: [{ de: 'tu' | 'claude' | 'mentor', t, tipo: 'fallo' | 'bien' }] })
+  // donde: dónde ocurre la sesión ('Claude Code' por defecto; 'Claude' para el chat de claude.ai)
+  const sesionReal = ({ id, titulo, situacion, turnos, donde = 'Claude Code' }) => `
     <section class="rounded-lg border border-borde bg-panel" data-sesion="${id}">
       <div class="border-b border-borde px-5 py-3">
-        <p class="text-sm font-medium text-senal">Sesión real · Claude Code</p>
+        <p class="text-sm font-medium text-senal">Sesión real · ${donde}</p>
         <p class="font-display text-xl font-semibold text-white">${titulo}</p>
         ${situacion ? `<p class="mt-1 max-w-[64ch] text-sm leading-relaxed text-tenue">${situacion}</p>` : ''}
       </div>
@@ -546,7 +547,7 @@ window.Piezas = (function () {
             </li>`;
           if (x.de === 'claude') return `
             <li class="se-turno border-l-2 border-tenue/40 pl-4" data-i="${i}">
-              <p class="mb-1 text-xs font-medium text-tenue">Claude Code</p>
+              <p class="mb-1 text-xs font-medium text-tenue">${donde}</p>
               <div class="space-y-1 text-sm leading-relaxed text-tinta">${x.t}</div>
             </li>`;
           const etq = x.tipo === 'fallo' ? ['Aquí está el fallo', 'text-[#B91C1C]', 'border-[#B91C1C]/40 bg-[#B91C1C]/[.04]']

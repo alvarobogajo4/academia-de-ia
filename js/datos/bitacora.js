@@ -474,5 +474,14 @@ const BITACORA = [
     ],
     porque: 'Ser referente de IA es también saber enseñarla: la formación se diseña para que cada persona salga con su Claude configurado y una victoria propia, no con una lista de botones.',
     concepto: 'Diseñar una formación: llegar con algo propio, una victoria pronto y recuperar en lugar de releer', pilar: null,
+  },  {
+    fecha: '2026-11-21', titulo: 'Pilar 00 “Claude a fondo”: el prompt',
+    hicimos: [
+      'Pilar nuevo al principio del máster para dominar el Claude de cada día (chat, instrucciones, memoria, proyectos, conectores, skills y documentos), con nueve lecciones previstas.',
+      'Primera lección, “El prompt a fondo”, con la explicación delante: diez ideas sobre cómo lee Claude un mensaje, por qué el primer mensaje debe ser completo y no largo, y cómo explicarlo en la formación.',
+      'Práctica: una sesión en el chat de Claude, un revisor de prompts que dice qué parte falta, un prompt largo que no funciona, síntomas con su causa y la ficha en PDF. La pieza de sesión real ya sirve también para el chat de Claude.',
+    ],
+    porque: 'Para enseñar Claude a un equipo sin que nada te sorprenda hay que entender por qué funciona cada cosa, no memorizar respuestas.',
+    concepto: 'Claude solo sabe lo que ve: el contexto que no se puede adivinar', pilar: 'claude',
   },
 ];
