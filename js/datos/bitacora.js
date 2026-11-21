@@ -484,4 +484,24 @@ const BITACORA = [
     porque: 'Para enseñar Claude a un equipo sin que nada te sorprenda hay que entender por qué funciona cada cosa, no memorizar respuestas.',
     concepto: 'Claude solo sabe lo que ve: el contexto que no se puede adivinar', pilar: 'claude',
   },
+  {
+    fecha: '2026-11-21', titulo: 'Pilar 00: instrucciones y memoria',
+    hicimos: [
+      'Lección con la explicación delante: dos autores (instrucciones tuyas, memoria de Claude), todo se suma y si se contradice Claude elige, memoria por proyecto, búsqueda de chats, memoria desactivada en un chat, incógnito y controles de Enterprise.',
+      'Práctica: auditar lo que Claude sabe de ti (“¿de dónde lo sacas?”), respondedor de dónde guardar cada cosa, unas instrucciones mal escritas y la configuración de tu propio Claude.',
+      'El kit de formación se corrige con lo comprobado: el incógnito no es confidencial en Enterprise (se conserva 30 días y entra en exportaciones) y borrar un chat no borra sus recuerdos.',
+    ],
+    porque: 'Las preguntas más difíciles de la formación serán de este tipo: “¿por qué sabe esto?”, “¿por qué no lo recuerda?”. Se responden entendiendo quién escribe cada cosa y dónde se guarda.',
+    concepto: 'Instrucciones para garantizar, memoria para el contexto que cambia', pilar: 'claude',
+  },
+  {
+    fecha: '2026-11-21', titulo: 'Pilar 00 completo: Claude a fondo',
+    hicimos: [
+      'Seis lecciones más, todas con la explicación delante: cómo funciona Claude (genera, no consulta; relee la conversación; herramientas, modelos y esfuerzo), proyectos (qué comparten y qué no), conectores (Microsoft 365: ve lo que tú ves, solo lee por defecto, dos llaves en Enterprise, inyección de instrucciones), skills (carga por capas, descripción, cuándo crear una, las que ya existen), documentos y presentaciones (tres caminos para la marca) y datos de personas (minimización, Reglamento europeo de IA).',
+      'Cada una con sesión real en el chat de Claude, respondedor, algo que arreglar, recámara de prompts y ficha en PDF.',
+      'Test y proyecto del pilar: diez preguntas tal como las harán en la formación y tu Claude configurado como ejemplo para enseñarlo.',
+    ],
+    porque: 'Para que ninguna pregunta de la formación te sorprenda hay que entender el mecanismo de cada pieza: con él se razona la respuesta, también la de las preguntas que nadie ha previsto.',
+    concepto: 'Entender el mecanismo para poder enseñarlo', pilar: 'claude',
+  },
 ];

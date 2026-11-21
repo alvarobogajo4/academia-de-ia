@@ -26,6 +26,55 @@ function fichaDecision(clave, tituloSintomas) {
 
 const FICHAS = [
   {
+    id: 'claude-funciona',
+    titulo: 'Cómo funciona Claude',
+    resumen: 'Qué activar según la tarea (web, código, razonamiento), las preguntas para decidir y los síntomas de error con su causa.',
+    pilar: 'claude', leccion: 'funciona', actualizada: '2026-11-21',
+    cuerpo: () => fichaDecision('claude/funciona', 'Síntomas y su causa'),
+  },
+  {
+    id: 'proyectos-claude',
+    titulo: 'Proyectos en Claude',
+    resumen: 'Proyecto frente a las otras piezas, las preguntas para decidir y los síntomas de un proyecto mal montado.',
+    pilar: 'claude', leccion: 'proyectos', actualizada: '2026-11-21',
+    cuerpo: () => fichaDecision('claude/proyectos', 'Síntomas de un proyecto mal montado'),
+  },
+  {
+    id: 'conectores-claude',
+    titulo: 'Conectores en Claude',
+    resumen: 'Formas de darle información a Claude, las preguntas para decidir y los síntomas de un conector mal configurado.',
+    pilar: 'claude', leccion: 'conectores', actualizada: '2026-11-21',
+    cuerpo: () => fichaDecision('claude/conectores', 'Síntomas y su causa'),
+  },
+  {
+    id: 'skills-claude',
+    titulo: 'Skills en Claude',
+    resumen: 'Skill frente a las otras piezas, las preguntas para decidir si crear una y los síntomas de una skill que falla.',
+    pilar: 'claude', leccion: 'skills', actualizada: '2026-11-21',
+    cuerpo: () => fichaDecision('claude/skills', 'Síntomas de una skill que falla'),
+  },
+  {
+    id: 'documentos-claude',
+    titulo: 'Documentos y presentaciones',
+    resumen: 'Cinco formas de crear documentos con Claude, las preguntas para elegir camino y los síntomas de un documento genérico.',
+    pilar: 'claude', leccion: 'documentos', actualizada: '2026-11-21',
+    cuerpo: () => fichaDecision('claude/documentos', 'Síntomas y su causa'),
+  },
+  {
+    id: 'datos-personas',
+    titulo: 'Datos de personas y uso responsable',
+    resumen: 'Niveles de dato, las preguntas antes de usar Claude y los síntomas de un mal uso.',
+    pilar: 'claude', leccion: 'datos', actualizada: '2026-11-21',
+    cuerpo: () => fichaDecision('claude/datos', 'Síntomas y su causa'),
+  },
+  {
+    id: 'instrucciones-memoria',
+    titulo: 'Instrucciones y memoria',
+    resumen: 'Dónde vive lo que Claude sabe de ti, las preguntas para decidir dónde guardar algo y los síntomas de una configuración desordenada.',
+    pilar: 'claude', leccion: 'instrucciones', actualizada: '2026-11-21',
+    cuerpo: () => fichaDecision('claude/instrucciones', 'Síntomas de instrucciones o memoria desordenadas'),
+  },
+  {
     id: 'prompt-a-fondo',
     titulo: 'El prompt a fondo',
     resumen: 'Cinco formas de empezar una conversación, las preguntas para decidir cómo y los síntomas de un prompt que falla, con su causa.',
