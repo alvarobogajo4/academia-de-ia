@@ -581,5 +581,14 @@ const BITACORA = [
     ],
     porque: 'Lo que se publica se decide con código y se comprueba en cada construcción, no a mano. Y el mejor caso de estudio es el proyecto propio: decisiones reales, alternativas descartadas y errores corregidos.',
     concepto: 'Construcción reproducible y aprender del propio proyecto', pilar: null,
+  },  {
+    fecha: '2026-11-23', titulo: 'Módulo 06 en marcha: qué es un agente',
+    hicimos: [
+      'Lección 06.1 «Qué es un agente»: llamada, flujo de trabajo o agente, cuándo compensa cada uno y los límites que se diseñan desde el principio (parada, herramientas mínimas, entorno aislado, revisión humana).',
+      'Fuentes leídas antes de escribir: la guía de Anthropic sobre agentes y la página del Claude Agent SDK. Lo que no aparecía en ellas no se cita.',
+      'El menú lateral ya no enseña «Prueba del módulo» en los módulos que aún no tienen prueba (fallo visto en la captura).',
+    ],
+    porque: 'Elegir el nivel de autonomía es la primera decisión de un arquitecto de agentes: más autonomía cuesta más y falla de formas más difíciles de ver, así que solo se da cuando la tarea lo pide.',
+    concepto: 'Flujo de trabajo frente a agente', pilar: null,
   },
 ];

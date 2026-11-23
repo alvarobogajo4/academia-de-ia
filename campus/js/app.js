@@ -22,7 +22,7 @@ window.App = (function () {
         ${activo && Ls.length ? `<ol class="mb-2 ml-9 space-y-0.5 border-l border-white/15">${Ls.map((L) => `
           <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes(L.id) ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}">
           <span class="${progreso.hecha(L.id) ? 'text-[#7FD1A6]' : 'text-white/30'}">${progreso.hecha(L.id) ? '✓' : '○'}</span>${L.titulo}</a></li>`).join('')}
-          <li><a href="#/prueba/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/prueba/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◆</span>Prueba del módulo</a></li></ol>` : ''}
+          ${window.PRUEBAS_V5[M.id] ? `<li><a href="#/prueba/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/prueba/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◆</span>Prueba del módulo</a></li>` : ''}</ol>` : ''}
       </div>`;
     }).join('');
     document.querySelectorAll('.enlace-lateral').forEach((a) => a.classList.toggle('bg-white/10', ruta.includes(a.dataset.ruta)));

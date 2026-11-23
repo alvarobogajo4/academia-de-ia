@@ -39,7 +39,15 @@ window.TEMARIO = [
     lecciones: ['05-01', '05-02', '05-03', '05-04', '05-05', '05-06', '05-07'],
     archivos: ['m05/arrancar.js', 'm05/caso-academia.js', 'm05/especificar.js', 'm05/mensaje-inicial.js', 'm05/reglas.js', 'm05/fases.js', 'm05/sesiones.js', 'm05/prueba.js'] },
   { id: '06', titulo: 'Agentes y Claude Code', lema: 'Delegar tareas completas con control',
-    lecciones: ['Qué es un agente', 'Patrones de agentes', 'Claude Code', 'Subagentes', 'Skills para agentes', 'Diseñar herramientas', 'Hooks', 'Permisos y sandbox', 'Worktrees'] },
+    objetivos: [
+      'Elegir entre una llamada, un flujo de trabajo y un agente según la tarea.',
+      'Diseñar agentes con condición de parada, herramientas mínimas y revisión humana.',
+      'Usar Claude Code, subagentes, skills y hooks para delegar con control.',
+      'Diseñar herramientas que un agente use bien y limitar lo que puede hacer.',
+    ],
+    // Las lecciones aún sin escribir se quedan como título (no se muestran, pero cuentan en el total)
+    lecciones: ['06-01', 'Patrones de agentes', 'Claude Code', 'Subagentes', 'Skills para agentes', 'Diseñar herramientas', 'Hooks', 'Permisos y sandbox', 'Worktrees'],
+    archivos: ['m06/que-es-agente.js'] },
   { id: '07', titulo: 'Arquitectura en producción', lema: 'Sistemas que funcionan, se miden y se pueden mantener',
     lecciones: ['La API de Claude', 'Evaluaciones', 'Fiabilidad', 'Coste y latencia', 'Seguridad', 'Usuarios y datos', 'Desplegar y mantener'] },
   { id: '08', titulo: 'Gobierno, negocio y carrera', lema: 'Hacerlo bien, venderlo y que se note en tu carrera',
