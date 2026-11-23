@@ -2,6 +2,12 @@
 window.PRUEBAS_V5['05'] = {
   aprobado: 70,
   preguntas: [
+    { d: '05.1 · D2', p: 'Arrancas un proyecto con exportaciones de People Connect. ¿Dónde van los archivos originales?',
+      o: ['Junto a los informes que genera Claude', 'En datos/originales, en solo lectura y fuera de git; Claude trabaja con copias en datos/trabajo', 'En el repositorio, para no perderlos', 'Dentro de CLAUDE.md'], c: 1,
+      e: 'Separar originales (solo lectura, sin subirlos) de copias de trabajo evita modificarlos por error y que datos personales lleguen al repositorio.' },
+    { d: '05.7 · D5', p: 'En el caso de esta academia, ¿cómo se comprobó que un alumno no puede leer el progreso de otro?',
+      o: ['Confiando en la pantalla de acceso', 'Con una prueba que simula a un segundo usuario intentando leer, cambiar y crear datos ajenos', 'Preguntándoselo a Claude', 'No hacía falta comprobarlo'], c: 1,
+      e: 'La seguridad se prueba con un caso de ataque (otro usuario y sin sesión), no se supone.' },
     { d: '05.2 · D1', p: 'Pides a un agente «hazme una web de formación» y a la hora dice que ha terminado, pero falta la mitad. ¿Qué faltaba?',
       o: ['Un modelo más potente', 'Una especificación con requisitos comprobables y su estado', 'Más énfasis en la petición', 'Pedir que piense más'], c: 1,
       e: 'Sin especificación, el agente decide por su cuenta cuándo ha acabado: declarar la victoria antes de tiempo es uno de los fallos típicos.' },

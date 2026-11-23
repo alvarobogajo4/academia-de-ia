@@ -36,9 +36,8 @@ window.TEMARIO = [
       'Dividir el trabajo en fases que se comprueban, se guardan y se anotan.',
       'Mantener el estado fuera de la conversación para retomar en minutos.',
     ],
-    // 05-01 (arrancar un proyecto) y 05-07 (caso completo) están pendientes de escribir
     lecciones: ['05-01', '05-02', '05-03', '05-04', '05-05', '05-06', '05-07'],
-    archivos: ['m05/especificar.js', 'm05/mensaje-inicial.js', 'm05/reglas.js', 'm05/fases.js', 'm05/sesiones.js', 'm05/prueba.js'] },
+    archivos: ['m05/arrancar.js', 'm05/caso-academia.js', 'm05/especificar.js', 'm05/mensaje-inicial.js', 'm05/reglas.js', 'm05/fases.js', 'm05/sesiones.js', 'm05/prueba.js'] },
   { id: '06', titulo: 'Agentes y Claude Code', lema: 'Delegar tareas completas con control',
     lecciones: ['Qué es un agente', 'Patrones de agentes', 'Claude Code', 'Subagentes', 'Skills para agentes', 'Diseñar herramientas', 'Hooks', 'Permisos y sandbox', 'Worktrees'] },
   { id: '07', titulo: 'Arquitectura en producción', lema: 'Sistemas que funcionan, se miden y se pueden mantener',

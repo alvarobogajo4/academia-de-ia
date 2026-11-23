@@ -572,5 +572,14 @@ const BITACORA = [
     ],
     porque: 'Una pantalla de acceso no protege nada si el contenido es público: la protección real la pone el servidor. Y en proyectos grandes, el estado debe vivir en archivos (especificación, progreso, git), no en la conversación.',
     concepto: 'Protección en el servidor y estado fuera de la conversación', pilar: null,
+  },  {
+    fecha: '2026-11-23', titulo: 'Preparado para publicar y módulo 05 completo',
+    hicimos: [
+      'Script de construcción (herramientas/construir_web.py) que publica solo la carcasa del campus, sin lecciones ni secretos, con cabeceras de seguridad. Su control de secretos busca claves reales, no la palabra (el primer intento bloqueaba por un comentario).',
+      'Lección 05.1 «Arrancar un proyecto»: carpetas, CLAUDE.md con /init, git y permisos desde el primer día, con la sintaxis real de permisos de este proyecto.',
+      'Lección 05.7 «Caso completo: esta academia»: las decisiones, fases, candados y errores reales del proyecto, sacados del historial de git y de esta bitácora.',
+    ],
+    porque: 'Lo que se publica se decide con código y se comprueba en cada construcción, no a mano. Y el mejor caso de estudio es el proyecto propio: decisiones reales, alternativas descartadas y errores corregidos.',
+    concepto: 'Construcción reproducible y aprender del propio proyecto', pilar: null,
   },
 ];

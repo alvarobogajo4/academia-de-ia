@@ -132,6 +132,11 @@ campus/                 → MÁSTER v5 (se construye al lado de la web antigua y
 2. Probar en local con `http://localhost:8765/campus/index.html?local` (Playwright con un simulador de Supabase: nunca con credenciales reales).
 3. Publicar: entrar en el campus como admin → «Publicar contenido» → Publicar el módulo. Comprobar que sin sesión el almacén responde «Object not found».
 4. Al desplegar la web, NO publicar campus/lecciones/ (solo la carcasa).
+
+### Publicación de la web (Cloudflare Pages)
+- `herramientas/construir_web.py` genera `dist/` (ignorado por git): carcasa del campus + configuración pública + cabeceras de seguridad (`_headers`). Falla si encuentra lecciones o una clave secreta real.
+- Cloudflare Pages, conectado al repositorio: comando de construcción `python3 herramientas/construir_web.py`, carpeta de salida `dist`. Cada push a main publica.
+- Tras el primer despliegue: añadir la dirección pública a Supabase › Authentication › URL Configuration (Site URL y Redirect URLs) y comprobar que `/lecciones/...` da 404.
 ```
 - Direcciones: `#pilar`, `#pilar/leccion`, `#seccion`, `#tecnologias/<id>`.
 - Una lección se registra con `window.LECCIONES['pilar/leccion'] = { html(ctx), init(raiz, ctx) }` y se carga con una línea `<script>` en `index.html`, dentro del bloque de lecciones.
