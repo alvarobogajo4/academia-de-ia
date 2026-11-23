@@ -73,7 +73,7 @@ No exageres los controles: si algo aún no está montado, dilo.`,
     situacion: 'El proyecto people-analytics ya tiene su estructura. Las exportaciones reales de People Connect están en una biblioteca de SharePoint sincronizada en tu portátil. Primer intento, y cómo se corrige.',
     turnos: [
       { de: 'tu', t: 'Copia la exportación de octubre de la carpeta de SharePoint a datos/crudos/ y calcula la rotación.' },
-      { de: 'claude', t: '<p class="font-mono text-[12px] text-tenue">● Copy …\\Fluidra\\RRHH - Datos People Analytics\\Exportacion_2026-10.xlsx → datos/crudos/</p><p>Rotación voluntaria de octubre: 3,1 %.</p>' },
+      { de: 'claude', t: '<p class="font-mono text-[12px] text-tenue">● Copy …\\Empresa\\RRHH - Datos People Analytics\\Exportacion_2026-10.xlsx → datos/crudos/</p><p>Rotación voluntaria de octubre: 3,1 %.</p>' },
       { de: 'mentor', tipo: 'fallo', t: 'Funciona, pero ahora hay dos copias de datos personales: la de SharePoint, con sus permisos, y una en tu disco que no controla nadie. Si mañana comprimes el proyecto para Marta, viaja dentro. Los datos no se mueven al proyecto: el proyecto apunta a donde viven.' },
       { de: 'tu', t: 'Borra la copia de datos/crudos/.\nLos datos se quedan en SharePoint. Crea un .env con RUTA_DATOS apuntando a la carpeta sincronizada, haz que src/ lea las exportaciones desde esa ruta y añade a CLAUDE.md: "Los datos reales viven en SharePoint (RUTA_DATOS en .env). Nunca se copian al proyecto."' },
       { de: 'claude', t: '<p class="font-mono text-[12px] text-tenue">● Delete datos/crudos/Exportacion_2026-10.xlsx\n● Write .env  (RUTA_DATOS=C:\\Users\\…\\RRHH - Datos People Analytics)\n● Write .env.ejemplo  (RUTA_DATOS=ruta a tu carpeta sincronizada)\n● Edit src/cargar.py · Edit CLAUDE.md</p>' },
@@ -110,7 +110,7 @@ No exageres los controles: si algo aún no está montado, dilo.`,
     metodo: { t: 'El proyecto (git en local) y, al publicar, el zip en SharePoint', git: 'Sí, en local.', porque: 'Código, CLAUDE.md, skills y prompts son el método: tienen historial en tu ordenador y llegan al equipo como versión publicada.', ojo: 'Si más de una persona cambia el código a la vez, pedid a IT un repositorio de empresa (Azure DevOps encaja con Microsoft 365).' },
     ficticios: { t: 'El proyecto (datos/ficticios/)', git: 'Sí.', porque: 'Son inventados: viajan con el método para que cualquiera pueda probarlo sin acceso a los datos reales.' },
     project: { t: 'Un Project de Claude.ai', git: 'No aplica.', porque: 'Instrucciones y conocimiento para quien usa Claude en la web: se comparten dentro de la organización si vuestro plan lo permite.', ojo: 'Al conocimiento de un Project, solo documentos sin datos personales.' },
-    github: { t: 'No: en la empresa, GitHub personal no', git: '—', porque: 'Un repositorio en tu cuenta personal saca el trabajo de la empresa fuera de sus sistemas, aunque sea privado.', ojo: 'Para un proyecto personal o de cliente propio, GitHub sí. Para Fluidra, lo que diga IT.' },
+    github: { t: 'No: en la empresa, GitHub personal no', git: '—', porque: 'Un repositorio en tu cuenta personal saca el trabajo de la empresa fuera de sus sistemas, aunque sea privado.', ojo: 'Para un proyecto personal o de cliente propio, GitHub sí. Para tu empresa, lo que diga IT.' },
   };
   const REGLAS = [
     ['github', /github|gitlab|bitbucket/],
@@ -153,7 +153,7 @@ SharePoint\\RR. HH. – Datos\\   ← igual que antes
 Teams                         ← informes`, cambia: 'Varias personas cambiando el código a la vez: los zips se pisan. Es el momento de pedir a IT un repositorio de empresa. Lo que ya sabes de git sirve igual; cambia el servidor, no la forma de trabajar.', prompt: 'Redacta la petición a IT para un repositorio de código interno para el proyecto Copiloto de People Analytics: para qué es, quién accede, que no contendrá datos personales y por qué no basta con SharePoint.' },
       { id: 'cliente', t: 'Un cliente externo', arbol: `Tu GitHub privado o el repositorio del cliente
   └── copiloto-pyme       ← el método, sin datos
-Almacenamiento del cliente   ← sus datos, nunca en tu repositorio`, cambia: 'Fuera de Fluidra, el método es tuyo y GitHub privado vuelve a ser una buena opción. Los datos siguen siendo del cliente y viven en sus sistemas.', prompt: 'Prepara el método del Copiloto como un repositorio independiente para un cliente: sin datos, sin referencias a Fluidra ni a People Connect, con definiciones.md como plantilla para adaptar.' },
+Almacenamiento del cliente   ← sus datos, nunca en tu repositorio`, cambia: 'Fuera de tu empresa, el método es tuyo y GitHub privado vuelve a ser una buena opción. Los datos siguen siendo del cliente y viven en sus sistemas.', prompt: 'Prepara el método del Copiloto como un repositorio independiente para un cliente: sin datos, sin referencias a tu empresa ni a People Connect, con definiciones.md como plantilla para adaptar.' },
     ],
   };
 
@@ -166,7 +166,7 @@ Almacenamiento del cliente   ← sus datos, nunca en tu repositorio`, cambia: 'F
       { t: 'OneDrive/Escritorio/cierre/        ← proyecto con git dentro', fallo: 'Un repositorio git dentro de una carpeta sincronizada: OneDrive sube y baja a la vez cientos de archivos pequeños de .git, y con dos ordenadores puede romperlo. El proyecto, en una carpeta local; lo que se comparte, publicado aparte.' },
       { t: '  ├── datos/Exportacion_oct.xlsx     ← copia de SharePoint', fallo: 'Una segunda copia de datos personales fuera de la biblioteca con permisos. El proyecto debe leerlos desde SharePoint, no copiarlos.' },
       { t: '  ├── limpiar.py' },
-      { t: '  └── config.py   RUTA = "C:/Users/alvaro/…"', fallo: 'Una ruta personal escrita en el código: en el ordenador de Marta no funciona, y enseña tu estructura de carpetas. Va a .env, con un .env.ejemplo.' },
+      { t: '  └── config.py   RUTA = "C:/Users/tu-nombre/…"', fallo: 'Una ruta personal escrita en el código: en el ordenador de Marta no funciona, y enseña tu estructura de carpetas. Va a .env, con un .env.ejemplo.' },
       { t: 'git remote → github.com/tu-usuario/cierre', fallo: 'Un proyecto de la empresa en una cuenta personal, aunque sea privada. Fuera, salvo que IT diga otra cosa.' },
       { t: 'Correo: “te paso limpiar_v3_marta.py”', fallo: 'Versiones por correo: nadie sabe cuál es la última. Una versión publicada en SharePoint, con fecha y CAMBIOS.md.' },
       { t: 'Teams: “la clave de la API es sk-ant-…”', fallo: 'Una clave en un chat queda en el historial de la empresa. Se da por comprometida y se cambia; cada persona usa su propio .env.' },

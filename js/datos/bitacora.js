@@ -504,4 +504,33 @@ const BITACORA = [
     porque: 'Para que ninguna pregunta de la formación te sorprenda hay que entender el mecanismo de cada pieza: con él se razona la respuesta, también la de las preguntas que nadie ha previsto.',
     concepto: 'Entender el mecanismo para poder enseñarlo', pilar: 'claude',
   },
+  {
+    fecha: '2026-11-21', titulo: 'La academia en cualquier dispositivo',
+    hicimos: [
+      'Publicamos la academia como página privada en claude.ai: se abre en el ordenador, la tablet o el móvil con tu cuenta, sin servidor propio ni git.',
+      'El progreso se guarda en el almacén privado de tu cuenta, con copia local para pintar al instante. Al reconciliar: si solo cambió un lado, gana ese lado (así también viaja un reinicio); si cambiaron los dos, se unen y no se pierde nada.',
+      'Un script (herramientas/publicar_artifact.py) genera la versión publicada a partir del repositorio, que sigue siendo la única fuente. Tailwind fijado a una versión exacta y fuera los datos personales de los ejemplos.',
+    ],
+    porque: 'Así lo haría un equipo profesional: una sola fuente de verdad, despliegue repetible con un comando, estado del usuario en la nube con copia local, y una regla de fusión explícita para que estudiar en dos dispositivos nunca borre progreso.',
+    concepto: 'Fuente única, despliegue repetible y sincronización con regla de fusión', pilar: null,
+  },  {
+    fecha: '2026-11-21', titulo: 'Cuentas propias: la base de datos',
+    hicimos: [
+      'Creamos el proyecto de Supabase (región UE, Irlanda) para que la academia tenga usuarios propios, sin depender de Claude.',
+      'Una tabla de progreso con una fila por usuario y reglas por fila (RLS): cada persona solo ve y cambia la suya; un visitante sin sesión no puede ni leer la tabla (comprobado: «permission denied»).',
+      'El esquema vive en el repositorio (supabase/esquema.sql) y la configuración pública de conexión en js/config-nube.js.',
+    ],
+    porque: 'En una web con usuarios, la clave que va en el navegador es pública: la seguridad la ponen las reglas de la base de datos, no esconder claves. Y el esquema en el repositorio permite reconstruir la base de datos igual en otro proyecto.',
+    concepto: 'Seguridad por reglas de fila (RLS) y esquema como código', pilar: null,
+  },
+  {
+    fecha: '2026-11-21', titulo: 'Cuentas propias: entrar y sincronizar',
+    hicimos: [
+      'Pantalla para entrar con tu correo (enlace de acceso, sin contraseñas) y un tercer modo de sincronización: el progreso viaja a tu cuenta de la academia y se ve igual en el móvil, la tablet y el ordenador.',
+      'Un solo motor para los dos almacenes en la nube (cuenta de Claude y cuenta propia): misma regla de fusión, solo cambia dónde se guarda. Si entra otra persona en el mismo navegador, su progreso no se mezcla; al salir, el dispositivo lo olvida.',
+      'Prueba de seguridad con dos usuarios simulados (supabase/prueba-rls.sql): A ve su fila; B no la ve, no puede cambiarla ni crear filas a nombre de otro. La prueba se deshace sola y no deja datos.',
+    ],
+    porque: 'La autenticación se delega (correo con enlace de un solo uso) en vez de guardar contraseñas, y la seguridad se prueba con un caso de ataque, no se supone. Separar el motor del almacén permite cambiar de proveedor sin tocar la lógica.',
+    concepto: 'Autenticación delegada, pruebas de seguridad y separar lógica de almacén', pilar: null,
+  },
 ];

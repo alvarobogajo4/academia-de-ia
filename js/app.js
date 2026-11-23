@@ -460,6 +460,13 @@ const TEXTO_SYNC = {
   'sin-conectar': ['Solo en este navegador · Configurar', 'text-tenue'],
   'no-disponible': ['Solo en este navegador', 'text-tenue'],
   'error': ['No se pudo sincronizar · Ver', 'text-[#B91C1C]'],
+  'nube': ['Guardado en tu cuenta de Claude', 'text-ok'],
+  'nube-conectando': ['Conectando con tu cuenta…', 'text-tenue'],
+  'nube-sin-sesion': ['Solo en este dispositivo · Ver', 'text-senal'],
+  'nube-error': ['No se pudo guardar en tu cuenta · Ver', 'text-[#B91C1C]'],
+  'cuenta': ['Guardado en tu cuenta', 'text-ok'],
+  'cuenta-conectando': ['Conectando con tu cuenta…', 'text-tenue'],
+  'cuenta-error': ['No se pudo guardar en tu cuenta · Ver', 'text-[#B91C1C]'],
 };
 // Aviso visible cuando el progreso solo vive en este navegador (no viajará al otro ordenador)
 const AVISO_SYNC = {
@@ -467,12 +474,18 @@ const AVISO_SYNC = {
   'reconectar': ['Tu progreso no se está guardando en progreso.json: falta confirmar el permiso de este navegador.', 'Reconectar', () => window.Sync.reconectar()],
   'error': ['No se pudo escribir en progreso.json.', 'Ver qué pasa', () => (location.hash = '#progreso')],
   'no-disponible': ['Este navegador no puede guardar en progreso.json: usa Chrome o Edge para que tu progreso viaje entre ordenadores.', 'Mi progreso', () => (location.hash = '#progreso')],
+  'nube-sin-sesion': ['Tu progreso solo se guarda en este dispositivo: entra con tu cuenta de Claude para tenerlo en todos.', 'Mi progreso', () => (location.hash = '#progreso')],
+  'nube-error': ['No se pudo guardar tu progreso en tu cuenta. Lo seguimos guardando en este dispositivo.', 'Ver qué pasa', () => (location.hash = '#progreso')],
+  'cuenta-error': ['No se pudo guardar tu progreso en tu cuenta. Lo seguimos guardando en este dispositivo.', 'Ver qué pasa', () => (location.hash = '#progreso')],
 };
+// Con cuenta propia disponible, la invitación es entrar con el correo (no configurar progreso.json)
+const AVISO_ENTRAR = ['Tu progreso solo se guarda en este navegador. Entra con tu correo para tenerlo en el móvil, la tablet y el ordenador.', 'Entrar', () => (location.hash = '#progreso')];
+const avisoDe = (estado) => (window.Sync.cuentaDisponible && ['sin-conectar', 'no-disponible', 'error'].includes(estado)) ? AVISO_ENTRAR : AVISO_SYNC[estado];
 let avisoCerrado = false;   // "Ahora no": se oculta hasta recargar la página
 function pintarAvisoSync() {
   const el = document.getElementById('aviso-sync');
   if (!el) return;
-  const a = AVISO_SYNC[window.Sync.estado];
+  const a = avisoDe(window.Sync.estado);
   if (!a || avisoCerrado) { el.className = 'hidden'; return; }
   el.className = 'flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-senal/40 bg-senal/[.06] px-4 py-2.5 text-sm text-tinta sm:px-8';
   el.innerHTML = `
@@ -487,7 +500,10 @@ function pintarSync() {
   pintarAvisoSync();
   const el = document.getElementById('sync-estado');
   if (!el) return;
-  const [texto, color] = TEXTO_SYNC[window.Sync.estado] || TEXTO_SYNC['sin-conectar'];
+  const S = window.Sync;
+  const [texto, color] = (S.cuentaDisponible && ['sin-conectar', 'no-disponible'].includes(S.estado))
+    ? ['Solo en este navegador · Entrar', 'text-senal']
+    : TEXTO_SYNC[S.estado] || TEXTO_SYNC['sin-conectar'];
   el.textContent = texto;
   el.className = `mt-2 block text-left text-xs hover:underline ${color}`;
   el.onclick = () => window.Sync.estado === 'reconectar' ? window.Sync.reconectar() : (location.hash = '#progreso');

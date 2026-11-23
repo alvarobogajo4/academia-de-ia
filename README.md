@@ -9,6 +9,14 @@ Web estática (HTML + JavaScript + Tailwind por CDN). Sin instalaciones ni compi
 - **En tu ordenador:** abre `index.html` con doble clic.
 - **Si algo no carga bien:** desde la carpeta del proyecto, ejecuta `python -m http.server 8765` y abre `http://localhost:8765`.
 
+## Abrirla en cualquier dispositivo (recomendado)
+
+La academia está publicada como **página privada en claude.ai** (solo la ve tu cuenta). Ábrela desde el enlace guardado o desde la galería de artifacts de claude.ai, en el ordenador, la tablet o el móvil. El progreso se guarda **en tu cuenta de Claude**: lo ves igual en todos los dispositivos, sin git ni `.bat`.
+
+- Primera vez: si tenías progreso en `progreso.json`, impórtalo en *Mi progreso → Traer el progreso de progreso.json*. Se une con el que haya, sin borrar nada.
+- Las fichas en PDF se descargan desde la versión local (desde claude.ai no se puede imprimir).
+- Para actualizar la versión publicada tras cambiar el repositorio: `python herramientas/publicar_artifact.py` y pide a Claude Code “publica la academia” (mismo enlace).
+
 ## Usarla en otro ordenador
 
 La primera vez, descarga el proyecto:

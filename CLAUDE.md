@@ -104,7 +104,10 @@ js/secciones.js         → vistas de progreso, tecnologías, proyectos, laborat
 js/app.js               → progreso, menú, portada, página de pilar y de lección, enrutador
 js/formacion.js         → sección Kit de formación (Claude para el equipo de RR. HH.; datos en js/datos/formacion.js)
 js/ruta.js              → sección Ruta del arquitecto (competencias y plan de 12 meses; datos en js/datos/ruta.js)
-js/sincronizar.js       → progreso ↔ progreso.json (viaja con git; gana lo más reciente)
+js/sincronizar.js       → progreso en la nube (cuenta propia en Supabase o cuenta de Claude; mismo motor de fusión) o ↔ progreso.json con git
+js/config-nube.js       → URL y clave PÚBLICA de Supabase (la seguridad está en las reglas RLS, nunca poner aquí la clave secreta)
+supabase/               → esquema.sql (tabla progreso + reglas RLS) y prueba-rls.sql (prueba de dos usuarios que se deshace sola)
+herramientas/publicar_artifact.py → genera publicar/academia.html para publicar la academia en claude.ai (Artifact privado, progreso en la cuenta vía capacidad db). El repositorio es la única fuente: tras cambios, regenerar y republicar en el mismo enlace
 herramientas/sincronizar.bat → lo llaman "Abrir academia.bat" y "Guardar progreso.bat": commit+pull+push solo de progreso.json (si hay conflicto, une lecciones y pasos)
 modulos/<nn>-<pilar>/   → una lección por archivo: <id-leccion>.js
 laboratorio/  assets/  docs/ (fuentes en docs/fuentes.md)

@@ -32,14 +32,43 @@ window.SECCIONES = (function () {
         <p class="text-sm text-tenue">Guárdalo en la carpeta raíz del proyecto, junto a index.html. En el otro ordenador, tras el ${codigo('git pull')}, usa “Abrir”.</p>`,
       'error': `<p class="text-[#B91C1C]">No se pudo leer o escribir el archivo. Vuelve a elegirlo.</p><div class="flex flex-wrap gap-2"><button id="sync-crear" class="${btnSync}">Crear progreso.json</button><button id="sync-abrir" class="${btnSync}">Abrir progreso.json</button></div>`,
       'no-disponible': `<p class="text-tinta">Este navegador no permite guardar en archivos. Usa Chrome o Edge, o la opción manual de abajo.</p>`,
+      'nube': `<p class="text-ok">Tu progreso se guarda en tu cuenta de Claude: lo verás igual en el ordenador del trabajo, en el personal, en la tablet y en el móvil.</p>
+        <p class="text-sm text-tenue">Si tienes progreso en progreso.json (la versión local), impórtalo una vez con la opción de abajo: se une con el que ya hay, sin borrar nada.</p>`,
+      'nube-conectando': `<p class="text-tenue">Conectando con tu cuenta de Claude…</p>`,
+      'nube-sin-sesion': `<p class="text-tinta">No hay una sesión de Claude activa en esta vista, así que el progreso solo se guarda en este dispositivo. Abre la academia desde claude.ai con tu cuenta.</p>`,
+      'nube-error': `<p class="text-[#B91C1C]">No se pudo guardar en tu cuenta. El progreso sigue en este dispositivo y se subirá en cuanto vuelva la conexión (al recargar).</p>`,
+      'cuenta': `<p class="text-ok">Tu progreso se guarda en tu cuenta de la academia: entra con el mismo correo en el móvil, la tablet o cualquier ordenador y lo verás igual.</p>`,
+      'cuenta-conectando': `<p class="text-tenue">Trayendo tu progreso de tu cuenta…</p>`,
+      'cuenta-error': `<p class="text-[#B91C1C]">No se pudo guardar en tu cuenta. El progreso sigue en este dispositivo y se subirá al recargar con conexión.</p>`,
     }[S.estado] || '';
+    // Cuenta propia: entrar con un código por correo, o ver con qué cuenta has entrado
+    let cuenta = '';
+    if (S.usuario) {
+      cuenta = `<p class="text-sm text-tenue">Has entrado como <span class="text-white">${S.usuario.correo}</span>. <button id="cuenta-salir" class="text-senal hover:underline">Salir</button> <span class="text-tenue">(tu progreso sigue en la cuenta; este dispositivo lo olvida)</span></p>`;
+    } else if (S.cuentaDisponible && !S.correoPendiente) {
+      cuenta = `<form id="cuenta-correo" class="space-y-2 rounded-md border border-senal/40 bg-senal/[.04] p-4">
+          <p class="font-medium text-white">Entra con tu correo y ten tu progreso en todos tus dispositivos</p>
+          <p class="text-sm text-tenue">Te enviamos un enlace de acceso; sin contraseñas. Si es la primera vez, se crea tu cuenta.</p>
+          <div class="flex flex-wrap gap-2"><input id="cuenta-email" type="email" autocomplete="email" required placeholder="tu@correo.com" class="min-w-[14rem] flex-1 rounded-md border border-borde bg-fondo px-3 py-1.5 text-sm text-white">
+          <button class="rounded-md bg-senal px-3 py-1.5 text-sm font-medium text-fondo hover:bg-white">Enviarme el acceso</button></div>
+          <p id="cuenta-msg" class="text-sm"></p></form>`;
+    } else if (S.cuentaDisponible) {
+      cuenta = `<form id="cuenta-codigo" class="space-y-2 rounded-md border border-senal/40 bg-senal/[.04] p-4">
+          <p class="font-medium text-white">Revisa tu correo</p>
+          <p class="text-sm text-tenue">Te hemos escrito a <span class="text-white">${S.correoPendiente}</span>. Abre el enlace del correo <span class="text-white">en este mismo navegador</span> (si lo abres en otro, no entrará). Si el correo trae un código, puedes escribirlo aquí. Si no llega, mira en correo no deseado.</p>
+          <div class="flex flex-wrap gap-2"><input id="cuenta-token" inputmode="numeric" autocomplete="one-time-code" required placeholder="Código" class="w-40 rounded-md border border-borde bg-fondo px-3 py-1.5 font-mono text-sm text-white">
+          <button class="rounded-md bg-senal px-3 py-1.5 text-sm font-medium text-fondo hover:bg-white">Entrar</button>
+          <button type="button" id="cuenta-otro" class="text-sm text-tenue hover:text-senal">Usar otro correo</button></div>
+          <p id="cuenta-msg" class="text-sm"></p></form>`;
+    }
     return `
       <section class="space-y-3 rounded-lg border border-borde bg-panel p-5">
-        <h2 class="font-display text-xl font-semibold text-white">Tu progreso en todos tus ordenadores</h2>
+        <h2 class="font-display text-xl font-semibold text-white">Tu progreso en todos tus dispositivos</h2>
+        ${cuenta}
         ${cuerpo}
-        <details class="text-sm text-tenue"><summary class="cursor-pointer hover:text-white">Alternativa manual: exportar e importar</summary>
+        <details class="text-sm text-tenue"${S.enNube ? ' open' : ''}><summary class="cursor-pointer hover:text-white">${S.enNube ? 'Traer el progreso de progreso.json' : 'Alternativa manual: exportar e importar'}</summary>
           <div class="mt-3 flex flex-wrap items-center gap-2">
-            <button id="sync-exportar" class="${btnSync}">Exportar progreso</button>
+            ${S.enNube ? '' : `<button id="sync-exportar" class="${btnSync}">Exportar progreso</button>`}
             <label class="${btnSync} cursor-pointer">Importar progreso<input id="sync-importar" type="file" accept=".json,application/json" class="sr-only"></label>
             <span id="sync-msg" class="text-sm"></span>
           </div></details>
@@ -50,7 +79,17 @@ window.SECCIONES = (function () {
     if ($('#sync-crear')) $('#sync-crear').onclick = () => S.conectar(true);
     if ($('#sync-abrir')) $('#sync-abrir').onclick = () => S.conectar(false);
     if ($('#sync-reconectar')) $('#sync-reconectar').onclick = () => S.reconectar();
-    $('#sync-exportar').onclick = () => S.exportar();
+    if ($('#sync-exportar')) $('#sync-exportar').onclick = () => S.exportar();
+    // Cuenta propia
+    const enviar = async (form, accion) => {
+      const msg = $('#cuenta-msg'), boton = form.querySelector('button:not([type=button])');
+      boton.disabled = true; msg.className = 'text-sm text-tenue'; msg.textContent = 'Un momento…';
+      try { await accion(); } catch (err) { msg.className = 'text-sm text-[#B91C1C]'; msg.textContent = err.message; boton.disabled = false; }
+    };
+    if ($('#cuenta-correo')) $('#cuenta-correo').onsubmit = (e) => { e.preventDefault(); enviar(e.target, () => S.enviarCodigo($('#cuenta-email').value)); };
+    if ($('#cuenta-codigo')) $('#cuenta-codigo').onsubmit = (e) => { e.preventDefault(); enviar(e.target, () => S.verificarCodigo($('#cuenta-token').value)); };
+    if ($('#cuenta-otro')) $('#cuenta-otro').onclick = () => S.cambiarCorreo();
+    if ($('#cuenta-salir')) $('#cuenta-salir').onclick = () => S.salir();
     $('#sync-importar').onchange = async (e) => {
       const f = e.target.files[0]; if (!f) return;
       try { await S.importar(f); } catch (err) { $('#sync-msg').textContent = err.message; $('#sync-msg').className = 'text-sm text-[#B91C1C]'; }
@@ -361,7 +400,9 @@ window.SECCIONES = (function () {
     },
     init(raiz) {
       const b = raiz.querySelector('#ficha-pdf');
-      if (b) b.onclick = () => window.print();
+      if (b && window.Sync && window.Sync.enClaude) {
+        b.outerHTML = '<p class="text-sm text-tenue">Para descargar el PDF, abre esta ficha en la versión local (index.html): desde claude.ai no se puede imprimir.</p>';
+      } else if (b) b.onclick = () => window.print();
       window.Piezas.activar(raiz, 'ficha');
     },
   };

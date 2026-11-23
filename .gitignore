@@ -8,3 +8,6 @@ _prueba*.html
 # Secretos: nunca al repositorio
 .env
 .env.*
+
+# Versión generada para claude.ai (se rehace con herramientas/publicar_artifact.py)
+publicar/
