@@ -11,3 +11,6 @@ _prueba*.html
 
 # Versión generada para claude.ai (se rehace con herramientas/publicar_artifact.py)
 publicar/
+
+# Versión publicable del campus (la genera herramientas/construir_web.py)
+dist/

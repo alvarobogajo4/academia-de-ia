@@ -3,6 +3,9 @@
 window.App = (function () {
   const { $, esc, dos, progreso } = window.C;
   const raiz = $('#contenido');
+  // La academia anterior solo existe en tu ordenador: en la web publicada no se enlaza
+  const enLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (!enLocal) $('#enlace-anterior')?.remove();
   const disponible = (M) => window.C.leccionesDe(M.id).length > 0;
   const avance = (M) => { const Ls = window.C.leccionesDe(M.id); return [Ls.filter((L) => progreso.hecha(L.id)).length, Ls.length]; };
 
@@ -50,7 +53,7 @@ window.App = (function () {
         <a href="#/progreso" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi progreso</p><p class="mt-1 text-sm text-tenue">Tu nivel, ritmo, calendario y objetivos de la semana.</p></a>
         <a href="#/biblioteca" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Biblioteca</p><p class="mt-1 text-sm text-tenue">Esquemas, plantillas y tablas de decisión para copiar o descargar.</p></a>
         <a href="#/manual/02" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Manuales en PDF</p><p class="mt-1 text-sm text-tenue">Cada módulo, maquetado para imprimir y estudiar.</p></a>
-        <a href="../index.html" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Academia anterior</p><p class="mt-1 text-sm text-tenue">El contenido que aún no se ha pasado al formato nuevo.</p></a>
+        ${enLocal ? '<a href="../index.html" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Academia anterior</p><p class="mt-1 text-sm text-tenue">El contenido que aún no se ha pasado al formato nuevo.</p></a>' : ''}
       </div>`;
   }
 
