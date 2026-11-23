@@ -552,5 +552,15 @@ const BITACORA = [
     ],
     porque: 'Un sistema nuevo crece junto al viejo y lo sustituye por partes (patrón «estrangulador»), sin semanas de web a medio migrar. Y separar datos de vistas permite que una lección alimente pantalla, biblioteca y PDF sin copiar nada.',
     concepto: 'Migración gradual y una fuente de datos para varias salidas', pilar: null,
+  },  {
+    fecha: '2026-11-23', titulo: 'Campus con acceso y Mi progreso',
+    hicimos: [
+      'Pantalla de acceso con correo y contraseña; el registro libre está desactivado, así que solo entra quien tiene cuenta. Crear o recuperar la contraseña se hace con un enlace por correo.',
+      'Progreso del alumno en su cuenta (tabla campus_progreso con reglas por fila; comprobado que un visitante sin sesión no puede leerla). Cada dato lleva su marca de tiempo: entre dispositivos gana el cambio más reciente y la actividad se une (8 pruebas de fusión superadas).',
+      'Mi progreso: nivel en el camino a arquitecto, % del máster, ritmo y fecha estimada de fin, racha, calendario de actividad, objetivos diarios y semanales, metas, registro de estudio fuera de la web y cobertura de los dominios de la certificación.',
+      'Probado tras el acceso con un simulador de Supabase en el navegador de pruebas, sin usar credenciales reales.',
+    ],
+    porque: 'La autenticación y los datos de cada alumno se resuelven con reglas en el servidor, no con código en el navegador; y lo que motiva a estudiar se mide (ritmo, racha, metas) en lugar de suponerse.',
+    concepto: 'Autenticación, fusión de datos entre dispositivos y probar con dobles (mocks)', pilar: null,
   },
 ];

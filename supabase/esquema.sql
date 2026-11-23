@@ -44,3 +44,30 @@ drop trigger if exists progreso_modificado on public.progreso;
 create trigger progreso_modificado
   before update on public.progreso
   for each row execute function public.marcar_modificado();
+
+-- =====================================================================
+-- 5. Campus v5: progreso, actividad, objetivos y metas de cada alumno
+-- (mismo patrón: una fila por usuario, cada uno solo ve y toca la suya)
+-- =====================================================================
+create table if not exists public.campus_progreso (
+  user_id       uuid primary key references auth.users (id) on delete cascade,
+  datos         jsonb not null default '{}'::jsonb,   -- { v, completadas, practica, pruebas, actividad, objetivos, metas }
+  modificado_en timestamptz not null default now()
+);
+alter table public.campus_progreso enable row level security;
+revoke all on public.campus_progreso from anon;
+grant select, insert, update, delete on public.campus_progreso to authenticated;
+
+create policy "ver mi campus" on public.campus_progreso
+  for select to authenticated using ((select auth.uid()) = user_id);
+create policy "crear mi campus" on public.campus_progreso
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "cambiar mi campus" on public.campus_progreso
+  for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "borrar mi campus" on public.campus_progreso
+  for delete to authenticated using ((select auth.uid()) = user_id);
+
+drop trigger if exists campus_modificado on public.campus_progreso;
+create trigger campus_modificado
+  before update on public.campus_progreso
+  for each row execute function public.marcar_modificado();

@@ -6,17 +6,15 @@ window.C = (function () {
   const resaltar = (t) => esc(t).replace(/\[([^\]\n]+)\]/g, '<span class="rounded bg-accion/10 px-1 text-accion">[$1]</span>');
   const dos = (n) => String(n).padStart(2, '0');
 
-  // ---------- Progreso (en este navegador; el campus con cuentas lo llevará a la nube) ----------
-  const K = 'campus-progreso';
-  const leer = () => { try { return JSON.parse(localStorage.getItem(K)) || { completadas: [], practica: {}, pruebas: {} }; } catch { return { completadas: [], practica: {}, pruebas: {} }; } };
-  const guardar = (p) => { try { localStorage.setItem(K, JSON.stringify(p)); } catch {} };
+  // ---------- Progreso (lo guarda js/estado.js: en este navegador y en la cuenta del alumno) ----------
+  const E = () => window.Estado;
   const progreso = {
-    hecha: (id) => leer().completadas.includes(id),
-    alternar(id) { const p = leer(); p.completadas = p.completadas.includes(id) ? p.completadas.filter((x) => x !== id) : [...p.completadas, id]; guardar(p); },
-    practica: (id) => leer().practica[id] || [],
-    marcarPractica(id, i, si) { const p = leer(); const s = new Set(p.practica[id] || []); si ? s.add(i) : s.delete(i); p.practica[id] = [...s]; guardar(p); },
-    prueba: (id) => leer().pruebas[id],
-    guardarPrueba(id, nota) { const p = leer(); p.pruebas[id] = Math.max(nota, p.pruebas[id] || 0); guardar(p); },
+    hecha: (id) => E().hecha(id),
+    alternar(id) { const L = window.LECCIONES_V5[id]; E().alternarLeccion(id, L ? L.minutos : 0); },
+    practica: (id) => { const L = window.LECCIONES_V5[id]; return L ? L.practica.map((_, i) => i).filter((i) => E().practicaHecha(id, i)) : []; },
+    marcarPractica(id, i, si) { const L = window.LECCIONES_V5[id]; E().marcarPractica(id, i, si, L ? L.practica[i][2] : 0); },
+    prueba: (mid) => E().prueba(mid),
+    guardarPrueba(mid, nota) { E().guardarPrueba(mid, nota); },
   };
 
   // ---------- Piezas visuales ----------

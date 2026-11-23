@@ -44,7 +44,10 @@
 </head>
 <body class="bg-white font-sans text-tinta antialiased">
 
-<div class="flex min-h-screen">
+<!-- Pantalla de acceso (la pinta js/acceso.js). El campus no se muestra sin sesión. -->
+<div id="acceso"></div>
+
+<div id="app" class="flex min-h-screen hidden">
   <aside id="lateral" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-navy text-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0">
     <a href="#/" class="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5">
       <span class="grid h-8 w-8 place-items-center rounded bg-white font-serif text-lg font-semibold text-navy">A</span>
@@ -52,8 +55,10 @@
     </a>
     <nav id="modulos" class="flex-1 space-y-0.5 overflow-y-auto px-3 py-4 text-sm"></nav>
     <div class="shrink-0 border-t border-white/10 px-3 py-3 text-sm">
+      <a href="#/progreso" data-ruta="progreso" class="enlace-lateral flex rounded px-2 py-2 text-white/80 hover:bg-white/5 hover:text-white">Mi progreso</a>
       <a href="#/biblioteca" data-ruta="biblioteca" class="enlace-lateral flex rounded px-2 py-2 text-white/80 hover:bg-white/5 hover:text-white">Biblioteca</a>
       <a href="../index.html" class="flex rounded px-2 py-2 text-white/60 hover:bg-white/5 hover:text-white">Academia anterior ↗</a>
+      <div id="usuario" class="mt-2 flex items-center gap-2 border-t border-white/10 px-2 pt-3 text-xs text-white/70"></div>
     </div>
   </aside>
   <div id="velo" class="fixed inset-0 z-30 hidden bg-black/40 lg:hidden"></div>
@@ -94,11 +99,18 @@
 <script src="lecciones/m02/chat-agente.js"></script>
 <script src="lecciones/m02/datos-rrhh.js"></script>
 <script src="lecciones/m02/prueba.js"></script>
+<!-- Cuenta y estado del alumno (Supabase, versión fija; la configuración pública se comparte con la web antigua) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="../js/config-nube.js"></script>
+<script src="js/estado.js"></script>
 <!-- Vistas -->
 <script src="js/nucleo.js"></script>
 <script src="js/leccion.js"></script>
 <script src="js/biblioteca.js"></script>
 <script src="js/manual.js"></script>
+<script src="js/progreso.js"></script>
 <script src="js/app.js"></script>
+<script src="js/acceso.js"></script>
+<script>window.Acceso.iniciar();</script>
 </body>
 </html>

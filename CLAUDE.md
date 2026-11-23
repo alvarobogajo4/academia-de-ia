@@ -117,6 +117,9 @@ laboratorio/  assets/  docs/ (fuentes en docs/fuentes.md)
 campus/                 → MÁSTER v5 (se construye al lado de la web antigua y la irá sustituyendo módulo a módulo)
   index.html            → carcasa "campus institucional" (navy, Source Serif 4 + Inter) y estilos de impresión A4
   js/datos/temario.js   → 8 módulos (docs/temario-v5.md) y dominios de la certificación
+  js/acceso.js          → pantalla de acceso (correo y contraseña, solo por invitación; registro libre desactivado en Supabase). Sin sesión no se muestra el campus
+  js/estado.js          → estado del alumno (lecciones, prácticas, pruebas, actividad, objetivos, metas) en local y en la tabla campus_progreso; fusión por marca de tiempo
+  js/progreso.js        → Mi progreso: nivel, ritmo y fin estimado, racha, calendario, objetivos diarios/semanales, metas, dominios
   js/nucleo.js          → utilidades, piezas comunes (tabla, caja, plantilla copiable/descargable), progreso
   js/leccion.js         → vista de lección v5 (8 pasos + Lo esencial + Para ir más allá); la reutiliza el manual
   js/biblioteca.js      → reúne lo esencial de todas las lecciones; pack .md por módulo

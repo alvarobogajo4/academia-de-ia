@@ -1,0 +1,108 @@
+// Estado del alumno en el campus: progreso, actividad, objetivos y metas.
+// Copia local (localStorage) para pintar al instante + copia en su cuenta (Supabase, tabla campus_progreso).
+// Fusión entre dispositivos: cada dato lleva su marca de tiempo y gana el más reciente; la actividad se une.
+window.Estado = (function () {
+  const K = 'campus-estado-v2';
+  const K_USUARIO = 'campus-usuario';
+  const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const vacio = () => ({ v: 2, completadas: {}, practica: {}, pruebas: {}, actividad: [], objetivos: {}, metas: { leccionesSemana: 3, minutosSemana: 180, t: 0 } });
+
+  let estado = cargar();
+  let nube = null;          // { get(), set(datos) } cuando hay sesión
+  let pendiente = null;
+  const oyentes = new Set();
+
+  function cargar() {
+    try {
+      const e = JSON.parse(localStorage.getItem(K));
+      if (e && e.v === 2) return { ...vacio(), ...e };
+      // Migración del formato anterior del campus (solo en este navegador)
+      const viejo = JSON.parse(localStorage.getItem('campus-progreso'));
+      const n = vacio();
+      if (viejo) {
+        (viejo.completadas || []).forEach((id) => (n.completadas[id] = { v: true, t: 1 }));
+        Object.entries(viejo.practica || {}).forEach(([id, l]) => l.forEach((i) => (n.practica[`${id}:${i}`] = { v: true, t: 1 })));
+        n.pruebas = { ...(viejo.pruebas || {}) };
+      }
+      return n;
+    } catch { return vacio(); }
+  }
+  function persistir(subir = true) {
+    try { localStorage.setItem(K, JSON.stringify(estado)); } catch {}
+    oyentes.forEach((f) => f());
+    if (subir && nube) {
+      clearTimeout(pendiente);
+      pendiente = setTimeout(() => nube.set(estado).catch((e) => console.warn('No se pudo guardar en la nube:', e)), 800);
+    }
+  }
+
+  // ---------- Fusión ----------
+  const masNuevo = (a = {}, b = {}) => { const r = { ...a }; for (const [k, v] of Object.entries(b)) if (!r[k] || (v.t || 0) > (r[k].t || 0)) r[k] = v; return r; };
+  function unir(a, b) {
+    const ids = new Set(); const actividad = [];
+    [...(a.actividad || []), ...(b.actividad || [])].forEach((x) => { if (!ids.has(x.id)) { ids.add(x.id); actividad.push(x); } });
+    const pruebas = { ...(a.pruebas || {}) };
+    Object.entries(b.pruebas || {}).forEach(([k, v]) => (pruebas[k] = Math.max(v, pruebas[k] || 0)));
+    return {
+      v: 2, completadas: masNuevo(a.completadas, b.completadas), practica: masNuevo(a.practica, b.practica), pruebas, actividad,
+      objetivos: masNuevo(a.objetivos, b.objetivos), metas: (b.metas?.t || 0) > (a.metas?.t || 0) ? b.metas : a.metas,
+    };
+  }
+
+  // ---------- Conectar con la cuenta ----------
+  async function conectar(usuarioId, cliente) {
+    const anterior = localStorage.getItem(K_USUARIO);
+    if (anterior && anterior !== usuarioId) estado = vacio();     // otra persona en este navegador: no mezclar
+    localStorage.setItem(K_USUARIO, usuarioId);
+    const tabla = () => cliente.from('campus_progreso');
+    nube = {
+      get: async () => { const { data, error } = await tabla().select('datos').eq('user_id', usuarioId).maybeSingle(); if (error) throw error; return data ? data.datos : null; },
+      set: async (d) => { const { error } = await tabla().upsert({ user_id: usuarioId, datos: d }); if (error) throw error; },
+    };
+    const remoto = await nube.get();
+    if (remoto) estado = unir(estado, remoto);
+    persistir(false);
+    await nube.set(estado);
+  }
+  function olvidar() { try { localStorage.removeItem(K); localStorage.removeItem(K_USUARIO); localStorage.removeItem('campus-progreso'); } catch {} estado = vacio(); nube = null; }
+
+  // ---------- Actividad (alimenta el calendario y el ritmo) ----------
+  function registrar(tipo, ref, min) { estado.actividad.push({ id: nuevoId(), fecha: hoy(), tipo, ref, min }); }
+
+  // ---------- API usada por las vistas ----------
+  const api = {
+    hoy, unir,
+    get datos() { return estado; },
+    alCambiar: (f) => { oyentes.add(f); return () => oyentes.delete(f); },
+    conectar, olvidar,
+    // Lecciones
+    hecha: (id) => !!estado.completadas[id]?.v,
+    alternarLeccion(id, minutos) {
+      const si = !api.hecha(id);
+      estado.completadas[id] = { v: si, t: Date.now() };
+      if (si) registrar('leccion', id, minutos);
+      persistir();
+    },
+    // Ejercicios de práctica
+    practicaHecha: (id, i) => !!estado.practica[`${id}:${i}`]?.v,
+    marcarPractica(id, i, si, minutos) {
+      estado.practica[`${id}:${i}`] = { v: si, t: Date.now() };
+      if (si) registrar('practica', `${id}:${i}`, minutos);
+      persistir();
+    },
+    // Pruebas
+    prueba: (mid) => estado.pruebas[mid],
+    guardarPrueba(mid, nota) { estado.pruebas[mid] = Math.max(nota, estado.pruebas[mid] || 0); registrar('prueba', mid, 15); persistir(); },
+    // Tiempo de estudio fuera de la web (manual en PDF, práctica en el trabajo…)
+    registrarEstudio(min, nota) { estado.actividad.push({ id: nuevoId(), fecha: hoy(), tipo: 'estudio', ref: nota || 'Estudio', min }); persistir(); },
+    // Objetivos diarios y semanales
+    objetivos: () => Object.entries(estado.objetivos).map(([id, o]) => ({ id, ...o })).filter((o) => !o.borrado),
+    crearObjetivo(texto, tipo, fecha) { estado.objetivos[nuevoId()] = { texto, tipo, fecha, hecho: false, t: Date.now() }; persistir(); },
+    alternarObjetivo(id) { const o = estado.objetivos[id]; if (o) { estado.objetivos[id] = { ...o, hecho: !o.hecho, t: Date.now() }; persistir(); } },
+    borrarObjetivo(id) { const o = estado.objetivos[id]; if (o) { estado.objetivos[id] = { ...o, borrado: true, t: Date.now() }; persistir(); } },
+    // Metas semanales
+    fijarMetas(leccionesSemana, minutosSemana) { estado.metas = { leccionesSemana, minutosSemana, t: Date.now() }; persistir(); },
+  };
+  return api;
+})();

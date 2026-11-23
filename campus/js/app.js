@@ -42,7 +42,8 @@ window.App = (function () {
           <p class="mt-3 font-serif text-2xl font-semibold ${i === 1 && ok ? '' : 'text-navy'}">${M.titulo}</p>
           <p class="mt-1 text-[15px] ${i === 1 && ok ? 'text-white/80' : 'text-tenue'}">${M.lema}</p></a>`;
       }).join('')}</div>
-      <div class="mt-10 grid gap-4 sm:grid-cols-3">
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <a href="#/progreso" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi progreso</p><p class="mt-1 text-sm text-tenue">Tu nivel, ritmo, calendario y objetivos de la semana.</p></a>
         <a href="#/biblioteca" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Biblioteca</p><p class="mt-1 text-sm text-tenue">Esquemas, plantillas y tablas de decisión para copiar o descargar.</p></a>
         <a href="#/manual/02" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Manuales en PDF</p><p class="mt-1 text-sm text-tenue">Cada módulo, maquetado para imprimir y estudiar.</p></a>
         <a href="../index.html" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Academia anterior</p><p class="mt-1 text-sm text-tenue">El contenido que aún no se ha pasado al formato nuevo.</p></a>
@@ -136,6 +137,7 @@ window.App = (function () {
       raiz.dataset.vista = '';
       if (vista === 'modulo' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { modulo(arg); miga = `Módulo ${arg} · ${window.C.modulo(arg).titulo}`; }
       else if (vista === 'biblioteca') { window.VistaBiblioteca.render(raiz); miga = 'Biblioteca'; }
+      else if (vista === 'progreso') { window.VistaProgreso.render(raiz); miga = 'Mi progreso'; }
       else if (vista === 'manual' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { window.VistaManual.render(arg, raiz); miga = `Manual del módulo ${arg}`; }
       else if (vista === 'prueba' && window.PRUEBAS_V5[arg]) { prueba(arg); miga = `Prueba del módulo ${arg}`; }
       else inicio();
@@ -151,8 +153,17 @@ window.App = (function () {
   $('#velo').onclick = () => { $('#lateral').classList.add('-translate-x-full'); $('#velo').classList.add('hidden'); };
   $('#cerrar').onclick = $('#panel-velo').onclick = () => $('#panel').classList.add('hidden');
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#panel').classList.add('hidden'); });
-  window.addEventListener('hashchange', mostrar);
-  mostrar();
+  // Arranca cuando js/acceso.js ha comprobado la sesión
+  let iniciado = false;
+  function iniciar() {
+    if (iniciado) return; iniciado = true;
+    const u = window.Acceso && window.Acceso.usuario;
+    $('#usuario').innerHTML = u ? `<span class="min-w-0 truncate" title="${esc(u.correo)}">${esc(u.correo)}</span><button id="salir" class="shrink-0 text-white/60 hover:text-white">Salir</button>` : '';
+    if ($('#salir')) $('#salir').onclick = () => window.Acceso.salir();
+    window.addEventListener('hashchange', mostrar);
+    window.Estado.alCambiar(() => lateral());
+    mostrar();
+  }
 
-  return { lateral, mostrar };
+  return { lateral, mostrar, iniciar };
 })();
