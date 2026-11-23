@@ -125,6 +125,13 @@ campus/                 → MÁSTER v5 (se construye al lado de la web antigua y
   js/biblioteca.js      → reúne lo esencial de todas las lecciones; pack .md por módulo
   js/manual.js          → manual del módulo para imprimir/PDF (portada, índice, lecciones, autoevaluación, soluciones, glosario)
   lecciones/mNN/*.js    → una lección = un objeto de datos en window.LECCIONES_V5['NN-LL']; prueba.js → window.PRUEBAS_V5['NN']
+  js/contenido.js       → CONTENIDO PROTEGIDO: las lecciones no se cargan desde index.html. Cada módulo se empaqueta en mNN.js y vive en el almacén privado "campus" de Supabase (solo usuarios con sesión; publicar solo admins, tabla admins). Modo desarrollo: localhost con ?local carga los archivos locales
+
+### Flujo para añadir o cambiar lecciones del campus
+1. Escribir la lección en campus/lecciones/mNN/ y añadir el archivo a `archivos` del módulo en campus/js/datos/temario.js (y su id a `lecciones`).
+2. Probar en local con `http://localhost:8765/campus/index.html?local` (Playwright con un simulador de Supabase: nunca con credenciales reales).
+3. Publicar: entrar en el campus como admin → «Publicar contenido» → Publicar el módulo. Comprobar que sin sesión el almacén responde «Object not found».
+4. Al desplegar la web, NO publicar campus/lecciones/ (solo la carcasa).
 ```
 - Direcciones: `#pilar`, `#pilar/leccion`, `#seccion`, `#tecnologias/<id>`.
 - Una lección se registra con `window.LECCIONES['pilar/leccion'] = { html(ctx), init(raiz, ctx) }` y se carga con una línea `<script>` en `index.html`, dentro del bloque de lecciones.

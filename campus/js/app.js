@@ -28,7 +28,11 @@ window.App = (function () {
   // ---------- Portada ----------
   function inicio() {
     const total = window.TEMARIO.reduce((s, M) => s + (M.lecciones || []).length, 0);
-    raiz.innerHTML = `
+    const u = window.Acceso && window.Acceso.usuario;
+    const aviso = u && u.fallos && u.fallos.length
+      ? `<div class="mb-8">${window.C.caja('ojo', 'Contenido no disponible', `no se pudo cargar el módulo ${u.fallos.join(', ')}. ${u.admin ? 'Publícalo desde <a href="#/publicar" class="font-medium text-accion underline">Publicar contenido</a>.' : 'Inténtalo más tarde o avisa al responsable del campus.'}`)}</div>` : '';
+    raiz.innerHTML = `${aviso}`;
+    raiz.innerHTML += `
       <header class="mb-10 border-b border-linea pb-8">
         <p class="text-sm font-semibold text-accion">Máster en Arquitectura de IA</p>
         <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">De usar Claude a diseñar sistemas con IA</h1>
@@ -118,6 +122,33 @@ window.App = (function () {
     };
   }
 
+  // ---------- Publicar contenido (solo administradores) ----------
+  function publicar() {
+    const Ms = window.Contenido.modulos();
+    raiz.innerHTML = `
+      <header class="mb-8 border-b border-linea pb-8">
+        <p class="text-sm font-semibold text-accion">Administración</p>
+        <h1 class="mt-2 font-serif text-4xl font-semibold text-navy">Publicar contenido</h1>
+        <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">Empaqueta las lecciones de tu ordenador y las sube al almacén privado. Hazlo cada vez que cambies o añadas lecciones.</p>
+      </header>
+      ${window.Contenido.local() ? window.C.caja('ojo', 'Modo desarrollo', 'estás viendo los archivos locales (<code>?local</code>). Publicar sube esos mismos archivos.') : ''}
+      <ol class="mt-6 divide-y divide-linea rounded-lg border border-linea">${Ms.map((M) => `
+        <li class="flex flex-wrap items-center gap-4 px-5 py-4">
+          <span class="font-semibold text-tenue">${M.id}</span>
+          <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${M.titulo}</span><span class="block text-sm text-tenue">${M.archivos.length} archivos → m${M.id}.js</span></span>
+          <span data-res="${M.id}" class="text-sm text-tenue"></span>
+          <button data-publicar="${M.id}" class="rounded-md bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy2">Publicar</button>
+        </li>`).join('')}</ol>
+      <p class="mt-6 text-sm text-tenue">Solo funciona desde tu ordenador (donde están los archivos de las lecciones). Los alumnos verán los cambios la próxima vez que entren.</p>`;
+    raiz.querySelectorAll('[data-publicar]').forEach((b) => (b.onclick = async () => {
+      const M = window.C.modulo(b.dataset.publicar); const res = raiz.querySelector(`[data-res="${M.id}"]`);
+      b.disabled = true; res.className = 'text-sm text-tenue'; res.textContent = 'Publicando…';
+      try { const n = await window.Contenido.publicar(window.Acceso.cliente(), M); res.className = 'text-sm text-ok'; res.textContent = `Publicado · ${Math.round(n / 1024)} KB`; }
+      catch (e) { res.className = 'text-sm text-[#B91C1C]'; res.textContent = e.message; }
+      b.disabled = false;
+    }));
+  }
+
   // ---------- Enrutador ----------
   function mostrar() {
     const partes = (location.hash.replace(/^#\/?/, '') || '').split('/');
@@ -138,6 +169,7 @@ window.App = (function () {
       if (vista === 'modulo' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { modulo(arg); miga = `Módulo ${arg} · ${window.C.modulo(arg).titulo}`; }
       else if (vista === 'biblioteca') { window.VistaBiblioteca.render(raiz); miga = 'Biblioteca'; }
       else if (vista === 'progreso') { window.VistaProgreso.render(raiz); miga = 'Mi progreso'; }
+      else if (vista === 'publicar' && window.Acceso.usuario?.admin) { publicar(); miga = 'Publicar contenido'; }
       else if (vista === 'manual' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { window.VistaManual.render(arg, raiz); miga = `Manual del módulo ${arg}`; }
       else if (vista === 'prueba' && window.PRUEBAS_V5[arg]) { prueba(arg); miga = `Prueba del módulo ${arg}`; }
       else inicio();
@@ -160,6 +192,7 @@ window.App = (function () {
     const u = window.Acceso && window.Acceso.usuario;
     $('#usuario').innerHTML = u ? `<span class="min-w-0 truncate" title="${esc(u.correo)}">${esc(u.correo)}</span><button id="salir" class="shrink-0 text-white/60 hover:text-white">Salir</button>` : '';
     if ($('#salir')) $('#salir').onclick = () => window.Acceso.salir();
+    if (u && u.admin) $('#usuario').insertAdjacentHTML('beforebegin', '<a href="#/publicar" data-ruta="publicar" class="enlace-lateral flex rounded px-2 py-2 text-white/60 hover:bg-white/5 hover:text-white">Publicar contenido</a>');
     window.addEventListener('hashchange', mostrar);
     window.Estado.alCambiar(() => lateral());
     mostrar();

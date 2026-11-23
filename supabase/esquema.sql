@@ -71,3 +71,37 @@ drop trigger if exists campus_modificado on public.campus_progreso;
 create trigger campus_modificado
   before update on public.campus_progreso
   for each row execute function public.marcar_modificado();
+
+-- =====================================================================
+-- 6. Contenido protegido del campus
+-- Las lecciones se guardan empaquetadas por módulo (mNN.js) en un almacén PRIVADO.
+-- Leer: cualquier usuario con sesión (el registro es solo por invitación).
+-- Publicar o actualizar: solo los administradores (tabla admins).
+-- =====================================================================
+insert into storage.buckets (id, name, public)
+values ('campus', 'campus', false)
+on conflict (id) do update set public = false;
+
+create table if not exists public.admins (
+  user_id uuid primary key references auth.users (id) on delete cascade
+);
+alter table public.admins enable row level security;
+revoke all on public.admins from anon;
+grant select on public.admins to authenticated;
+create policy "saber si soy admin" on public.admins
+  for select to authenticated using ((select auth.uid()) = user_id);
+
+create policy "alumnos leen el contenido" on storage.objects
+  for select to authenticated using (bucket_id = 'campus');
+create policy "admins publican contenido" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'campus' and exists (select 1 from public.admins a where a.user_id = (select auth.uid())));
+create policy "admins actualizan contenido" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'campus' and exists (select 1 from public.admins a where a.user_id = (select auth.uid())))
+  with check (bucket_id = 'campus' and exists (select 1 from public.admins a where a.user_id = (select auth.uid())));
+
+-- El primer usuario del proyecto (el creador del campus) es el administrador
+insert into public.admins (user_id)
+select id from auth.users order by created_at limit 1
+on conflict do nothing;

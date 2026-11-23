@@ -562,5 +562,15 @@ const BITACORA = [
     ],
     porque: 'La autenticación y los datos de cada alumno se resuelven con reglas en el servidor, no con código en el navegador; y lo que motiva a estudiar se mide (ritmo, racha, metas) en lugar de suponerse.',
     concepto: 'Autenticación, fusión de datos entre dispositivos y probar con dobles (mocks)', pilar: null,
+  },  {
+    fecha: '2026-11-23', titulo: 'Contenido protegido y módulo 05',
+    hicimos: [
+      'Las lecciones dejan de ser archivos públicos: cada módulo se empaqueta y se guarda en un almacén privado de Supabase que solo entrega contenido con sesión. Comprobado: sin sesión, el almacén responde «Object not found».',
+      'Solo el administrador puede publicar (tabla admins y reglas del almacén), desde una página «Publicar contenido» del propio campus. En local, ?local carga los archivos para trabajar sin publicar.',
+      'Módulo 05 «Proyectos grandes»: especificar antes de construir, el prompt inicial de un proyecto enorme, muchas reglas, trabajar por fases y sesiones largas, con su prueba de diez casos y su manual en PDF (33 páginas).',
+      'Contenido apoyado en los artículos de Anthropic sobre agentes de larga duración y la documentación de Claude Code, leídos de la fuente (se descartó lo que ya no aparece en las páginas actuales).',
+    ],
+    porque: 'Una pantalla de acceso no protege nada si el contenido es público: la protección real la pone el servidor. Y en proyectos grandes, el estado debe vivir en archivos (especificación, progreso, git), no en la conversación.',
+    concepto: 'Protección en el servidor y estado fuera de la conversación', pilar: null,
   },
 ];

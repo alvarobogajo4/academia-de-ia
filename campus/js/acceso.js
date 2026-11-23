@@ -101,6 +101,10 @@ window.Acceso = (function () {
     usuario = { id: sesion.user.id, correo: sesion.user.email || '' };
     raiz.classList.add('hidden'); raiz.innerHTML = '';
     document.getElementById('app').classList.remove('hidden');
+    document.getElementById('contenido').innerHTML = '<p class="py-20 text-center text-tenue">Cargando tu campus…</p>';
+    // El contenido de las lecciones solo se descarga con sesión (almacén privado)
+    const [admin, fallos] = await Promise.all([window.Contenido.esAdmin(cliente(), usuario.id), window.Contenido.cargar(cliente())]);
+    usuario.admin = admin; usuario.fallos = fallos;
     try { await window.Estado.conectar(usuario.id, cliente()); }
     catch (e) { console.warn('Progreso en la nube:', e); }
     window.App.iniciar();
@@ -127,5 +131,5 @@ window.Acceso = (function () {
     pantalla('entrar');
   }
 
-  return { iniciar, salir, get usuario() { return usuario; } };
+  return { iniciar, salir, cliente, get usuario() { return usuario; } };
 })();

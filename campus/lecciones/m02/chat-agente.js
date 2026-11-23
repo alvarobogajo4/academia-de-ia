@@ -106,6 +106,6 @@ window.LECCIONES_V5['02-06'] = {
     ['Anthropic · Building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents'],
     ['Anthropic · Effective context engineering for AI agents', 'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents'],
     ['Anthropic · Prompting best practices', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices'],
-    ['Anthropic · Claude Code best practices', 'https://www.anthropic.com/engineering/claude-code-best-practices'],
+    ['Claude Code · Best practices', 'https://code.claude.com/docs/en/best-practices'],
   ],
 };
