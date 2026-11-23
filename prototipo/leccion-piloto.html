@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuando no te gusta el resultado · Campus</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314234B'/><text x='16' y='22' font-family='Georgia' font-size='18' fill='white' text-anchor='middle'>A</text></svg>">
+<!-- PROTOTIPO del formato v5 y del estilo "Campus institucional". No forma parte todavía de la web. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: {
+      navy: '#14234B', navy2: '#1E3366', tinta: '#1B2230', tenue: '#5B6475', linea: '#E3E6EC', suave: '#F5F6F9',
+      accion: '#2D5BD7', ok: '#1F7A4D', ojo: '#B7791F',
+    },
+    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], serif: ['"Source Serif 4"', 'Georgia', 'serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+  } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .copiable { white-space: pre-wrap; }
+  details > summary { list-style: none; } details > summary::-webkit-details-marker { display: none; }
+</style>
+</head>
+<body class="bg-white font-sans text-tinta antialiased">
+
+<div class="flex min-h-screen">
+  <!-- Barra lateral del campus -->
+  <aside id="lateral" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full bg-navy text-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0">
+    <div class="flex h-16 items-center gap-3 border-b border-white/10 px-5">
+      <span class="grid h-8 w-8 place-items-center rounded bg-white font-serif text-lg font-semibold text-navy">A</span>
+      <span class="font-semibold tracking-tight">Academia de IA</span>
+    </div>
+    <nav id="modulos" class="space-y-0.5 px-3 py-4 text-sm"></nav>
+    <div class="absolute inset-x-0 bottom-0 border-t border-white/10 px-5 py-4 text-sm">
+      <a href="#" class="block py-1 text-white/80 hover:text-white">Biblioteca</a>
+      <a href="#" class="block py-1 text-white/80 hover:text-white">Mi progreso</a>
+      <div class="mt-3 flex items-center gap-2 text-white/70"><span class="grid h-7 w-7 place-items-center rounded-full bg-white/15 text-xs">TÚ</span> Alumno</div>
+    </div>
+  </aside>
+  <div id="velo" class="fixed inset-0 z-30 hidden bg-black/40 lg:hidden"></div>
+
+  <div class="min-w-0 flex-1">
+    <!-- Barra superior -->
+    <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-linea bg-white/95 px-4 backdrop-blur sm:px-8">
+      <button id="abrir" class="rounded p-2 text-navy lg:hidden" aria-label="Abrir menú">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+      <p class="min-w-0 truncate text-sm text-tenue">Módulo 02 · Cómo hablarle a Claude <span class="mx-1">/</span> <span class="text-tinta">Lección 4 de 6</span></p>
+      <button id="ver-esencial" class="ml-auto shrink-0 rounded-md bg-navy px-3 py-2 text-sm font-medium text-white hover:bg-navy2">Lo esencial</button>
+    </header>
+
+    <div class="mx-auto flex max-w-6xl gap-10 px-4 py-8 sm:px-8 lg:py-12">
+      <main id="leccion" class="min-w-0 flex-1"></main>
+      <!-- Índice de la lección (escritorio) -->
+      <aside class="hidden w-56 shrink-0 xl:block">
+        <div class="sticky top-24 text-sm">
+          <p class="mb-3 font-semibold text-navy">En esta lección</p>
+          <ol id="indice" class="space-y-2 border-l border-linea"></ol>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- Panel "Lo esencial" (a un clic desde cualquier punto de la lección) -->
+<div id="panel" class="fixed inset-0 z-50 hidden">
+  <div id="panel-velo" class="absolute inset-0 bg-navy/40"></div>
+  <section class="absolute inset-y-0 right-0 flex w-full max-w-xl flex-col bg-white shadow-2xl" role="dialog" aria-label="Lo esencial">
+    <div class="flex h-16 shrink-0 items-center justify-between border-b border-linea px-6">
+      <p class="font-serif text-xl font-semibold text-navy">Lo esencial</p>
+      <button id="cerrar" class="rounded p-2 text-tenue hover:text-tinta" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="panel-cuerpo" class="flex-1 space-y-6 overflow-y-auto px-6 py-6"></div>
+    <p class="shrink-0 border-t border-linea px-6 py-3 text-xs text-tenue">También en <span class="font-medium text-tinta">Biblioteca → Cómo hablarle a Claude</span>, junto a lo esencial del resto de lecciones.</p>
+  </section>
+</div>
+
+<script>
+// ================= DATOS DE LA LECCIÓN (formato v5) =================
+// Una sola fuente: la lección, el panel "Lo esencial" y la Biblioteca se pintan a partir de estos datos.
+const LECCION = {
+  modulo: '02', titulo: 'Cuando no te gusta el resultado',
+  subtitulo: 'Diagnostica qué ha fallado y pide el cambio para que salga bien a la siguiente',
+  minutos: 15, minPractica: 20,
+  aprender: [
+    ['Diagnosticar', 'Reconocer cuál de las cinco causas explica un resultado que no encaja.'],
+    ['Pedir el cambio', 'Usar la fórmula qué · dónde · qué mantener · por qué, en lugar de «mejóralo».'],
+    ['Decidir', 'Saber cuándo seguir en la conversación y cuándo empezar de cero.'],
+  ],
+  idea: {
+    texto: [
+      'Claude responde con lo que sabe de tu encargo. Si el resultado no te convence, casi nunca es «mala suerte»: le faltaba algo que tú tenías en la cabeza.',
+      'Por eso «mejóralo» funciona mal: le obliga a adivinar qué querías. Lo que funciona es nombrar el fallo y darle la pieza que faltaba.',
+    ],
+    causas: [
+      ['Contexto', 'No sabía para quién ni para qué era.', 'Di el público, el uso y el porqué.'],
+      ['Criterio', 'No sabía cómo es un resultado «bueno» para ti.', 'Di cómo vas a juzgarlo.'],
+      ['Ejemplo', 'Se lo describiste, pero no se lo enseñaste.', 'Adjunta un ejemplo de lo que te gusta.'],
+      ['Formato', 'Extensión, estructura o tono sin concretar.', 'Di lo que quieres, no lo que no quieres.'],
+      ['Tamaño', 'La tarea era demasiado grande para un solo paso.', 'Divide: primero el índice, luego cada parte.'],
+    ],
+  },
+  pasos: [
+    ['Nombra el fallo concreto', 'No «no me gusta», sino qué exactamente: «el tono es frío para operarios de planta», «la tabla mezcla 2025 y 2026».'],
+    ['Pide el cambio con la fórmula', 'Cambia [qué] en [dónde]; mantén [lo que estaba bien]; porque [motivo]. El motivo le permite aplicar la corrección a casos que no has previsto.'],
+    ['Si no sabes qué falla, pide una crítica', 'Dale criterios y que se revise él: «Revísalo como lo leería [público] con estos criterios y dime los tres problemas principales». Después eliges qué corregir.'],
+    ['Corrige el origen, no solo el síntoma', 'Si el mismo fallo se repite, la pieza que falta debe ir en la petición inicial, las instrucciones del proyecto o una skill. Tras dos o tres rondas sin mejora, resume y empieza de nuevo.'],
+  ],
+  antesDespues: [
+    ['Mejóralo.', 'Hazlo más directo: lo leerán operarios de planta en el móvil. Mantén la estructura y las fechas. Máximo 6 líneas.', 'Contexto + qué mantener + formato'],
+    ['No seas tan formal.', 'Escribe como le hablarías a un compañero en la cafetería: frases cortas y de tú.', 'En positivo: qué hacer, no qué evitar'],
+    ['Esto no es lo que quería.', 'Quería decidir entre dos proveedores, no un resumen de cada uno. Haz una tabla comparativa con coste, plazo y riesgo, y termina con tu recomendación.', 'Criterio: qué decisión apoya'],
+    ['¿Puedes revisar el informe?', 'Cambia en el informe las cifras de rotación para que usen la plantilla media del año, no la de diciembre. No toques el resto.', 'Verbo de acción: que lo cambie, no que lo sugiera'],
+  ],
+  decision: [
+    ['Es demasiado largo', 'Da un límite concreto («máximo 150 palabras») y di qué sobra.'],
+    ['Inventa datos o cifras', 'Pide que use solo tu material, que cite de dónde sale cada cifra y que diga «no consta» si falta.'],
+    ['Ignora una regla', 'Repite la regla con su porqué. Si pasa siempre, llévala a las instrucciones del proyecto.'],
+    ['Cambia cosas que no pediste', 'Di qué debe quedarse igual: «solo el apartado 2; el resto idéntico».'],
+    ['Repite el mismo error ronda tras ronda', 'La conversación arrastra el malentendido: resume lo acordado y empieza una nueva.'],
+    ['Está bien hecho, pero no es lo que querías', 'Faltaba el criterio: explica qué decisión debe apoyar o para qué lo usarás.'],
+    ['Un agente sugiere en vez de hacer', 'Usa un verbo de acción: «cambia», «crea», «corrige», no «¿podrías sugerir…?».'],
+    ['Un agente hace de más', 'Pide la solución mínima: «solo lo necesario para X; nada de extras».'],
+  ],
+  errores: [
+    ['Decir «mejóralo» o «no me convence».', 'Nombra el fallo y usa la fórmula.'],
+    ['Mandar diez correcciones en diez mensajes.', 'Junta todos los cambios en un mensaje, en lista.'],
+    ['Pedir en negativo («no uses tecnicismos»).', 'Pide en positivo y con un modelo: «como se lo explicarías a alguien nuevo».'],
+    ['No decir qué mantener.', 'Indica lo que estaba bien, o lo cambiará también.'],
+    ['Corregir siempre lo mismo en cada conversación.', 'Lleva la corrección a tus instrucciones, al proyecto o a una skill.'],
+  ],
+  practica: [
+    ['Diagnostica un resultado real', 'Elige algo de esta semana que no te convenció. ¿Cuál de las cinco causas fue? Escribe la corrección con la fórmula y pruébala.', 10],
+    ['Pide una autocrítica con criterios', 'Sobre un texto tuyo, usa la plantilla de autocrítica con tres criterios propios. Elige solo dos de los cambios que proponga.', 5],
+    ['Arregla el origen', 'Reescribe la petición inicial de ese caso incluyendo la pieza que faltaba. Abre una conversación nueva y compara.', 5],
+  ],
+  // Lo esencial: lo que se lleva el alumno y lo que aparece en la Biblioteca
+  esencial: {
+    resumen: [
+      'El resultado refleja lo que Claude sabía: si falla, falta contexto, criterio, ejemplo, formato o dividir la tarea.',
+      'Fórmula: cambia [qué] en [dónde]; mantén [lo que estaba bien]; porque [motivo].',
+      'Pide en positivo y con verbos de acción.',
+      'Si el fallo se repite, corrige el origen: petición inicial, proyecto o skill.',
+    ],
+    plantillas: [
+      ['Corrección precisa', 'Cambia [qué] en [dónde].\nMantén [lo que estaba bien].\nMotivo: [para quién es / por qué importa].\n[Límite concreto: extensión, formato…]'],
+      ['Autocrítica con criterios', 'Revisa tu respuesta como la leería [público].\nCriterios:\n1. [criterio]\n2. [criterio]\n3. [criterio]\nDime los tres problemas principales, ordenados por importancia. No reescribas nada todavía.'],
+      ['Empezar de nuevo sin perder lo hecho', 'Resume en una lista lo que hemos decidido hasta ahora (objetivo, reglas, formato y lo que no ha funcionado), para continuar en una conversación nueva.'],
+    ],
+  },
+  repaso: [
+    ['Claude te entrega un informe correcto, pero no sirve para la reunión de mañana. ¿Qué causa es la más probable?', 'Criterio: no sabía qué decisión debía apoyar. Explícale para qué lo usarás.'],
+    ['¿Por qué añadir el motivo a una corrección?', 'Porque Claude generaliza a partir del porqué y aplica la corrección a casos que no has previsto.'],
+    ['Llevas tres rondas y vuelve el mismo error. ¿Qué haces?', 'Resumir lo acordado y empezar una conversación nueva; y llevar la pieza que faltaba a la petición inicial o al proyecto.'],
+  ],
+  masAlla: [
+    ['¿Cambia algo con un agente?', 'Sí, en tres cosas. Los agentes siguen las instrucciones al pie de la letra: si pides «sugiere», sugerirán; usa verbos de acción. Tienden a resumir poco tras actuar: si quieres un informe de lo hecho, pídelo. Y lo que corrijas a menudo debe quedar escrito en su archivo de instrucciones (por ejemplo, CLAUDE.md), porque cada sesión empieza sin recordar la anterior.'],
+    ['Lenguaje demasiado enfático', 'Con modelos recientes, las mayúsculas y los «SIEMPRE» o «NUNCA» repetidos pueden hacer que apliquen una regla de más. Mejor una instrucción tranquila con su porqué.'],
+  ],
+  fuentes: [
+    ['Anthropic · Prompting best practices', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices'],
+    ['Anthropic · Prompt engineering overview', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview'],
+  ],
+};
+
+// ================= PINTAR =================
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const resaltar = (t) => esc(t).replace(/\[([^\]]+)\]/g, '<span class="rounded bg-accion/10 px-1 text-accion">[$1]</span>');
+
+const SECCIONES = [
+  ['aprender', 'Qué vas a aprender'], ['idea', 'La idea'], ['como', 'Cómo se hace'], ['antes', 'Antes y después'],
+  ['decision', 'Si te pasa esto…'], ['errores', 'Errores frecuentes'], ['practica', 'Ponlo en práctica'], ['esencial', 'Lo esencial'],
+];
+const titulo = (id, n, t) => `<h2 id="${id}" class="scroll-mt-24 flex items-baseline gap-3 font-serif text-2xl font-semibold text-navy"><span class="font-sans text-sm font-semibold text-tenue">${String(n).padStart(2, '0')}</span>${t}</h2>`;
+const caja = (tipo, etiqueta, html) => {
+  const c = { regla: 'border-navy bg-[#EEF2FB]', ojo: 'border-ojo bg-[#FFF6E0]', consejo: 'border-ok bg-[#E9F5EF]' }[tipo];
+  return `<div class="border-l-4 ${c} px-5 py-4 text-[15px] leading-relaxed"><span class="font-semibold text-navy">${etiqueta}:</span> ${html}</div>`;
+};
+const tabla = (cab, filas) => `<div class="overflow-x-auto rounded-lg border border-linea"><table class="w-full min-w-[520px] text-left text-[15px]">
+  <thead class="bg-navy text-white"><tr>${cab.map((c) => `<th class="px-4 py-3 font-semibold">${c}</th>`).join('')}</tr></thead>
+  <tbody>${filas.map((f, i) => `<tr class="${i % 2 ? 'bg-suave' : 'bg-white'}">${f.map((c, j) => `<td class="px-4 py-3 align-top ${j === 0 ? 'font-medium text-navy' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const plantilla = (nombre, texto) => `<div class="rounded-lg border border-linea">
+  <div class="flex items-center justify-between border-b border-linea bg-suave px-4 py-2"><span class="text-sm font-semibold text-navy">${nombre}</span>
+  <button class="copiar text-sm font-medium text-accion hover:underline" data-texto="${esc(texto)}">Copiar</button></div>
+  <pre class="copiable px-4 py-3 font-mono text-[13px] leading-relaxed text-tinta">${resaltar(texto)}</pre></div>`;
+
+function pintar() {
+  const L = LECCION;
+  $('#leccion').innerHTML = `
+  <header class="mb-10 border-b border-linea pb-8">
+    <p class="text-sm font-semibold text-accion">Módulo ${L.modulo}</p>
+    <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">${L.titulo}</h1>
+    <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${L.subtitulo}</p>
+    <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-tenue"><span>Lectura · ${L.minutos} min</span><span>Práctica · ${L.minPractica} min</span><span>Incluye 3 plantillas</span></p>
+  </header>
+
+  <div class="space-y-14">
+  <section class="space-y-5">${titulo('aprender', 1, 'Qué vas a aprender')}
+    <div class="grid gap-3 sm:grid-cols-3">${L.aprender.map(([t, d], i) => `
+      <div class="rounded-lg p-5 ${i === 0 ? 'bg-navy text-white' : 'bg-suave'}"><p class="font-semibold ${i === 0 ? '' : 'text-navy'}">${t}</p><p class="mt-2 text-[15px] leading-relaxed ${i === 0 ? 'text-white/85' : 'text-tenue'}">${d}</p></div>`).join('')}
+    </div></section>
+
+  <section class="space-y-5">${titulo('idea', 2, 'La idea')}
+    ${L.idea.texto.map((p) => `<p class="max-w-3xl text-[17px] leading-relaxed">${p}</p>`).join('')}
+    <p class="pt-2 font-semibold text-navy">Las cinco causas de un resultado que no encaja</p>
+    <ol class="grid gap-3 sm:grid-cols-2 2xl:grid-cols-5">${L.idea.causas.map(([c, s, a], i) => `
+      <li class="flex flex-col rounded-lg border border-linea p-4"><span class="grid h-7 w-7 place-items-center rounded-full bg-navy text-xs font-semibold text-white">${i + 1}</span>
+      <p class="mt-3 font-semibold text-navy">${c}</p><p class="mt-1 text-sm text-tenue">${s}</p><p class="mt-auto pt-3 text-sm font-medium text-ok">→ ${a}</p></li>`).join('')}
+    </ol></section>
+
+  <section class="space-y-5">${titulo('como', 3, 'Cómo se hace')}
+    <ol class="space-y-4">${L.pasos.map(([t, d], i) => `
+      <li class="flex gap-4"><span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-navy font-semibold text-navy">${i + 1}</span>
+      <div><p class="font-semibold text-navy">${t}</p><p class="mt-1 max-w-3xl text-[15px] leading-relaxed text-tenue">${d}</p></div></li>`).join('')}
+    </ol>
+    ${caja('regla', 'Regla', 'un «mejóralo» obliga a Claude a adivinar. Di <strong>qué cambiar, qué mantener y por qué</strong>.')}
+  </section>
+
+  <section class="space-y-5">${titulo('antes', 4, 'Antes y después')}
+    <div class="space-y-3">${L.antesDespues.map(([a, d, n]) => `
+      <div class="grid overflow-hidden rounded-lg border border-linea md:grid-cols-[1fr_1.6fr]">
+        <div class="bg-suave p-4"><p class="text-xs font-semibold text-tenue">ANTES</p><p class="mt-1 font-mono text-sm text-tenue line-through decoration-tenue/40">${a}</p></div>
+        <div class="p-4"><p class="text-xs font-semibold text-ok">DESPUÉS</p><p class="mt-1 font-mono text-sm leading-relaxed">${d}</p><p class="mt-2 text-xs font-medium text-accion">${n}</p></div>
+      </div>`).join('')}
+    </div></section>
+
+  <section class="space-y-5">${titulo('decision', 5, 'Si te pasa esto…')}
+    ${tabla(['Si te pasa…', 'Haz esto'], L.decision)}
+    ${caja('ojo', 'Señal de alarma', 'si corriges lo mismo en cada conversación, el problema no está en la respuesta sino en el encargo: llévalo a tus instrucciones o al proyecto.')}
+  </section>
+
+  <section class="space-y-5">${titulo('errores', 6, 'Errores frecuentes')}
+    ${tabla(['Error', 'Qué hacer'], L.errores)}
+  </section>
+
+  <section class="space-y-5">${titulo('practica', 7, 'Ponlo en práctica')}
+    <p class="text-[15px] text-tenue">Con tu propio trabajo. Marca cada ejercicio al terminarlo.</p>
+    <div class="space-y-3">${L.practica.map(([t, d, m], i) => `
+      <label class="flex cursor-pointer gap-4 rounded-lg border border-linea p-4 hover:border-navy">
+        <input type="checkbox" class="mt-1 h-5 w-5 shrink-0 accent-[#1F7A4D]">
+        <span><span class="font-semibold text-navy">${String(i + 1).padStart(2, '0')} · ${t}</span> <span class="text-sm text-tenue">· ${m} min</span>
+        <span class="mt-1 block text-[15px] leading-relaxed text-tenue">${d}</span></span></label>`).join('')}
+    </div></section>
+
+  <section class="space-y-5">${titulo('esencial', 8, 'Lo esencial')}
+    <div class="rounded-lg bg-navy p-6 text-white"><ul class="space-y-2 text-[15px] leading-relaxed">${L.esencial.resumen.map((r) => `<li class="flex gap-3"><span class="text-white/50">—</span>${r}</li>`).join('')}</ul></div>
+    <div class="grid gap-4 lg:grid-cols-3">${L.esencial.plantillas.map(([n, t]) => plantilla(n, t)).join('')}</div>
+    <p class="pt-4 font-semibold text-navy">Repaso: responde antes de abrir</p>
+    <div class="space-y-2">${L.repaso.map(([p, r]) => `
+      <details class="rounded-lg border border-linea"><summary class="cursor-pointer px-4 py-3 text-[15px] font-medium hover:text-accion">${p}</summary>
+      <p class="border-t border-linea bg-suave px-4 py-3 text-[15px] text-tinta">${r}</p></details>`).join('')}
+    </div></section>
+
+  <section class="border-t border-linea pt-8">
+    <details class="group"><summary class="cursor-pointer font-serif text-xl font-semibold text-navy">Para ir más allá <span class="font-sans text-sm font-normal text-tenue">· agentes y matices</span></summary>
+      <div class="mt-5 space-y-4">${L.masAlla.map(([t, d]) => `<div><p class="font-semibold text-navy">${t}</p><p class="mt-1 max-w-3xl text-[15px] leading-relaxed text-tenue">${d}</p></div>`).join('')}</div>
+    </details>
+    <p class="mt-8 text-sm text-tenue">Fuentes: ${L.fuentes.map(([n, u]) => `<a class="text-accion hover:underline" href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>
+  </section>
+  </div>`;
+
+  // Índice lateral
+  $('#indice').innerHTML = SECCIONES.map(([id, t]) => `<li><a href="#${id}" class="-ml-px block border-l-2 border-transparent pl-4 text-tenue hover:border-navy hover:text-navy" data-id="${id}">${t}</a></li>`).join('');
+
+  // Panel "Lo esencial"
+  $('#panel-cuerpo').innerHTML = `
+    <div><p class="text-sm font-semibold text-accion">Módulo ${L.modulo}</p><p class="font-serif text-2xl font-semibold text-navy">${L.titulo}</p></div>
+    <ul class="space-y-2 text-[15px] leading-relaxed">${L.esencial.resumen.map((r) => `<li class="flex gap-3"><span class="text-navy">—</span>${r}</li>`).join('')}</ul>
+    <div><p class="mb-2 font-semibold text-navy">Las cinco causas</p>${tabla(['Causa', 'Arreglo'], L.idea.causas.map(([c, , a]) => [c, a]))}</div>
+    <div class="space-y-3"><p class="font-semibold text-navy">Plantillas</p>${L.esencial.plantillas.map(([n, t]) => plantilla(n, t)).join('')}</div>`;
+
+  // Menú de módulos (maqueta del temario nuevo)
+  const MODULOS = ['Entiende la IA', 'Cómo hablarle a Claude', 'Organiza tu trabajo', 'Conecta y trabaja con archivos', 'Proyectos grandes', 'Agentes', 'Arquitectura en producción', 'Gobierno y negocio'];
+  $('#modulos').innerHTML = MODULOS.map((m, i) => `<a href="#" class="flex items-center gap-3 rounded px-2 py-2 ${i === 1 ? 'bg-white/10 text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'}">
+    <span class="w-6 text-xs font-semibold text-white/50">${String(i + 1).padStart(2, '0')}</span>${m}</a>`).join('');
+}
+
+// ================= COMPORTAMIENTO =================
+pintar();
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.copiar'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.texto); b.textContent = 'Copiado'; } catch { b.textContent = 'Selecciona y copia'; }
+  setTimeout(() => (b.textContent = 'Copiar'), 1500);
+});
+const panel = $('#panel');
+$('#ver-esencial').onclick = () => panel.classList.remove('hidden');
+$('#cerrar').onclick = $('#panel-velo').onclick = () => panel.classList.add('hidden');
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') panel.classList.add('hidden'); });
+const lateral = $('#lateral'), velo = $('#velo');
+$('#abrir').onclick = () => { lateral.classList.remove('-translate-x-full'); velo.classList.remove('hidden'); };
+velo.onclick = () => { lateral.classList.add('-translate-x-full'); velo.classList.add('hidden'); };
+// Resalta en el índice la sección visible
+const enlaces = () => document.querySelectorAll('#indice a');
+const obs = new IntersectionObserver((ents) => ents.forEach((en) => {
+  if (!en.isIntersecting) return;
+  enlaces().forEach((a) => { const act = a.dataset.id === en.target.id; a.classList.toggle('border-navy', act); a.classList.toggle('text-navy', act); a.classList.toggle('font-medium', act); });
+}), { rootMargin: '-20% 0px -70% 0px' });
+SECCIONES.forEach(([id]) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+</script>
+</body>
+</html>

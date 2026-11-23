@@ -1,0 +1,158 @@
+// Campus: enrutador, portada, página de módulo y prueba de módulo.
+// Direcciones: #/ · #/modulo/02 · #/leccion/02-05[/seccion] · #/biblioteca · #/manual/02 · #/prueba/02
+window.App = (function () {
+  const { $, esc, dos, progreso } = window.C;
+  const raiz = $('#contenido');
+  const disponible = (M) => window.C.leccionesDe(M.id).length > 0;
+  const avance = (M) => { const Ls = window.C.leccionesDe(M.id); return [Ls.filter((L) => progreso.hecha(L.id)).length, Ls.length]; };
+
+  // ---------- Barra lateral ----------
+  function lateral(ruta = location.hash) {
+    $('#modulos').innerHTML = window.TEMARIO.map((M) => {
+      const activo = ruta.includes(`/${M.id}`) || ruta.includes(`/${M.id}-`);
+      const [h, t] = avance(M);
+      const Ls = window.C.leccionesDe(M.id);
+      return `<div>
+        <a href="${disponible(M) ? `#/modulo/${M.id}` : '#/'}" class="flex items-center gap-3 rounded px-2 py-2 ${activo ? 'bg-white/10 text-white' : disponible(M) ? 'text-white/80 hover:bg-white/5 hover:text-white' : 'text-white/40 hover:text-white/60'}">
+          <span class="w-6 text-xs font-semibold text-white/50">${M.id}</span><span class="flex-1">${M.titulo}</span>
+          ${disponible(M) ? `<span class="text-xs text-white/50">${h}/${t}</span>` : '<span class="text-[10px] uppercase tracking-wide text-white/30">pronto</span>'}</a>
+        ${activo && Ls.length ? `<ol class="mb-2 ml-9 space-y-0.5 border-l border-white/15">${Ls.map((L) => `
+          <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes(L.id) ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}">
+          <span class="${progreso.hecha(L.id) ? 'text-[#7FD1A6]' : 'text-white/30'}">${progreso.hecha(L.id) ? '✓' : '○'}</span>${L.titulo}</a></li>`).join('')}
+          <li><a href="#/prueba/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/prueba/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◆</span>Prueba del módulo</a></li></ol>` : ''}
+      </div>`;
+    }).join('');
+    document.querySelectorAll('.enlace-lateral').forEach((a) => a.classList.toggle('bg-white/10', ruta.includes(a.dataset.ruta)));
+  }
+
+  // ---------- Portada ----------
+  function inicio() {
+    const total = window.TEMARIO.reduce((s, M) => s + (M.lecciones || []).length, 0);
+    raiz.innerHTML = `
+      <header class="mb-10 border-b border-linea pb-8">
+        <p class="text-sm font-semibold text-accion">Máster en Arquitectura de IA</p>
+        <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">De usar Claude a diseñar sistemas con IA</h1>
+        <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">Ocho módulos, unas ${total} lecciones y un proyecto final. Cada lección: la idea, cómo se hace, práctica con tu trabajo y lo esencial a un clic.</p>
+      </header>
+      <div class="grid gap-4 md:grid-cols-2">${window.TEMARIO.map((M, i) => {
+        const ok = disponible(M); const [h, t] = avance(M);
+        return `<a href="${ok ? `#/modulo/${M.id}` : '#/'}" class="group flex flex-col rounded-lg border p-6 ${ok ? 'border-navy hover:bg-suave' : 'border-linea opacity-70'} ${i === 1 && ok ? 'print-color bg-navy text-white hover:bg-navy2' : ''}">
+          <div class="flex items-baseline justify-between"><span class="font-serif text-3xl font-semibold ${i === 1 && ok ? 'text-white/40' : 'text-linea'}">${M.id}</span>
+          <span class="text-xs font-semibold ${ok ? (i === 1 ? 'text-[#7FD1A6]' : 'text-ok') : 'text-tenue'}">${ok ? `Disponible · ${h}/${t}` : 'Próximamente'}</span></div>
+          <p class="mt-3 font-serif text-2xl font-semibold ${i === 1 && ok ? '' : 'text-navy'}">${M.titulo}</p>
+          <p class="mt-1 text-[15px] ${i === 1 && ok ? 'text-white/80' : 'text-tenue'}">${M.lema}</p></a>`;
+      }).join('')}</div>
+      <div class="mt-10 grid gap-4 sm:grid-cols-3">
+        <a href="#/biblioteca" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Biblioteca</p><p class="mt-1 text-sm text-tenue">Esquemas, plantillas y tablas de decisión para copiar o descargar.</p></a>
+        <a href="#/manual/02" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Manuales en PDF</p><p class="mt-1 text-sm text-tenue">Cada módulo, maquetado para imprimir y estudiar.</p></a>
+        <a href="../index.html" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Academia anterior</p><p class="mt-1 text-sm text-tenue">El contenido que aún no se ha pasado al formato nuevo.</p></a>
+      </div>`;
+  }
+
+  // ---------- Página de módulo ----------
+  function modulo(mid) {
+    const M = window.C.modulo(mid); const Ls = window.C.leccionesDe(mid); const P = window.PRUEBAS_V5[mid];
+    const nota = progreso.prueba(mid);
+    raiz.innerHTML = `
+      <header class="mb-10 border-b border-linea pb-8">
+        <p class="text-sm font-semibold text-accion">Módulo ${mid}</p>
+        <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">${M.titulo}</h1>
+        <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${M.lema}</p>
+      </header>
+      <div class="grid gap-10 lg:grid-cols-[1fr_18rem]">
+        <div class="space-y-8">
+          <section class="space-y-3"><h2 class="font-serif text-2xl font-semibold text-navy">Al terminar sabrás…</h2>
+            <ol class="grid gap-3 sm:grid-cols-2">${(M.objetivos || []).map((o, i) => `<li class="rounded-lg bg-suave p-4 text-[15px] leading-relaxed"><span class="font-semibold text-accion">${i + 1}.</span> ${o}</li>`).join('')}</ol></section>
+          <section class="space-y-3"><h2 class="font-serif text-2xl font-semibold text-navy">Lecciones</h2>
+            <ol class="divide-y divide-linea rounded-lg border border-linea">${Ls.map((L) => `
+              <li><a href="#/leccion/${L.id}" class="flex items-center gap-4 px-5 py-4 hover:bg-suave">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full ${progreso.hecha(L.id) ? 'bg-ok text-white' : 'border-2 border-navy text-navy'} text-sm font-semibold">${progreso.hecha(L.id) ? '✓' : L.orden}</span>
+                <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${L.titulo}</span><span class="block text-sm text-tenue">${L.subtitulo}</span></span>
+                <span class="hidden shrink-0 text-sm text-tenue sm:block">${L.minutos + L.minPractica} min</span></a></li>`).join('')}
+              ${P ? `<li><a href="#/prueba/${mid}" class="flex items-center gap-4 px-5 py-4 hover:bg-suave"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full ${nota >= P.aprobado ? 'bg-ok text-white' : 'bg-navy text-white'} text-sm">◆</span>
+                <span class="flex-1"><span class="block font-medium text-navy">Prueba del módulo</span><span class="block text-sm text-tenue">${P.preguntas.length} preguntas · se aprueba con ${P.aprobado} %${nota != null ? ` · tu mejor nota: ${nota} %` : ''}</span></span></a></li>` : ''}
+            </ol></section>
+        </div>
+        <aside class="space-y-3">
+          <p class="font-semibold text-navy">Material del módulo</p>
+          <a href="#/manual/${mid}" class="block rounded-lg border border-navy p-4 hover:bg-suave"><span class="font-medium text-navy">Manual en PDF</span><span class="mt-1 block text-sm text-tenue">Todas las lecciones, autoevaluación, soluciones y glosario. Para imprimir.</span></a>
+          <button id="pack" class="block w-full rounded-lg border border-linea p-4 text-left hover:border-navy"><span class="font-medium text-navy">Pack de plantillas (.md)</span><span class="mt-1 block text-sm text-tenue">Todas las plantillas del módulo en un archivo.</span></button>
+          <a href="#/biblioteca" class="block rounded-lg border border-linea p-4 hover:border-navy"><span class="font-medium text-navy">Biblioteca</span><span class="mt-1 block text-sm text-tenue">Lo esencial de todas las lecciones.</span></a>
+        </aside>
+      </div>`;
+    $('#pack').onclick = () => window.C.descargar(`pack-plantillas-modulo-${mid}`, window.VistaBiblioteca.pack(mid));
+  }
+
+  // ---------- Prueba de módulo ----------
+  function prueba(mid) {
+    const P = window.PRUEBAS_V5[mid]; const M = window.C.modulo(mid);
+    raiz.innerHTML = `
+      <header class="mb-8 border-b border-linea pb-8">
+        <p class="text-sm font-semibold text-accion">Módulo ${mid} · ${M.titulo}</p>
+        <h1 class="mt-2 font-serif text-4xl font-semibold text-navy">Prueba del módulo</h1>
+        <p class="mt-3 font-serif text-xl text-tenue">${P.preguntas.length} casos prácticos. Se aprueba con un ${P.aprobado} %. Al corregir verás por qué cada respuesta es la buena.</p>
+      </header>
+      <form id="prueba" class="max-w-3xl space-y-6">${P.preguntas.map((q, i) => `
+        <fieldset class="rounded-lg border border-linea p-5" data-q="${i}">
+          <legend class="px-1 text-sm font-semibold text-tenue">Pregunta ${i + 1}${q.d ? ` · ${q.d}` : ''}</legend>
+          <p class="text-[16px] font-medium leading-relaxed text-navy">${q.p}</p>
+          <div class="mt-3 space-y-2">${q.o.map((o, j) => `<label class="flex cursor-pointer gap-3 rounded-md border border-linea px-3 py-2 text-[15px] hover:border-navy"><input type="radio" name="q${i}" value="${j}" class="mt-1 accent-[#14234B]"><span>${o}</span></label>`).join('')}</div>
+          <p class="explicacion mt-3 hidden text-[15px] leading-relaxed"></p>
+        </fieldset>`).join('')}
+        <div class="flex flex-wrap items-center gap-4"><button class="rounded-md bg-navy px-5 py-3 font-medium text-white hover:bg-navy2">Corregir</button><p id="nota" class="text-[15px]"></p></div>
+      </form>`;
+    $('#prueba').onsubmit = (e) => {
+      e.preventDefault();
+      let bien = 0;
+      P.preguntas.forEach((q, i) => {
+        const f = raiz.querySelector(`[data-q="${i}"]`); const r = f.querySelector('input:checked');
+        const ok = r && +r.value === q.c; if (ok) bien++;
+        f.className = `rounded-lg border-2 p-5 ${ok ? 'border-ok' : 'border-[#B91C1C]'}`;
+        const ex = f.querySelector('.explicacion'); ex.classList.remove('hidden');
+        ex.innerHTML = `<span class="font-semibold ${ok ? 'text-ok' : 'text-[#B91C1C]'}">${ok ? 'Correcto.' : `La buena es la ${'abcd'[q.c]}).`}</span> ${q.e}`;
+      });
+      const pct = Math.round((bien / P.preguntas.length) * 100);
+      progreso.guardarPrueba(mid, pct); lateral();
+      $('#nota').innerHTML = `<span class="font-semibold ${pct >= P.aprobado ? 'text-ok' : 'text-[#B91C1C]'}">${bien}/${P.preguntas.length} · ${pct} % · ${pct >= P.aprobado ? 'Aprobado' : 'Repasa las lecciones de las preguntas falladas y vuelve a intentarlo'}</span>`;
+    };
+  }
+
+  // ---------- Enrutador ----------
+  function mostrar() {
+    const partes = (location.hash.replace(/^#\/?/, '') || '').split('/');
+    const [vista, arg, seccion] = partes;
+    const panel = $('#panel'); panel.classList.add('hidden');
+    $('#acciones').innerHTML = ''; $('#lateral').classList.add('-translate-x-full'); $('#velo').classList.add('hidden');
+    let miga = 'Campus';
+    if (vista === 'leccion' && window.C.leccion(arg)) {
+      const L = window.C.leccion(arg); const M = window.C.modulo(L.modulo);
+      miga = `Módulo ${M.id} · ${M.titulo} <span class="mx-1">/</span> <span class="text-tinta">${L.titulo}</span>`;
+      $('#acciones').innerHTML = `<button id="ver-esencial" class="rounded-md bg-navy px-3 py-2 text-sm font-medium text-white hover:bg-navy2">Lo esencial</button>`;
+      $('#ver-esencial').onclick = () => { $('#panel-cuerpo').innerHTML = window.VistaLeccion.panelEsencial(L); panel.classList.remove('hidden'); };
+      if (!raiz.dataset.vista || raiz.dataset.vista !== arg) { window.VistaLeccion.render(L, raiz); window.scrollTo(0, 0); }
+      raiz.dataset.vista = arg;
+      if (seccion) setTimeout(() => document.getElementById(seccion)?.scrollIntoView(), 0);
+    } else {
+      raiz.dataset.vista = '';
+      if (vista === 'modulo' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { modulo(arg); miga = `Módulo ${arg} · ${window.C.modulo(arg).titulo}`; }
+      else if (vista === 'biblioteca') { window.VistaBiblioteca.render(raiz); miga = 'Biblioteca'; }
+      else if (vista === 'manual' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { window.VistaManual.render(arg, raiz); miga = `Manual del módulo ${arg}`; }
+      else if (vista === 'prueba' && window.PRUEBAS_V5[arg]) { prueba(arg); miga = `Prueba del módulo ${arg}`; }
+      else inicio();
+      window.scrollTo(0, 0);
+    }
+    $('#miga').innerHTML = miga;
+    document.title = `${$('#miga').textContent.split('/').pop().trim()} · Academia de IA`;
+    lateral();
+  }
+
+  // Menú móvil y panel
+  $('#abrir').onclick = () => { $('#lateral').classList.remove('-translate-x-full'); $('#velo').classList.remove('hidden'); };
+  $('#velo').onclick = () => { $('#lateral').classList.add('-translate-x-full'); $('#velo').classList.add('hidden'); };
+  $('#cerrar').onclick = $('#panel-velo').onclick = () => $('#panel').classList.add('hidden');
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#panel').classList.add('hidden'); });
+  window.addEventListener('hashchange', mostrar);
+  mostrar();
+
+  return { lateral, mostrar };
+})();

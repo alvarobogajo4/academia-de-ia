@@ -79,6 +79,9 @@ Pedido por el alumno: más profundidad, más práctica y, sobre todo, **saber cu
 - **Otros ámbitos** (`otrosAmbitos`): People Analytics es el hilo principal, pero cada lección incluye 2-3 casos de otros ámbitos del alumno (finanzas y mercados, vivienda y macroeconomía, brecha salarial, operaciones): qué cambia en el prompt o la arquitectura y el riesgo propio de ese ámbito.
 - **Fichas en PDF** (`js/datos/fichas.js`, sección `#fichas`, enlace con `fichaEnlace`): resumen de consulta de 1-2 páginas A4 por lección o tema. El PDF lo genera el navegador (estilos `@media print` en `index.html`); no se guardan PDF en el repositorio. Comprobar la paginación generando el PDF real.
 
+### Formato v5 (desde 2026-11-23): el del campus
+Lección de referencia: `campus/lecciones/m02/corregir.js`. Ocho pasos fijos: qué vas a aprender (3) → la idea (texto + visual: tarjetas, tabla o flujo) → cómo se hace → antes y después → si te pasa esto… (tabla) → errores frecuentes → ponlo en práctica (ejercicios de 5-15 min con su trabajo) → lo esencial (resumen, tabla clave, plantillas con `tipo`). Lo profundo va plegado en «Para ir más allá». Cada lección lleva `glosario`, `repaso`, `dominios` de certificación y `fuentes` oficiales verificadas. Una sola fuente: la lección alimenta el panel «Lo esencial», la Biblioteca, el pack .md y el manual en PDF. En los textos que se pintan como HTML, escribir las etiquetas como &lt;…&gt;. Comprobar el PDF real generándolo.
+
 ### Secciones de apoyo
 - **Tecnologías**: qué es, cuándo usarla, cuándo no y cómo pedirla en un prompt. Nivel "saber elegir", no experto.
 - **Mis proyectos**: proyectos reales pensados para venderse a clientes.
@@ -111,6 +114,14 @@ herramientas/publicar_artifact.py → genera publicar/academia.html para publica
 herramientas/sincronizar.bat → lo llaman "Abrir academia.bat" y "Guardar progreso.bat": commit+pull+push solo de progreso.json (si hay conflicto, une lecciones y pasos)
 modulos/<nn>-<pilar>/   → una lección por archivo: <id-leccion>.js
 laboratorio/  assets/  docs/ (fuentes en docs/fuentes.md)
+campus/                 → MÁSTER v5 (se construye al lado de la web antigua y la irá sustituyendo módulo a módulo)
+  index.html            → carcasa "campus institucional" (navy, Source Serif 4 + Inter) y estilos de impresión A4
+  js/datos/temario.js   → 8 módulos (docs/temario-v5.md) y dominios de la certificación
+  js/nucleo.js          → utilidades, piezas comunes (tabla, caja, plantilla copiable/descargable), progreso
+  js/leccion.js         → vista de lección v5 (8 pasos + Lo esencial + Para ir más allá); la reutiliza el manual
+  js/biblioteca.js      → reúne lo esencial de todas las lecciones; pack .md por módulo
+  js/manual.js          → manual del módulo para imprimir/PDF (portada, índice, lecciones, autoevaluación, soluciones, glosario)
+  lecciones/mNN/*.js    → una lección = un objeto de datos en window.LECCIONES_V5['NN-LL']; prueba.js → window.PRUEBAS_V5['NN']
 ```
 - Direcciones: `#pilar`, `#pilar/leccion`, `#seccion`, `#tecnologias/<id>`.
 - Una lección se registra con `window.LECCIONES['pilar/leccion'] = { html(ctx), init(raiz, ctx) }` y se carga con una línea `<script>` en `index.html`, dentro del bloque de lecciones.

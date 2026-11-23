@@ -1,0 +1,148 @@
+// Vista de lección (formato v5). La misma función pinta la lección en pantalla y en el manual en PDF.
+window.VistaLeccion = (function () {
+  const { esc, dos, titulo, caja, tabla, plantilla, progreso } = window.C;
+
+  const SECCIONES = [
+    ['aprender', 'Qué vas a aprender'], ['idea', 'La idea'], ['como', 'Cómo se hace'], ['antes', 'Antes y después'],
+    ['decision', 'Si te pasa esto…'], ['errores', 'Errores frecuentes'], ['practica', 'Ponlo en práctica'], ['esencial', 'Lo esencial'],
+  ];
+
+  // Visual de "La idea": tarjetas numeradas, tabla o flujo de pasos
+  function visual(v) {
+    if (!v) return '';
+    const cab = v.titulo ? `<p class="pt-2 font-semibold text-navy">${v.titulo}</p>` : '';
+    if (v.tipo === 'tabla') return cab + tabla(v.cab, v.filas, v.ancho);
+    if (v.tipo === 'flujo') return cab + `<ol class="grid gap-3 sm:grid-cols-2 ${v.items.length > 4 ? '2xl:grid-cols-5' : 'xl:grid-cols-4'}">${v.items.map(([t, d], i) => `
+      <li class="tarjeta relative rounded-lg border border-linea p-4"><p class="text-xs font-semibold text-accion">Paso ${i + 1}</p><p class="mt-1 font-semibold text-navy">${t}</p><p class="mt-1 text-sm leading-relaxed text-tenue">${d}</p></li>`).join('')}</ol>`;
+    // tarjetas: [titulo, síntoma o descripción, arreglo]
+    return cab + `<ol class="grid gap-3 sm:grid-cols-2 ${v.items.length > 4 ? '2xl:grid-cols-5' : 'xl:grid-cols-4'}">${v.items.map(([t, s, a], i) => `
+      <li class="tarjeta flex flex-col rounded-lg border border-linea p-4"><span class="print-color grid h-7 w-7 place-items-center rounded-full bg-navy text-xs font-semibold text-white">${i + 1}</span>
+      <p class="mt-3 font-semibold text-navy">${t}</p><p class="mt-1 text-sm leading-relaxed text-tenue">${s}</p>${a ? `<p class="mt-auto pt-3 text-sm font-medium text-ok">→ ${a}</p>` : ''}</li>`).join('')}</ol>`;
+  }
+
+  // Cuerpo completo de la lección. imprimir = true → todo desplegado y sin controles
+  function cuerpo(L, imprimir = false) {
+    const id = L.id;
+    const hechos = imprimir ? [] : progreso.practica(id);
+    return `
+    <section class="space-y-5">${titulo(imprimir ? `${id}-aprender` : 'aprender', 1, 'Qué vas a aprender')}
+      <div class="grid gap-3 sm:grid-cols-3">${L.aprender.map(([t, d], i) => `
+        <div class="tarjeta print-color rounded-lg p-5 ${i === 0 ? 'bg-navy text-white' : 'bg-suave'}"><p class="font-semibold ${i === 0 ? '' : 'text-navy'}">${t}</p><p class="mt-2 text-[15px] leading-relaxed ${i === 0 ? 'text-white/85' : 'text-tenue'}">${d}</p></div>`).join('')}
+      </div></section>
+
+    <section class="space-y-5">${titulo(imprimir ? `${id}-idea` : 'idea', 2, 'La idea')}
+      ${L.idea.texto.map((p) => `<p class="max-w-3xl text-[17px] leading-relaxed">${p}</p>`).join('')}
+      ${visual(L.idea.visual)}
+      ${L.idea.nota ? caja('consejo', L.idea.nota[0], L.idea.nota[1]) : ''}
+    </section>
+
+    <section class="space-y-5">${titulo(imprimir ? `${id}-como` : 'como', 3, 'Cómo se hace')}
+      <ol class="space-y-4">${L.pasos.map(([t, d], i) => `
+        <li class="sin-corte flex gap-4"><span class="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-navy font-semibold text-navy">${i + 1}</span>
+        <div><p class="font-semibold text-navy">${t}</p><p class="mt-1 max-w-3xl text-[15px] leading-relaxed text-tenue">${d}</p></div></li>`).join('')}
+      </ol>
+      ${L.regla ? caja('regla', 'Regla', L.regla) : ''}
+    </section>
+
+    <section class="space-y-5">${titulo(imprimir ? `${id}-antes` : 'antes', 4, 'Antes y después')}
+      <div class="space-y-3">${L.antesDespues.map(([a, d, n]) => `
+        <div class="sin-corte grid overflow-hidden rounded-lg border border-linea md:grid-cols-[1fr_1.6fr]">
+          <div class="print-color bg-suave p-4"><p class="text-xs font-semibold tracking-wide text-tenue">ANTES</p><p class="copiable mt-1 font-mono text-sm text-tenue">${esc(a)}</p></div>
+          <div class="p-4"><p class="text-xs font-semibold tracking-wide text-ok">DESPUÉS</p><p class="copiable mt-1 font-mono text-sm leading-relaxed">${esc(d)}</p><p class="mt-2 text-xs font-medium text-accion">${n}</p></div>
+        </div>`).join('')}
+      </div></section>
+
+    <section class="space-y-5">${titulo(imprimir ? `${id}-decision` : 'decision', 5, 'Si te pasa esto…')}
+      ${tabla(L.decision.cab || ['Si te pasa…', 'Haz esto'], L.decision.filas)}
+      ${L.alarma ? caja('ojo', 'Señal de alarma', L.alarma) : ''}
+    </section>
+
+    <section class="space-y-5">${titulo(imprimir ? `${id}-errores` : 'errores', 6, 'Errores frecuentes')}
+      ${tabla(['Error', 'Qué hacer'], L.errores)}
+    </section>
+
+    <section class="space-y-5">${titulo(imprimir ? `${id}-practica` : 'practica', 7, 'Ponlo en práctica')}
+      <p class="text-[15px] text-tenue">Con tu propio trabajo.${imprimir ? '' : ' Marca cada ejercicio al terminarlo.'}</p>
+      <div class="space-y-3">${L.practica.map(([t, d, m], i) => `
+        <label class="sin-corte flex cursor-pointer gap-4 rounded-lg border border-linea p-4 hover:border-navy">
+          ${imprimir ? '<span class="mt-1 h-4 w-4 shrink-0 rounded border-2 border-navy"></span>' : `<input type="checkbox" data-practica="${i}" ${hechos.includes(i) ? 'checked' : ''} class="mt-1 h-5 w-5 shrink-0 accent-[#1F7A4D]">`}
+          <span><span class="font-semibold text-navy">${dos(i + 1)} · ${t}</span> <span class="text-sm text-tenue">· ${m} min</span>
+          <span class="mt-1 block text-[15px] leading-relaxed text-tenue">${d}</span></span></label>`).join('')}
+      </div></section>
+
+    <section class="space-y-5">${titulo(imprimir ? `${id}-esencial` : 'esencial', 8, 'Lo esencial')}
+      <div class="sin-corte print-color rounded-lg bg-navy p-6 text-white"><ul class="space-y-2 text-[15px] leading-relaxed">${L.esencial.resumen.map((r) => `<li class="flex gap-3"><span class="text-white/50">—</span><span>${r}</span></li>`).join('')}</ul></div>
+      ${L.esencial.tabla ? `<p class="pt-2 font-semibold text-navy">${L.esencial.tabla.titulo}</p>${tabla(L.esencial.tabla.cab, L.esencial.tabla.filas)}` : ''}
+      <div class="grid gap-4 ${L.esencial.plantillas.length > 2 ? 'xl:grid-cols-2' : ''}">${L.esencial.plantillas.map((p) => plantilla(p)).join('')}</div>
+      ${imprimir ? '' : `<p class="pt-4 font-semibold text-navy">Repaso: responde antes de abrir</p>
+      <div class="space-y-2">${L.repaso.map(([p, r]) => `
+        <details class="rounded-lg border border-linea"><summary class="cursor-pointer px-4 py-3 text-[15px] font-medium hover:text-accion">${p}</summary>
+        <p class="border-t border-linea bg-suave px-4 py-3 text-[15px] text-tinta">${r}</p></details>`).join('')}</div>`}
+    </section>
+
+    <section class="${imprimir ? 'space-y-4' : 'border-t border-linea pt-8'}">
+      ${imprimir ? `<h3 class="font-serif text-xl font-semibold text-navy">Para ir más allá</h3>` : `<details><summary class="cursor-pointer font-serif text-xl font-semibold text-navy">Para ir más allá <span class="font-sans text-sm font-normal text-tenue">· matices y casos avanzados</span></summary>`}
+        <div class="${imprimir ? '' : 'mt-5'} space-y-4">${L.masAlla.map(([t, d]) => `<div class="sin-corte"><p class="font-semibold text-navy">${t}</p><p class="mt-1 max-w-3xl text-[15px] leading-relaxed text-tenue">${d}</p></div>`).join('')}</div>
+      ${imprimir ? '' : '</details>'}
+      <p class="mt-6 text-sm text-tenue">Fuentes: ${L.fuentes.map(([n, u]) => `<a class="text-accion hover:underline" href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>
+    </section>`;
+  }
+
+  // Contenido del panel "Lo esencial"
+  function panelEsencial(L) {
+    return `
+      <div><p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · Lección ${L.orden}</p><p class="font-serif text-2xl font-semibold text-navy">${L.titulo}</p></div>
+      <ul class="space-y-2 text-[15px] leading-relaxed">${L.esencial.resumen.map((r) => `<li class="flex gap-3"><span class="text-navy">—</span><span>${r}</span></li>`).join('')}</ul>
+      ${L.esencial.tabla ? `<div><p class="mb-2 font-semibold text-navy">${L.esencial.tabla.titulo}</p>${tabla(L.esencial.tabla.cab, L.esencial.tabla.filas, 0)}</div>` : ''}
+      <div class="space-y-3"><p class="font-semibold text-navy">Plantillas</p>${L.esencial.plantillas.map((p) => plantilla(p)).join('')}</div>`;
+  }
+
+  function render(L, raiz) {
+    const M = window.C.modulo(L.modulo);
+    const hermanas = window.C.leccionesDe(L.modulo);
+    const pos = hermanas.findIndex((x) => x.id === L.id);
+    const ant = hermanas[pos - 1], sig = hermanas[pos + 1];
+    const hecha = progreso.hecha(L.id);
+    raiz.innerHTML = `
+    <div class="flex gap-10">
+      <main class="min-w-0 flex-1">
+        <header class="mb-10 border-b border-linea pb-8">
+          <p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · Lección ${L.orden} de ${hermanas.length}</p>
+          <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">${L.titulo}</h1>
+          <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${L.subtitulo}</p>
+          <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-tenue">
+            <span>Lectura · ${L.minutos} min</span><span>Práctica · ${L.minPractica} min</span><span>${L.esencial.plantillas.length} plantillas</span>
+            ${(L.dominios || []).map((d) => `<span title="${window.DOMINIOS[d]}">Certificación · ${d}</span>`).join('')}
+          </p>
+        </header>
+        <div class="space-y-14">${cuerpo(L)}</div>
+        <footer class="mt-14 space-y-6 border-t border-linea pt-8">
+          <button id="completar" class="w-full rounded-md px-4 py-3 font-medium sm:w-auto ${hecha ? 'border border-ok text-ok' : 'bg-ok text-white hover:bg-ok/90'}">${hecha ? '✓ Lección completada · desmarcar' : 'Marcar la lección como completada'}</button>
+          <nav class="grid gap-3 sm:grid-cols-2">
+            ${ant ? `<a href="#/leccion/${ant.id}" class="rounded-lg border border-linea p-4 hover:border-navy"><span class="text-xs text-tenue">← Anterior</span><span class="mt-1 block font-medium text-navy">${ant.titulo}</span></a>` : '<span></span>'}
+            ${sig ? `<a href="#/leccion/${sig.id}" class="rounded-lg border border-linea p-4 text-right hover:border-navy"><span class="text-xs text-tenue">Siguiente →</span><span class="mt-1 block font-medium text-navy">${sig.titulo}</span></a>`
+                  : `<a href="#/prueba/${L.modulo}" class="rounded-lg border border-navy bg-navy p-4 text-right text-white hover:bg-navy2"><span class="text-xs text-white/70">Para terminar →</span><span class="mt-1 block font-medium">Prueba del módulo ${M.id}</span></a>`}
+          </nav>
+        </footer>
+      </main>
+      <aside class="hidden w-56 shrink-0 xl:block">
+        <div class="sticky top-24 text-sm">
+          <p class="mb-3 font-semibold text-navy">En esta lección</p>
+          <ol id="indice" class="space-y-2 border-l border-linea">${SECCIONES.map(([sid, t]) => `<li><a href="#/leccion/${L.id}/${sid}" class="-ml-px block border-l-2 border-transparent pl-4 text-tenue hover:border-navy hover:text-navy" data-id="${sid}">${t}</a></li>`).join('')}</ol>
+        </div>
+      </aside>
+    </div>`;
+
+    // Interacción
+    raiz.querySelector('#completar').onclick = () => { progreso.alternar(L.id); render(L, raiz); window.App.lateral(); };
+    raiz.querySelectorAll('[data-practica]').forEach((c) => (c.onchange = () => progreso.marcarPractica(L.id, +c.dataset.practica, c.checked)));
+    const enlaces = raiz.querySelectorAll('#indice a');
+    const obs = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      enlaces.forEach((a) => { const act = a.dataset.id === en.target.id; a.classList.toggle('border-navy', act); a.classList.toggle('text-navy', act); a.classList.toggle('font-medium', act); });
+    }), { rootMargin: '-20% 0px -70% 0px' });
+    SECCIONES.forEach(([sid]) => { const el = document.getElementById(sid); if (el) obs.observe(el); });
+  }
+
+  return { render, cuerpo, panelEsencial, SECCIONES };
+})();

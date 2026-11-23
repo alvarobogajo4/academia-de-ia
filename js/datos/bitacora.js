@@ -532,5 +532,25 @@ const BITACORA = [
     ],
     porque: 'La autenticación se delega (correo con enlace de un solo uso) en vez de guardar contraseñas, y la seguridad se prueba con un caso de ataque, no se supone. Separar el motor del almacén permite cambiar de proveedor sin tocar la lógica.',
     concepto: 'Autenticación delegada, pruebas de seguridad y separar lógica de almacén', pilar: null,
+  },  {
+    fecha: '2026-11-23', titulo: 'Prototipo del máster nuevo: formato v5 y estilo campus',
+    hicimos: [
+      'Diagnóstico: las lecciones tenían demasiadas piezas y les faltaba un «qué vas a sacar» al principio y un «lo esencial» al final.',
+      'Lección piloto «Cuando no te gusta el resultado» en un formato fijo de ocho pasos (qué vas a aprender, idea, cómo se hace, antes y después, tabla de decisión, errores, práctica y lo esencial), con lo profundo plegado en «Para ir más allá».',
+      'Lo esencial a un clic: un panel con el resumen, la tabla clave y las plantillas copiables, pintado desde los mismos datos que alimentarán la Biblioteca.',
+      'Estilo «campus institucional» (blanco, azul marino, títulos con serifa) en un prototipo aparte, sin tocar la web actual. Contenido apoyado en la guía oficial de prompting de Anthropic.',
+    ],
+    porque: 'Antes de rehacer decenas de lecciones se valida el molde con una sola: si el formato o el estilo no convencen, cambiarlo cuesta minutos y no semanas.',
+    concepto: 'Prototipar antes de migrar y una sola fuente de datos para varias vistas', pilar: null,
+  },  {
+    fecha: '2026-11-23', titulo: 'Campus v5: el módulo 02 completo',
+    hicimos: [
+      'Temario del máster en 8 módulos (docs/temario-v5.md), alineado con los dominios de la certificación Claude Certified Architect.',
+      'Campus nuevo en campus/, construido al lado de la web antigua: portada, página de módulo, lecciones, Biblioteca, prueba de módulo y manual en PDF.',
+      'Módulo 02 «Cómo hablarle a Claude» completo: siete lecciones (piezas, esquemas de prompt, ejemplos y rol, salidas estructuradas, corregir, chat frente a agente y datos de personas) y una prueba de doce casos.',
+      'Material descargable desde los mismos datos: plantillas copiables y en .md, pack del módulo y manual A4 con autoevaluación, soluciones y glosario (comprobado generando el PDF real).',
+    ],
+    porque: 'Un sistema nuevo crece junto al viejo y lo sustituye por partes (patrón «estrangulador»), sin semanas de web a medio migrar. Y separar datos de vistas permite que una lección alimente pantalla, biblioteca y PDF sin copiar nada.',
+    concepto: 'Migración gradual y una fuente de datos para varias salidas', pilar: null,
   },
 ];
