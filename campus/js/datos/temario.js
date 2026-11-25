@@ -112,6 +112,16 @@ window.TEMARIO = [
     ],
     lecciones: ['10-01', '10-02', '10-03', '10-04', '10-05', '10-06'],
     archivos: ['m10/ciclo.js', 'm10/mejorar-existente.js', 'm10/revisar.js', 'm10/sesiones-dia.js', 'm10/encargar-proyecto.js', 'm10/atascos.js', 'm10/prueba.js'] },
+  { id: '11', titulo: 'Entender la tecnología sin programar', lema: 'Webs, usuarios, pagos, apps de empresa y seguridad: saber decidir, encargar y revisar',
+    objetivos: [
+      'Nombrar las piezas de una web o app y leer su arquitectura.',
+      'Entender cómo una app separa los datos de cada usuario y dónde está la protección.',
+      'Saber cómo se cobra de forma segura con una pasarela de pagos.',
+      'Elegir entre un artefacto de Claude, Power Apps o una web propia para la empresa.',
+      'Decidir cuándo poner IA dentro de un producto y auditar seguridad y costes con evidencia.',
+    ],
+    lecciones: ['11-01', '11-02', '11-03', '11-04', '11-05', '11-06'],
+    archivos: ['m11/web.js', 'm11/usuarios.js', 'm11/pagos.js', 'm11/apps-empresa.js', 'm11/depende-ia.js', 'm11/seguridad-costes.js', 'm11/prueba.js'] },
 ];
 
 window.LECCIONES_V5 = window.LECCIONES_V5 || {};

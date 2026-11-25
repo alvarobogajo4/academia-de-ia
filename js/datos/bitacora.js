@@ -626,5 +626,13 @@ const BITACORA = [
     ],
     porque: 'El objetivo del alumno no es programar, sino dirigir, revisar y aceptar el trabajo de agentes en una empresa: eso se aprende con un método de jefe de proyecto, no con código.',
     concepto: 'Dirigir sin programar', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Módulo 11 «Entender la tecnología sin programar»',
+    hicimos: [
+      'Seis lecciones y prueba: cómo funciona una web, varios usuarios (autenticación, autorización, claves y reglas por fila), pasarelas de pago, apps para toda la empresa (artefactos, Power Apps o web propia), si depende de la IA y una lista de seguridad y costes.',
+      'Primer módulo con el formato pedido por el alumno: textos más cortos, una plantilla principal por lección y casos mixtos (esta academia para lo técnico, RR. HH. para lo de negocio).',
+    ],
+    porque: 'Para dirigir y encargar proyectos hay que saber nombrar las piezas y exigir evidencia de seguridad, sin necesidad de programar.',
+    concepto: 'Arquitectura explicada para quien decide', pilar: null,
   },
 ];

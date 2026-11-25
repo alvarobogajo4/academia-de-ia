@@ -8,7 +8,7 @@ window.VistaPlan = (function () {
   const E = () => window.Estado;
 
   // Orden recomendado: fundamentos, proyectos grandes, conexiones, agentes, dirigir agentes, empresa, producción y gobierno
-  const RUTA = ['01', '02', '03', '05', '04', '06', '10', '09', '07', '08'];
+  const RUTA = ['01', '02', '03', '05', '04', '06', '10', '11', '09', '07', '08'];
   const BLOQUE_PROYECTO = 180;   // minutos por semana reservados al proyecto del portafolio
   const MIN_SIN_PUBLICAR = 45;   // estimación para lecciones del temario aún no escritas
   const HITOS = [
