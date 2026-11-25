@@ -39,7 +39,7 @@ window.App = (function () {
       <header class="mb-10 border-b border-linea pb-8">
         <p class="text-sm font-semibold text-accion">Máster en Arquitectura de IA</p>
         <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">De usar Claude a diseñar sistemas con IA</h1>
-        <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${window.TEMARIO.length} módulos, unas ${total} lecciones y un proyecto final. Cada lección: la idea, cómo se hace, práctica con tu trabajo y lo esencial a un clic.</p>
+        <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${window.TEMARIO.length} módulos (el último, tu proyecto final) y unas ${total} lecciones. Cada lección: la idea, cómo se hace, práctica con tu trabajo y lo esencial a un clic.</p>
       </header>
       <div class="grid gap-4 md:grid-cols-2">${window.TEMARIO.map((M, i) => {
         const ok = disponible(M); const [h, t] = avance(M);

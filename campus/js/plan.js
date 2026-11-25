@@ -8,19 +8,19 @@ window.VistaPlan = (function () {
   const E = () => window.Estado;
 
   // Orden recomendado: fundamentos, proyectos grandes, conexiones, agentes, dirigir agentes, empresa, producción y gobierno
-  const RUTA = ['01', '02', '03', '05', '04', '06', '10', '11', '09', '07', '08'];
+  const RUTA = ['01', '02', '03', '05', '04', '06', '10', '11', '09', '07', '08', '12'];
   const BLOQUE_PROYECTO = 180;   // minutos por semana reservados al proyecto del portafolio
   const MIN_SIN_PUBLICAR = 45;   // estimación para lecciones del temario aún no escritas
   const HITOS = [
     ['linkedin-1', '2026-12-07', 'LinkedIn: titular y «Acerca de» provisionales', 'Tu posicionamiento: analista de RR. HH. que automatiza procesos con IA de forma segura.'],
-    ['p1', '2026-12-31', 'P1 · Copiloto de informes de RR. HH.', 'Con Claude Code: exportación ficticia de People Connect → informe con cifras cuadradas y comprobaciones.'],
+    ['p1', '2026-12-31', 'P1 · Copiloto de informes de RR. HH.', 'Proyecto final, fases 1-3: con Claude Code, exportación ficticia → informe con cifras cuadradas.'],
     ['linkedin-2', '2027-01-10', 'Publicación en LinkedIn: el caso P1', 'Problema, decisiones, resultado medido. Sin datos de la empresa.'],
     ['cv', '2027-01-15', 'CV nuevo con resultados medidos', 'Cada línea con resultado y criterio (lección 08.5).'],
-    ['p2', '2027-01-31', 'P2 · Proceso automatizado con Power Automate e IA', 'Flujo de extremo a extremo con Claude, aprobación humana y registro (módulo 09).'],
+    ['p2', '2027-01-31', 'P2 · Proceso automatizado con Power Automate e IA', 'Proyecto final, fase 3: flujo con IA, aprobación humana y registro (módulos 09 y 12).'],
     ['candidaturas', '2027-02-01', 'Empezar a enviar candidaturas', 'Unas cinco por semana, adaptando el CV a cada puesto.'],
     ['entrevistas', '2027-02-15', 'Tres casos para entrevistas', 'P1, P2 y la adopción en tu equipo, contados en cinco minutos cada uno.'],
     ['portafolio', '2027-03-01', 'Portafolio publicado', 'Proyectos propios con datos ficticios: nada de tu empresa.'],
-    ['p3', '2027-03-15', 'Proyecto final: caso insignia', 'P1 y P2 integrados, medidos y documentados como caso de estudio.'],
+    ['p3', '2027-03-15', 'Proyecto final: caso insignia', 'Proyecto final, fases 4-5: medido, gobernado y presentado como caso de estudio.'],
   ];
 
   // ---------- Fechas ----------

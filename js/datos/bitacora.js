@@ -659,5 +659,13 @@ const BITACORA = [
     ],
     porque: 'Leer no fija lo aprendido; recordar y decidir sí. Y reutilizar las preguntas que ya existen evita contenido duplicado que se desincroniza.',
     concepto: 'Práctica de recuperación con una sola fuente', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Módulo 12: el proyecto final',
+    hicimos: [
+      'Cinco fases con entregables y criterios: especificar (situación de partida y SPEC.md), diseñar (arquitectura y modelo de amenazas), construir dirigiendo agentes con datos ficticios, medir y aceptar, y gobernar y presentar (demo de 5 minutos, caso de estudio, LinkedIn, entrevista).',
+      'Caso por defecto: asistente de RR. HH. de extremo a extremo (informe con Claude Code + buzón con Power Automate e IA). Los hitos de Mi plan apuntan a sus fases.',
+    ],
+    porque: 'El máster termina en una prueba de criterio que se puede enseñar: un proyecto completo, seguro, medido y contado sin datos de la empresa.',
+    concepto: 'Del aprendizaje a la evidencia profesional', pilar: null,
   },
 ];

@@ -123,6 +123,16 @@ window.TEMARIO = [
     ],
     lecciones: ['11-01', '11-02', '11-03', '11-04', '11-05', '11-06'],
     archivos: ['m11/web.js', 'm11/usuarios.js', 'm11/pagos.js', 'm11/apps-empresa.js', 'm11/depende-ia.js', 'm11/seguridad-costes.js', 'm11/prueba.js'] },
+  { id: '12', titulo: 'Proyecto final', lema: 'Tu caso insignia: un asistente de RR. HH. de extremo a extremo, seguro, medido y presentado',
+    objetivos: [
+      'Elegir un caso con criterio, medir la situación de partida y especificarlo.',
+      'Diseñar la arquitectura con un control para cada riesgo.',
+      'Construir por fases dirigiendo agentes, con datos ficticios y evidencia en cada fase.',
+      'Medir resultados, evaluar la IA y aceptar criterio a criterio.',
+      'Dejarlo gobernado y contarlo en 5 minutos, en LinkedIn y en una entrevista.',
+    ],
+    lecciones: ['12-01', '12-02', '12-03', '12-04', '12-05'],
+    archivos: ['m12/fase1-especificar.js', 'm12/fase2-disenar.js', 'm12/fase3-construir.js', 'm12/fase4-medir.js', 'm12/fase5-presentar.js', 'm12/prueba.js'] },
 ];
 
 window.LECCIONES_V5 = window.LECCIONES_V5 || {};
