@@ -18,9 +18,10 @@ window.TEMARIO = [
       'Dar el contexto justo y gestionar conversaciones largas.',
       'Elegir modelo y esfuerzo según la tarea, comprobándolo con una muestra.',
       'Verificar lo crítico con las técnicas oficiales y elegir la superficie adecuada.',
+      'Explicar en una entrevista el transformer, el entrenamiento (RLHF, IA constitucional) y cuándo usar RAG.',
     ],
-    lecciones: ['01-00', '01-01', '01-02', '01-03', '01-04', '01-05', '01-06'],
-    archivos: ['m01/brujula.js', 'm01/como-funciona.js', 'm01/tokens.js', 'm01/mas-contexto.js', 'm01/modelos.js', 'm01/verificar.js', 'm01/mapa.js', 'm01/prueba.js'] },
+    lecciones: ['01-00', '01-01', '01-02', '01-03', '01-04', '01-05', '01-06', '01-07', '01-08', '01-09'],
+    archivos: ['m01/brujula.js', 'm01/como-funciona.js', 'm01/tokens.js', 'm01/mas-contexto.js', 'm01/modelos.js', 'm01/verificar.js', 'm01/mapa.js', 'm01/transformer.js', 'm01/entrenamiento.js', 'm01/rag.js', 'm01/prueba.js'] },
   { id: '02', titulo: 'Cómo hablarle a Claude', lema: 'Pedir bien a la primera y corregir con precisión',
     objetivos: [
       'Escribir peticiones completas con las cinco piezas y elegir su extensión.',
@@ -91,7 +92,7 @@ window.TEMARIO = [
       'Convertir tu trabajo en pruebas de criterio para tu carrera.',
     ],
     lecciones: ['08-01', '08-02', '08-03', '08-04', '08-05'],
-    archivos: ['m08/rgpd.js', 'm08/ai-act.js', 'm08/caso-negocio.js', 'm08/liderar-adopcion.js', 'm08/carrera.js', 'm08/prueba.js'] },
+    archivos: ['m08/rgpd.js', 'm08/ai-act.js', 'm08/caso-negocio.js', 'm08/liderar-adopcion.js', 'm08/carrera.js', 'm08/prueba.js', 'm08/entrevista.js'] },
   { id: '09', titulo: 'IA y automatización en la empresa', lema: 'Procesos automatizados con IA, seguros, legales y gobernados',
     objetivos: [
       'Mapear y medir un proceso y decidir qué automatizar con flujo, con IA o con una persona.',

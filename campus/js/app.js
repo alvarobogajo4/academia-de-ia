@@ -50,6 +50,7 @@ window.App = (function () {
           <p class="mt-1 text-[15px] ${i === 1 && ok ? 'text-white/80' : 'text-tenue'}">${M.lema}</p></a>`;
       }).join('')}</div>
       <div class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <a href="#/entrevista" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Modo entrevista</p><p class="mt-1 text-sm text-tenue">Preguntas de entrevista y de repaso al azar, con respuesta modelo.</p></a>
         <a href="#/selector" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Selector de prompts</p><p class="mt-1 text-sm text-tenue">¿Chat, agente o sistema? ¿Empiezas, continúas, mejoras o corriges? Tu plantilla exacta.</p></a>
         <a href="#/plan" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi plan</p><p class="mt-1 text-sm text-tenue">Qué toca esta semana, diagnóstico, repaso e hitos hasta tu fecha objetivo.</p></a>
         <a href="#/progreso" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi progreso</p><p class="mt-1 text-sm text-tenue">Tu nivel, ritmo, calendario y objetivos de la semana.</p></a>
@@ -175,6 +176,7 @@ window.App = (function () {
       else if (vista === 'biblioteca') { window.VistaBiblioteca.render(raiz); miga = 'Biblioteca'; }
       else if (vista === 'progreso') { window.VistaProgreso.render(raiz); miga = 'Mi progreso'; }
       else if (vista === 'plan') { window.VistaPlan.render(raiz); miga = 'Mi plan'; }
+      else if (vista === 'entrevista') { window.VistaEntrevista.render(raiz); miga = 'Modo entrevista'; }
       else if (vista === 'selector') { window.VistaSelector.render(raiz); miga = 'Selector de prompts'; }
       else if (vista === 'publicar' && window.Acceso.usuario?.admin) { publicar(); miga = 'Publicar contenido'; }
       else if (vista === 'manual' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { window.VistaManual.render(arg, raiz); miga = `Manual del módulo ${arg}`; }

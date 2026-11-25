@@ -642,5 +642,13 @@ const BITACORA = [
     ],
     porque: 'El alumno se perdía entre demasiadas plantillas y encontraba la diferencia chat/agente y «corregir» demasiado tarde. Reordenar sin cambiar los identificadores evita perder el progreso guardado.',
     concepto: 'Cambiar la estructura sin romper los datos', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'La IA por dentro y modo entrevista',
+    hicimos: [
+      'Tres lecciones de nivel máster en el módulo 01: el transformer y la atención, cómo se entrena un modelo (preentrenamiento, RLHF, IA constitucional) y embeddings, RAG y cuándo no hacen falta. Fuentes primarias: el artículo original del transformer, artículos de Anthropic y su documentación.',
+      'Modo entrevista: 26 preguntas de entrevista con respuesta modelo (contenido protegido, en el módulo 08) más las 228 preguntas de repaso de las lecciones; autoevaluación y repetición de lo que no sabías.',
+    ],
+    porque: 'Para presentarse como experto hay que saber explicar cómo funciona la IA por dentro y defender decisiones en una entrevista, sin improvisar detalles técnicos.',
+    concepto: 'Explicar con precisión y reconocer los límites', pilar: null,
   },
 ];
