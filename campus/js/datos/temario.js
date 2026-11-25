@@ -11,7 +11,15 @@ window.DOMINIOS = {
 
 window.TEMARIO = [
   { id: '01', titulo: 'Entiende la IA', lema: 'Cómo funciona por dentro para saber cuándo fiarte',
-    lecciones: ['Cómo funciona un modelo de lenguaje', 'Tokens, contexto y coste', 'Más contexto no es mejor', 'Modelos y esfuerzo', 'Qué hace bien y cómo verificar', 'El mapa de Claude'] },
+    objetivos: [
+      'Explicar cómo genera texto un modelo y por qué a veces inventa.',
+      'Estimar tokens, contexto y coste de una tarea.',
+      'Dar el contexto justo y gestionar conversaciones largas.',
+      'Elegir modelo y esfuerzo según la tarea, comprobándolo con una muestra.',
+      'Verificar lo crítico con las técnicas oficiales y elegir la superficie adecuada.',
+    ],
+    lecciones: ['01-01', '01-02', '01-03', '01-04', '01-05', '01-06'],
+    archivos: ['m01/como-funciona.js', 'm01/tokens.js', 'm01/mas-contexto.js', 'm01/modelos.js', 'm01/verificar.js', 'm01/mapa.js', 'm01/prueba.js'] },
   { id: '02', titulo: 'Cómo hablarle a Claude', lema: 'Pedir bien a la primera y corregir con precisión',
     objetivos: [
       'Escribir peticiones completas con las cinco piezas y elegir su extensión.',
@@ -25,9 +33,25 @@ window.TEMARIO = [
     // Archivos que se empaquetan en m02.js y se publican en el almacén privado (no se sirven en abierto)
     archivos: ['m02/piezas.js', 'm02/esquemas.js', 'm02/ejemplos.js', 'm02/estructuradas.js', 'm02/corregir.js', 'm02/chat-agente.js', 'm02/datos-rrhh.js', 'm02/prueba.js'] },
   { id: '03', titulo: 'Organiza tu trabajo', lema: 'Instrucciones, memoria, proyectos y skills: cada cosa en su sitio',
-    lecciones: ['Dónde va cada cosa', 'La memoria', 'Proyectos bien montados', 'Skills', 'La marca en un solo sitio', 'Documentos y archivos'] },
+    objetivos: [
+      'Colocar cada información en su sitio: perfil, proyecto, memoria, skill o mensaje.',
+      'Revisar y controlar la memoria, y saber cuándo trabajar sin ella.',
+      'Montar proyectos con instrucciones cortas y conocimiento útil.',
+      'Crear skills para procedimientos repetidos y para la marca.',
+      'Pedir archivos de Office que calculen y se puedan revisar.',
+    ],
+    lecciones: ['03-01', '03-02', '03-03', '03-04', '03-05', '03-06'],
+    archivos: ['m03/donde-va.js', 'm03/memoria.js', 'm03/proyectos.js', 'm03/skills.js', 'm03/marca.js', 'm03/documentos.js', 'm03/prueba.js'] },
   { id: '04', titulo: 'Conecta y trabaja con archivos', lema: 'Que Claude trabaje donde están tus datos',
-    lecciones: ['Conectores y permisos', 'Microsoft 365', 'Claude en Excel, Word y PowerPoint', 'Cowork', 'MCP por dentro', 'Uso eficiente'] },
+    objetivos: [
+      'Conectar servicios con permisos mínimos y aprobación para escribir.',
+      'Usar Microsoft 365 y los complementos de Office donde están los datos.',
+      'Encargar trabajo de varios pasos a Cowork con acceso mínimo.',
+      'Entender MCP para decidir qué servidores conectar.',
+      'Sacar más trabajo de tu plan con hábitos de uso eficiente.',
+    ],
+    lecciones: ['04-01', '04-02', '04-03', '04-04', '04-05', '04-06'],
+    archivos: ['m04/conectores.js', 'm04/microsoft-365.js', 'm04/office.js', 'm04/cowork.js', 'm04/mcp.js', 'm04/uso-eficiente.js', 'm04/prueba.js'] },
   { id: '05', titulo: 'Proyectos grandes', lema: 'Especificar, dividir y sostener el contexto en trabajos largos',
     objetivos: [
       'Escribir una especificación con requisitos comprobables antes de construir.',
@@ -45,13 +69,28 @@ window.TEMARIO = [
       'Usar Claude Code, subagentes, skills y hooks para delegar con control.',
       'Diseñar herramientas que un agente use bien y limitar lo que puede hacer.',
     ],
-    // Las lecciones aún sin escribir se quedan como título (no se muestran, pero cuentan en el total)
-    lecciones: ['06-01', 'Patrones de agentes', 'Claude Code', 'Subagentes', 'Skills para agentes', 'Diseñar herramientas', 'Hooks', 'Permisos y sandbox', 'Worktrees'],
-    archivos: ['m06/que-es-agente.js'] },
+    lecciones: ['06-01', '06-02', '06-03', '06-04', '06-05', '06-06', '06-07', '06-08', '06-09'],
+    archivos: ['m06/que-es-agente.js', 'm06/patrones.js', 'm06/claude-code.js', 'm06/subagentes.js', 'm06/skills-agentes.js', 'm06/herramientas.js', 'm06/hooks.js', 'm06/permisos.js', 'm06/worktrees.js', 'm06/prueba.js'] },
   { id: '07', titulo: 'Arquitectura en producción', lema: 'Sistemas que funcionan, se miden y se pueden mantener',
-    lecciones: ['La API de Claude', 'Evaluaciones', 'Fiabilidad', 'Coste y latencia', 'Seguridad', 'Usuarios y datos', 'Desplegar y mantener'] },
+    objetivos: [
+      'Integrar Claude con la API: peticiones, salidas estructuradas y claves protegidas.',
+      'Medir con evaluaciones antes y después de cada cambio.',
+      'Gestionar errores, límites, coste y latencia en producción.',
+      'Defender el sistema de la inyección de instrucciones con mínimo privilegio.',
+      'Separar los datos de cada usuario en el servidor y desplegar de forma reproducible.',
+    ],
+    lecciones: ['07-01', '07-02', '07-03', '07-04', '07-05', '07-06', '07-07'],
+    archivos: ['m07/api.js', 'm07/evaluaciones.js', 'm07/fiabilidad.js', 'm07/coste-latencia.js', 'm07/seguridad.js', 'm07/usuarios-datos.js', 'm07/desplegar.js', 'm07/prueba.js'] },
   { id: '08', titulo: 'Gobierno, negocio y carrera', lema: 'Hacerlo bien, venderlo y que se note en tu carrera',
-    lecciones: ['RGPD y datos de personas', 'AI Act', 'Caso de negocio', 'Liderar la adopción', 'Tu carrera de arquitecto'] },
+    objetivos: [
+      'Aplicar el RGPD a proyectos de IA con datos de empleados y candidatos.',
+      'Clasificar casos de uso de RR. HH. según el AI Act y conocer sus fechas.',
+      'Construir un caso de negocio con piloto, coste completo y riesgos.',
+      'Liderar la adopción de la IA en tu equipo con método.',
+      'Convertir tu trabajo en pruebas de criterio para tu carrera.',
+    ],
+    lecciones: ['08-01', '08-02', '08-03', '08-04', '08-05'],
+    archivos: ['m08/rgpd.js', 'm08/ai-act.js', 'm08/caso-negocio.js', 'm08/liderar-adopcion.js', 'm08/carrera.js', 'm08/prueba.js'] },
 ];
 
 window.LECCIONES_V5 = window.LECCIONES_V5 || {};

@@ -590,5 +590,15 @@ const BITACORA = [
     ],
     porque: 'Elegir el nivel de autonomía es la primera decisión de un arquitecto de agentes: más autonomía cuesta más y falla de formas más difíciles de ver, así que solo se da cuando la tarea lo pide.',
     concepto: 'Flujo de trabajo frente a agente', pilar: null,
+  },  {
+    fecha: '2026-11-25', titulo: 'Temario completo: 53 lecciones en 8 módulos',
+    hicimos: [
+      'Módulos 01, 03, 04, 06, 07 y 08 escritos en formato v5, cada uno con su prueba de 12 casos prácticos, sus objetivos y su manual en PDF.',
+      'Fuentes leídas antes de escribir: documentación de Claude Code y de la API, centro de ayuda de Claude, especificación de MCP, RGPD y AI Act (texto del BOE), Comisión Europea y AEPD. Lo que no se pudo verificar no se cita (por ejemplo, la lista exacta del anexo III del AI Act o la certificación oficial).',
+      'Correcciones encontradas al verificar: las sesiones de Cowork se ejecutan en la nube; el sandbox de Claude Code no funciona en Windows nativo; el AI Omnibus aplazó el alto riesgo en empleo al 2 de diciembre de 2027.',
+      'Comprobado en el navegador: 53 lecciones sin errores ni texto roto, sin desbordes en móvil, y la construcción web sigue sin incluir lecciones.',
+    ],
+    porque: 'Un máster vale lo que valen sus fuentes: cada dato concreto (precios, fechas legales, funciones) se lee en la fuente oficial el mismo día, y lo que cambia rápido se enseña como criterio, no como dato que memorizar.',
+    concepto: 'Contenido verificado a escala', pilar: null,
   },
 ];
