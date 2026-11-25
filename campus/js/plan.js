@@ -112,7 +112,8 @@ window.VistaPlan = (function () {
         <div class="mt-3 space-y-2">${q.o.map((o, j) => `<button data-op="${j}" class="block w-full rounded-md border border-linea px-3 py-2 text-left text-[15px] hover:border-navy">${o}</button>`).join('')}</div>
         <p class="explicacion mt-3 hidden text-[15px] leading-relaxed"></p></div>`;
     }).join('')}</div>` : `<p class="rounded-lg bg-suave p-5 text-[15px]">${E().repasoTotal() ? 'Hoy no te toca ninguna pregunta. Las siguientes llegarán en los próximos días.' : 'Aún no tienes preguntas en repaso. Aparecerán cuando falles alguna en las pruebas.'}</p>`;
-    return seccion('Repaso de hoy', 'Las preguntas que fallaste vuelven a los 2, 7 y 21 días. Recordar sin mirar es lo que fija lo aprendido.', cuerpo, 'repaso');
+    const t = window.VistaTarjetas ? window.VistaTarjetas.pendientes() : 0;
+    return seccion('Repaso de hoy', 'Las preguntas que fallaste vuelven a los 2, 7 y 21 días. Recordar sin mirar es lo que fija lo aprendido.', cuerpo + `<p class="text-[15px]"><a href="#/tarjetas" class="font-medium text-accion underline">Tarjetas de repaso</a>${t ? ` · ${t} te tocan hoy` : ' · términos y preguntas de tus lecciones completadas'}</p>`, 'repaso');
   }
 
   function hitos() {

@@ -176,6 +176,7 @@ window.App = (function () {
       else if (vista === 'biblioteca') { window.VistaBiblioteca.render(raiz); miga = 'Biblioteca'; }
       else if (vista === 'progreso') { window.VistaProgreso.render(raiz); miga = 'Mi progreso'; }
       else if (vista === 'plan') { window.VistaPlan.render(raiz); miga = 'Mi plan'; }
+      else if (vista === 'tarjetas') { window.VistaTarjetas.render(raiz); miga = 'Tarjetas de repaso'; }
       else if (vista === 'entrevista') { window.VistaEntrevista.render(raiz); miga = 'Modo entrevista'; }
       else if (vista === 'selector') { window.VistaSelector.render(raiz); miga = 'Selector de prompts'; }
       else if (vista === 'publicar' && window.Acceso.usuario?.admin) { publicar(); miga = 'Publicar contenido'; }

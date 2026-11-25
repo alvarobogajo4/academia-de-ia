@@ -113,8 +113,9 @@ window.Estado = (function () {
     plan: () => estado.plan || vacio().plan,
     fijarPlan(objetivo, horas) { estado.plan = { objetivo, horas, t: Date.now() }; persistir(); },
     // Repaso espaciado (clave 'módulo:pregunta')
-    repasoPendiente: () => Object.entries(estado.repaso || {}).filter(([, r]) => !r.hecho && r.prox <= hoy()).map(([k, r]) => ({ k, ...r })),
-    repasoTotal: () => Object.values(estado.repaso || {}).filter((r) => !r.hecho).length,
+    repasoPendiente: () => Object.entries(estado.repaso || {}).filter(([k, r]) => !/^[gr]:/.test(k) && !r.hecho && r.prox <= hoy()).map(([k, r]) => ({ k, ...r })),
+    tarjetasPendientes: () => Object.entries(estado.repaso || {}).filter(([k, r]) => /^[gr]:/.test(k) && !r.hecho && r.prox <= hoy()).map(([k]) => k),
+    repasoTotal: () => Object.entries(estado.repaso || {}).filter(([k, r]) => !/^[gr]:/.test(k) && !r.hecho).length,
     // Tras corregir una prueba: las falladas entran (o vuelven) al repaso
     registrarFallos(mid, fallos) {
       fallos.forEach((i) => (estado.repaso[`${mid}:${i}`] = { nivel: 0, prox: enDias(INTERVALOS[0]), hecho: false, t: Date.now() }));
@@ -125,6 +126,13 @@ window.Estado = (function () {
       const nivel = ok ? r.nivel + 1 : 0;
       estado.repaso[k] = nivel >= INTERVALOS.length ? { ...r, nivel, hecho: true, t: Date.now() } : { nivel, prox: enDias(INTERVALOS[nivel]), hecho: false, t: Date.now() };
       registrar('repaso', k, 2); persistir();
+    },
+    // Tarjetas de repaso (claves 'g:LID:i' glosario, 'r:LID:i' repaso): mismo ciclo 2/7/21 días
+    tarjeta: (k) => estado.repaso[k],
+    calificarTarjeta(k, ok) {
+      if (estado.repaso[k]) return api.responderRepaso(k, ok);
+      estado.repaso[k] = { nivel: ok ? 1 : 0, prox: enDias(INTERVALOS[ok ? 1 : 0]), hecho: false, t: Date.now() };
+      registrar('repaso', k, 1); persistir();
     },
     // Hitos de carrera
     hito: (id) => !!estado.hitos?.[id]?.v,

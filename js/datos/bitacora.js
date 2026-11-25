@@ -650,5 +650,14 @@ const BITACORA = [
     ],
     porque: 'Para presentarse como experto hay que saber explicar cómo funciona la IA por dentro y defender decisiones en una entrevista, sin improvisar detalles técnicos.',
     concepto: 'Explicar con precisión y reconocer los límites', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Interactividad: «Decide tú» y tarjetas de repaso',
+    hicimos: [
+      '«Decide tú» en cada lección: los casos de la prueba del módulo que pertenecen a esa lección, con corrección al momento; los fallos pasan al repaso espaciado. Misma fuente que la prueba: nada que mantener por duplicado.',
+      'Tarjetas de repaso con el glosario y las preguntas de repaso de las lecciones completadas (o de un módulo elegido), con el mismo ciclo de 2, 7 y 21 días y sincronizadas en la cuenta.',
+      'Cuatro casos nuevos en la prueba del módulo 01 para la brújula y las lecciones 01.7-01.9: ahora las 76 lecciones tienen su «Decide tú».',
+    ],
+    porque: 'Leer no fija lo aprendido; recordar y decidir sí. Y reutilizar las preguntas que ya existen evita contenido duplicado que se desincroniza.',
+    concepto: 'Práctica de recuperación con una sola fuente', pilar: null,
   },
 ];

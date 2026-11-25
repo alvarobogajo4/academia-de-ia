@@ -55,6 +55,7 @@ window.VistaLeccion = (function () {
     <section class="space-y-5">${titulo(imprimir ? `${id}-decision` : 'decision', 5, 'Si te pasa esto…')}
       ${tabla(L.decision.cab || ['Si te pasa…', 'Haz esto'], L.decision.filas)}
       ${L.alarma ? caja('ojo', 'Señal de alarma', L.alarma) : ''}
+      ${imprimir ? '' : decideTu(L)}
     </section>
 
     <section class="space-y-5">${titulo(imprimir ? `${id}-errores` : 'errores', 6, 'Errores frecuentes')}
@@ -86,6 +87,21 @@ window.VistaLeccion = (function () {
       ${imprimir ? '' : '</details>'}
       <p class="mt-6 text-sm text-tenue">Fuentes: ${L.fuentes.map(([n, u]) => `<a class="text-accion hover:underline" href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>
     </section>`;
+  }
+
+  // «Decide tú»: los casos de la prueba del módulo que pertenecen a esta lección (misma fuente que la prueba)
+  function casos(L) {
+    const P = window.PRUEBAS_V5[L.modulo]; if (!P) return [];
+    const etiqueta = `${L.modulo}.${L.orden}`;
+    return P.preguntas.map((q, i) => ({ ...q, i })).filter((q) => (q.d || '').split(' · ')[0] === etiqueta);
+  }
+  function decideTu(L) {
+    const cs = casos(L); if (!cs.length) return '';
+    return `<div class="space-y-4 pt-2"><p class="font-semibold text-navy">Decide tú <span class="font-normal text-tenue">· ${cs.length} ${cs.length === 1 ? 'caso' : 'casos'} con corrección al momento</span></p>
+      ${cs.map((q) => `<div class="rounded-lg border border-linea p-5" data-caso="${q.i}">
+        <p class="text-[16px] font-medium leading-relaxed text-navy">${q.p}</p>
+        <div class="mt-3 space-y-2">${q.o.map((o, j) => `<button data-op="${j}" class="block w-full rounded-md border border-linea px-3 py-2 text-left text-[15px] hover:border-navy">${o}</button>`).join('')}</div>
+        <p class="explicacion mt-3 hidden text-[15px] leading-relaxed"></p></div>`).join('')}</div>`;
   }
 
   // Una plantilla principal a la vista; las secundarias (secundaria: true) plegadas y siempre en la Biblioteca
@@ -144,6 +160,14 @@ window.VistaLeccion = (function () {
     // Interacción
     raiz.querySelector('#completar').onclick = () => { progreso.alternar(L.id); render(L, raiz); window.App.lateral(); };
     raiz.querySelectorAll('[data-practica]').forEach((c) => (c.onchange = () => progreso.marcarPractica(L.id, +c.dataset.practica, c.checked)));
+    // Decide tú: corrección al momento; si fallas, la pregunta pasa al repaso espaciado de Mi plan
+    raiz.querySelectorAll('[data-caso]').forEach((caja) => caja.querySelectorAll('[data-op]').forEach((b) => (b.onclick = () => {
+      const i = +caja.dataset.caso; const q = window.PRUEBAS_V5[L.modulo].preguntas[i]; const ok = +b.dataset.op === q.c;
+      caja.querySelectorAll('[data-op]').forEach((x) => { x.disabled = true; if (+x.dataset.op === q.c) x.classList.add('border-ok', 'border-2'); });
+      if (!ok) { b.classList.add('border-[#B91C1C]', 'border-2'); window.Estado.registrarFallos(L.modulo, [i]); }
+      const ex = caja.querySelector('.explicacion'); ex.classList.remove('hidden');
+      ex.innerHTML = `<span class="font-semibold ${ok ? 'text-ok' : 'text-[#B91C1C]'}">${ok ? 'Correcto.' : 'No es esa: irá a tu repaso.'}</span> ${q.e}`;
+    })));
     const enlaces = raiz.querySelectorAll('#indice a');
     const obs = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (!en.isIntersecting) return;

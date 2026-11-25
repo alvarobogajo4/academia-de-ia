@@ -120,6 +120,7 @@ campus/                 → MÁSTER v5 (se construye al lado de la web antigua y
   js/acceso.js          → pantalla de acceso (correo y contraseña, solo por invitación; registro libre desactivado en Supabase). Sin sesión no se muestra el campus
   js/estado.js          → estado del alumno (lecciones, prácticas, pruebas, actividad, objetivos, metas) en local y en la tabla campus_progreso; fusión por marca de tiempo
   js/progreso.js        → Mi progreso: nivel, ritmo y fin estimado, racha, calendario, objetivos diarios/semanales, metas, dominios
+  js/tarjetas.js        → Tarjetas de repaso (glosario y repaso de lecciones; claves 'g:LID:i' y 'r:LID:i' en el repaso espaciado de estado.js). «Decide tú» en cada lección = preguntas de la prueba cuyo campo d empieza por «MM.O»
   js/entrevista.js      → Modo entrevista: window.ENTREVISTA (lecciones/m08/entrevista.js, protegido) + repaso de todas las lecciones
   js/selector.js        → Selector de prompts: dónde (chat/agente/sistema) × momento × tamaño → plantilla de una lección (busca por id y nombre, no duplica)
   js/plan.js            → Mi plan: plan semanal hasta la fecha objetivo, diagnóstico (módulo con prueba aprobada = dominado), repaso espaciado (2/7/21 días) e hitos de carrera. Orden de la ruta en RUTA
