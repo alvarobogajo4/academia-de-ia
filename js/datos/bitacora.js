@@ -600,5 +600,23 @@ const BITACORA = [
     ],
     porque: 'Un máster vale lo que valen sus fuentes: cada dato concreto (precios, fechas legales, funciones) se lee en la fuente oficial el mismo día, y lo que cambia rápido se enseña como criterio, no como dato que memorizar.',
     concepto: 'Contenido verificado a escala', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Mi plan y módulo 09 (IA y automatización en la empresa)',
+    hicimos: [
+      'Mi plan: reparte las lecciones pendientes hasta la fecha objetivo según las horas por semana, salta los módulos cuya prueba está aprobada (diagnóstico), programa el repaso espaciado de las preguntas falladas (2, 7 y 21 días) e incluye los hitos de carrera.',
+      'El estado nuevo (plan, repaso, hitos) se fusiona entre dispositivos con la misma regla de marca de tiempo; probado con datos de dos dispositivos.',
+      'Módulo 09 con 7 lecciones y prueba: mapear procesos, Power Automate + IA (incluido Claude en Microsoft), proceso de extremo a extremo con aprobación humana, ciberseguridad, qué pasa al publicar un HTML, qué está permitido en RR. HH. (art. 64.4.d del Estatuto) y gobierno.',
+    ],
+    porque: 'Aprender rápido es no estudiar lo que ya sabes y repasar justo antes de olvidar. Y el perfil diferencial no es saber Power Automate o saber IA, sino unirlos con seguridad, legalidad y cifras.',
+    concepto: 'Aprendizaje adaptativo y automatización gobernada', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Brújula, sellos y selector de prompts',
+    hicimos: [
+      'Lección 01.0 «La brújula»: chat (te responde), agente (actúa en tus archivos) o sistema (se ejecuta sin ti), y los cinco momentos de una conversación: empezar, continuar, mejorar, corregir y cerrar.',
+      'Sello en 58 prompts del máster (Chat · Agente · Chat o agente · Sistema) y en la cabecera de cada lección, desde los datos de cada plantilla.',
+      'Selector de prompts: tres preguntas (dónde, momento, tamaño) y devuelve la plantilla exacta con su porqué; las 30 combinaciones probadas.',
+    ],
+    porque: 'El alumno no sabía qué estructura usar ni dónde. El problema no eran las plantillas, sino que faltaba la decisión previa: dónde hablas y en qué momento estás.',
+    concepto: 'Decidir antes de escribir', pilar: null,
   },
 ];

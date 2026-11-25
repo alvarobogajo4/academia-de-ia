@@ -76,7 +76,7 @@ window.LECCIONES_V5['05-04'] = {
         texto: 'Regla | Alcance (siempre / una parte / procedimiento / sin excepciones / hoy) | Si se incumple… | Dónde va\n[regla] | [alcance] | [consecuencia] | [CLAUDE.md / regla por carpeta / skill / hook / mensaje]\n[regla] | [alcance] | [consecuencia] | [destino]' },
       { tipo: 'Plantilla', nombre: 'Regla bien escrita', uso: 'Para cada línea de CLAUDE.md o de las instrucciones del proyecto.',
         texto: '- [Qué hacer, en positivo], porque [motivo].\n  Ejemplo: [caso concreto].\n  Si choca con [otra regla], gana [esta / la otra], porque [motivo].' },
-      { tipo: 'Esquema de prompt', nombre: 'Auditar mis reglas', uso: 'Pídeselo a Claude sobre tu CLAUDE.md o las instrucciones del proyecto.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Auditar mis reglas', uso: 'Pídeselo a Claude sobre tu CLAUDE.md o las instrucciones del proyecto.',
         texto: 'Revisa estas reglas:\n<reglas>\n[pega tus reglas]\n</reglas>\nDime: 1) cuáles se contradicen entre sí, 2) cuáles son vagas o no se pueden comprobar, 3) cuáles repiten lo que se ve en el proyecto, y 4) cuáles serían inaceptables de incumplir y deberían ser un candado (hook o permiso). No reescribas nada todavía.' },
     ],
   },

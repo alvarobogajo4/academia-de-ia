@@ -69,7 +69,7 @@ window.LECCIONES_V5['07-06'] = {
       ['B lee los datos de A', '0 filas'], ['B cambia los datos de A', '0 filas cambiadas'], ['B crea datos a nombre de A', 'Rechazado'], ['Sin sesión', 'Permiso denegado'],
     ] },
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Pedir reglas por fila a Claude Code', uso: 'Al crear una tabla con datos de usuarios.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Pedir reglas por fila a Claude Code', uso: 'Al crear una tabla con datos de usuarios.',
         texto: 'La tabla [nombre] guarda datos de cada usuario (columna user_id).\nCrea reglas por fila para que cada usuario solo pueda leer, crear, cambiar y borrar sus filas, y que sin sesión no se pueda nada.\nDespués escribe una prueba que simule a un segundo usuario intentando leer, cambiar y crear datos del primero, y que se deshaga sola.\nEnséñame el resultado de la prueba.' },
     ],
   },

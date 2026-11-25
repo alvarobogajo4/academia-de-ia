@@ -68,9 +68,9 @@ window.LECCIONES_V5['02-04'] = {
       'En aplicaciones, salidas estructuradas de la API con esquema.',
     ],
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Contrato de campos (CSV)', uso: 'Extracciones que irán a Excel o Power BI.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Contrato de campos (CSV)', uso: 'Extracciones que irán a Excel o Power BI.',
         texto: 'De [cada documento / cada fila], extrae una fila.\nDevuelve solo un CSV con esta cabecera, sin texto antes ni después:\n[campo1],[campo2],[campo3]\n- [campo1]: [tipo]; si no consta, [vacío / «no consta»].\n- [campo2]: uno de [valor A, valor B, valor C, otro].\n- [campo3]: [formato, p. ej. fecha AAAA-MM-DD].\nNo deduzcas nada que no esté escrito.' },
-      { tipo: 'Esquema de prompt', nombre: 'Salida JSON con valores cerrados', uso: 'Clasificaciones que se contarán o procesarán con código.',
+      { tipo: 'Esquema de prompt', donde: 'sistema', nombre: 'Salida JSON con valores cerrados', uso: 'Clasificaciones que se contarán o procesarán con código.',
         texto: 'Clasifica cada [elemento] y devuelve solo este JSON:\n{"[elementos]": [{"id": "[id]", "[categoria]": "[valor1 | valor2 | otro]", "[campo]": "[descripción]"}]}\nUsa solo los valores indicados. Si un elemento no encaja, usa «otro».' },
       { tipo: 'Plantilla', nombre: 'Validar una salida', uso: 'Después de recibir una tabla o un JSON, antes de usarlo.',
         texto: 'Comprueba tu salida anterior:\n1. ¿Cuántos [elementos] había en el material y cuántas filas has devuelto?\n2. ¿Algún valor está fuera de las listas permitidas?\n3. ¿Algún dato lo has deducido en lugar de leerlo? Márcalo.\nDevuelve solo la lista de problemas encontrados.' },

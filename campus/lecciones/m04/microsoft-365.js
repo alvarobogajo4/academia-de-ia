@@ -67,7 +67,7 @@ window.LECCIONES_V5['04-02'] = {
       ['Leer', 'Buscar archivos, leer correos, ver calendario, leer Teams'], ['Escribir (si se habilita)', 'Borradores, envíos, eventos, archivos, mensajes'],
     ] },
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Búsqueda acotada en Microsoft 365', uso: 'Encontrar y resumir documentos o hilos.',
+      { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Búsqueda acotada en Microsoft 365', uso: 'Encontrar y resumir documentos o hilos.',
         texto: 'Busca en [SharePoint: sitio / OneDrive: carpeta / Outlook: remitente, asunto] entre [fechas] lo relacionado con [tema].\nResume [qué quiero saber] en [n] puntos.\nCada punto con el enlace al documento o mensaje de origen.\nNo copies datos personales; si aparecen, indícalo sin reproducirlos.' },
     ],
   },

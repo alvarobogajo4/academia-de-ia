@@ -72,7 +72,7 @@ window.LECCIONES_V5['06-08'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Política de permisos para un proyecto de RR. HH.', uso: '.claude/settings.json',
         texto: '{\n  "permissions": {\n    "allow": [\n      "Bash(python pruebas/cuadrar.py)",\n      "Bash(git status)",\n      "Bash(git diff *)"\n    ],\n    "ask": [\n      "Bash(git commit *)",\n      "Bash(git push *)",\n      "Bash(pip install *)"\n    ],\n    "deny": [\n      "Read(./.env)",\n      "Read(./.env.*)",\n      "Bash(rm -rf *)",\n      "Bash(git push --force *)"\n    ]\n  }\n}' },
-      { tipo: 'Esquema de prompt', nombre: 'Revisar permisos con Claude', uso: 'Revisión periódica.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Revisar permisos con Claude', uso: 'Revisión periódica.',
         texto: 'Lee .claude/settings.json y .claude/settings.local.json.\nPara cada regla dime: qué permite o bloquea, si es demasiado amplia y si debería estar en el otro archivo.\nPropón la versión mínima. No cambies nada sin que lo apruebe.' },
     ],
   },

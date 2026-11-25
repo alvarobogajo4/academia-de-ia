@@ -67,9 +67,9 @@ window.LECCIONES_V5['03-06'] = {
       ['Analizar', 'Excel'], ['Leer o firmar', 'Word'], ['Presentar', 'PowerPoint'], ['Enviar cerrado', 'PDF'], ['Otro sistema', 'CSV'],
     ] },
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Excel de análisis revisable', uso: 'Cualquier análisis de indicadores.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Excel de análisis revisable', uso: 'Cualquier análisis de indicadores.',
         texto: 'Crea un Excel con:\n- Hoja «Datos»: los datos adjuntos sin modificar.\n- Hoja «Supuestos»: definiciones y parámetros ([indicador] = [fórmula], periodo, perímetro).\n- Hoja «Resumen»: [indicadores] por [dimensión], calculados con fórmulas que usen Datos y Supuestos. Nada de valores pegados.\n- Hoja «Comprobaciones»: totales que cuadren con los datos.\nAl terminar, dime qué comprobaciones pasan.' },
-      { tipo: 'Esquema de prompt', nombre: 'Presentación a partir de un análisis', uso: 'Después de revisar el Excel.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Presentación a partir de un análisis', uso: 'Después de revisar el Excel.',
         texto: 'A partir del Excel [nombre], crea [n] diapositivas con la skill de marca.\nUna idea por diapositiva: título con la conclusión, la cifra y un gráfico simple.\nEn las notas de cada diapositiva, la hoja y celda de donde sale cada cifra.' },
     ],
   },

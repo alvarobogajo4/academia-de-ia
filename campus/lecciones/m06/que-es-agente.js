@@ -71,7 +71,7 @@ window.LECCIONES_V5['06-01'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Ficha de diseño de un agente', uso: 'Antes de montar cualquier agente.',
         texto: 'Objetivo: [qué debe conseguir, en una frase]\n¿Por qué no basta un flujo?: [qué pasos no se pueden prever]\nTermina cuando: [resultado + cómo se comprueba]\nLímite de seguridad: [máx. pasos / tiempo / coste]\nHerramientas: [solo las necesarias]\nNo puede tocar: [carpetas, datos, acciones]\nMe pregunta antes de: [borrar, enviar, publicar, cuando se bloquea]\nSe prueba en: [entorno aislado con datos ficticios]' },
-      { tipo: 'Esquema de prompt', nombre: 'Encargo a un agente con límites', uso: 'Para delegar una tarea abierta en Claude Code o Cowork.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Encargo a un agente con límites', uso: 'Para delegar una tarea abierta en Claude Code o Cowork.',
         texto: 'Objetivo: [qué quiero saber o conseguir].\nContexto: [de dónde salen los datos, qué significa cada campo].\nTrabaja solo con [carpeta]; no modifiques [originales].\nAntes de empezar, enséñame tu plan en pasos.\nPara y pregúntame si [condición de bloqueo] o antes de [acción irreversible].\nHas terminado cuando [criterio comprobable]; enséñame la evidencia.' },
     ],
   },

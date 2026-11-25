@@ -26,10 +26,22 @@ window.C = (function () {
   const tabla = (cab, filas, ancho = 520) => `<div class="overflow-x-auto rounded-lg border border-linea"><table class="w-full text-left text-[15px]" style="min-width:${ancho}px">
     <thead class="print-color bg-navy text-white"><tr>${cab.map((c) => `<th class="px-4 py-3 font-semibold">${c}</th>`).join('')}</tr></thead>
     <tbody>${filas.map((f, i) => `<tr class="print-color ${i % 2 ? 'bg-suave' : 'bg-white'}">${f.map((c, j) => `<td class="px-4 py-3 align-top ${j === 0 ? 'font-medium text-navy' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  // Sello: dónde se usa un prompt. chat = conversación · agente = actúa en tus archivos (Claude Code, Cowork)
+  // ambos = sirve en los dos · sistema = vive dentro de un flujo o de la API y se ejecuta sin ti
+  const SELLOS = {
+    chat: ['Chat', 'bg-[#E0F2FE] text-[#075985]', 'Conversación en claude.ai o en el chat de tu empresa: te responde, no actúa en tus archivos.'],
+    agente: ['Agente', 'bg-[#EDE9FE] text-[#5B21B6]', 'Claude Code o Cowork: actúa en tus archivos y proyectos en varios pasos.'],
+    ambos: ['Chat o agente', 'bg-[#E2E8F0] text-[#1E293B]', 'Sirve igual en una conversación y en un agente.'],
+    sistema: ['Sistema', 'bg-[#FEF3C7] text-[#92400E]', 'Vive dentro de un flujo de Power Automate o de la API y se ejecuta sin ti.'],
+  };
+  const sello = (d) => SELLOS[d] ? `<span title="${SELLOS[d][2]}" class="print-color inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-semibold ${SELLOS[d][1]}">${SELLOS[d][0]}</span>` : '';
+  // Dónde se aplican los prompts de una lección (a partir de sus plantillas)
+  const superficies = (L) => ['chat', 'agente', 'ambos', 'sistema'].filter((d) => (L.esencial?.plantillas || []).some((p) => p.donde === d));
+
   // Plantilla copiable y descargable. tipo: 'prompt' | 'carpetas' | 'plantilla'
   const plantilla = (p, opciones = {}) => `<div class="sin-corte rounded-lg border border-linea bg-white">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-linea bg-suave px-4 py-2 print-color">
-      <span class="text-sm font-semibold text-navy">${esc(p.nombre)}</span>
+      ${sello(p.donde)}<span class="text-sm font-semibold text-navy">${esc(p.nombre)}</span>
       ${opciones.origen ? `<span class="text-xs text-tenue">${opciones.origen}</span>` : ''}
       <span class="no-imprimir ml-auto flex gap-3 text-sm font-medium">
         <button class="copiar text-accion hover:underline" data-texto="${esc(p.texto)}">Copiar</button>
@@ -62,5 +74,5 @@ window.C = (function () {
   const leccion = (id) => window.LECCIONES_V5[id];
   const leccionesDe = (mid) => (modulo(mid).lecciones || []).map((x) => leccion(x)).filter(Boolean);
 
-  return { $, esc, resaltar, dos, progreso, titulo, caja, tabla, plantilla, descargar, modulo, leccion, leccionesDe };
+  return { $, esc, resaltar, dos, progreso, titulo, caja, tabla, plantilla, descargar, modulo, leccion, leccionesDe, SELLOS, sello, superficies };
 })();

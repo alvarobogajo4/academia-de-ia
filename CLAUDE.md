@@ -80,7 +80,7 @@ Pedido por el alumno: más profundidad, más práctica y, sobre todo, **saber cu
 - **Fichas en PDF** (`js/datos/fichas.js`, sección `#fichas`, enlace con `fichaEnlace`): resumen de consulta de 1-2 páginas A4 por lección o tema. El PDF lo genera el navegador (estilos `@media print` en `index.html`); no se guardan PDF en el repositorio. Comprobar la paginación generando el PDF real.
 
 ### Formato v5 (desde 2026-11-23): el del campus
-Lección de referencia: `campus/lecciones/m02/corregir.js`. Ocho pasos fijos: qué vas a aprender (3) → la idea (texto + visual: tarjetas, tabla o flujo) → cómo se hace → antes y después → si te pasa esto… (tabla) → errores frecuentes → ponlo en práctica (ejercicios de 5-15 min con su trabajo) → lo esencial (resumen, tabla clave, plantillas con `tipo`). Lo profundo va plegado en «Para ir más allá». Cada lección lleva `glosario`, `repaso`, `dominios` de certificación y `fuentes` oficiales verificadas. Una sola fuente: la lección alimenta el panel «Lo esencial», la Biblioteca, el pack .md y el manual en PDF. En los textos que se pintan como HTML, escribir las etiquetas como &lt;…&gt;. Comprobar el PDF real generándolo.
+Lección de referencia: `campus/lecciones/m02/corregir.js`. Ocho pasos fijos: qué vas a aprender (3) → la idea (texto + visual: tarjetas, tabla o flujo) → cómo se hace → antes y después → si te pasa esto… (tabla) → errores frecuentes → ponlo en práctica (ejercicios de 5-15 min con su trabajo) → lo esencial (resumen, tabla clave, plantillas con `tipo`). Lo profundo va plegado en «Para ir más allá». Cada plantilla que es un prompt lleva `donde`: 'chat' | 'agente' | 'ambos' | 'sistema' (sello; ver lección 01.0 La brújula). Cada lección lleva `glosario`, `repaso`, `dominios` de certificación y `fuentes` oficiales verificadas. Una sola fuente: la lección alimenta el panel «Lo esencial», la Biblioteca, el pack .md y el manual en PDF. En los textos que se pintan como HTML, escribir las etiquetas como &lt;…&gt;. Comprobar el PDF real generándolo.
 
 ### Secciones de apoyo
 - **Tecnologías**: qué es, cuándo usarla, cuándo no y cómo pedirla en un prompt. Nivel "saber elegir", no experto.
@@ -120,6 +120,8 @@ campus/                 → MÁSTER v5 (se construye al lado de la web antigua y
   js/acceso.js          → pantalla de acceso (correo y contraseña, solo por invitación; registro libre desactivado en Supabase). Sin sesión no se muestra el campus
   js/estado.js          → estado del alumno (lecciones, prácticas, pruebas, actividad, objetivos, metas) en local y en la tabla campus_progreso; fusión por marca de tiempo
   js/progreso.js        → Mi progreso: nivel, ritmo y fin estimado, racha, calendario, objetivos diarios/semanales, metas, dominios
+  js/selector.js        → Selector de prompts: dónde (chat/agente/sistema) × momento × tamaño → plantilla de una lección (busca por id y nombre, no duplica)
+  js/plan.js            → Mi plan: plan semanal hasta la fecha objetivo, diagnóstico (módulo con prueba aprobada = dominado), repaso espaciado (2/7/21 días) e hitos de carrera. Orden de la ruta en RUTA
   js/nucleo.js          → utilidades, piezas comunes (tabla, caja, plantilla copiable/descargable), progreso
   js/leccion.js         → vista de lección v5 (8 pasos + Lo esencial + Para ir más allá); la reutiliza el manual
   js/biblioteca.js      → reúne lo esencial de todas las lecciones; pack .md por módulo

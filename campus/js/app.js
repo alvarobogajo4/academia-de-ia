@@ -1,5 +1,5 @@
 // Campus: enrutador, portada, página de módulo y prueba de módulo.
-// Direcciones: #/ · #/modulo/02 · #/leccion/02-05[/seccion] · #/biblioteca · #/manual/02 · #/prueba/02
+// Direcciones: #/ · #/modulo/02 · #/leccion/02-05[/seccion] · #/biblioteca · #/manual/02 · #/prueba/02 · #/plan · #/progreso
 window.App = (function () {
   const { $, esc, dos, progreso } = window.C;
   const raiz = $('#contenido');
@@ -39,7 +39,7 @@ window.App = (function () {
       <header class="mb-10 border-b border-linea pb-8">
         <p class="text-sm font-semibold text-accion">Máster en Arquitectura de IA</p>
         <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">De usar Claude a diseñar sistemas con IA</h1>
-        <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">Ocho módulos, unas ${total} lecciones y un proyecto final. Cada lección: la idea, cómo se hace, práctica con tu trabajo y lo esencial a un clic.</p>
+        <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${window.TEMARIO.length} módulos, unas ${total} lecciones y un proyecto final. Cada lección: la idea, cómo se hace, práctica con tu trabajo y lo esencial a un clic.</p>
       </header>
       <div class="grid gap-4 md:grid-cols-2">${window.TEMARIO.map((M, i) => {
         const ok = disponible(M); const [h, t] = avance(M);
@@ -50,6 +50,8 @@ window.App = (function () {
           <p class="mt-1 text-[15px] ${i === 1 && ok ? 'text-white/80' : 'text-tenue'}">${M.lema}</p></a>`;
       }).join('')}</div>
       <div class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <a href="#/selector" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Selector de prompts</p><p class="mt-1 text-sm text-tenue">¿Chat, agente o sistema? ¿Empiezas, continúas, mejoras o corriges? Tu plantilla exacta.</p></a>
+        <a href="#/plan" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi plan</p><p class="mt-1 text-sm text-tenue">Qué toca esta semana, diagnóstico, repaso e hitos hasta tu fecha objetivo.</p></a>
         <a href="#/progreso" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi progreso</p><p class="mt-1 text-sm text-tenue">Tu nivel, ritmo, calendario y objetivos de la semana.</p></a>
         <a href="#/biblioteca" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Biblioteca</p><p class="mt-1 text-sm text-tenue">Esquemas, plantillas y tablas de decisión para copiar o descargar.</p></a>
         <a href="#/manual/02" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Manuales en PDF</p><p class="mt-1 text-sm text-tenue">Cada módulo, maquetado para imprimir y estudiar.</p></a>
@@ -111,16 +113,16 @@ window.App = (function () {
       </form>`;
     $('#prueba').onsubmit = (e) => {
       e.preventDefault();
-      let bien = 0;
+      let bien = 0; const fallos = [];
       P.preguntas.forEach((q, i) => {
         const f = raiz.querySelector(`[data-q="${i}"]`); const r = f.querySelector('input:checked');
-        const ok = r && +r.value === q.c; if (ok) bien++;
+        const ok = r && +r.value === q.c; if (ok) bien++; else fallos.push(i);
         f.className = `rounded-lg border-2 p-5 ${ok ? 'border-ok' : 'border-[#B91C1C]'}`;
         const ex = f.querySelector('.explicacion'); ex.classList.remove('hidden');
         ex.innerHTML = `<span class="font-semibold ${ok ? 'text-ok' : 'text-[#B91C1C]'}">${ok ? 'Correcto.' : `La buena es la ${'abcd'[q.c]}).`}</span> ${q.e}`;
       });
       const pct = Math.round((bien / P.preguntas.length) * 100);
-      progreso.guardarPrueba(mid, pct); lateral();
+      progreso.guardarPrueba(mid, pct); window.Estado.registrarFallos(mid, fallos); lateral();
       $('#nota').innerHTML = `<span class="font-semibold ${pct >= P.aprobado ? 'text-ok' : 'text-[#B91C1C]'}">${bien}/${P.preguntas.length} · ${pct} % · ${pct >= P.aprobado ? 'Aprobado' : 'Repasa las lecciones de las preguntas falladas y vuelve a intentarlo'}</span>`;
     };
   }
@@ -172,6 +174,8 @@ window.App = (function () {
       if (vista === 'modulo' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { modulo(arg); miga = `Módulo ${arg} · ${window.C.modulo(arg).titulo}`; }
       else if (vista === 'biblioteca') { window.VistaBiblioteca.render(raiz); miga = 'Biblioteca'; }
       else if (vista === 'progreso') { window.VistaProgreso.render(raiz); miga = 'Mi progreso'; }
+      else if (vista === 'plan') { window.VistaPlan.render(raiz); miga = 'Mi plan'; }
+      else if (vista === 'selector') { window.VistaSelector.render(raiz); miga = 'Selector de prompts'; }
       else if (vista === 'publicar' && window.Acceso.usuario?.admin) { publicar(); miga = 'Publicar contenido'; }
       else if (vista === 'manual' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { window.VistaManual.render(arg, raiz); miga = `Manual del módulo ${arg}`; }
       else if (vista === 'prueba' && window.PRUEBAS_V5[arg]) { prueba(arg); miga = `Prueba del módulo ${arg}`; }

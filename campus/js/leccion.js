@@ -110,7 +110,8 @@ window.VistaLeccion = (function () {
           <p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · Lección ${L.orden} de ${hermanas.length}</p>
           <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">${L.titulo}</h1>
           <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${L.subtitulo}</p>
-          <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-tenue">
+          ${window.C.superficies(L).length ? `<p class="mt-5 flex flex-wrap items-center gap-2 text-sm text-tenue"><span>Sus prompts se usan en:</span>${window.C.superficies(L).map(window.C.sello).join('')}<a href="#/leccion/01-00" class="ml-1 text-accion hover:underline">¿Qué significa?</a></p>` : ''}
+          <p class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-tenue">
             <span>Lectura · ${L.minutos} min</span><span>Práctica · ${L.minPractica} min</span><span>${L.esencial.plantillas.length} plantillas</span>
             ${(L.dominios || []).map((d) => `<span title="${window.DOMINIOS[d]}">Certificación · ${d}</span>`).join('')}
           </p>

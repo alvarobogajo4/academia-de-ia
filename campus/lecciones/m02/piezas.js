@@ -68,7 +68,7 @@ window.LECCIONES_V5['02-01'] = {
       ['Material', '¿Con qué datos, documentos o ejemplos trabaja?'], ['Límites', '¿Qué no debe hacer y cuándo debe preguntar?'],
     ] },
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Petición de cinco piezas', uso: 'Para cualquier tarea con un resultado concreto.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Petición de cinco piezas', uso: 'Para cualquier tarea con un resultado concreto.',
         texto: 'CONTEXTO: [para qué es, quién lo leerá, qué hay detrás]\nTAREA: [verbo + entregable concreto]\nFORMATO: [extensión, estructura, tono, tipo de archivo]\nMATERIAL: [adjunto X / datos pegados abajo]\nLÍMITES: [qué no debe hacer o incluir]\n\nAntes de empezar, hazme las preguntas que necesites.' },
       { tipo: 'Plantilla', nombre: 'Prueba del compañero nuevo', uso: 'Pégala justo después de tu petición para que Claude detecte los huecos antes de empezar.',
         texto: 'Antes de hacer nada: lee mi petición como la leería un compañero capaz que acaba de llegar y no conoce mi trabajo. Dime qué información te falta o qué podrías interpretar de varias maneras. No empieces la tarea todavía.' },

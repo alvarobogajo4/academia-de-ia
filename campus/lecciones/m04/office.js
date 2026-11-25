@@ -69,7 +69,7 @@ window.LECCIONES_V5['04-03'] = {
       ['Nuevo', 'Crear'], ['Existente del equipo', 'Complemento'], ['Análisis + presentación', 'Cowork + complementos'],
     ] },
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Cambio dentro de un Excel existente', uso: 'Con el complemento de Excel o sobre un archivo subido.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Cambio dentro de un Excel existente', uso: 'Con el complemento de Excel o sobre un archivo subido.',
         texto: 'En este Excel, [cambio] en la hoja [nombre].\nNo cambies: nombres de hojas, encabezados, rangos con nombre ni fórmulas de otras hojas.\nSigue el mismo patrón de fórmulas que [columna o fila de referencia].\nAl terminar, dime qué celdas has cambiado y comprueba que [total] cuadra.' },
     ],
   },

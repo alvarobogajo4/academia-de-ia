@@ -70,7 +70,7 @@ window.LECCIONES_V5['01-02'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Cálculo de coste de una tarea en la API', uso: 'Antes de automatizar una tarea repetida.',
         texto: 'Tarea: [nombre]\nTokens de entrada por ejecución: [n]  (palabras ÷ 0,55, o contador de tokens)\nTokens de salida por ejecución: [n]\nModelo: [modelo] → [precio entrada] $/M y [precio salida] $/M\nCoste por ejecución = entrada × precio/1.000.000 + salida × precio/1.000.000 = [x] $\nEjecuciones al mes: [n] → coste mensual: [x] $' },
-      { tipo: 'Esquema de prompt', nombre: 'Petición con salida acotada', uso: 'Cuando solo necesitas lo esencial.',
+      { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Petición con salida acotada', uso: 'Cuando solo necesitas lo esencial.',
         texto: '[Tarea].\nResponde con [n] puntos de una frase como máximo, cada uno con la cifra que lo respalda.\nSin introducción ni conclusión.' },
     ],
   },

@@ -6,7 +6,11 @@ window.Estado = (function () {
   const K_USUARIO = 'campus-usuario';
   const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const vacio = () => ({ v: 2, completadas: {}, practica: {}, pruebas: {}, actividad: [], objetivos: {}, metas: { leccionesSemana: 3, minutosSemana: 180, t: 0 } });
+  const vacio = () => ({ v: 2, completadas: {}, practica: {}, pruebas: {}, actividad: [], objetivos: {}, metas: { leccionesSemana: 3, minutosSemana: 180, t: 0 },
+    plan: { objetivo: '2027-03-31', horas: 9, t: 0 }, repaso: {}, hitos: {} });
+  // Repaso espaciado: una pregunta fallada vuelve a los 2, 7 y 21 días
+  const INTERVALOS = [2, 7, 21];
+  const enDias = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
   let estado = cargar();
   let nube = null;          // { get(), set(datos) } cuando hay sesión
@@ -47,6 +51,8 @@ window.Estado = (function () {
     return {
       v: 2, completadas: masNuevo(a.completadas, b.completadas), practica: masNuevo(a.practica, b.practica), pruebas, actividad,
       objetivos: masNuevo(a.objetivos, b.objetivos), metas: (b.metas?.t || 0) > (a.metas?.t || 0) ? b.metas : a.metas,
+      plan: (b.plan?.t || 0) > (a.plan?.t || 0) ? b.plan : (a.plan || vacio().plan),
+      repaso: masNuevo(a.repaso, b.repaso), hitos: masNuevo(a.hitos, b.hitos),
     };
   }
 
@@ -103,6 +109,26 @@ window.Estado = (function () {
     borrarObjetivo(id) { const o = estado.objetivos[id]; if (o) { estado.objetivos[id] = { ...o, borrado: true, t: Date.now() }; persistir(); } },
     // Metas semanales
     fijarMetas(leccionesSemana, minutosSemana) { estado.metas = { leccionesSemana, minutosSemana, t: Date.now() }; persistir(); },
+    // Mi plan: fecha objetivo y horas por semana
+    plan: () => estado.plan || vacio().plan,
+    fijarPlan(objetivo, horas) { estado.plan = { objetivo, horas, t: Date.now() }; persistir(); },
+    // Repaso espaciado (clave 'módulo:pregunta')
+    repasoPendiente: () => Object.entries(estado.repaso || {}).filter(([, r]) => !r.hecho && r.prox <= hoy()).map(([k, r]) => ({ k, ...r })),
+    repasoTotal: () => Object.values(estado.repaso || {}).filter((r) => !r.hecho).length,
+    // Tras corregir una prueba: las falladas entran (o vuelven) al repaso
+    registrarFallos(mid, fallos) {
+      fallos.forEach((i) => (estado.repaso[`${mid}:${i}`] = { nivel: 0, prox: enDias(INTERVALOS[0]), hecho: false, t: Date.now() }));
+      if (fallos.length) persistir();
+    },
+    responderRepaso(k, ok) {
+      const r = estado.repaso[k]; if (!r) return;
+      const nivel = ok ? r.nivel + 1 : 0;
+      estado.repaso[k] = nivel >= INTERVALOS.length ? { ...r, nivel, hecho: true, t: Date.now() } : { nivel, prox: enDias(INTERVALOS[nivel]), hecho: false, t: Date.now() };
+      registrar('repaso', k, 2); persistir();
+    },
+    // Hitos de carrera
+    hito: (id) => !!estado.hitos?.[id]?.v,
+    alternarHito(id) { estado.hitos[id] = { v: !api.hito(id), t: Date.now() }; persistir(); },
   };
   return api;
 })();

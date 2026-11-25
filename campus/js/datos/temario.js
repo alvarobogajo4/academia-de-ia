@@ -12,14 +12,15 @@ window.DOMINIOS = {
 window.TEMARIO = [
   { id: '01', titulo: 'Entiende la IA', lema: 'Cómo funciona por dentro para saber cuándo fiarte',
     objetivos: [
+      'Decidir si hablar con el chat, con un agente o con un sistema, y cómo pedir en cada momento.',
       'Explicar cómo genera texto un modelo y por qué a veces inventa.',
       'Estimar tokens, contexto y coste de una tarea.',
       'Dar el contexto justo y gestionar conversaciones largas.',
       'Elegir modelo y esfuerzo según la tarea, comprobándolo con una muestra.',
       'Verificar lo crítico con las técnicas oficiales y elegir la superficie adecuada.',
     ],
-    lecciones: ['01-01', '01-02', '01-03', '01-04', '01-05', '01-06'],
-    archivos: ['m01/como-funciona.js', 'm01/tokens.js', 'm01/mas-contexto.js', 'm01/modelos.js', 'm01/verificar.js', 'm01/mapa.js', 'm01/prueba.js'] },
+    lecciones: ['01-00', '01-01', '01-02', '01-03', '01-04', '01-05', '01-06'],
+    archivos: ['m01/brujula.js', 'm01/como-funciona.js', 'm01/tokens.js', 'm01/mas-contexto.js', 'm01/modelos.js', 'm01/verificar.js', 'm01/mapa.js', 'm01/prueba.js'] },
   { id: '02', titulo: 'Cómo hablarle a Claude', lema: 'Pedir bien a la primera y corregir con precisión',
     objetivos: [
       'Escribir peticiones completas con las cinco piezas y elegir su extensión.',
@@ -91,6 +92,16 @@ window.TEMARIO = [
     ],
     lecciones: ['08-01', '08-02', '08-03', '08-04', '08-05'],
     archivos: ['m08/rgpd.js', 'm08/ai-act.js', 'm08/caso-negocio.js', 'm08/liderar-adopcion.js', 'm08/carrera.js', 'm08/prueba.js'] },
+  { id: '09', titulo: 'IA y automatización en la empresa', lema: 'Procesos automatizados con IA, seguros, legales y gobernados',
+    objetivos: [
+      'Mapear y medir un proceso y decidir qué automatizar con flujo, con IA o con una persona.',
+      'Unir Power Automate con IA (prompts, Copilot Studio, Claude) en un proceso de extremo a extremo.',
+      'Trabajar dentro de las reglas de ciberseguridad y publicar páginas HTML sin exponer nada.',
+      'Saber qué está permitido al automatizar en RR. HH. y a quién preguntar.',
+      'Gobernar tus automatizaciones y convertirlas en un caso para tu currículum.',
+    ],
+    lecciones: ['09-01', '09-02', '09-03', '09-04', '09-05', '09-06', '09-07'],
+    archivos: ['m09/mapear-procesos.js', 'm09/power-automate-ia.js', 'm09/flujo-extremo.js', 'm09/ciberseguridad.js', 'm09/publicar-html.js', 'm09/legalidad.js', 'm09/gobierno-caso.js', 'm09/prueba.js'] },
 ];
 
 window.LECCIONES_V5 = window.LECCIONES_V5 || {};

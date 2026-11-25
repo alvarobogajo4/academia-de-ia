@@ -78,9 +78,9 @@ window.LECCIONES_V5['02-06'] = {
       ['Cómo trabajar', 'Plan primero; para si algo no se puede deshacer.'], ['Al terminar', 'Qué hiciste, cómo lo comprobaste y qué queda.'],
     ] },
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Encargo para una tarea con archivos (Cowork)', uso: 'Varios archivos de una carpeta y un resultado claro.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Encargo para una tarea con archivos (Cowork)', uso: 'Varios archivos de una carpeta y un resultado claro.',
         texto: 'En la carpeta «[carpeta]» hay [qué archivos].\n[Tarea: qué crear o cambiar].\nTerminado cuando: [comprobación verificable].\nNo modifiques ni borres [originales / carpeta].\nGuarda el resultado en [dónde] con el nombre [nombre].\nAl acabar, dime [cifra de control] y cualquier archivo que no encajara.' },
-      { tipo: 'Plantilla', nombre: 'Informe final del agente', uso: 'Añádelo al final de cualquier encargo delegado.',
+      { tipo: 'Plantilla', donde: 'agente', nombre: 'Informe final del agente', uso: 'Añádelo al final de cualquier encargo delegado.',
         texto: 'Al terminar, resume:\n1. Qué has hecho (archivos creados o cambiados).\n2. Cómo has comprobado que funciona.\n3. Qué no has podido comprobar o queda pendiente.\n4. Cualquier decisión que hayas tomado sin preguntarme.' },
       { tipo: 'Plantilla', nombre: 'Regla para CLAUDE.md', uso: 'Para lo que corriges en cada sesión con un agente.',
         texto: '- [Regla en positivo], porque [motivo].\n  Ejemplo: [caso concreto en el que se aplica].' },

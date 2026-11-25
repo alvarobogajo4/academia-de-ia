@@ -69,7 +69,7 @@ window.LECCIONES_V5['04-04'] = {
       ['Manual', 'Tareas nuevas o delicadas'], ['Auto', 'Tareas conocidas (si la empresa lo permite)'], ['Saltar', 'Casi nunca; solo con datos no sensibles'],
     ] },
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Encargo a Cowork', uso: 'Tareas de varios pasos con tus archivos.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Encargo a Cowork', uso: 'Tareas de varios pasos con tus archivos.',
         texto: 'Resultado: [qué quiero obtener, con formato].\nTrabaja solo en la carpeta [nombre]; deja los resultados en [subcarpeta].\nNo borres ni sobrescribas archivos originales.\nAntes de [paso importante], enséñame [lo intermedio] y espera mi visto bueno.\nAl terminar: lista de archivos creados y comprobaciones hechas.' },
     ],
   },

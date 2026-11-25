@@ -70,7 +70,7 @@ window.LECCIONES_V5['07-02'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Ficha de evaluación', uso: 'Antes de poner un sistema en producción.',
         texto: 'Sistema: [nombre]\nCriterios de éxito:\n1. [criterio] ≥ [umbral]\n2. [criterio] ≥ [umbral]\nCasos: [n] normales + [n] raros (vacíos, largos, ambiguos, maliciosos)\nCorrección: [código / modelo con rúbrica / personas]\nLínea base: [resultado] el [fecha]\nCambios probados: [cambio] → [resultado] → [se queda / se descarta]' },
-      { tipo: 'Esquema de prompt', nombre: 'Corrector con rúbrica', uso: 'Para que un modelo corrija respuestas.',
+      { tipo: 'Esquema de prompt', donde: 'sistema', nombre: 'Corrector con rúbrica', uso: 'Para que un modelo corrija respuestas.',
         texto: 'Corrige la respuesta según esta rúbrica:\n1. [criterio]: cumple / no cumple\n2. [criterio]: cumple / no cumple\n3. [criterio]: cumple / no cumple\nPiensa primero en cada criterio y cita el fragmento que lo justifica.\nTermina con una sola línea: CORRECTO si cumple todos, INCORRECTO si no.\n<respuesta>\n[texto]\n</respuesta>\n<referencia>\n[respuesta esperada]\n</referencia>' },
     ],
   },

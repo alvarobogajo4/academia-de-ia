@@ -72,7 +72,7 @@ window.LECCIONES_V5['02-07'] = {
       ['Periodo', '1 ene – 31 dic 2026'], ['Perímetro', 'España, plantilla propia'], ['Fuente', 'Exportación de People Connect del 05-01-2027'],
     ] },
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Análisis con cifras trazables', uso: 'Cualquier indicador calculado a partir de una exportación.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Análisis con cifras trazables', uso: 'Cualquier indicador calculado a partir de una exportación.',
         texto: 'Adjunto [exportación] seudonimizada con estas columnas: [columnas y qué significan].\nPeriodo: [desde – hasta]. Perímetro: [sede, país, colectivo].\n1. Dime cuántas filas lees y si ves datos incoherentes (fechas imposibles, duplicados).\n2. Propón la fórmula de [indicador] y espera mi confirmación.\n3. Calcula con código por [dimensión] y muéstrame la tabla de cálculo.\n4. No muestres grupos de menos de [5] personas.' },
       { tipo: 'Plantilla', nombre: 'Lista de anonimización antes de subir', uso: 'Repásala antes de adjuntar datos de personas.',
         texto: '[ ] Trabajo con una copia, no con el original.\n[ ] Solo las columnas que necesita la pregunta.\n[ ] Nombres, DNI y contactos sustituidos o eliminados.\n[ ] Sin columnas de salud, nómina o datos especiales si no son imprescindibles.\n[ ] Grupos de menos de [5] personas agregados.\n[ ] Sé quién puede volver a identificar a las personas y dónde está esa tabla.' },

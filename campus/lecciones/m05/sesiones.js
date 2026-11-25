@@ -69,9 +69,9 @@ window.LECCIONES_V5['05-06'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'progreso.md', uso: 'Archivo de estado de cualquier proyecto de varias sesiones.',
         texto: '# Progreso de [proyecto]\nÚltima actualización: [fecha]\n\n## Hecho\n- [qué] · comprobado con [evidencia]\n\n## Siguiente\n- [la próxima pieza, con su comprobación]\n\n## Abierto\n- [problemas, dudas o decisiones pendientes]' },
-      { tipo: 'Esquema de prompt', nombre: 'Resumen para continuar', uso: 'Antes de cerrar una conversación larga.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Resumen para continuar', uso: 'Antes de cerrar una conversación larga.',
         texto: 'Resume lo acordado para continuar en una conversación nueva:\n- Objetivo\n- Decisiones tomadas (y por qué)\n- Qué está hecho\n- Qué falta, en orden\n- Qué no ha funcionado y por qué\nFormato: lista breve. No incluyas nada que no hayamos acordado.' },
-      { tipo: 'Esquema de prompt', nombre: 'Cierre de sesión', uso: 'Al final de cada sesión de trabajo con un agente.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Cierre de sesión', uso: 'Al final de cada sesión de trabajo con un agente.',
         texto: 'Antes de terminar:\n1. Comprueba que lo hecho funciona y enséñame la evidencia.\n2. Haz commit con un mensaje que explique qué y por qué.\n3. Actualiza progreso.md (Hecho, Siguiente, Abierto).\n4. Si te he corregido algo dos veces, propón la línea para CLAUDE.md.' },
     ],
   },

@@ -69,7 +69,7 @@ window.LECCIONES_V5['06-09'] = {
       ['Independientes', 'Worktrees en paralelo'], ['Tocan los mismos archivos', 'En serie'], ['Dos enfoques a comparar', 'Dos worktrees'], ['Pequeña', 'Sin worktree'],
     ] },
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Encargo en un worktree', uso: 'Primer mensaje de cada sesión en paralelo.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Encargo en un worktree', uso: 'Primer mensaje de cada sesión en paralelo.',
         texto: 'Estás en un worktree propio para la tarea [nombre].\nAlcance: solo [archivos o carpetas]; no toques [lo que hace la otra sesión].\nTrabaja por fases con commit en esta rama.\nAl terminar: resumen de cambios, salida de [comando de pruebas] y lista de archivos tocados para revisar antes de unir.' },
       { tipo: 'Plantilla', nombre: 'Comandos básicos', uso: 'Chuleta para trabajar en paralelo.',
         texto: '# Sesión aislada de Claude Code\nclaude --worktree absentismo\n\n# Ver los worktrees del repositorio\ngit worktree list\n\n# Revisar los cambios de una rama antes de unir\ngit diff main...[rama]\n\n# Unir a main\ngit switch main\ngit merge [rama]' },

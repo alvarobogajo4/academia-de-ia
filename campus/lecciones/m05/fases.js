@@ -68,9 +68,9 @@ window.LECCIONES_V5['05-05'] = {
       'Tras dos correcciones fallidas, conversación limpia y petición nueva.',
     ],
     plantillas: [
-      { tipo: 'Esquema de prompt', nombre: 'Pedir un plan por fases', uso: 'Al arrancar un proyecto o una parte grande.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Pedir un plan por fases', uso: 'Al arrancar un proyecto o una parte grande.',
         texto: 'Antes de construir, propón un plan por fases para [objetivo].\nPara cada fase: 1) qué entrega, 2) cómo se comprueba, 3) qué queda fuera, 4) de qué fase depende.\nPon al principio lo más incierto. Máximo [5] fases. Espera mi confirmación.' },
-      { tipo: 'Esquema de prompt', nombre: 'Encargo de una fase', uso: 'Para cada fase del plan aprobado.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Encargo de una fase', uso: 'Para cada fase del plan aprobado.',
         texto: 'Fase [n] de [total]: [entregable].\nTerminado cuando: [comprobación].\nNo toques: [lo que queda fuera].\nAntes de empezar, comprueba que lo ya hecho sigue funcionando.\nAl acabar: enséñame la evidencia, haz commit y actualiza progreso.md.' },
       { tipo: 'Plantilla', nombre: 'Cierre de fase', uso: 'Lista para dar una fase por terminada.',
         texto: '[ ] La comprobación de la fase pasa, con evidencia (comando y salida, o captura).\n[ ] Lo hecho en fases anteriores sigue funcionando.\n[ ] Commit con un mensaje que explica qué y por qué.\n[ ] progreso.md actualizado: hecho, siguiente y problemas abiertos.\n[ ] Lo que he corregido dos veces está en CLAUDE.md.' },

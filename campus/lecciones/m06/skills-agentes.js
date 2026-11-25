@@ -72,7 +72,7 @@ window.LECCIONES_V5['06-05'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'SKILL.md de un informe recurrente', uso: '.claude/skills/informe-rotacion/SKILL.md',
         texto: '---\nname: informe-rotacion\ndescription: Genera el informe mensual de rotación a partir de la exportación de People Connect. Úsala cuando pidan el informe de rotación de un mes.\n---\n# Informe de rotación\nMes: $ARGUMENTS (formato AAAA-MM).\n\n1. Copia la exportación del mes de datos/originales/ a datos/trabajo/.\n2. Calcula la rotación con las definiciones de definiciones.md.\n3. Ejecuta python pruebas/cuadrar.py y enseña la salida.\n4. Redacta el resumen con la plantilla de plantilla-informe.md.\nNunca incluyas nombres ni IDs de empleados.' },
-      { tipo: 'Esquema de prompt', nombre: 'Pedir a Claude que cree una skill', uso: 'Para empaquetar un procedimiento que ya has hecho con él.',
+      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Pedir a Claude que cree una skill', uso: 'Para empaquetar un procedimiento que ya has hecho con él.',
         texto: 'Convierte lo que acabamos de hacer en una skill en .claude/skills/[nombre]/.\nSKILL.md con: descripción (qué hace y cuándo usarla), pasos numerados y comprobaciones.\nLo largo (definiciones, ejemplos) en archivos aparte citados desde SKILL.md.\nNo incluyas datos reales en los ejemplos.' },
     ],
   },
