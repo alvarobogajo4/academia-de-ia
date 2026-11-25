@@ -667,5 +667,14 @@ const BITACORA = [
     ],
     porque: 'El máster termina en una prueba de criterio que se puede enseñar: un proyecto completo, seguro, medido y contado sin datos de la empresa.',
     concepto: 'Del aprendizaje a la evidencia profesional', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Campus publicado en Cloudflare Pages',
+    hicimos: [
+      'Proyecto Pages conectado solo al repositorio academia-de-ia: cada push construye con herramientas/construir_web.py y publica dist en academia-de-ia.pages.dev.',
+      'Supabase: Site URL y direcciones de redirección con la dirección pública (se mantiene localhost para desarrollo).',
+      'Comprobado desde fuera: cabeceras de seguridad, ninguna lección ni clave en la web. Al comprobarlo apareció un riesgo: las rutas inexistentes devolvían la portada y «Publicar» habría subido esa portada al almacén. Arreglado con una página 404 real, publicar solo desde localhost y una comprobación de que cada archivo es una lección.',
+    ],
+    porque: 'Una web pública cambia las suposiciones: lo que en local fallaba con un error, en producción puede «funcionar» de forma peligrosa. Se comprueba atacando lo que se publica, no suponiendo.',
+    concepto: 'Desplegar y verificar en producción', pilar: null,
   },
 ];

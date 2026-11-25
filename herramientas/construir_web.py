@@ -36,7 +36,15 @@ index.write_text(html.replace('../js/config-nube.js', 'js/config-nube.js'), enco
     '  Permissions-Policy: camera=(), microphone=(), geolocation=()\n',
     encoding='utf-8')
 
-# 4. Comprobaciones: nada de contenido privado ni secretos en lo que se publica
+# 4. Página 404 real: con ella, Cloudflare Pages responde 404 a las rutas que no existen (sin ella devolvería la portada)
+(DIST / '404.html').write_text(
+    '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    '<title>Página no encontrada · Academia de IA</title><style>body{font-family:system-ui,sans-serif;background:#fff;color:#14234B;'
+    'display:grid;place-items:center;min-height:100vh;margin:0;padding:16px}a{color:#2F5BD3}</style></head>'
+    '<body><main><h1>Página no encontrada</h1><p><a href="/">Volver al campus</a></p></main></body></html>\n',
+    encoding='utf-8')
+
+# 5. Comprobaciones: nada de contenido privado ni secretos en lo que se publica
 publicados = [p for p in DIST.rglob('*') if p.is_file()]
 fallos = [str(p.relative_to(DIST)) for p in publicados if 'lecciones' in p.parts]
 import re

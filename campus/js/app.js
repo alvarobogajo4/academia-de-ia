@@ -179,7 +179,7 @@ window.App = (function () {
       else if (vista === 'tarjetas') { window.VistaTarjetas.render(raiz); miga = 'Tarjetas de repaso'; }
       else if (vista === 'entrevista') { window.VistaEntrevista.render(raiz); miga = 'Modo entrevista'; }
       else if (vista === 'selector') { window.VistaSelector.render(raiz); miga = 'Selector de prompts'; }
-      else if (vista === 'publicar' && window.Acceso.usuario?.admin) { publicar(); miga = 'Publicar contenido'; }
+      else if (vista === 'publicar' && window.Acceso.usuario?.admin && enLocal) { publicar(); miga = 'Publicar contenido'; }
       else if (vista === 'manual' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { window.VistaManual.render(arg, raiz); miga = `Manual del módulo ${arg}`; }
       else if (vista === 'prueba' && window.PRUEBAS_V5[arg]) { prueba(arg); miga = `Prueba del módulo ${arg}`; }
       else inicio();
@@ -202,7 +202,7 @@ window.App = (function () {
     const u = window.Acceso && window.Acceso.usuario;
     $('#usuario').innerHTML = u ? `<span class="min-w-0 truncate" title="${esc(u.correo)}">${esc(u.correo)}</span><button id="salir" class="shrink-0 text-white/60 hover:text-white">Salir</button>` : '';
     if ($('#salir')) $('#salir').onclick = () => window.Acceso.salir();
-    if (u && u.admin) $('#usuario').insertAdjacentHTML('beforebegin', '<a href="#/publicar" data-ruta="publicar" class="enlace-lateral flex rounded px-2 py-2 text-white/60 hover:bg-white/5 hover:text-white">Publicar contenido</a>');
+    if (u && u.admin && enLocal) $('#usuario').insertAdjacentHTML('beforebegin', '<a href="#/publicar" data-ruta="publicar" class="enlace-lateral flex rounded px-2 py-2 text-white/60 hover:bg-white/5 hover:text-white">Publicar contenido</a>');
     window.addEventListener('hashchange', mostrar);
     window.Estado.alCambiar(() => lateral());
     mostrar();

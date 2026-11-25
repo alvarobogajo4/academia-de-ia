@@ -140,7 +140,8 @@ campus/                 → MÁSTER v5 (se construye al lado de la web antigua y
 ### Publicación de la web (Cloudflare Pages)
 - `herramientas/construir_web.py` genera `dist/` (ignorado por git): carcasa del campus + configuración pública + cabeceras de seguridad (`_headers`). Falla si encuentra lecciones o una clave secreta real.
 - Cloudflare Pages, conectado al repositorio: comando de construcción `python3 herramientas/construir_web.py`, carpeta de salida `dist`. Cada push a main publica.
-- Tras el primer despliegue: añadir la dirección pública a Supabase › Authentication › URL Configuration (Site URL y Redirect URLs) y comprobar que `/lecciones/...` da 404.
+- **Publicada en https://academia-de-ia.pages.dev** (proyecto Pages «academia-de-ia», rama main). Supabase › URL Configuration: Site URL = esa dirección; Redirect URLs = ella/** y http://localhost:8765/**.
+- La construcción genera un 404.html: sin él, Pages devolvería la portada (200) en rutas inexistentes. «Publicar contenido» solo existe en localhost y rechaza cualquier archivo que no sea una lección real.
 ```
 - Direcciones: `#pilar`, `#pilar/leccion`, `#seccion`, `#tecnologias/<id>`.
 - Una lección se registra con `window.LECCIONES['pilar/leccion'] = { html(ctx), init(raiz, ctx) }` y se carga con una línea `<script>` en `index.html`, dentro del bloque de lecciones.
