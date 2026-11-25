@@ -36,6 +36,20 @@ git commit -m "Qué has cambiado y por qué"
 git push      # sube tus cambios
 ```
 
+### Si `git pull` o `git push` no pueden conectar (portátil de empresa)
+
+En equipos con control de aplicaciones, Windows puede bloquear el `sh.exe` de Git. Git no puede usar entonces el gestor de credenciales y falla al conectar con GitHub (`cannot spawn … sh.exe`). Los `.bat` tampoco funcionarán. La solución sin saltarse ninguna política es autenticarse con un **token**:
+
+1. En GitHub: *Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)*. Marca **solo `repo`**, ponle caducidad (90 días) y **guarda el token** (`ghp_…`) en un sitio seguro: GitHub solo lo muestra una vez.
+2. En la terminal, en lugar de `git pull` / `git push`:
+
+```powershell
+& '.\herramientas\git-con-token.ps1'               # git pull
+& '.\herramientas\git-con-token.ps1' -Accion push  # git push
+```
+
+Pega el token cuando lo pida (verás asteriscos). No se guarda en ningún sitio. Lo ideal a largo plazo es pedir a IT que permita los componentes de Git for Windows.
+
 ### Que tu progreso viaje entre ordenadores
 
 El progreso (lecciones completadas y pasos marcados) se guarda en **`progreso.json`**, dentro del repositorio. Funciona en **Chrome y Edge**.
@@ -74,7 +88,7 @@ index.html            → la carcasa: menú y orden de carga
 js/datos/             → temario, tecnologías, proyectos, chuleta, bitácora, modelos y precios
 js/piezas.js          → piezas de lección (dónde va esto, construimos juntos, repaso…)
 js/app.js             → progreso, menú, portada, pilares y lecciones
-herramientas/         → sincronizar.bat (lo usan Abrir academia y Guardar progreso)
+herramientas/         → sincronizar.bat (lo usan Abrir academia y Guardar progreso) y git-con-token.ps1 (pull/push con token)
 modulos/<nn>-<pilar>/ → una lección por archivo
 docs/                 → fuentes oficiales y plan del máster
 ```
