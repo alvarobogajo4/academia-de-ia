@@ -71,7 +71,7 @@ window.LECCIONES_V5['03-02'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Enseñar algo a la memoria', uso: 'Cuando quieres que lo tenga en cuenta siempre.',
         texto: 'Recuerda esto para futuras conversaciones: [dato estable sobre tu trabajo o tus preferencias].\nNo guardes datos de personas concretas.' },
-      { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Revisar lo que recuerda', uso: 'Revisión mensual.',
+      { tipo: 'Esquema de prompt', donde: 'chat', secundaria: true, nombre: 'Revisar lo que recuerda', uso: 'Revisión mensual.',
         texto: '¿Qué recuerdas de mí y de mi trabajo? Enuméralo en una lista.\nDespués: olvida [lo que ya no es cierto] y recuerda [la versión correcta].' },
     ],
   },

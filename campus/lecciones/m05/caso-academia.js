@@ -76,7 +76,7 @@ window.LECCIONES_V5['05-07'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Entrada de bitácora', uso: 'Al cerrar cada paso importante de un proyecto.',
         texto: 'Fecha: [fecha]\nTítulo: [qué se consiguió]\nQué hicimos:\n- [hecho 1]\n- [hecho 2]\nPor qué: [la razón de fondo, lo que haría un equipo profesional]\nConcepto practicado: [en pocas palabras]' },
-      { tipo: 'Plantilla', nombre: 'Registro de decisiones (decisiones.md)', uso: 'Para no olvidar por qué se eligió cada cosa.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Registro de decisiones (decisiones.md)', uso: 'Para no olvidar por qué se eligió cada cosa.',
         texto: '## [Decisión]\nFecha: [fecha]\nContexto: [qué problema había]\nOpciones: [A] · [B] · [C]\nElegida: [opción], porque [motivo]\nDescartada: [opción], porque [motivo]\nRevisar si: [qué haría cambiar la decisión]' },
     ],
   },

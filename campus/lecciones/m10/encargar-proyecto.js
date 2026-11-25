@@ -71,7 +71,7 @@ window.LECCIONES_V5['10-05'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Entrevista para la especificación', uso: 'Primer paso de cualquier proyecto.',
         texto: 'Quiero construir [idea en una frase] para [quién].\nEntrevístame: hazme preguntas de una en una hasta que puedas escribir una especificación completa.\nCubre: usuarios, qué podrán hacer, datos, seguridad, dónde se usará, qué no debe hacer y cómo sabremos que está terminado.\nAl final, escribe SPEC.md con requisitos numerados y un criterio de aceptación comprobable por requisito.' },
-      { tipo: 'Plantilla', nombre: 'Acta de aceptación', uso: 'Para cerrar un proyecto o una fase.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Acta de aceptación', uso: 'Para cerrar un proyecto o una fase.',
         texto: 'Proyecto: [nombre] · Fase: [n] · Fecha: [fecha]\nCriterio | Evidencia | ¿Pasa?\nR1 [criterio] | [captura / prueba / cifra] | [sí/no]\nR2 [criterio] | [...] | [...]\nPendientes: [...]\nDecisión: [aceptada / aceptada con pendientes / rechazada]' },
     ],
   },

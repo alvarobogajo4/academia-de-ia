@@ -71,7 +71,7 @@ window.LECCIONES_V5['10-03'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Revisión para quien no programa', uso: 'Antes de aceptar cualquier cambio.',
         texto: 'Antes de aceptar este cambio, respóndeme como a alguien sin conocimientos técnicos:\n1. ¿Qué archivos has cambiado y por qué?\n2. ¿Qué podría romperse con este cambio?\n3. ¿Toca datos de usuarios, accesos o claves?\n4. ¿Qué NO has comprobado?\nDespués enséñame la evidencia: [prueba / capturas / cifra].' },
-      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Segunda mirada en sesión nueva', uso: 'Revisión independiente.',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Segunda mirada en sesión nueva', uso: 'Revisión independiente.',
         texto: 'Revisa los cambios del último commit (o de [archivos]) buscando fallos, riesgos de seguridad y cosas que se hayan roto.\nNo cambies nada: solo informa.\nPara cada hallazgo: qué es, dónde, gravedad (alta/media/baja) y cómo comprobarlo.' },
     ],
   },

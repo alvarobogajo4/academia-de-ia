@@ -73,9 +73,9 @@ window.LECCIONES_V5['05-01'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Crear el esqueleto de un proyecto', uso: 'Primer mensaje en Claude Code para un proyecto nuevo.',
         texto: 'Vamos a arrancar el proyecto [nombre]: [objetivo en una frase].\nCrea esta estructura: CLAUDE.md, SPEC.md, progreso.md, datos/originales, datos/trabajo, salidas, pruebas y .claude/settings.json.\nCrea un .gitignore que deje fuera .env, datos/ y salidas/.\nInicia git y haz el primer commit «Esqueleto del proyecto».\nNo toques nada fuera de esta carpeta. Al terminar, enséñame el árbol de carpetas.' },
-      { tipo: 'Plantilla', nombre: '.gitignore para proyectos con datos', uso: 'Para que ni secretos ni datos personales lleguen al repositorio.',
+      { tipo: 'Plantilla', secundaria: true, nombre: '.gitignore para proyectos con datos', uso: 'Para que ni secretos ni datos personales lleguen al repositorio.',
         texto: '# Secretos: nunca al repositorio\n.env\n.env.*\n\n# Datos personales y exportaciones\ndatos/\n\n# Lo que se genera\nsalidas/\n\n# Preferencias personales\nCLAUDE.local.md\n.claude/settings.local.json' },
-      { tipo: 'Plantilla', nombre: 'settings.json mínimo (permisos)', uso: 'Permisos de proyecto en .claude/settings.json.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'settings.json mínimo (permisos)', uso: 'Permisos de proyecto en .claude/settings.json.',
         texto: '{\n  "permissions": {\n    "ask": [\n      "Bash(git commit *)",\n      "Bash(git push *)"\n    ],\n    "deny": [\n      "Bash(rm -rf *)",\n      "Bash(git push --force *)",\n      "Read(./.env)",\n      "Read(./.env.*)"\n    ]\n  }\n}' },
     ],
   },

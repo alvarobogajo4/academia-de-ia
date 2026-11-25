@@ -79,7 +79,7 @@ window.LECCIONES_V5['10-04'] = {
     ['¿Para qué sirve /compact?', 'Para resumir una conversación larga que va bien y seguir con menos contexto.'],
   ],
   masAlla: [
-    ['En el chat también', 'En claude.ai la regla es la misma: conversación nueva por tarea y, tras dos correcciones fallidas, una petición nueva con lo aprendido (lección 02.5).'],
+    ['En el chat también', 'En claude.ai la regla es la misma: conversación nueva por tarea y, tras dos correcciones fallidas, una petición nueva con lo aprendido (lección 02.3).'],
     ['Sesiones con nombre', 'La guía menciona /rename para dar nombre a una sesión y encontrarla después; la página de sesiones de la documentación explica más opciones.'],
   ],
   glosario: [

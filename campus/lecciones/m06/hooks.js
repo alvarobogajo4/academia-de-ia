@@ -73,7 +73,7 @@ window.LECCIONES_V5['06-07'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Registro del hook en .claude/settings.json', uso: 'Para activar un hook PreToolUse sobre ediciones.',
         texto: '{\n  "hooks": {\n    "PreToolUse": [\n      {\n        "matcher": "Edit|Write",\n        "hooks": [\n          { "type": "command", "command": "node .claude/hooks/proteger-originales.js" }\n        ]\n      }\n    ]\n  }\n}' },
-      { tipo: 'Plantilla', nombre: 'Hook que protege los originales (proteger-originales.js)', uso: 'Bloquea cualquier edición en datos/originales/.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Hook que protege los originales (proteger-originales.js)', uso: 'Bloquea cualquier edición en datos/originales/.',
         texto: '// Lee la acción que Claude quiere hacer (llega como JSON por la entrada estándar)\nlet d = "";\nprocess.stdin.on("data", (c) => (d += c));\nprocess.stdin.on("end", () => {\n  const ruta = (JSON.parse(d).tool_input || {}).file_path || "";\n  if (ruta.replace(/\\\\/g, "/").includes("datos/originales/")) {\n    console.error("Los originales son de solo lectura. Trabaja con una copia en datos/trabajo/.");\n    process.exit(2); // 2 = bloquear\n  }\n  process.exit(0);\n});' },
     ],
   },

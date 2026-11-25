@@ -1,6 +1,6 @@
-// Lección 02.2 · Esquemas de prompt (formato v5: solo datos)
+// Lección 02.4 · Esquemas de prompt (formato v5: solo datos)
 window.LECCIONES_V5['02-02'] = {
-  id: '02-02', modulo: '02', orden: 2,
+  id: '02-02', modulo: '02', orden: 4,
   titulo: 'Esquemas de prompt',
   subtitulo: 'Cinco estructuras para cinco tipos de encargo, y cómo elegir la adecuada',
   minutos: 20, minPractica: 25, dominios: ['D3', 'D5'],
@@ -21,7 +21,7 @@ window.LECCIONES_V5['02-02'] = {
       ['4 · Encargo a un agente', 'Tarea delegada de varios pasos (Cowork, Claude Code)', 'Por secciones, con criterio de terminado'],
       ['5 · Mensaje inicial de proyecto', 'Arrancar algo grande que llevará varias sesiones', 'Corto: el detalle va en archivos'],
     ] },
-    nota: ['Y la petición de cinco piezas', 'es el esquema de uso diario (lección 02.1). Los de esta lección son sus variantes para cuando la tarea crece.'],
+    nota: ['Y la petición de cinco piezas', 'es el esquema de uso diario (lección 02.2). Los de esta lección son sus variantes para cuando la tarea crece.'],
   },
   pasos: [
     ['Clasifica la tarea', '¿Es simple, tiene muchas reglas, mezcla material, la va a hacer un agente sin ti o es el arranque de un proyecto? Esa respuesta elige el esquema.'],
@@ -44,7 +44,7 @@ window.LECCIONES_V5['02-02'] = {
   ],
   decision: { cab: ['Si la tarea…', 'Usa'], filas: [
     ['Cabe en una frase y no tiene reglas', 'Esquema corto.'],
-    ['Tiene un resultado concreto y algo de material', 'Petición de cinco piezas (02.1).'],
+    ['Tiene un resultado concreto y algo de material', 'Petición de cinco piezas (02.2).'],
     ['Tiene más de cinco reglas o varios archivos', 'Por secciones, con el porqué de cada regla y un plan antes de producir.'],
     ['Mezcla documentos, ejemplos e instrucciones', 'Con etiquetas; pide la respuesta dentro de su propia etiqueta.'],
     ['La hará un agente sin que estés delante', 'Encargo a un agente: criterio de terminado, qué no tocar e informe final.'],
@@ -75,15 +75,15 @@ window.LECCIONES_V5['02-02'] = {
       ['Mezclas documentos e instrucciones', 'Con etiquetas'], ['Lo hará un agente', 'Encargo a un agente'], ['Durará varias sesiones', 'Mensaje inicial de proyecto'],
     ] },
     plantillas: [
-      { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Esquema corto', uso: 'Consultas y tareas sencillas.',
+      { tipo: 'Esquema de prompt', donde: 'chat', secundaria: true, nombre: 'Esquema corto', uso: 'Consultas y tareas sencillas.',
         texto: '[Verbo] [qué] para [quién o para qué]. [Formato: extensión y tono].' },
       { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Esquema por secciones', uso: 'Encargos con muchas reglas, varios archivos o un resultado elaborado.',
         texto: 'OBJETIVO\n[qué quieres conseguir y qué decisión apoya]\n\nCONTEXTO\n- Público: [quién lo va a usar]\n- Situación: [qué hay detrás]\n\nMATERIAL\n- [archivo]: [qué contiene y para qué sirve]\n\nREGLAS\n- [regla], porque [motivo]\n- [regla], porque [motivo]\n\nFORMATO DE SALIDA\n[estructura, extensión, tipo de archivo]\n\nCÓMO TRABAJAMOS\n1. Revisa el material y hazme las preguntas que necesites.\n2. Propón [el índice / el plan] y espera mi confirmación.\n3. Después, [produce el resultado].' },
-      { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Esquema con etiquetas', uso: 'Cuando en un mismo mensaje hay instrucciones, documentos y ejemplos.',
+      { tipo: 'Esquema de prompt', donde: 'chat', secundaria: true, nombre: 'Esquema con etiquetas', uso: 'Cuando en un mismo mensaje hay instrucciones, documentos y ejemplos.',
         texto: '<contexto>\n[situación y objetivo]\n</contexto>\n\n<documento nombre="[nombre]">\n[texto del documento]\n</documento>\n\n<ejemplo>\n[un ejemplo del resultado que quieres]\n</ejemplo>\n\n<instrucciones>\n[qué hacer con el documento]\nResponde dentro de <respuesta></respuesta>.\n</instrucciones>' },
-      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Encargo a un agente', uso: 'Tareas de varios pasos que Claude hará sin ti delante (Cowork, Claude Code).',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Encargo a un agente', uso: 'Tareas de varios pasos que Claude hará sin ti delante (Cowork, Claude Code).',
         texto: 'OBJETIVO\n[resultado final, en una frase]\n\nTERMINADO CUANDO\n- [comprobación verificable 1]\n- [comprobación verificable 2]\n\nCONTEXTO Y ARCHIVOS\n- Lee primero: [archivos o carpetas]\n- [restricciones del entorno]\n\nNO HAGAS\n- [lo que no debe tocar], porque [motivo]\n\nCÓMO TRABAJAR\n1. Propón un plan antes de cambiar nada.\n2. Avanza por pasos y comprueba cada uno.\n3. Si algo bloquea o no se puede deshacer, para y pregunta.\n\nAL TERMINAR\nResume qué has hecho, cómo lo has comprobado y qué queda pendiente.' },
-      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Mensaje inicial de un proyecto grande', uso: 'Primer mensaje de algo que durará varias sesiones. Las reglas viven en un archivo de especificación.',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Mensaje inicial de un proyecto grande', uso: 'Primer mensaje de algo que durará varias sesiones. Las reglas viven en un archivo de especificación.',
         texto: 'QUÉ QUEREMOS CONSEGUIR\n[objetivo y para quién]\n\nCÓMO SABREMOS QUE ESTÁ TERMINADO\n[criterios de éxito]\n\nLO QUE YA ESTÁ DECIDIDO\n[tecnología, estilo, límites]. El detalle está en [especificacion.md].\n\nLO QUE NO SÉ TODAVÍA\n[dudas abiertas]\n\nPRIMER PASO\nPropón un plan por fases (cada fase con su entregable y cómo se comprueba) y hazme las preguntas que necesites. No construyas nada todavía.' },
     ],
   },

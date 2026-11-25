@@ -73,7 +73,7 @@ window.VistaLeccion = (function () {
     <section class="space-y-5">${titulo(imprimir ? `${id}-esencial` : 'esencial', 8, 'Lo esencial')}
       <div class="sin-corte print-color rounded-lg bg-navy p-6 text-white"><ul class="space-y-2 text-[15px] leading-relaxed">${L.esencial.resumen.map((r) => `<li class="flex gap-3"><span class="text-white/50">—</span><span>${r}</span></li>`).join('')}</ul></div>
       ${L.esencial.tabla ? `<p class="pt-2 font-semibold text-navy">${L.esencial.tabla.titulo}</p>${tabla(L.esencial.tabla.cab, L.esencial.tabla.filas)}` : ''}
-      <div class="grid gap-4 ${L.esencial.plantillas.length > 2 ? 'xl:grid-cols-2' : ''}">${L.esencial.plantillas.map((p) => plantilla(p)).join('')}</div>
+      ${imprimir ? `<div class="grid gap-4 ${L.esencial.plantillas.length > 2 ? 'xl:grid-cols-2' : ''}">${L.esencial.plantillas.map((p) => plantilla(p)).join('')}</div>` : plantillasPlegadas(L)}
       ${imprimir ? '' : `<p class="pt-4 font-semibold text-navy">Repaso: responde antes de abrir</p>
       <div class="space-y-2">${L.repaso.map(([p, r]) => `
         <details class="rounded-lg border border-linea"><summary class="cursor-pointer px-4 py-3 text-[15px] font-medium hover:text-accion">${p}</summary>
@@ -88,13 +88,20 @@ window.VistaLeccion = (function () {
     </section>`;
   }
 
+  // Una plantilla principal a la vista; las secundarias (secundaria: true) plegadas y siempre en la Biblioteca
+  function plantillasPlegadas(L) {
+    const ps = L.esencial.plantillas; const prin = ps.filter((p) => !p.secundaria); const sec = ps.filter((p) => p.secundaria);
+    return `<div class="space-y-4">${prin.map((p) => plantilla(p)).join('')}
+      ${sec.length ? `<details class="rounded-lg border border-linea"><summary class="cursor-pointer px-4 py-3 text-[15px] font-medium text-navy">Más plantillas de esta lección (${sec.length}) · también en la Biblioteca</summary><div class="space-y-4 border-t border-linea p-4">${sec.map((p) => plantilla(p)).join('')}</div></details>` : ''}</div>`;
+  }
+
   // Contenido del panel "Lo esencial"
   function panelEsencial(L) {
     return `
       <div><p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · Lección ${L.orden}</p><p class="font-serif text-2xl font-semibold text-navy">${L.titulo}</p></div>
       <ul class="space-y-2 text-[15px] leading-relaxed">${L.esencial.resumen.map((r) => `<li class="flex gap-3"><span class="text-navy">—</span><span>${r}</span></li>`).join('')}</ul>
       ${L.esencial.tabla ? `<div><p class="mb-2 font-semibold text-navy">${L.esencial.tabla.titulo}</p>${tabla(L.esencial.tabla.cab, L.esencial.tabla.filas, 0)}</div>` : ''}
-      <div class="space-y-3"><p class="font-semibold text-navy">Plantillas</p>${L.esencial.plantillas.map((p) => plantilla(p)).join('')}</div>`;
+      <div class="space-y-3"><p class="font-semibold text-navy">Plantillas</p>${plantillasPlegadas(L)}</div>`;
   }
 
   function render(L, raiz) {

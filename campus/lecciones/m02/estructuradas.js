@@ -1,6 +1,6 @@
-// Lección 02.4 · Salidas estructuradas (formato v5: solo datos)
+// Lección 02.6 · Salidas estructuradas (formato v5: solo datos)
 window.LECCIONES_V5['02-04'] = {
-  id: '02-04', modulo: '02', orden: 4,
+  id: '02-04', modulo: '02', orden: 6,
   titulo: 'Salidas estructuradas',
   subtitulo: 'Tablas, CSV y JSON con forma fija, para reutilizar el resultado sin retocarlo',
   minutos: 15, minPractica: 25, dominios: ['D3', 'D5'],
@@ -70,9 +70,9 @@ window.LECCIONES_V5['02-04'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Contrato de campos (CSV)', uso: 'Extracciones que irán a Excel o Power BI.',
         texto: 'De [cada documento / cada fila], extrae una fila.\nDevuelve solo un CSV con esta cabecera, sin texto antes ni después:\n[campo1],[campo2],[campo3]\n- [campo1]: [tipo]; si no consta, [vacío / «no consta»].\n- [campo2]: uno de [valor A, valor B, valor C, otro].\n- [campo3]: [formato, p. ej. fecha AAAA-MM-DD].\nNo deduzcas nada que no esté escrito.' },
-      { tipo: 'Esquema de prompt', donde: 'sistema', nombre: 'Salida JSON con valores cerrados', uso: 'Clasificaciones que se contarán o procesarán con código.',
+      { tipo: 'Esquema de prompt', donde: 'sistema', secundaria: true, nombre: 'Salida JSON con valores cerrados', uso: 'Clasificaciones que se contarán o procesarán con código.',
         texto: 'Clasifica cada [elemento] y devuelve solo este JSON:\n{"[elementos]": [{"id": "[id]", "[categoria]": "[valor1 | valor2 | otro]", "[campo]": "[descripción]"}]}\nUsa solo los valores indicados. Si un elemento no encaja, usa «otro».' },
-      { tipo: 'Plantilla', nombre: 'Validar una salida', uso: 'Después de recibir una tabla o un JSON, antes de usarlo.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Validar una salida', uso: 'Después de recibir una tabla o un JSON, antes de usarlo.',
         texto: 'Comprueba tu salida anterior:\n1. ¿Cuántos [elementos] había en el material y cuántas filas has devuelto?\n2. ¿Algún valor está fuera de las listas permitidas?\n3. ¿Algún dato lo has deducido en lugar de leerlo? Márcalo.\nDevuelve solo la lista de problemas encontrados.' },
     ],
   },

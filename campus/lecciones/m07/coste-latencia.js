@@ -69,7 +69,7 @@ window.LECCIONES_V5['07-04'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Estructura de prompt para cachear', uso: 'Integraciones con muchas llamadas.',
         texto: '[BLOQUE FIJO, se cachea]\nInstrucciones de sistema completas\nDiccionario de campos / definiciones\nEjemplos canónicos\n---- (punto de caché) ----\n[BLOQUE VARIABLE, cambia en cada llamada]\nEl caso concreto a procesar' },
-      { tipo: 'Plantilla', nombre: 'Revisión de coste', uso: 'Cada trimestre, para cada integración.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Revisión de coste', uso: 'Cada trimestre, para cada integración.',
         texto: 'Integración: [nombre]\nLlamadas/mes: [n] · Entrada media: [tokens] · Salida media: [tokens]\n¿Hay bloque fijo cacheable? [sí/no] → ahorro estimado [x]\n¿Puede ir en lotes? [sí/no] → ahorro estimado [x]\n¿Modelo más pequeño probado con evaluación? [resultado]\n¿Salida acotada? [sí/no]' },
     ],
   },

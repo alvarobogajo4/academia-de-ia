@@ -70,7 +70,7 @@ window.LECCIONES_V5['10-02'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Mejora visual con captura', uso: 'Para cambios que ves en pantalla.',
         texto: '[Pega la captura]\nEsto es [página o sección] a [ancho] px.\nLo que no funciona: [qué ves].\nQuiero: [cómo debería verse], como [ejemplo existente si lo hay].\nNo cambies: [colores / menú / otras páginas].\nPlan antes de tocar nada; al terminar, captura a 1280 y 390 px.' },
-      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Función nueva en algo que ya existe', uso: 'Para añadir una capacidad nueva.',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Función nueva en algo que ya existe', uso: 'Para añadir una capacidad nueva.',
         texto: 'Quiero añadir a [web / informe / flujo] la posibilidad de [qué podrá hacer el usuario].\nPaso a paso, el usuario: 1) [...] 2) [...] 3) [...]\nSe comprueba así: [prueba o captura].\nNo debe afectar a [inicio de sesión / datos guardados / otras partes].\nPropón el diseño y los archivos que tocarás; no construyas hasta que lo apruebe.' },
     ],
   },

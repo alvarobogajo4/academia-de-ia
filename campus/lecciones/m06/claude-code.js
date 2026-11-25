@@ -72,7 +72,7 @@ window.LECCIONES_V5['06-03'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Petición en modo plan', uso: 'Primer mensaje de una tarea grande en Claude Code.',
         texto: 'Objetivo: [qué quiero conseguir].\nAntes de cambiar nada: lee [archivos o carpetas] y explícame cómo funciona hoy.\nPropón un plan por fases; para cada fase, qué archivos tocarás y cómo comprobaremos que funciona.\nNo edites nada hasta que apruebe el plan.' },
-      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Cierre de fase con evidencia', uso: 'Al terminar cada fase.',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Cierre de fase con evidencia', uso: 'Al terminar cada fase.',
         texto: 'Antes de dar la fase por terminada:\n1. Ejecuta [comando de comprobación] y enséñame la salida.\n2. Resume qué archivos has cambiado y por qué.\n3. Actualiza progreso.md.\n4. Propón el mensaje de commit (no lo hagas hasta que te lo diga).' },
     ],
   },

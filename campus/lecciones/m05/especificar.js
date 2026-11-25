@@ -39,7 +39,7 @@ window.LECCIONES_V5['05-02'] = {
      'Un deseo convertido en requisito con su comprobación'],
   ],
   decision: { filas: [
-    ['La tarea cabe en una sesión', 'No hace falta especificación: basta una petición con criterio de terminado (02.2).'],
+    ['La tarea cabe en una sesión', 'No hace falta especificación: basta una petición con criterio de terminado (02.4).'],
     ['Durará varias sesiones o participan varias personas', 'SPEC.md en el proyecto.'],
     ['Un agente trabajará sin ti', 'Lista de requisitos con estado «pasa: sí/no» que solo puede marcar, no editar.'],
     ['No sabes todo lo que quieres', 'Que Claude te entreviste antes de escribir nada.'],
@@ -69,9 +69,9 @@ window.LECCIONES_V5['05-02'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Especificación de una página (SPEC.md)', uso: 'Para cualquier proyecto de varias sesiones.',
         texto: '# [Nombre del proyecto]\n\n## Objetivo\n[para qué es y qué problema resuelve]\n\n## Público\n[quién lo usará y en qué situación]\n\n## Alcance\n- Entra: [...]\n- No entra: [...]\n\n## Requisitos\n- R1. [qué debe ocurrir]\n  Comprobación: [cómo se verifica y qué resultado se espera]\n- R2. [...]\n  Comprobación: [...]\n\n## Restricciones\n- [tecnología, datos, legal, plazos]\n\n## Decisiones abiertas\n- [lo que falta decidir y quién lo decide]' },
-      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Que Claude te entreviste', uso: 'Antes de escribir la especificación.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', secundaria: true, nombre: 'Que Claude te entreviste', uso: 'Antes de escribir la especificación.',
         texto: 'Quiero construir [proyecto] para [público].\nAntes de construir nada, entrevístame con preguntas de opción múltiple, de una en una, sobre: objetivo, público, alcance (qué entra y qué no), datos, restricciones y cómo sabremos que está terminado.\nCuando tengas suficiente, escribe la especificación en SPEC.md con requisitos comprobables. No empieces a construir.' },
-      { tipo: 'Plantilla', nombre: 'Lista de requisitos para agentes (JSON)', uso: 'Proyectos largos con agentes: el estado de cada requisito, en un archivo.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Lista de requisitos para agentes (JSON)', uso: 'Proyectos largos con agentes: el estado de cada requisito, en un archivo.',
         texto: '[\n  {\n    "id": "R1",\n    "categoria": "[acceso / datos / interfaz…]",\n    "descripcion": "[qué debe ocurrir, visto por el usuario]",\n    "comprobacion": ["[paso 1]", "[paso 2]", "[resultado esperado]"],\n    "pasa": false\n  }\n]\n\nRegla para el agente: solo puedes cambiar "pasa", y solo después de comprobarlo. No borres ni edites requisitos.' },
     ],
   },

@@ -40,7 +40,7 @@ window.LECCIONES_V5['05-03'] = {
      'Mensaje de arranque de cada sesión'],
   ],
   decision: { filas: [
-    ['El proyecto cabe en una sesión', 'Sin andamiaje: una petición por secciones (02.2) basta.'],
+    ['El proyecto cabe en una sesión', 'Sin andamiaje: una petición por secciones (02.4) basta.'],
     ['Tu mensaje pasa de una página', 'Saca las reglas fijas a CLAUDE.md o a la especificación.'],
     ['Una regla vale para todo el proyecto', 'CLAUDE.md, en una línea y con su porqué.'],
     ['Claude ignora una regla aunque la repitas', 'El archivo es demasiado largo o la regla debe ser un candado (lección 05.4).'],
@@ -74,11 +74,11 @@ window.LECCIONES_V5['05-03'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Primer mensaje de un proyecto grande', uso: 'Solo para la primera sesión.',
         texto: 'QUÉ QUEREMOS\n[objetivo y para quién]\n\nTERMINADO CUANDO\nSe cumplen los requisitos de [SPEC.md].\n\nDECIDIDO\n[tecnología, estilo, límites]; el detalle está en [SPEC.md] y [CLAUDE.md].\n\nDUDAS ABIERTAS\n[lo que aún no sabes]\n\nPRIMERA SESIÓN\nNo construyas todavía. Monta la estructura del proyecto, un progreso.md y la forma de arrancar y probar el proyecto, y haz el primer commit.\nDespués propón un plan por fases (cada una con su entregable y cómo se comprueba) y hazme las preguntas que necesites.' },
-      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Mensaje de arranque de cada sesión', uso: 'Para empezar cualquier sesión a partir de la segunda.',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Mensaje de arranque de cada sesión', uso: 'Para empezar cualquier sesión a partir de la segunda.',
         texto: 'Lee progreso.md, el historial de git reciente y [SPEC.md].\nArranca el proyecto y comprueba que lo ya hecho funciona; si algo falla, arréglalo antes de seguir.\nDespués elige la siguiente funcionalidad pendiente de mayor prioridad y haz solo esa.\nAl terminar: compruébala (enséñame la evidencia), haz commit con un mensaje claro y actualiza progreso.md.' },
-      { tipo: 'Estructura de carpetas', nombre: 'Proyecto grande con Claude', uso: 'Estructura de partida: cada archivo tiene un papel claro en el trabajo por fases.',
+      { tipo: 'Estructura de carpetas', secundaria: true, nombre: 'Proyecto grande con Claude', uso: 'Estructura de partida: cada archivo tiene un papel claro en el trabajo por fases.',
         texto: 'proyecto/\n├── CLAUDE.md          ← reglas permanentes (corto)\n├── SPEC.md            ← qué construimos y cómo se comprueba\n├── progreso.md        ← qué está hecho y qué sigue\n├── decisiones.md      ← decisiones tomadas y su porqué\n├── .claude/\n│   ├── settings.json  ← permisos y hooks (candados)\n│   ├── rules/         ← reglas de una sola parte\n│   └── skills/        ← procedimientos que se repiten\n├── datos/\n│   ├── originales/    ← solo lectura: exportaciones tal cual\n│   └── trabajo/       ← copias con las que trabaja Claude\n├── src/               ← código\n├── pruebas/           ← comprobaciones\n└── salidas/           ← informes y archivos generados' },
-      { tipo: 'Plantilla', nombre: 'CLAUDE.md mínimo', uso: 'El archivo de instrucciones permanentes de un proyecto con Claude Code.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'CLAUDE.md mínimo', uso: 'El archivo de instrucciones permanentes de un proyecto con Claude Code.',
         texto: '# [Proyecto]\n\n## Comandos\n- Arrancar: [comando]\n- Probar todo: [comando]\n- Probar una parte: [comando]\n\n## Convenciones\n- [regla], porque [motivo]\n\n## Trampas\n- [lo que no es obvio leyendo el código]\n- [lo que has tenido que corregir dos veces]' },
     ],
   },

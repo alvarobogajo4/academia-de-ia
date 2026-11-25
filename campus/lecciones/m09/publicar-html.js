@@ -71,7 +71,7 @@ window.LECCIONES_V5['09-05'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Lista antes de publicar un HTML', uso: 'Cada vez que vayas a compartir una página.',
         texto: '[ ] Sé dónde vivirá y quién podrá abrirla.\n[ ] No contiene datos personales ni de la empresa que ese público no deba ver.\n[ ] No contiene claves, tokens ni contraseñas (revisado con «ver código fuente»).\n[ ] Los scripts externos tienen versión exacta y vienen de una CDN de confianza.\n[ ] Todo texto que viene de fuera se muestra escapado.\n[ ] Si es pública: cabeceras de seguridad (CSP, X-Frame-Options, nosniff).' },
-      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Pedir a Claude una página segura', uso: 'Al pedir un cuadro de mando o una herramienta en HTML.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', secundaria: true, nombre: 'Pedir a Claude una página segura', uso: 'Al pedir un cuadro de mando o una herramienta en HTML.',
         texto: 'Crea una página HTML para [uso]. Se publicará en [lugar] y la verán [público].\nNo incrustes datos: los recibirá de [fuente] / usa datos ficticios de ejemplo.\nNingún secreto en el código. Escapa todo texto antes de pintarlo (no uses innerHTML con datos).\nScripts externos solo de [CDN] con versión exacta.\nAl terminar, revisa el código y dime qué riesgos de seguridad quedan.' },
     ],
   },

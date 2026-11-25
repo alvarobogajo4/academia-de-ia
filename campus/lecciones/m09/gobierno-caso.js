@@ -72,7 +72,7 @@ window.LECCIONES_V5['09-07'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Ficha de una automatización', uso: 'Documentación de una página por flujo.',
         texto: 'Nombre: [flujo] · Proceso: [proceso] · Responsable: [persona] · Suplente: [persona]\nQué hace: [en tres líneas]\nDisparador: [...] · Conectores: [...] · IA: [vía y modelo]\nDatos que trata: [...] · Aprobación humana: [dónde]\nCómo se prueba: [casos de prueba]\nSi falla: [qué hacer, a quién avisar]\nMétricas: [tiempo por caso, % aprobados sin cambios, fallos/mes]\nÚltima revisión: [fecha]' },
-      { tipo: 'Plantilla', nombre: 'Línea de CV de automatización', uso: 'Para LinkedIn y CV.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Línea de CV de automatización', uso: 'Para LinkedIn y CV.',
         texto: 'Automaticé [proceso] con [Power Automate + IA]: [cifra antes] → [cifra después], con [aprobación humana / controles de seguridad] y [gobierno: documentación, responsable].' },
     ],
   },

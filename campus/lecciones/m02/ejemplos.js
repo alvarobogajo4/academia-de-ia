@@ -1,6 +1,6 @@
-// Lección 02.3 · Ejemplos, rol y razonamiento (formato v5: solo datos)
+// Lección 02.5 · Ejemplos, rol y razonamiento (formato v5: solo datos)
 window.LECCIONES_V5['02-03'] = {
-  id: '02-03', modulo: '02', orden: 3,
+  id: '02-03', modulo: '02', orden: 5,
   titulo: 'Ejemplos, rol y razonamiento',
   subtitulo: 'Tres palancas para guiar el resultado cuando las instrucciones no bastan',
   minutos: 15, minPractica: 20, dominios: ['D3'],
@@ -69,9 +69,9 @@ window.LECCIONES_V5['02-03'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Petición con ejemplos', uso: 'Cuando el tono o la estructura importan más que describirlos.',
         texto: '[Tarea].\nImita [el tono / la estructura / la extensión] de estos ejemplos, no su contenido:\n<ejemplos>\n<ejemplo>[ejemplo 1]</ejemplo>\n<ejemplo>[ejemplo 2, distinto del primero]</ejemplo>\n<ejemplo>[ejemplo 3]</ejemplo>\n</ejemplos>' },
-      { tipo: 'Plantilla', donde: 'ambos', nombre: 'Rol útil en una frase', uso: 'Al principio de la petición o en las instrucciones del proyecto.',
+      { tipo: 'Plantilla', donde: 'ambos', secundaria: true, nombre: 'Rol útil en una frase', uso: 'Al principio de la petición o en las instrucciones del proyecto.',
         texto: 'Actúas como [puesto] que [qué hace y para quién], y tu criterio principal es [qué valoras al decidir].' },
-      { tipo: 'Plantilla', donde: 'ambos', nombre: 'Hechos antes que conclusiones', uso: 'Análisis, revisiones y decisiones.',
+      { tipo: 'Plantilla', donde: 'ambos', secundaria: true, nombre: 'Hechos antes que conclusiones', uso: 'Análisis, revisiones y decisiones.',
         texto: 'Analiza [material] en este orden:\n1. Hechos: lo que dice el material, con la referencia de dónde sale.\n2. Interpretación: tu valoración, marcada como tal.\n3. Recomendación: [opciones posibles], con el motivo principal.\nSi falta información para decidir, dilo en lugar de suponerla.' },
     ],
   },

@@ -71,7 +71,7 @@ window.LECCIONES_V5['07-01'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Primera petición en Python', uso: 'Clasificar un comentario de encuesta (datos ficticios).',
         texto: '# pip install anthropic · la clave se lee de la variable ANTHROPIC_API_KEY\nimport anthropic\n\ncliente = anthropic.Anthropic()\nrespuesta = cliente.messages.create(\n    model="claude-sonnet-5-5",\n    max_tokens=300,\n    system="Clasificas comentarios de encuestas de clima. Responde solo con una categoría: liderazgo, carga de trabajo, salario, desarrollo u otra.",\n    messages=[{"role": "user", "content": "No veo posibilidades de crecer en mi área."}],\n)\nprint(respuesta.stop_reason)\nprint(respuesta.content[0].text)' },
-      { tipo: 'Esquema de prompt', donde: 'sistema', nombre: 'Instrucciones de sistema para un proceso', uso: 'El campo system de una integración.',
+      { tipo: 'Esquema de prompt', donde: 'sistema', secundaria: true, nombre: 'Instrucciones de sistema para un proceso', uso: 'El campo system de una integración.',
         texto: 'Eres [rol] dentro de [proceso].\nRecibes [qué entrada] y devuelves [qué salida, formato exacto].\nReglas: [3-5 reglas concretas].\nSi la entrada no permite hacer la tarea, devuelve [salida de error definida].' },
     ],
   },

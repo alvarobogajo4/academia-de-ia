@@ -1,6 +1,6 @@
-// Lección 02.5 · Cuando no te gusta el resultado (formato v5: solo datos; nació como prototipo/leccion-piloto.html)
+// Lección 02.3 · Cuando no te gusta el resultado (formato v5: solo datos; nació como prototipo/leccion-piloto.html)
 window.LECCIONES_V5['02-05'] = {
-  id: '02-05', modulo: '02', orden: 5,
+  id: '02-05', modulo: '02', orden: 3,
   titulo: 'Cuando no te gusta el resultado',
   subtitulo: 'Diagnostica qué ha fallado y pide el cambio para que salga bien a la siguiente',
   minutos: 15, minPractica: 20, dominios: ['D3'],
@@ -72,9 +72,9 @@ window.LECCIONES_V5['02-05'] = {
     plantillas: [
       { tipo: 'Plantilla', donde: 'ambos', nombre: 'Corrección precisa', uso: 'Para pedir un cambio sobre algo ya creado.',
         texto: 'Cambia [qué] en [dónde].\nMantén [lo que estaba bien].\nMotivo: [para quién es / por qué importa].\n[Límite concreto: extensión, formato…]' },
-      { tipo: 'Plantilla', donde: 'ambos', nombre: 'Autocrítica con criterios', uso: 'Cuando notas que algo falla pero no sabes qué.',
+      { tipo: 'Plantilla', donde: 'ambos', secundaria: true, nombre: 'Autocrítica con criterios', uso: 'Cuando notas que algo falla pero no sabes qué.',
         texto: 'Revisa tu respuesta como la leería [público].\nCriterios:\n1. [criterio]\n2. [criterio]\n3. [criterio]\nDime los tres problemas principales, ordenados por importancia. No reescribas nada todavía.' },
-      { tipo: 'Plantilla', donde: 'ambos', nombre: 'Empezar de nuevo sin perder lo hecho', uso: 'Cuando la conversación arrastra un malentendido o se ha alargado mucho.',
+      { tipo: 'Plantilla', donde: 'ambos', secundaria: true, nombre: 'Empezar de nuevo sin perder lo hecho', uso: 'Cuando la conversación arrastra un malentendido o se ha alargado mucho.',
         texto: 'Resume en una lista lo que hemos decidido hasta ahora (objetivo, reglas, formato y lo que no ha funcionado), para continuar en una conversación nueva.' },
     ],
   },

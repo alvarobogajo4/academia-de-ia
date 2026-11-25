@@ -69,7 +69,7 @@ window.LECCIONES_V5['01-01'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Pregunta con contexto y permiso para no saber', uso: 'Cualquier pregunta sobre datos de tu trabajo.',
         texto: 'Contexto: [qué datos te doy y de dónde salen].\nDefiniciones: [indicador] = [fórmula].\nPregunta: [qué quiero saber, periodo y perímetro].\nSi algún dato no está en lo que te doy, dime cuál falta; no lo supongas.' },
-      { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Resumen con citas', uso: 'Para documentos largos (políticas, convenios, actas).',
+      { tipo: 'Esquema de prompt', donde: 'chat', secundaria: true, nombre: 'Resumen con citas', uso: 'Para documentos largos (políticas, convenios, actas).',
         texto: 'Resume el documento entre <documento></documento> en [n] puntos.\nCada punto debe ir con la cita literal en la que se basa.\nSi no encuentras una cita que lo respalde, quita el punto.\nSi algo que pregunto no aparece, escribe «no consta».\n<documento>\n[texto]\n</documento>' },
     ],
   },

@@ -71,7 +71,7 @@ window.LECCIONES_V5['01-03'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Resumen para el relevo', uso: 'Antes de cambiar a una conversación nueva.',
         texto: 'Vamos a seguir en una conversación nueva. Resume en menos de 15 líneas:\n- Objetivo de la tarea.\n- Decisiones tomadas y por qué.\n- Cifras y definiciones acordadas.\n- Lo que queda por hacer.\n- Errores que ya corregimos (para no repetirlos).\nNo incluyas nada más.' },
-      { tipo: 'Plantilla', nombre: 'Lista de dieta de contexto', uso: 'Antes de enviar una petición grande.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Lista de dieta de contexto', uso: 'Antes de enviar una petición grande.',
         texto: '¿Necesita cada documento para ESTA tarea?\n¿Necesita todas las columnas y filas?\n¿Hay versiones antiguas que puedan confundir?\n¿Puedo sustituir reglas por 2-3 ejemplos?\n¿Esta conversación tiene restos de otra tarea?' },
     ],
   },

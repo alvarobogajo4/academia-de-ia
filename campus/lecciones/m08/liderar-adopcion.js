@@ -70,7 +70,7 @@ window.LECCIONES_V5['08-04'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Sesión de formación de 45 minutos', uso: 'Formar al equipo en un caso semilla.',
         texto: '0-5 min · El problema: cuánto tiempo nos cuesta hoy [tarea].\n5-15 min · Demostración en vivo con datos ficticios y la plantilla.\n15-35 min · Práctica: cada persona lo hace con su caso (sin datos personales).\n35-40 min · Normas de datos: qué sí, qué nunca, a quién preguntar.\n40-45 min · Dónde está el material (proyecto/skill) y qué mediremos.' },
-      { tipo: 'Plantilla', nombre: 'Guía de datos de una página', uso: 'Para todo el equipo.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Guía de datos de una página', uso: 'Para todo el equipo.',
         texto: 'Herramientas aprobadas: [lista]\nSÍ: datos agregados, ficticios o seudonimizados; documentos públicos internos.\nNUNCA: nombres con datos de salud, nóminas individuales, DNI, evaluaciones individuales.\nAntes de usar datos de personas: [cómo seudonimizar] y [a quién preguntar].\nSi tienes dudas: [persona / DPD].' },
     ],
   },

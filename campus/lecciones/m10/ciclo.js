@@ -71,7 +71,7 @@ window.LECCIONES_V5['10-01'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Redirigir tras pulsar Esc', uso: 'Cuando paras al agente porque iba por mal camino.',
         texto: 'Para. Lo que estabas haciendo no es lo que quiero porque [motivo].\nMantén [lo que sí está bien].\nEl cambio es solo en [archivo o parte]; no toques [lo demás].\nDime tu nuevo plan en 3 pasos antes de seguir.' },
-      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Pedir la evidencia', uso: 'Antes de aceptar un cambio.',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Pedir la evidencia', uso: 'Antes de aceptar un cambio.',
         texto: 'Antes de darlo por bueno:\n1. Ejecuta [prueba o comando] y enséñame la salida.\n2. Haz una captura de [página] a 1280 y a 390 px.\n3. Dime en lenguaje sencillo qué archivos has cambiado y por qué.\nNo hagas commit hasta que te lo diga.' },
     ],
   },

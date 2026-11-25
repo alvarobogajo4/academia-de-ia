@@ -634,5 +634,13 @@ const BITACORA = [
     ],
     porque: 'Para dirigir y encargar proyectos hay que saber nombrar las piezas y exigir evidencia de seguridad, sin necesidad de programar.',
     concepto: 'Arquitectura explicada para quien decide', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Módulo 02 reordenado y una plantilla principal por lección',
+    hicimos: [
+      'Nuevo orden del módulo 02: chat/agente → piezas → corregir → esquemas → ejemplos → salidas estructuradas → datos de RR. HH. Los identificadores no cambian (se conserva el progreso) y se actualizaron todas las referencias «02.x» del campus, incluida la prueba.',
+      'En todas las lecciones queda a la vista una plantilla principal; el resto se pliega en «Más plantillas» y siguen todas en la Biblioteca (136) y en el manual impreso.',
+    ],
+    porque: 'El alumno se perdía entre demasiadas plantillas y encontraba la diferencia chat/agente y «corregir» demasiado tarde. Reordenar sin cambiar los identificadores evita perder el progreso guardado.',
+    concepto: 'Cambiar la estructura sin romper los datos', pilar: null,
   },
 ];

@@ -82,9 +82,9 @@ window.LECCIONES_V5['01-00'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Petición de mejora sobre algo que ya existe', uso: 'Cuando el proyecto, la web o el informe ya funcionan y quieres mejorar una parte.',
         texto: 'En [parte concreta: página, archivo, informe], ahora [qué pasa hoy / qué no me gusta, con un ejemplo].\nQuiero que [resultado concreto].\nLo reconoceré porque [cómo se comprueba: captura, cifra, prueba].\nNo cambies [lo que debe seguir igual].\nAntes de tocar nada, dime qué archivos vas a cambiar y tu plan en 3 pasos.' },
-      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Siguiente paso en la misma conversación', uso: 'Para seguir sin repetir el contexto.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', secundaria: true, nombre: 'Siguiente paso en la misma conversación', uso: 'Para seguir sin repetir el contexto.',
         texto: 'Bien. Ahora [siguiente paso concreto].\nMantén [lo que ya está bien].\nCambia solo [qué].' },
-      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Retomar un proyecto en una sesión nueva', uso: 'Primer mensaje del día en un proyecto que ya existe.',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Retomar un proyecto en una sesión nueva', uso: 'Primer mensaje del día en un proyecto que ya existe.',
         texto: 'Lee CLAUDE.md y progreso.md.\nResume en 3 líneas dónde estamos y qué queda pendiente.\nHoy quiero [objetivo de la sesión].\nNo empieces hasta que confirme tu resumen.' },
     ],
   },

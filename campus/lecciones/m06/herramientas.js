@@ -73,7 +73,7 @@ window.LECCIONES_V5['06-06'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Ficha de una herramienta', uso: 'Antes de programar o pedir una herramienta para un agente.',
         texto: 'Nombre: [sistema]_[recurso]_[acción]  (p. ej. peopleconnect_empleados_buscar)\nTarea que resuelve: [qué consigue el agente con ella]\nCuándo usarla: [...]\nCuándo NO usarla: [usa X en su lugar]\nParámetros:\n- [nombre] ([tipo], formato [ejemplo]): [significado]\nDevuelve (modo conciso): [campos mínimos]\nDevuelve (modo detallado): [campos extra]\nLímites: máx. [n] resultados por página\nErrores: [situación] → «[mensaje que dice cómo corregir]»\nDatos personales: [qué NO devuelve nunca]' },
-      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Pedir a Claude que revise tus herramientas', uso: 'Tras probar un agente con tareas reales.',
+      { tipo: 'Esquema de prompt', donde: 'ambos', secundaria: true, nombre: 'Pedir a Claude que revise tus herramientas', uso: 'Tras probar un agente con tareas reales.',
         texto: 'Te paso las definiciones de mis herramientas y las transcripciones de [n] tareas del agente.\nIdentifica: llamadas fallidas, herramientas confundidas entre sí, respuestas demasiado largas y parámetros mal entendidos.\nPropón cambios concretos en nombres, descripciones, parámetros y respuestas, con el motivo de cada uno.' },
     ],
   },

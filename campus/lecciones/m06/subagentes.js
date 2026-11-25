@@ -72,7 +72,7 @@ window.LECCIONES_V5['06-04'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Subagente revisor de cifras (.claude/agents/revisor-cifras.md)', uso: 'Revisión independiente de informes de RR. HH.',
         texto: '---\nname: revisor-cifras\ndescription: Revisa que las cifras de un informe de RR. HH. cuadren con la exportación de People Connect. Úsalo después de generar o cambiar un informe.\ntools: Read, Grep, Glob\nmodel: sonnet\n---\nEres un revisor de cifras de People Analytics. No escribes ni cambias archivos.\nPara cada cifra del informe:\n1. Localiza su origen en datos/trabajo/.\n2. Recalcula con la definición de CLAUDE.md (p. ej. rotación = bajas voluntarias / plantilla media).\n3. Marca CUADRA o NO CUADRA, con el cálculo.\nDevuelve solo una tabla: cifra, valor del informe, valor recalculado, estado, causa probable.' },
-      { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Delegar en un subagente', uso: 'Cuando quieres elegir tú el especialista.',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Delegar en un subagente', uso: 'Cuando quieres elegir tú el especialista.',
         texto: 'Usa el subagente [nombre] para [tarea].\nDale este contexto: [archivos, definiciones, periodo].\nQuiero de vuelta solo: [formato del resumen].' },
     ],
   },

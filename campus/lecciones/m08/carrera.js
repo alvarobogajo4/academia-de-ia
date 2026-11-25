@@ -70,7 +70,7 @@ window.LECCIONES_V5['08-05'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Caso de estudio de arquitecto', uso: 'Para entrevistas, evaluaciones o clientes.',
         texto: '# [Título: el resultado, no la herramienta]\n## Problema\n[Qué pasaba, cuánto costaba, a quién afectaba]\n## Decisiones de arquitectura\n- [Decisión] · alternativa descartada: [cuál] · porque [motivo]\n- [Decisión] · …\n## Riesgos y cómo se controlaron\n[Datos personales, seguridad, regulación, errores]\n## Resultados\n[Cifras antes/después, cómo se midieron]\n## Qué aprendí y qué haría distinto\n[2-3 puntos honestos]' },
-      { tipo: 'Plantilla', nombre: 'Plan de 12 meses', uso: 'Revisar cada trimestre.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Plan de 12 meses', uso: 'Revisar cada trimestre.',
         texto: 'Meta: [referente de IA en RR. HH. / otro]\nT1: [proyecto] · [presentación interna]\nT2: [proyecto] · [formación al equipo]\nT3: [certificación] · [caso de estudio publicado]\nT4: [proyecto grande] · [conversación de carrera con tu responsable, con pruebas]' },
     ],
   },

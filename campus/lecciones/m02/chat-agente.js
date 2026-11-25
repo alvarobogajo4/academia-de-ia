@@ -1,6 +1,6 @@
-// Lección 02.6 · Chat, Cowork o agente: qué cambia al pedir (formato v5: solo datos)
+// Lección 02.1 · Chat, Cowork o agente: qué cambia al pedir (formato v5: solo datos)
 window.LECCIONES_V5['02-06'] = {
-  id: '02-06', modulo: '02', orden: 6,
+  id: '02-06', modulo: '02', orden: 1,
   titulo: 'Chat, Cowork o agente: qué cambia al pedir',
   subtitulo: 'La misma base, tres formas de trabajar: conversar, encargar una tarea con archivos o delegar en un agente',
   minutos: 20, minPractica: 25, dominios: ['D1', 'D2'],
@@ -11,7 +11,7 @@ window.LECCIONES_V5['02-06'] = {
   ],
   idea: {
     texto: [
-      'Las piezas de una buena petición son las mismas en los tres modos. Lo que cambia es <strong>cuántas veces vas a poder corregir por el camino</strong>. En el chat corriges en cada respuesta. Cuando delegas una tarea con archivos (Cowork) o en un agente (Claude Code), Claude encadena varias acciones antes de volver contigo.',
+      'La <a href="#/leccion/01-00" class="font-medium text-accion underline">brújula (lección 01.0)</a> te dice dónde hablar; esta lección, cómo cambia la forma de pedir en cada sitio. Las piezas de una buena petición son las mismas en los tres modos. Lo que cambia es <strong>cuántas veces vas a poder corregir por el camino</strong>. En el chat corriges en cada respuesta. Cuando delegas una tarea con archivos (Cowork) o en un agente (Claude Code), Claude encadena varias acciones antes de volver contigo.',
       'Anthropic define un agente como un modelo que usa herramientas de forma autónoma en un bucle: decide qué leer, qué ejecutar y cuándo parar. Por eso la petición tiene que llevar lo que en el chat irías diciendo sobre la marcha: cuándo está terminado, qué no tocar, cómo comprobarlo y cuándo parar a preguntar.',
     ],
     visual: { tipo: 'tabla', titulo: 'Los tres modos', ancho: 640, cab: ['', 'Chat', 'Cowork (tarea con archivos)', 'Agente (Claude Code)'], filas: [
@@ -80,9 +80,9 @@ window.LECCIONES_V5['02-06'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Encargo para una tarea con archivos (Cowork)', uso: 'Varios archivos de una carpeta y un resultado claro.',
         texto: 'En la carpeta «[carpeta]» hay [qué archivos].\n[Tarea: qué crear o cambiar].\nTerminado cuando: [comprobación verificable].\nNo modifiques ni borres [originales / carpeta].\nGuarda el resultado en [dónde] con el nombre [nombre].\nAl acabar, dime [cifra de control] y cualquier archivo que no encajara.' },
-      { tipo: 'Plantilla', donde: 'agente', nombre: 'Informe final del agente', uso: 'Añádelo al final de cualquier encargo delegado.',
+      { tipo: 'Plantilla', donde: 'agente', secundaria: true, nombre: 'Informe final del agente', uso: 'Añádelo al final de cualquier encargo delegado.',
         texto: 'Al terminar, resume:\n1. Qué has hecho (archivos creados o cambiados).\n2. Cómo has comprobado que funciona.\n3. Qué no has podido comprobar o queda pendiente.\n4. Cualquier decisión que hayas tomado sin preguntarme.' },
-      { tipo: 'Plantilla', nombre: 'Regla para CLAUDE.md', uso: 'Para lo que corriges en cada sesión con un agente.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Regla para CLAUDE.md', uso: 'Para lo que corriges en cada sesión con un agente.',
         texto: '- [Regla en positivo], porque [motivo].\n  Ejemplo: [caso concreto en el que se aplica].' },
     ],
   },

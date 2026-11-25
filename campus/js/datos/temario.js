@@ -30,7 +30,7 @@ window.TEMARIO = [
       'Ajustar la forma de pedir según hables con un chat, con Cowork o con un agente.',
       'Pedir análisis de datos de personas con cifras verificables y sin exponer a nadie.',
     ],
-    lecciones: ['02-01', '02-02', '02-03', '02-04', '02-05', '02-06', '02-07'],
+    lecciones: ['02-06', '02-01', '02-05', '02-02', '02-03', '02-04', '02-07'],   // orden de estudio (los id no cambian para conservar el progreso)
     // Archivos que se empaquetan en m02.js y se publican en el almacén privado (no se sirven en abierto)
     archivos: ['m02/piezas.js', 'm02/esquemas.js', 'm02/ejemplos.js', 'm02/estructuradas.js', 'm02/corregir.js', 'm02/chat-agente.js', 'm02/datos-rrhh.js', 'm02/prueba.js'] },
   { id: '03', titulo: 'Organiza tu trabajo', lema: 'Instrucciones, memoria, proyectos y skills: cada cosa en su sitio',

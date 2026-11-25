@@ -70,7 +70,7 @@ window.LECCIONES_V5['01-05'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Respuesta anclada a documentos', uso: 'Preguntas sobre convenios, políticas o actas.',
         texto: 'Responde solo con la información del documento entre <documento></documento>; no uses conocimiento externo.\n1. Extrae primero las citas literales relevantes para la pregunta.\n2. Responde basándote solo en esas citas, indicando cuál respalda cada afirmación.\n3. Si el documento no lo dice, responde «no consta en el documento».\nPregunta: [pregunta]\n<documento>\n[texto]\n</documento>' },
-      { tipo: 'Plantilla', nombre: 'Lista de verificación antes de presentar', uso: 'Antes de enviar un informe o una presentación.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Lista de verificación antes de presentar', uso: 'Antes de enviar un informe o una presentación.',
         texto: '[ ] Cada cifra tiene su fuente (archivo, periodo, perímetro).\n[ ] Los cálculos se hicieron con código y los he visto.\n[ ] He cuadrado al menos un total contra la exportación.\n[ ] La normativa citada está comprobada en la fuente oficial.\n[ ] No hay nombres ni datos personales innecesarios.' },
     ],
   },

@@ -72,7 +72,7 @@ window.LECCIONES_V5['09-01'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Mapa de proceso', uso: 'Primer documento de cualquier automatización.',
         texto: 'Proceso: [nombre] · Dueño: [persona] · Volumen: [n/semana]\nPaso | Quién | Sistema | Tiempo | Tipo (flujo / IA / persona) | Datos personales\n1. [...] | | | | |\n2. [...] | | | | |\nErrores frecuentes: [...]\nProceso futuro: [qué hace el flujo, qué la IA, dónde aprueba una persona]\nAhorro estimado: [min por caso × volumen]' },
-      { tipo: 'Plantilla', nombre: 'Matriz de prioridad', uso: 'Para elegir el primer proceso.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Matriz de prioridad', uso: 'Para elegir el primer proceso.',
         texto: 'Proceso | Frecuencia (1-5) | Tiempo ahorrado (1-5) | Riesgo (1-5, 5 = alto) | Prioridad = frecuencia + ahorro − riesgo\n[...] | | | |\nEmpieza por la prioridad más alta con riesgo ≤ 2.' },
     ],
   },

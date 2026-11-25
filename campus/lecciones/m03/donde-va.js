@@ -72,7 +72,7 @@ window.LECCIONES_V5['03-01'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Instrucciones para Claude (perfil) en 5 líneas', uso: 'Ajustes › Tu Claude › Instrucciones para Claude.',
         texto: 'Trabajo como [puesto] en [área]. Respondo y quiero respuestas en español.\nPrefiero: conclusión primero, después el detalle; tablas cuando haya cifras.\nSi te falta información, pregúntame antes de suponer.\nCuando des cifras, indica de dónde salen y cómo se calculan.\nNo incluyas datos personales de empleados en ningún resultado.' },
-      { tipo: 'Plantilla', nombre: 'Inventario de información', uso: 'Para ordenar lo que repites.',
+      { tipo: 'Plantilla', secundaria: true, nombre: 'Inventario de información', uso: 'Para ordenar lo que repites.',
         texto: 'Información | Alcance (todo / tema / tarea / hoy) | Sitio | ¿Duplicada en otro sitio?\n[...] | | |' },
     ],
   },

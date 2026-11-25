@@ -70,7 +70,7 @@ window.LECCIONES_V5['03-03'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Instrucciones de un proyecto de People Analytics', uso: 'Instrucciones del proyecto.',
         texto: 'Este proyecto es para [tema] del equipo de People Analytics.\nDatos: exportaciones de People Connect; el diccionario de campos está en el conocimiento.\nDefiniciones:\n- Rotación = bajas voluntarias / plantilla media del periodo.\n- [otro indicador] = [fórmula].\nFormato: conclusión primero; tabla con cifra, periodo y fuente.\nReglas: nunca nombres ni IDs de empleados; si falta un dato, pregúntalo.' },
-      { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Primera conversación del proyecto', uso: 'Para comprobar que el proyecto está bien montado.',
+      { tipo: 'Esquema de prompt', donde: 'chat', secundaria: true, nombre: 'Primera conversación del proyecto', uso: 'Para comprobar que el proyecto está bien montado.',
         texto: 'Antes de empezar: resume en 5 líneas qué sabes de este proyecto (definiciones, datos, formato y reglas) y qué te falta para trabajar bien.' },
     ],
   },

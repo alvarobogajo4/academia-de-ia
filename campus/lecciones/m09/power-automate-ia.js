@@ -72,7 +72,7 @@ window.LECCIONES_V5['09-02'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'sistema', nombre: 'Prompt para un paso de flujo', uso: 'Dentro del generador de prompts o por API.',
         texto: 'Clasifica la consulta de un empleado al buzón de RR. HH.\nDevuelve solo JSON: {"categoria": "nomina|vacaciones|formacion|datos_personales|otra", "urgencia": "alta|media|baja", "resumen": "máximo 20 palabras", "contiene_datos_sensibles": true|false}\nSi dudas entre dos categorías, usa "otra".\nNo incluyas nombres ni datos del empleado en el resumen.\nConsulta: [texto del correo]' },
-      { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Pedir a Claude el diseño de un flujo', uso: 'Antes de abrir Power Automate.',
+      { tipo: 'Esquema de prompt', donde: 'chat', secundaria: true, nombre: 'Pedir a Claude el diseño de un flujo', uso: 'Antes de abrir Power Automate.',
         texto: 'Diseña un flujo de Power Automate para [proceso].\nDisparador: [qué lo inicia].\nPara cada paso: conector y acción, entradas, salidas y qué pasa si falla.\nIndica dónde va un prompt de IA (con su salida JSON) y dónde una aprobación humana.\nSolo conectores estándar de Microsoft 365 salvo que te diga otra cosa.' },
     ],
   },
