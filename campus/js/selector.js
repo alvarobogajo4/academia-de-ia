@@ -31,8 +31,8 @@ window.VistaSelector = (function () {
     agente: {
       empezar: { peq: ['06-01', 'Encargo a un agente con límites', 'Un encargo pequeño necesita objetivo, límites, cuándo parar y evidencia.'], grande: ['05-03', 'Primer mensaje de un proyecto grande', 'El primer mensaje de un proyecto grande prepara (estructura, plan, progreso), no construye.'] },
       continuar: { peq: ['01-00', 'Retomar un proyecto en una sesión nueva', 'El contexto vive en CLAUDE.md y progreso.md: apunta a ellos.'], grande: ['05-03', 'Mensaje de arranque de cada sesión', 'En proyectos por fases, cada sesión arranca leyendo el estado y la fase que toca.'] },
-      mejorar: { peq: ['01-00', 'Petición de mejora sobre algo que ya existe', 'Qué cambia, cómo lo reconocerás y qué no tocar, con su plan antes de actuar.'], grande: ['06-03', 'Petición en modo plan', 'Un cambio grande sobre algo que funciona: primero que investigue y proponga sin tocar nada.'] },
-      corregir: { peq: ['02-05', 'Corrección precisa', 'Señala qué está mal y cómo debería ser; pide que te enseñe la comprobación.'], grande: ['02-05', 'Empezar de nuevo sin perder lo hecho', 'Si el agente insiste en el error, sesión nueva con lo aprendido.'] },
+      mejorar: { peq: ['01-00', 'Petición de mejora sobre algo que ya existe', 'Qué cambia, cómo lo reconocerás y qué no tocar, con su plan antes de actuar.'], grande: ['10-02', 'Función nueva en algo que ya existe', 'Una mejora grande: describe qué podrá hacer el usuario paso a paso y aprueba el diseño antes de construir.'] },
+      corregir: { peq: ['02-05', 'Corrección precisa', 'Señala qué está mal y cómo debería ser; pide que te enseñe la comprobación.'], grande: ['10-04', 'Petición nueva tras dos fallos', 'Tras dos correcciones fallidas: /clear y una petición nueva con lo que ya se probó.'] },
       cerrar: { peq: ['05-06', 'Cierre de sesión', 'Deja el estado escrito: qué se hizo, qué falta y cómo seguir.'], grande: ['06-03', 'Cierre de fase con evidencia', 'Una fase termina con su comprobación, el progreso anotado y el commit propuesto.'] },
     },
     sistema: {

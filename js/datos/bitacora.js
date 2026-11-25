@@ -618,5 +618,13 @@ const BITACORA = [
     ],
     porque: 'El alumno no sabía qué estructura usar ni dónde. El problema no eran las plantillas, sino que faltaba la decisión previa: dónde hablas y en qué momento estás.',
     concepto: 'Decidir antes de escribir', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Módulo 10 «Dirigir agentes sin programar» y práctica con Claude',
+    hicimos: [
+      'Seis lecciones y prueba: ciclo de trabajo (Esc, /rewind y git), mejorar algo que ya existe, revisar sin saber programar, seguir/retomar/empezar de cero, encargar un proyecto completo y diagnosticar atascos.',
+      'Botón «Practicar en Claude» en los prompts de chat: copia el prompt y abre claude.ai. Se descartó abrir Claude con el texto en la dirección porque no está documentado oficialmente y los textos no deben viajar en una URL.',
+    ],
+    porque: 'El objetivo del alumno no es programar, sino dirigir, revisar y aceptar el trabajo de agentes en una empresa: eso se aprende con un método de jefe de proyecto, no con código.',
+    concepto: 'Dirigir sin programar', pilar: null,
   },
 ];

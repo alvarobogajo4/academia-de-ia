@@ -102,6 +102,16 @@ window.TEMARIO = [
     ],
     lecciones: ['09-01', '09-02', '09-03', '09-04', '09-05', '09-06', '09-07'],
     archivos: ['m09/mapear-procesos.js', 'm09/power-automate-ia.js', 'm09/flujo-extremo.js', 'm09/ciberseguridad.js', 'm09/publicar-html.js', 'm09/legalidad.js', 'm09/gobierno-caso.js', 'm09/prueba.js'] },
+  { id: '10', titulo: 'Dirigir agentes sin programar', lema: 'Pedir, revisar y aceptar trabajo de agentes como un jefe de proyecto exigente',
+    objetivos: [
+      'Trabajar con un agente en ciclos: pedir, plan, actuar, comprobar y guardar; y frenar o deshacer a tiempo.',
+      'Pedir mejoras precisas sobre algo que ya existe sin romper lo que funciona.',
+      'Revisar el trabajo de un agente sin leer código: evidencia, cuatro preguntas y segunda mirada.',
+      'Decidir cuándo seguir, retomar o empezar de cero una conversación.',
+      'Encargar y aceptar un proyecto completo con especificación y criterios de aceptación.',
+    ],
+    lecciones: ['10-01', '10-02', '10-03', '10-04', '10-05', '10-06'],
+    archivos: ['m10/ciclo.js', 'm10/mejorar-existente.js', 'm10/revisar.js', 'm10/sesiones-dia.js', 'm10/encargar-proyecto.js', 'm10/atascos.js', 'm10/prueba.js'] },
 ];
 
 window.LECCIONES_V5 = window.LECCIONES_V5 || {};

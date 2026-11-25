@@ -55,7 +55,7 @@ window.Acceso = (function () {
           <div class="my-12 lg:my-0">
             <p class="text-sm font-semibold tracking-wide text-white/60">CAMPUS · MÁSTER EN ARQUITECTURA DE IA</p>
             <p class="mt-4 max-w-md font-serif text-4xl font-semibold leading-tight sm:text-5xl">De usar Claude a diseñar sistemas con IA.</p>
-            <p class="mt-4 max-w-md text-white/70">Nueve módulos, práctica con tu propio trabajo y lo esencial a un clic.</p>
+            <p class="mt-4 max-w-md text-white/70">Diez módulos, práctica con tu propio trabajo y lo esencial a un clic.</p>
           </div>
           <p class="text-sm text-white/50">Acceso solo por invitación.</p>
         </div>

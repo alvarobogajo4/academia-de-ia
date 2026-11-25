@@ -44,6 +44,8 @@ window.C = (function () {
       ${sello(p.donde)}<span class="text-sm font-semibold text-navy">${esc(p.nombre)}</span>
       ${opciones.origen ? `<span class="text-xs text-tenue">${opciones.origen}</span>` : ''}
       <span class="no-imprimir ml-auto flex gap-3 text-sm font-medium">
+        ${p.donde === 'chat' || p.donde === 'ambos' ? `<button class="practicar text-accion hover:underline" data-texto="${esc(p.texto)}" title="Copia el prompt y abre Claude en otra pestaña: solo tienes que pegarlo y rellenar los huecos">Practicar en Claude ↗</button>` : ''}
+        ${p.donde === 'agente' ? `<span class="text-xs font-normal text-tenue" title="Cópialo y pégalo en Claude Code o Cowork">Para Claude Code o Cowork</span>` : ''}
         <button class="copiar text-accion hover:underline" data-texto="${esc(p.texto)}">Copiar</button>
         <button class="descargar text-accion hover:underline" data-nombre="${esc(p.nombre)}" data-texto="${esc(p.texto)}">.md</button>
       </span></div>
@@ -67,6 +69,14 @@ window.C = (function () {
     }
     const d = e.target.closest('.descargar');
     if (d) descargar(d.dataset.nombre, d.dataset.texto);
+    // Practicar: copia el prompt y abre Claude en una pestaña nueva (el texto no viaja en la dirección)
+    const pr = e.target.closest('.practicar');
+    if (pr) {
+      navigator.clipboard?.writeText(pr.dataset.texto).catch(() => {});
+      window.open('https://claude.ai/new', '_blank', 'noopener');
+      pr.textContent = 'Copiado: pégalo en Claude';
+      setTimeout(() => (pr.textContent = 'Practicar en Claude ↗'), 4000);
+    }
   });
 
   // ---------- Datos del temario ----------
