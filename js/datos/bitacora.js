@@ -784,4 +784,14 @@ const BITACORA = [
     porque: 'La academia ya enseña a hacer; esta fase convierte lo hecho en pruebas para el salto profesional: qué decir en una entrevista, cómo contarlo en el CV y cuánto portafolio llevas.',
     concepto: 'Del aprendizaje a la evidencia profesional', pilar: null,
   },
+  {
+    fecha: '2026-11-26', titulo: 'Modo oscuro del campus',
+    hicimos: [
+      'Los colores del diseño pasan a variables con dos versiones, clara y oscura; un botón en la cabecera elige Automático (el del sistema), Claro u Oscuro y se recuerda en el navegador.',
+      'La barra lateral y la franja «Hoy toca» siguen oscuras en los dos temas; los bloques destacados se invierten; los pocos colores fijos (errores, sellos) tienen su versión oscura; los PDF salen siempre en claro.',
+      'Propuesto con capturas en claro y oscuro antes de aplicarlo, y comprobado en ordenador y en móvil.',
+    ],
+    porque: 'Se estudia muchas horas y a cualquier hora: el tema oscuro cansa menos de noche. Y tener los colores en variables hace que cualquier cambio de diseño futuro se haga en un solo sitio.',
+    concepto: 'Sistema de diseño con tokens: un cambio, todo el sitio', pilar: null,
+  },
 ];

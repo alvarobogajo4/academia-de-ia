@@ -15,14 +15,50 @@
   // accion = enlaces (naranja oscuro, legible sobre blanco) · oro = destacar un dato · ok = completado · ojo = aviso
   // (los nombres navy/accion se mantienen para no tocar cada vista; sus valores son los nuevos)
   tailwind.config = { theme: { extend: {
+    // Los colores que cambian con el tema salen de variables CSS (ver :root más abajo); acento y oro son iguales en los dos
     colors: {
-      navy: '#141414', navy2: '#2A2A2A', tinta: '#1A1A1A', tenue: '#666461', linea: '#E4E2DD', suave: '#F3F1EC',
-      accion: '#C24A0E', acento: '#F2621C', acento2: '#C94C0F', oro: '#F4C24D', ok: '#1E8A5A', ojo: '#B7791F', fondo: '#FAFAF8',
+      navy: 'rgb(var(--navy) / <alpha-value>)', navy2: 'rgb(var(--navy2) / <alpha-value>)', tinta: 'rgb(var(--tinta) / <alpha-value>)',
+      tenue: 'rgb(var(--tenue) / <alpha-value>)', linea: 'rgb(var(--linea) / <alpha-value>)', suave: 'rgb(var(--suave) / <alpha-value>)',
+      accion: 'rgb(var(--accion) / <alpha-value>)', acento: '#F2621C', acento2: '#C94C0F', oro: '#F4C24D',
+      ok: 'rgb(var(--ok) / <alpha-value>)', ojo: 'rgb(var(--ojo) / <alpha-value>)', fondo: 'rgb(var(--fondo) / <alpha-value>)',
+      white: 'rgb(var(--white) / <alpha-value>)',
     },
     fontFamily: { sans: ['Archivo', 'system-ui', 'sans-serif'], serif: ['Archivo', 'system-ui', 'sans-serif'], lectura: ['Literata', 'Georgia', 'serif'], mono: ['"JetBrains Mono"', 'monospace'] },
   } } };
 </script>
+<script>
+  // Tema antes de pintar nada (evita el destello): 'auto' sigue al sistema; 'claro' u 'oscuro' lo fija el alumno
+  try { const t = localStorage.getItem('campus-tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
 <style>
+  /* ---------- Tema: tokens en canales RGB (Tailwind les aplica la opacidad) ---------- */
+  :root { color-scheme: light;
+    --navy: 20 20 20; --navy2: 42 42 42; --tinta: 26 26 26; --tenue: 102 100 97; --linea: 228 226 221; --suave: 243 241 236;
+    --accion: 194 74 14; --ok: 30 138 90; --ojo: 183 121 31; --fondo: 250 250 248; --white: 255 255 255; }
+  /* Oscuro: «white» es la superficie (tarjetas) y «navy» la tinta fuerte, así cada vista se invierte sin tocarla */
+  :root[data-tema="oscuro"] { color-scheme: dark;
+    --navy: 245 243 238; --navy2: 214 211 205; --tinta: 226 223 217; --tenue: 158 154 147; --linea: 56 54 50; --suave: 36 35 33;
+    --accion: 255 140 80; --ok: 80 196 140; --ojo: 230 178 84; --fondo: 17 17 16; --white: 27 27 25; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { color-scheme: dark;
+    --navy: 245 243 238; --navy2: 214 211 205; --tinta: 226 223 217; --tenue: 158 154 147; --linea: 56 54 50; --suave: 36 35 33;
+    --accion: 255 140 80; --ok: 80 196 140; --ojo: 230 178 84; --fondo: 17 17 16; --white: 27 27 25; } }
+  /* Zonas oscuras de serie (barra lateral, franja «Hoy toca»): siguen oscuras en los dos temas */
+  :root[data-tema="oscuro"] .banda { --navy: 32 31 29; --navy2: 48 47 44; --white: 250 250 248; --tinta: 26 26 26; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .banda { --navy: 32 31 29; --navy2: 48 47 44; --white: 250 250 248; --tinta: 26 26 26; } }
+  /* Sobre naranja, el texto sigue blanco */
+  :root[data-tema="oscuro"] .bg-acento { --white: 255 255 255; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .bg-acento { --white: 255 255 255; } }
+  /* Los pocos colores fijos (errores, sellos pastel), con su versión oscura */
+  :root[data-tema="oscuro"] .text-\[\#B91C1C\], :root[data-tema="oscuro"] .border-\[\#B91C1C\] { color: #F87171; border-color: #F87171; }
+  :root[data-tema="oscuro"] [class*="bg-[#F"], :root[data-tema="oscuro"] [class*="bg-[#E"] { background-color: rgb(var(--suave)); }
+  :root[data-tema="oscuro"] .text-\[\#92400E\] { color: #F5C26B; } :root[data-tema="oscuro"] .text-\[\#5B21B6\] { color: #C4B5FD; }
+  :root[data-tema="oscuro"] .text-\[\#1E293B\] { color: #CBD5E1; } :root[data-tema="oscuro"] .text-\[\#075985\] { color: #7DD3FC; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) .text-\[\#B91C1C\], :root:not([data-tema="claro"]) .border-\[\#B91C1C\] { color: #F87171; border-color: #F87171; }
+    :root:not([data-tema="claro"]) [class*="bg-[#F"], :root:not([data-tema="claro"]) [class*="bg-[#E"] { background-color: rgb(var(--suave)); }
+    :root:not([data-tema="claro"]) .text-\[\#92400E\] { color: #F5C26B; } :root:not([data-tema="claro"]) .text-\[\#5B21B6\] { color: #C4B5FD; }
+    :root:not([data-tema="claro"]) .text-\[\#1E293B\] { color: #CBD5E1; } :root:not([data-tema="claro"]) .text-\[\#075985\] { color: #7DD3FC; }
+  }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   .copiable { white-space: pre-wrap; word-break: break-word; }
@@ -44,6 +80,8 @@
   /* ---------- Impresión: manuales y fichas en PDF ---------- */
   @page { size: A4; margin: 16mm 15mm 18mm; }
   @media print {
+    /* Los PDF salen siempre en claro, sea cual sea el tema */
+    :root { --navy: 20 20 20 !important; --navy2: 42 42 42 !important; --tinta: 26 26 26 !important; --tenue: 102 100 97 !important; --linea: 228 226 221 !important; --suave: 243 241 236 !important; --accion: 194 74 14 !important; --ok: 30 138 90 !important; --ojo: 183 121 31 !important; --fondo: 250 250 248 !important; --white: 255 255 255 !important; color-scheme: light; }
     body { background: #fff !important; font-size: 10.5pt; }
     .no-imprimir, #lateral, #barra, #velo, #panel { display: none !important; }
     #contenido { padding: 0 !important; max-width: none !important; }
@@ -64,7 +102,7 @@
 <div id="acceso"></div>
 
 <div id="app" class="flex min-h-screen hidden">
-  <aside id="lateral" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-navy text-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0">
+  <aside id="lateral" class="banda fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-navy text-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0">
     <a href="#/" class="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5">
       <span class="grid h-8 w-8 place-items-center rounded-lg bg-acento text-lg font-black text-white">A</span>
       <span class="text-[17px] font-extrabold tracking-tight">Academia de IA</span>
@@ -90,7 +128,8 @@
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
       </button>
       <p id="miga" class="min-w-0 truncate text-sm text-tenue"></p>
-      <div id="acciones" class="ml-auto flex shrink-0 gap-2"></div>
+      <button id="tema" class="no-imprimir ml-auto shrink-0 rounded-full border border-linea px-3 py-1.5 text-sm text-tenue hover:border-navy hover:text-navy" title="Cambiar el tema: automático (el de tu sistema), claro u oscuro"></button>
+      <div id="acciones" class="flex shrink-0 gap-2"></div>
     </header>
     <div id="contenido" class="mx-auto max-w-6xl px-4 py-8 sm:px-8 lg:py-12"></div>
   </div>

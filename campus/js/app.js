@@ -52,7 +52,7 @@ window.App = (function () {
     const barras = window.COMPETENCIAS.map((c) => { const d = window.VistaRoles.dominio(c.id); return { c, pct: Math.max(d.pct, 2), real: d.pct, clave: clave.includes(c.id) }; });
     const modActual = sig ? sig.modulo : null;
     raiz.innerHTML = `${aviso}
-      <section class="print-color relative -mx-4 -mt-8 overflow-hidden bg-navy px-5 pb-9 pt-9 text-white sm:mx-0 sm:mt-0 sm:rounded-3xl sm:px-10 sm:pb-10 lg:-mt-4">
+      <section class="banda print-color relative -mx-4 -mt-8 overflow-hidden bg-navy px-5 pb-9 pt-9 text-white sm:mx-0 sm:mt-0 sm:rounded-3xl sm:px-10 sm:pb-10 lg:-mt-4">
         <div aria-hidden="true" class="pointer-events-none absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full" style="background:radial-gradient(circle,rgba(242,98,28,.32),rgba(242,98,28,0) 65%)"></div>
         <div class="relative grid items-end gap-9 xl:grid-cols-[1.3fr_1fr]">
           <div>
@@ -279,4 +279,21 @@ window.App = (function () {
   }
 
   return { lateral, mostrar, iniciar, preguntasPrueba };
+})();
+
+// ---------- Tema (automático, claro u oscuro), recordado en este navegador ----------
+(function () {
+  const b = document.getElementById('tema');
+  if (!b) return;
+  const orden = ['auto', 'claro', 'oscuro'];
+  const texto = { auto: '◐ Automático', claro: '☀ Claro', oscuro: '☾ Oscuro' };
+  let t = 'auto';
+  try { t = localStorage.getItem('campus-tema') || 'auto'; } catch (e) {}
+  const pintar = () => {
+    b.textContent = texto[t] || texto.auto;
+    b.setAttribute('aria-label', `Tema: ${t === 'auto' ? 'automático' : t}. Pulsa para cambiarlo`);
+    if (t === 'auto') delete document.documentElement.dataset.tema; else document.documentElement.dataset.tema = t;
+  };
+  b.onclick = () => { t = orden[(orden.indexOf(t) + 1) % orden.length]; try { localStorage.setItem('campus-tema', t); } catch (e) {} pintar(); };
+  pintar();
 })();
