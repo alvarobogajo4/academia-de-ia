@@ -1,11 +1,11 @@
-// Lección 09.2 · Power Automate + IA: las formas de unirlos (formato v5: solo datos)
+// Lección 09.2 · Power Automate + IA: las formas de unirlos (formato v6: ejemplo resuelto + entregable con rúbrica)
 // Fuentes: Microsoft Learn (prompts, prompt model settings, Copilot in Power Automate, Copilot Studio, conector Anthropic IP, AI subprocessor)
 // y Claude Docs · Claude in Microsoft Foundry (verificadas el 2026-11-25).
 window.LECCIONES_V5['09-02'] = {
   id: '09-02', modulo: '09', orden: 2,
   titulo: 'Power Automate + IA: cómo se unen',
   subtitulo: 'Cuatro formas de meter IA en tus flujos, y la quinta: que la IA te ayude a construirlos',
-  minutos: 25, minPractica: 30, dominios: ['D1', 'D4'],
+  minutos: 30, minPractica: 55, dominios: ['D1', 'D4'],
   aprender: [
     ['Conocer las vías', 'Prompts dentro del flujo, Copilot Studio, la API de Claude por conector y Claude para construir.'],
     ['Saber qué hay que activar', 'Licencias, créditos y permisos de administración, sobre todo con Claude en la UE.'],
@@ -32,6 +32,20 @@ window.LECCIONES_V5['09-02'] = {
     ['Pasa a la API solo si lo necesitas', 'Más control, pero más mantenimiento y una clave que custodiar.'],
   ],
   regla: '<strong>el flujo mueve, la IA entiende y la persona aprueba</strong>; y usa la vía que tu empresa ya tenga aprobada.',
+  resuelto: {
+    titulo: 'Copilot Chat, Claude o un flujo: automatizar los certificados de empresa',
+    situacion: 'En la lección 09.1, los certificados de empresa salieron como el primer proceso a automatizar: unas 60 solicitudes al mes por correo, cada una con su tipo (de empresa, de retenciones, de vida laboral interna), su idioma y su plantilla. Tu empresa tiene Copilot Chat y Power Automate; Claude lo usas aprobado para trabajo sin datos de personas. Tienes que decidir qué herramienta hace cada parte.',
+    decisiones: [
+      ['¿Qué herramienta para diseñar?', 'Claude, en el chat: diseñar el flujo, escribir las expresiones y documentarlo. No necesita datos de personas, solo la forma de las solicitudes (con ejemplos ficticios).'],
+      ['¿Y Copilot Chat?', 'Para dudas y redacciones puntuales del día a día. Según Microsoft, trabaja con protección de datos de empresa y no entrena con tus datos, pero sin la licencia de Microsoft 365 Copilot no usa los datos de la organización salvo que se los subas o pegues. Sirve para ayudarte, no para procesar 60 solicitudes al mes.'],
+      ['¿Qué hace el trabajo recurrente?', 'Un flujo de Power Automate. Llega el correo, la acción «Run a prompt» devuelve en JSON el tipo de certificado, el idioma y el código de empleado, se rellena la plantilla y una persona aprueba antes de enviarlo, porque es un documento oficial. El prompt, la salida JSON y la aprobación se diseñan como en el resto del módulo.'],
+      ['¿Qué cuesta?', 'Según Microsoft, un flujo que usa una acción de AI Builder es premium y necesita licencia premium de Power Automate. AI Builder se paga por capacidad (créditos), y desde el 1 de noviembre de 2026 las licencias nuevas o renovadas ya no traen créditos incluidos. Va en el coste del caso de negocio (lección 08.3), no se descubre después.'],
+      ['¿Y si quisiera Claude dentro del flujo?', 'Es posible como modelo del generador de prompts o por conector, pero en los tenants de la UE viene desactivado por defecto y lo decide el administrador con el DPD. Para este proceso, el modelo que ya está aprobado basta: lo comprueba la evaluación con 40 solicitudes (lección 07.1).'],
+    ],
+    resultado: { nombre: 'Diseño · certificados de empresa (qué herramienta hace qué)',
+      texto: 'DISEÑAR Y DOCUMENTAR → Claude (chat), con solicitudes ficticias\nDUDAS Y REDACCIONES PUNTUALES → Copilot Chat (protección de datos de empresa; sin datos de la organización salvo los que subas)\nPROCESO RECURRENTE → flujo de Power Automate:\n  1. Disparador: llega un correo al buzón de certificados\n  2. «Run a prompt» → JSON: {"tipo": "empresa|retenciones|vida_laboral|otro", "idioma": "es|en", "codigo_empleado": "…", "falta": [ ]}\n  3. Condición: si «otro» o falta algún dato → a una persona con la solicitud\n  4. Rellenar la plantilla del tipo e idioma con los datos de People Connect\n  5. Aprobación de una persona de Administración de personal (documento oficial)\n  6. Envío y registro en la lista de SharePoint\nLICENCIAS: Power Automate premium (acción de AI Builder) + créditos de AI Builder presupuestados\nEVALUACIÓN antes de activarlo: 40 solicitudes ficticias, tipo e idioma ≥ 95 %, 0 códigos inventados\nMEDICIÓN: horas al mes, solicitudes que van a persona, errores detectados en la aprobación' },
+    clave: 'no hay una herramienta ganadora: cada una hace la parte que hace mejor. Claude diseña, Copilot Chat ayuda en el día a día y el flujo hace el trabajo repetido, con una persona donde el documento es oficial y las licencias en el presupuesto desde el principio.',
+  },
   antesDespues: [
     ['Un flujo que reenvía todos los correos del buzón a una persona para que los lea y clasifique.',
      'Flujo: llega el correo → prompt que devuelve {"categoria", "urgencia", "resumen"} → condición por categoría → registro en lista de SharePoint → aviso al especialista.',
@@ -58,7 +72,25 @@ window.LECCIONES_V5['09-02'] = {
     ['Inventario de vías', 'Averigua qué vías tiene tu empresa activas (prompts, modelos, Copilot Studio, conectores) y anótalo.', 10],
     ['Diseña con Claude', 'Pide a Claude el diseño de un flujo para tu proceso del 09.1: disparador, pasos, dónde va la IA y dónde aprueba una persona.', 10],
     ['Tu primer prompt en un flujo', 'Si tienes el generador de prompts, crea uno que clasifique consultas ficticias y devuelva JSON.', 10],
+    ['Pregunta por las licencias', 'Averigua si en tu empresa los flujos premium y los créditos de AI Builder están disponibles y quién los aprueba.', 5],
   ],
+  entregable: {
+    titulo: 'Qué herramienta hace cada parte de tu proceso',
+    enunciado: 'Toma el proceso que elegiste en la lección 09.1 (o otro recurrente de tu trabajo) y decide, como en el ejemplo, qué parte hace Claude, cuál Copilot Chat y cuál un flujo de Power Automate, con el flujo paso a paso, las licencias y la evaluación previa. Usa solicitudes ficticias. Después, revísalo con el prompt de abajo y marca tu nivel en cada criterio.',
+    entrega: [
+      'El reparto: qué hace cada herramienta y por qué.',
+      'El flujo: disparador, prompt con su salida JSON, condiciones, aprobación humana y registro.',
+      'Licencias necesarias, evaluación antes de activarlo y cómo se medirá.',
+    ],
+    rubrica: [
+      ['Reparto de herramientas', 'Una sola herramienta para todo.', 'Cada parte con la herramienta que mejor la hace, con su motivo.', 'Y respeta lo aprobado por la empresa: no propone vías que TI no permite.'],
+      ['Flujo', 'Pasos vagos o la IA decide sola.', 'Disparador, prompt con JSON, condiciones y aprobación humana.', 'Y define qué pasa cuando falta un dato o la IA duda.'],
+      ['Licencias y coste', 'No se mencionan.', 'Licencias y créditos identificados.', 'Y van al coste del caso de negocio (lección 08.3).'],
+      ['Evaluación', 'Se activa sin probar.', 'Conjunto de casos y criterios antes de activarlo.', 'Con un criterio de tolerancia cero (lección 07.1).'],
+      ['Datos', 'Datos reales en herramientas no aprobadas.', 'Datos ficticios para diseñar; reales solo en lo aprobado.', 'Y la IA recibe solo los campos que necesita.'],
+    ],
+    revisar: 'Actúa como un arquitecto de automatización de Microsoft 365 en una empresa grande, exigente con licencias, seguridad y mantenimiento. Evalúa mi diseño con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<diseno>\n[pega aquí el reparto de herramientas, el flujo, las licencias y la evaluación]\n</diseno>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita de mi diseño que lo justifique y una mejora concreta.\nDime también qué preguntaría TI antes de aprobarlo.\nNo rediseñes el flujo: señala.',
+  },
   esencial: {
     resumen: [
       'Vías: prompt en el flujo, Copilot Studio, conector de la API, Claude en Foundry y la IA para construir.',
@@ -100,5 +132,8 @@ window.LECCIONES_V5['09-02'] = {
     ['Microsoft Learn · Anthropic (Independent Publisher) connector', 'https://learn.microsoft.com/en-us/connectors/anthropicip/'],
     ['Microsoft Learn · Connect to AI subprocessors', 'https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor'],
     ['Claude Docs · Claude in Microsoft Foundry', 'https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry'],
+    ['Microsoft Learn · Use your prompt in Power Automate', 'https://learn.microsoft.com/en-us/ai-builder/use-a-custom-prompt-in-flow'],
+    ['Microsoft Learn · AI Builder licensing overview', 'https://learn.microsoft.com/en-us/ai-builder/administer-licensing'],
+    ['Microsoft Learn · Copilot Chat privacy and protections', 'https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections'],
   ],
 };

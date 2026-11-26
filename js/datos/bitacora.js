@@ -763,4 +763,14 @@ const BITACORA = [
     porque: 'Era la pregunta del alumno desde el principio: cómo llevar algo hecho con IA a la web de la empresa. En una empresa, publicar es pedir a TI un alojamiento y un permiso con todo lo que necesitan para aprobarlo.',
     concepto: 'Publicar dentro de las reglas de TI', pilar: null,
   },
+  {
+    fecha: '2026-11-26', titulo: 'Fase 3 · Herramientas de Microsoft, adopción y transparencia retributiva',
+    hicimos: [
+      '09.2 en formato v6: qué hace Claude, qué Copilot Chat y qué un flujo con «Run a prompt», con el caso de los certificados de empresa y las licencias (flujo premium y créditos de AI Builder).',
+      '08.4 en formato v6: plan de adopción del equipo de administración de personal con ADKAR (dónde se atasca cada persona) y Kirkpatrick (si la formación cambia algo). NIST AI RMF en 09.7.',
+      'Lección nueva 08.6 «Transparencia retributiva con IA», escrita solo después de leer el articulado del Real Decreto-ley 39/2026 en el BOE: ofertas, solicitudes en dos meses, umbrales del 25 % y del 5 %, y fechas del 8/6/2027 y 8/6/2031. La 06.2 se corrige: retribución inicial y convenio, no «banda».',
+    ],
+    porque: 'La transparencia retributiva toca de lleno el trabajo del alumno (datos de plantilla y retribución) y es donde un analista con IA aporta más: cifras cuadradas, trazables y sin exponer a nadie, para que decidan las personas.',
+    concepto: 'Leer la norma en la fuente antes de enseñarla', pilar: null,
+  },
 ];

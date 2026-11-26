@@ -82,6 +82,7 @@ window.LECCIONES_V5['09-07'] = {
     ['¿Cómo se cuenta una automatización en el CV?', 'Con el resultado medido, los controles y las decisiones, sin datos de la empresa.'],
   ],
   masAlla: [
+    ['Un marco reconocido: NIST AI RMF', 'Si tu empresa quiere un marco de referencia para gobernar la IA, el AI Risk Management Framework del NIST (Estados Unidos) es de uso voluntario y organiza el trabajo en cuatro funciones: Govern (gobernar), Map (situar el contexto y los riesgos), Measure (medir) y Manage (gestionar). Tu ficha de gobierno encaja en él. Está en revisión, así que consulta siempre la versión vigente.'],
     ['Entornos', 'En organizaciones con Power Platform gestionado, los flujos se construyen en un entorno de desarrollo y se pasan a producción. Pregunta a TI cómo trabajan; es parte del gobierno.'],
     ['Tu proyecto P2', 'El hito P2 de Mi plan es exactamente esta lección hecha realidad: un proceso automatizado con IA, gobernado y medido. Será la pieza central de tu perfil.'],
   ],
@@ -91,5 +92,6 @@ window.LECCIONES_V5['09-07'] = {
   ],
   fuentes: [
     ['Microsoft Learn · Overview of cloud flows', 'https://learn.microsoft.com/en-us/power-automate/overview-cloud'],
+    ['NIST · AI Risk Management Framework', 'https://www.nist.gov/itl/ai-risk-management-framework'],
   ],
 };

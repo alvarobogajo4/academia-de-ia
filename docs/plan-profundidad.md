@@ -230,3 +230,12 @@ Los casos se cambian al profundizar cada lección en la fase 2, no aparte.
 | ISO/IEC 42001:2023 | La página de ISO devolvió 403: **sin comprobar**; no se enseña hasta leer una fuente oficial | — |
 
 Hecho: 09.5 en formato v6 (guía de bienvenida en la intranet y en Teams; solicitud a TI).
+
+### RDL 39/2026: articulado leído literal (2026-11-26)
+- ET art. 28.3: justificar en el registro diferencias entre promedios por sexo del 25 % o más (50 o más personas) o de al menos el 5 % (100 o más). Art. 28.4: nulas las cláusulas que impiden revelar la propia retribución. Art. 59.3: prescripción a los tres años desde que cesa la discriminación.
+- RD 902/2020 art. 10: derecho a pedir por escrito la retribución individual y las medias por sexo (anuales y por hora), una vez al año o si hay cambios; respuesta en dos meses. Art. 11: empresas de 50 o más informan sobre la brecha a la Comisión para el seguimiento de la transparencia retributiva, previa consulta a la representación legal; anual con 250 o más, cada tres años de 50 a 249.
+- RD 902/2020, nueva disposición transitoria segunda: primera información antes del 8/6/2027 (150 o más) y antes del 8/6/2031 (50 a 149). El preámbulo dice 7 de junio (calendario de la directiva): manda el articulado.
+- Ley 3/2023 art. 5 g): ofertas con la retribución inicial del puesto y el convenio aplicable; prohibido preguntar el historial retributivo. No aparece «banda» en las ofertas.
+- Entrada en vigor: el día siguiente a su publicación (19/11/2026).
+
+Hecho en la fase 3: 09.5 y 09.2 (Copilot Chat, Claude o un flujo; licencias) en v6; 08.4 con ADKAR y Kirkpatrick en v6; NIST AI RMF en 09.7; lección nueva 08.6 «Transparencia retributiva con IA»; 06.2 corregida (retribución inicial y convenio, no banda). Pendiente: ISO/IEC 42001 (sin fuente leída).

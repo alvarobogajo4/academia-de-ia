@@ -44,5 +44,11 @@ window.PRUEBAS_V5['09'] = {
     { d: '09.5 · D4', p: '¿Qué necesitas de TI para mostrar tu HTML con el elemento web «Insertar»?',
       o: ['Nada: se pega el código con sus scripts', 'Un alojamiento HTTPS aprobado y que su dominio esté permitido para insertar contenido en el sitio', 'Que permitan insertar desde cualquier dominio', 'Una cuenta de administrador global para ti'], c: 1,
       e: 'Se inserta un iframe HTTPS de un dominio permitido; Microsoft desaconseja permitir cualquier dominio.' },
+    { d: '09.2 · D4', p: 'Para tramitar 60 solicitudes de certificados al mes, ¿qué herramienta hace el trabajo recurrente?',
+      o: ['Copilot Chat, pegando cada solicitud', 'Un flujo de Power Automate con «Run a prompt» y aprobación humana', 'Claude en el chat con los datos reales', 'Ninguna: no se puede automatizar'], c: 1,
+      e: 'Claude diseña, Copilot Chat ayuda en lo puntual y el flujo hace lo repetido, con una persona aprobando el documento oficial.' },
+    { d: '09.2 · D4', p: 'Según Microsoft, ¿qué licencia necesita un flujo que usa una acción de AI Builder?',
+      o: ['Ninguna adicional', 'Power Automate premium, además de créditos de AI Builder', 'Solo Copilot Chat', 'Una cuenta personal'], c: 1,
+      e: 'Un flujo con acciones de AI Builder es premium y AI Builder se paga por capacidad: va al coste del caso de negocio.' },
   ],
 };
