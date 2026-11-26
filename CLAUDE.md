@@ -129,9 +129,10 @@ campus/                 → MÁSTER v5 (se construye al lado de la web antigua y
   js/estado.js          → estado del alumno (lecciones, prácticas, pruebas, actividad, objetivos, metas) en local y en la tabla campus_progreso; fusión por marca de tiempo
   js/progreso.js        → Mi progreso: nivel, ritmo y fin estimado, racha, calendario, objetivos diarios/semanales, metas, dominios
   js/tarjetas.js        → Tarjetas de repaso (glosario y repaso de lecciones; claves 'g:LID:i' y 'r:LID:i' en el repaso espaciado de estado.js). «Decide tú» en cada lección = preguntas de la prueba cuyo campo d empieza por «MM.O»
-  js/entrevista.js      → Modo entrevista: window.ENTREVISTA (lecciones/m08/entrevista.js, protegido) + repaso de todas las lecciones
+  js/entrevista.js      → Modo entrevista: window.ENTREVISTA (lecciones/m08/entrevista.js, protegido) + repaso de todas las lecciones. Filtro «Preparar para» por rol: preguntas con f = familia del rol y las de lecciones que trabajan sus competencias
   js/selector.js        → Selector de prompts: dónde (chat/agente/sistema) × momento × tamaño → plantilla de una lección (busca por id y nombre, no duplica)
-  js/roles.js           → Mi rol objetivo: roles elegidos (estado.roles) y dominio de las 12 competencias. Datos en js/datos/competencias.js (COMPETENCIAS, LECCION_COMPETENCIAS: toda lección nueva debe tener entrada, ROLES). Plan en docs/plan-profundidad.md
+  js/roles.js           → Guía de CV y LinkedIn por familia de rol: window.CV_ROLES en lecciones/m08/cv-roles.js (PROTEGIDO: lleva el perfil real del alumno; nunca en js/datos, que es público). contenido.js solo acepta archivos con LECCIONES_V5, PRUEBAS_V5, ENTREVISTA o CV_ROLES
+  js/roles.js (vista)   → Mi rol objetivo: roles elegidos (estado.roles) y dominio de las 12 competencias. Datos en js/datos/competencias.js (COMPETENCIAS, LECCION_COMPETENCIAS: toda lección nueva debe tener entrada, ROLES). Plan en docs/plan-profundidad.md
   js/plan.js            → Mi plan: plan semanal hasta la fecha objetivo, diagnóstico (módulo con prueba aprobada = dominado), repaso espaciado (2/7/21 días) e hitos de carrera. Orden de la ruta en RUTA
   js/nucleo.js          → utilidades, piezas comunes (tabla, caja, plantilla copiable/descargable), progreso
   js/leccion.js         → vista de lección v5 (8 pasos + Lo esencial + Para ir más allá); la reutiliza el manual

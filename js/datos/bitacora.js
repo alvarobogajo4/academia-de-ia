@@ -773,4 +773,15 @@ const BITACORA = [
     porque: 'La transparencia retributiva toca de lleno el trabajo del alumno (datos de plantilla y retribución) y es donde un analista con IA aporta más: cifras cuadradas, trazables y sin exponer a nadie, para que decidan las personas.',
     concepto: 'Leer la norma en la fuente antes de enseñarla', pilar: null,
   },
+  {
+    fecha: '2026-11-26', titulo: 'Fase 4 · Comprar IA, entrevistas por rol, CV y LinkedIn y portafolio en el plan',
+    hicimos: [
+      'Lección nueva 08.7 «Comprar IA»: evaluar dos propuestas de proveedores (una de alto riesgo) con preguntas por escrito, prueba con casos propios, coste completo y una matriz con pesos escrita antes de las demostraciones.',
+      'Modo entrevista por rol: 24 preguntas nuevas, cuatro por familia de roles, con respuestas que citan los entregables, y un filtro para preparar un rol concreto.',
+      'Guía de CV y LinkedIn en cada rol de «Mi rol objetivo», hecha con el perfil real del alumno y protegida en el almacén privado; los resultados sin medir quedan como huecos.',
+      'Hitos de portafolio en «Mi plan» que se marcan solos al llegar a 4, 8 y 12 entregables competentes.',
+    ],
+    porque: 'La academia ya enseña a hacer; esta fase convierte lo hecho en pruebas para el salto profesional: qué decir en una entrevista, cómo contarlo en el CV y cuánto portafolio llevas.',
+    concepto: 'Del aprendizaje a la evidencia profesional', pilar: null,
+  },
 ];

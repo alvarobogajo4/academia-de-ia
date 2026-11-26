@@ -56,5 +56,11 @@ window.PRUEBAS_V5['08'] = {
     { d: '08.6 · D5', p: 'En una empresa de 600 personas, un grupo muestra una diferencia del 5,9 % entre promedios por sexo. ¿Qué hace la IA?',
       o: ['Redactar la justificación', 'Marcar el grupo y preparar el detalle para que las personas responsables lo justifiquen', 'Ocultar el grupo', 'Nada: no supera ningún umbral'], c: 1,
       e: 'Con 100 o más personas, a partir del 5 % hay que justificar en el registro; la justificación la escriben personas, con Legal.' },
+    { d: '08.7 · D1', p: 'Un proveedor ofrece puntuar y ordenar automáticamente las candidaturas. ¿Qué haces primero?',
+      o: ['Pedir una demostración', 'Clasificar el uso: es de alto riesgo en empleo y exige evaluación de impacto, supervisión humana e información', 'Comparar el precio con otros', 'Probarlo con las candidaturas reales del último proceso'], c: 1,
+      e: 'La clasificación fija qué hay que exigir. Y nunca datos reales en una prueba sin contrato ni visto bueno del DPD.' },
+    { d: '08.7 · D1', p: '¿Cuándo se escribe la matriz de criterios con sus pesos?',
+      o: ['Después de ver las demostraciones', 'Antes de ver ninguna demostración', 'Cuando el proveedor la envía', 'No hace falta'], c: 1,
+      e: 'Así decides con tus criterios y no con la mejor presentación.' },
   ],
 };

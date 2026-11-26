@@ -239,3 +239,9 @@ Hecho: 09.5 en formato v6 (guía de bienvenida en la intranet y en Teams; solici
 - Entrada en vigor: el día siguiente a su publicación (19/11/2026).
 
 Hecho en la fase 3: 09.5 y 09.2 (Copilot Chat, Claude o un flujo; licencias) en v6; 08.4 con ADKAR y Kirkpatrick en v6; NIST AI RMF en 09.7; lección nueva 08.6 «Transparencia retributiva con IA»; 06.2 corregida (retribución inicial y convenio, no banda). Pendiente: ISO/IEC 42001 (sin fuente leída).
+
+## 10. Fase 4 (2026-11-26)
+- Lección nueva 08.7 «Comprar IA» (v6): clasificar el uso, preguntas por escrito, prueba con casos propios, coste completo y matriz con pesos; caso de dos proveedores ficticios.
+- Modo entrevista por rol: 24 preguntas nuevas (4 por familia, campo f) con respuestas que citan los entregables; filtro «Preparar para» con los roles elegidos.
+- Guía de CV y LinkedIn por familia de rol con el perfil real del alumno (titular en español e inglés, «Acerca de», líneas de CV con [huecos] para resultados medidos, piezas de portafolio). Protegida en m08/cv-roles.js.
+- Hitos de «Mi plan»: tres hitos de portafolio (4, 8 y 12 entregables competentes) que se marcan solos; referencias a la guía de CV y al modo entrevista.

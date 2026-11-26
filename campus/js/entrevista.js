@@ -3,12 +3,24 @@
 window.VistaEntrevista = (function () {
   const { esc } = window.C;
   let fuente = 'entrevista';   // 'entrevista' | 'repaso' | 'todo'
+  let rolSel = '';             // '' = todos los roles; si no, id de window.ROLES
   let cola = []; let actual = null; let marcador = { bien: 0, medias: 0, mal: 0 };
+
+  // Roles que se ofrecen en el filtro: los elegidos en «Mi rol objetivo» o, si no hay, los de prioridad 1
+  function rolesFiltro() {
+    const mios = (window.Estado.roles ? window.Estado.roles() : []).map((id) => window.ROLES.find((r) => r.id === id)).filter(Boolean);
+    return mios.length ? mios : window.ROLES.filter((r) => r.prioridad === 1);
+  }
 
   function banco() {
     const ent = (window.ENTREVISTA || []).map((q) => ({ ...q, origen: 'Entrevista' }));
-    const rep = Object.values(window.LECCIONES_V5).flatMap((L) => (L.repaso || []).map(([p, r]) => ({ p, r, l: L.id, t: `Lección ${L.modulo}.${L.orden}`, origen: 'Repaso' })));
-    return fuente === 'entrevista' ? ent : fuente === 'repaso' ? rep : [...ent, ...rep];
+    const rep = Object.values(window.LECCIONES_V5).flatMap((L) => (L.repaso || []).map(([p, r]) => ({ p, r, l: L.id, t: `Lección ${window.C.etiqueta(L)}`, origen: 'Repaso' })));
+    const todo = fuente === 'entrevista' ? ent : fuente === 'repaso' ? rep : [...ent, ...rep];
+    const R = rolSel && window.ROLES.find((r) => r.id === rolSel);
+    if (!R) return todo;
+    // Con un rol elegido: las preguntas de su familia y las de lecciones que trabajan sus competencias clave o importantes
+    const comps = new Set([...R.clave, ...(R.importante || [])]);
+    return todo.filter((q) => (q.f ? q.f === R.familia : (window.LECCION_COMPETENCIAS[q.l] || []).some((c) => comps.has(c))));
   }
   const barajar = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   function siguiente() { if (!cola.length) cola = barajar(banco()); actual = cola.shift() || null; }
@@ -21,6 +33,9 @@ window.VistaEntrevista = (function () {
         <h1 class="mt-2 font-serif text-4xl font-semibold text-navy">Modo entrevista</h1>
         <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">Responde como en una entrevista real (por escrito o en voz alta) y compárate con la respuesta modelo.</p>
       </header>
+      <div class="mb-3 flex flex-wrap items-center gap-2 text-sm"><span class="mr-1 font-semibold text-navy">Preparar para:</span>${[['', 'Todos los roles'], ...rolesFiltro().map((r) => [r.id, r.titulo.split(' (')[0]])].map(([v, t]) => `
+        <button data-rol="${v}" class="rounded-full border px-3 py-1.5 ${rolSel === v ? 'border-acento bg-acento text-white' : 'border-linea hover:border-navy'}">${esc(t)}</button>`).join('')}
+        <a href="#/roles" class="text-accion hover:underline">Elegir mis roles</a></div>
       <div class="mb-6 flex flex-wrap items-center gap-2 text-sm">${[['entrevista', 'Preguntas de entrevista'], ['repaso', 'Repaso de las lecciones'], ['todo', 'Todo']].map(([v, t]) => `
         <button data-fuente="${v}" class="rounded-full border px-3 py-1.5 ${fuente === v ? 'border-navy bg-navy text-white' : 'border-linea hover:border-navy'}">${t}</button>`).join('')}
         <span class="ml-auto text-tenue">Esta sesión: <span class="font-semibold text-ok">${marcador.bien}</span> bien · <span class="font-semibold text-accion">${marcador.medias}</span> a medias · <span class="font-semibold text-[#B91C1C]">${marcador.mal}</span> a repasar</span></div>
@@ -39,6 +54,7 @@ window.VistaEntrevista = (function () {
         </div></div>` : '<p class="text-tenue">No hay preguntas disponibles: publica o carga los módulos.</p>'}
       <p class="mt-6 max-w-3xl text-sm text-tenue">Consejo: para practicar con preguntas nuevas y corrección, usa la plantilla «Entrevistador técnico» de la lección 01.A1 con «Practicar en Claude».</p>`;
     raiz.querySelectorAll('[data-fuente]').forEach((b) => (b.onclick = () => { fuente = b.dataset.fuente; cola = []; actual = null; render(raiz); }));
+    raiz.querySelectorAll('[data-rol]').forEach((b) => (b.onclick = () => { rolSel = b.dataset.rol; cola = []; actual = null; render(raiz); }));
     const ver = raiz.querySelector('#ver');
     if (ver) ver.onclick = () => { raiz.querySelector('#modelo').classList.remove('hidden'); ver.classList.add('hidden'); };
     raiz.querySelectorAll('[data-nota]').forEach((b) => (b.onclick = () => {

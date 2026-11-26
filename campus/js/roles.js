@@ -36,6 +36,24 @@ window.VistaRoles = (function () {
   const barra = (pct) => `<div class="h-2 overflow-hidden rounded-full bg-suave"><div class="h-full rounded-full ${pct >= 80 ? 'bg-ok' : 'bg-navy'}" style="width:${pct}%"></div></div>`;
   const etiquetaPrioridad = (p) => ['', 'Objetivo · marzo de 2027', 'Con algo más de experiencia', 'Opcional o más adelante'][p];
 
+  // Guía de CV y LinkedIn de la familia del rol (window.CV_ROLES, contenido protegido del módulo 08)
+  function guiaCV(r) {
+    const G = window.CV_ROLES && window.CV_ROLES.familias[r.familia];
+    if (!G) return '';
+    const P = (nombre, texto) => window.C.plantilla({ tipo: 'Plantilla', nombre, texto });
+    const piezas = (G.portafolio || []).map((id) => { const L = window.C.leccion(id); if (!L) return '';
+      const ok = L.entregable && window.Estado.entregableCompetente(L.id, L.entregable.rubrica.length);
+      return `<li><a href="#/leccion/${L.id}" class="text-accion hover:underline">${window.C.etiqueta(L)} · ${esc(L.entregable ? L.entregable.titulo : L.titulo)}</a>${ok ? ' <span class="text-ok">✓ competente</span>' : ''}</li>`; }).join('');
+    return `<details class="rounded-md border border-linea"><summary class="cursor-pointer px-4 py-3 font-medium text-navy">Tu CV y LinkedIn para este rol</summary>
+      <div class="space-y-4 border-t border-linea p-4">
+        <p class="text-sm text-tenue">${esc(window.CV_ROLES.aviso)}</p>
+        ${P('Titular de LinkedIn', `${G.titular}\n\nEn inglés:\n${G.titularEn}`)}
+        ${P('«Acerca de» de LinkedIn', G.acerca.replace('[rol]', r.titulo.split(' (')[0]))}
+        ${P('Líneas de CV', `${G.lineas.map((l) => `- ${l}`).join('\n')}\n\nFormación: ${window.CV_ROLES.formacion}`)}
+        ${piezas ? `<div><p class="text-sm font-semibold text-navy">Piezas de portafolio que respaldan este CV</p><ul class="mt-1 space-y-1 text-sm">${piezas}</ul></div>` : ''}
+      </div></details>`;
+  }
+
   function tarjetaRol(r) {
     const pre = preparacion(r); const sp = siguientePaso(r);
     const linea = (cid, tipo) => { const d = dominio(cid); return `<li class="space-y-1">
@@ -50,6 +68,7 @@ window.VistaRoles = (function () {
       ${sp ? `<a href="#/leccion/${sp.siguiente.id}" class="flex items-center justify-between gap-3 rounded-md bg-suave px-4 py-3 hover:bg-linea/60">
         <span class="min-w-0 text-[15px]"><span class="block text-xs text-tenue">Siguiente paso · refuerza ${sp.c} ${esc(comp(sp.c).titulo)}</span><span class="font-medium text-navy">${window.C.etiqueta(sp.siguiente)} · ${esc(sp.siguiente.titulo)}</span></span><span class="text-accion">→</span></a>` : ''}
       <p class="text-[15px]"><span class="font-semibold text-navy">Fuera de la academia:</span> ${esc(r.falta)}</p>
+      ${guiaCV(r)}
       <button data-rol="${r.id}" class="text-sm text-tenue underline hover:text-navy">Quitar de mis roles</button>
     </article>`;
   }

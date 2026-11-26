@@ -12,13 +12,16 @@ window.VistaPlan = (function () {
   const BLOQUE_PROYECTO = 180;   // minutos por semana reservados al proyecto del portafolio
   const MIN_SIN_PUBLICAR = 45;   // estimación para lecciones del temario aún no escritas
   const HITOS = [
-    ['linkedin-1', '2026-12-07', 'LinkedIn: titular y «Acerca de» provisionales', 'Tu posicionamiento: analista de RR. HH. que automatiza procesos con IA de forma segura.'],
+    ['linkedin-1', '2026-12-07', 'LinkedIn: titular y «Acerca de» provisionales', 'Parte de la guía de tu rol en «Mi rol objetivo»: analista de RR. HH. que automatiza procesos con IA de forma segura.'],
+    ['portafolio-4', '2026-12-20', 'Portafolio: 4 entregables competentes', 'La base de cualquier rol: especificar (05.2), mapear un proceso (09.1), evaluar (07.1) y el caso de negocio (08.3). Se marca solo.', 4],
     ['p1', '2026-12-31', 'P1 · Copiloto de informes de RR. HH.', 'Proyecto final, fases 1-3: con Claude Code, exportación ficticia → informe con cifras cuadradas.'],
     ['linkedin-2', '2027-01-10', 'Publicación en LinkedIn: el caso P1', 'Problema, decisiones, resultado medido. Sin datos de la empresa.'],
-    ['cv', '2027-01-15', 'CV nuevo con resultados medidos', 'Cada línea con resultado y criterio (lección 08.5).'],
+    ['cv', '2027-01-15', 'CV nuevo con resultados medidos', 'Parte de las líneas de CV de tu rol en «Mi rol objetivo» y rellena los huecos con cifras medidas (lección 08.5).'],
+    ['portafolio-8', '2027-01-25', 'Portafolio: 8 entregables competentes', 'Añade las piezas de tu familia de roles (las verás en «Mi rol objetivo»). Se marca solo.', 8],
     ['p2', '2027-01-31', 'P2 · Proceso automatizado con Power Automate e IA', 'Proyecto final, fase 3: flujo con IA, aprobación humana y registro (módulos 09 y 12).'],
     ['candidaturas', '2027-02-01', 'Empezar a enviar candidaturas', 'Unas cinco por semana, adaptando el CV a cada puesto.'],
-    ['entrevistas', '2027-02-15', 'Tres casos para entrevistas', 'P1, P2 y la adopción en tu equipo, contados en cinco minutos cada uno.'],
+    ['entrevistas', '2027-02-15', 'Tres casos para entrevistas', 'P1, P2 y la adopción en tu equipo, contados en cinco minutos cada uno; practica con el modo entrevista filtrado por tu rol.'],
+    ['portafolio-12', '2027-02-28', 'Portafolio: 12 entregables competentes', 'Con ellos, tus respuestas de entrevista citan trabajo hecho, no teoría. Se marca solo.', 12],
     ['portafolio', '2027-03-01', 'Portafolio publicado', 'Proyectos propios con datos ficticios: nada de tu empresa.'],
     ['p3', '2027-03-15', 'Proyecto final: caso insignia', 'Proyecto final, fases 4-5: medido, gobernado y presentado como caso de estudio.'],
   ];
@@ -116,14 +119,17 @@ window.VistaPlan = (function () {
     return seccion('Repaso de hoy', 'Las preguntas que fallaste vuelven a los 2, 7 y 21 días. Recordar sin mirar es lo que fija lo aprendido.', cuerpo + `<p class="text-[15px]"><a href="#/tarjetas" class="font-medium text-accion underline">Tarjetas de repaso</a>${t ? ` · ${t} te tocan hoy` : ' · términos y preguntas de tus lecciones completadas'}</p>`, 'repaso');
   }
 
+  const entregablesOk = () => Object.values(window.LECCIONES_V5).filter((L) => L.entregable && E().entregableCompetente(L.id, L.entregable.rubrica.length)).length;
+
   function hitos() {
     const hoy = E().hoy();
     return seccion('Hitos de carrera', 'Lo que convierte lo aprendido en un puesto: proyectos con resultados, LinkedIn, CV y entrevistas.',
-      `<ol class="divide-y divide-linea rounded-lg border border-linea">${HITOS.map(([id, fecha, titulo, detalle]) => {
-        const ok = E().hito(id); const tarde = !ok && fecha < hoy;
-        return `<li><label class="flex cursor-pointer items-start gap-4 px-5 py-3 hover:bg-suave">
-          <input type="checkbox" data-hito="${id}" ${ok ? 'checked' : ''} class="mt-1 h-4 w-4 accent-[#14234B]">
-          <span class="min-w-0 flex-1"><span class="block font-medium ${ok ? 'text-tenue line-through' : 'text-navy'}">${titulo}</span><span class="block text-sm text-tenue">${detalle}</span></span>
+      `<ol class="divide-y divide-linea rounded-lg border border-linea">${HITOS.map(([id, fecha, titulo, detalle, meta]) => {
+        // Los hitos con meta se calculan solos: entregables en nivel competente o superior
+        const ok = meta ? entregablesOk() >= meta : E().hito(id); const tarde = !ok && fecha < hoy;
+        return `<li><label class="flex ${meta ? '' : 'cursor-pointer'} items-start gap-4 px-5 py-3 hover:bg-suave">
+          <input type="checkbox" ${meta ? 'disabled' : `data-hito="${id}"`} ${ok ? 'checked' : ''} class="mt-1 h-4 w-4 accent-[#141414]">
+          <span class="min-w-0 flex-1"><span class="block font-medium ${ok ? 'text-tenue line-through' : 'text-navy'}">${titulo}</span><span class="block text-sm text-tenue">${detalle}${meta ? ` Llevas <strong class="text-navy">${Math.min(entregablesOk(), meta)} de ${meta}</strong>.` : ''}</span></span>
           <span class="shrink-0 text-sm font-medium ${tarde ? 'text-[#B91C1C]' : 'text-tenue'}">${tarde ? 'Retrasado · ' : ''}${corta(fecha)}</span></label></li>`;
       }).join('')}</ol>`);
   }
