@@ -676,5 +676,13 @@ const BITACORA = [
     ],
     porque: 'Una web pública cambia las suposiciones: lo que en local fallaba con un error, en producción puede «funcionar» de forma peligrosa. Se comprueba atacando lo que se publica, no suponiendo.',
     concepto: 'Desplegar y verificar en producción', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Contenido publicado y caché de Supabase',
+    hicimos: [
+      'El despliegue de Cloudflare se quedó atascado 19 h en la fase final; se relanzó con un commit vacío y se comprobó desde fuera (404 real, nada privado accesible).',
+      'Publicados los 12 módulos. En la web pública el módulo 05 seguía mostrando la versión vieja: Supabase guarda cada archivo en caché 1 hora. Arreglado pidiendo el archivo con una marca (?v=) que cambia en cada carga.',
+    ],
+    porque: '«Publicado» no es «visible»: entre el almacén y el alumno hay cachés. Se verifica mirando lo que recibe el usuario final, no lo que se subió.',
+    concepto: 'Cachés y verificación de extremo a extremo', pilar: null,
   },
 ];

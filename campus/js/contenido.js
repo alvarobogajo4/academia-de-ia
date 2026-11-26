@@ -21,7 +21,8 @@ window.Contenido = (function () {
     for (const M of modulos()) {
       try {
         if (local()) { for (const f of M.archivos) await cargarScript(`lecciones/${f}`); continue; }
-        const { data, error } = await cliente.storage.from(ALMACEN).download(`m${M.id}.js`);
+        // ?v= evita la caché de Supabase (guarda cada archivo 1 h): así se ve siempre lo último publicado.
+        const { data, error } = await cliente.storage.from(ALMACEN).download(`m${M.id}.js?v=${Date.now()}`);
         if (error) throw error;
         const url = URL.createObjectURL(new Blob([await data.text()], { type: 'text/javascript' }));
         await cargarScript(url);
