@@ -38,5 +38,12 @@ window.PRUEBAS_V5['02'] = {
     { d: '02.6 · D5', p: 'Quieres analizar el absentismo y la exportación incluye nombres y diagnósticos médicos. ¿Qué haces antes de subirla?',
       o: ['Nada, la cuenta de empresa es segura', 'Copia reducida: solo las columnas necesarias, IDs en vez de nombres, sin diagnósticos y grupos pequeños agregados', 'Subirla en modo incógnito', 'Pedir a Claude que no mire los nombres'], c: 1,
       e: 'Minimización del RGPD: solo los datos necesarios, seudonimizados y agregados. El incógnito no hace los datos confidenciales.' },
+    // Añadidas en la fase 2 (2026-11-26), al final para no mover los índices del repaso
+    { d: '02.3 · D3', p: 'Te piden «analiza la encuesta de clima y propón un plan de acción para cada área». ¿Cómo lo planteas?',
+      o: ['Un prompt por secciones muy completo con todo', 'Una cadena: explorar los datos, proponer análisis, validar riesgos y ejecutar el elegido', 'Un esquema corto para no liar a Claude', 'Pedírselo a un agente sin más'], c: 1,
+      e: 'El resultado no cabe en una frase y mezcla requisitos distintos: se encadena, comprobando cada paso antes del siguiente.' },
+    { d: '02.3 · D3', p: '¿Cuál de estas NO es una señal de que una tarea es demasiado grande para un solo prompt?',
+      o: ['No sabrías cómo comprobar el resultado', 'La petición dice «revísalo todo»', 'La tarea tiene una sola regla con su porqué', 'Si fallara, tendrías que deshacer partes que estaban bien'], c: 2,
+      e: 'Una regla con su porqué es una buena petición, no una señal de tamaño.' },
   ],
 };

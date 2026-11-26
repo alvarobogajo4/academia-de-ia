@@ -82,6 +82,14 @@ Pedido por el alumno: más profundidad, más práctica y, sobre todo, **saber cu
 ### Formato v5 (desde 2026-11-23): el del campus
 Lección de referencia: `campus/lecciones/m02/corregir.js`. Ocho pasos fijos: qué vas a aprender (3) → la idea (texto + visual: tarjetas, tabla o flujo) → cómo se hace → antes y después → si te pasa esto… (tabla) → errores frecuentes → ponlo en práctica (ejercicios de 5-15 min con su trabajo) → lo esencial (resumen, tabla clave, plantillas con `tipo`). Lo profundo va plegado en «Para ir más allá». Cada plantilla que es un prompt lleva `donde`: 'chat' | 'agente' | 'ambos' | 'sistema' (sello; ver lección 01.0 La brújula). Una plantilla principal por lección; las demás llevan `secundaria: true` (se pliegan en la lección y siguen en Biblioteca y manual). El orden de estudio lo da `lecciones` del temario y `orden` en cada lección; los id no se cambian nunca (el progreso se guarda por id). Las lecciones de ampliación van en `opcionales` del temario con `orden: 'A1'`, `'A2'`… (etiqueta «MM.A1»): se estudian, pero no cuentan para el avance, el plan ni la nota de la prueba. Si se fusiona una lección, su id va a `FUSIONADAS` en estado.js (traslada el progreso) y las preguntas de su prueba cambian su `d` a la lección que la absorbe. Cada lección lleva `glosario`, `repaso`, `dominios` de certificación y `fuentes` oficiales verificadas. Una sola fuente: la lección alimenta el panel «Lo esencial», la Biblioteca, el pack .md y el manual en PDF. En los textos que se pintan como HTML, escribir las etiquetas como &lt;…&gt;. Comprobar el PDF real generándolo.
 
+### Formato v6 (desde 2026-11-26, fase 2 del plan docs/plan-profundidad.md)
+Lección piloto: `campus/lecciones/m02/esquemas.js` (02.3). Es el formato v5 más dos campos opcionales que pinta `campus/js/leccion.js`:
+- `resuelto`: ejemplo resuelto dentro de «Cómo se hace». Incluye `{ titulo, situacion, decisiones: [[pregunta, decisión]], resultado: { donde, nombre, texto }, clave }`: las decisiones de un experto con su porqué y el resultado copiable.
+- `entregable`: al final de «Ponlo en práctica». Incluye `{ titulo, enunciado, entrega: [...], rubrica: [[criterio, insuficiente, competente, experto]], revisar }`. En `revisar`, el marcador `{rubrica}` se sustituye por la rúbrica completa. La autoevaluación se guarda en `estado.entregables` y cuenta en «Mi rol objetivo».
+- Secuencia de aprendizaje: ejemplo resuelto → práctica guiada (`practica`) → entregable sin ayuda.
+- Las preguntas nuevas de una prueba se añaden **al final** del array: así no cambian los índices del repaso.
+- Los casos se reparten entre procesos de RR. HH. distintos, no solo rotación o buzón (tabla en el plan).
+
 ### Secciones de apoyo
 - **Tecnologías**: qué es, cuándo usarla, cuándo no y cómo pedirla en un prompt. Nivel "saber elegir", no experto.
 - **Mis proyectos**: proyectos reales pensados para venderse a clientes.
@@ -115,7 +123,7 @@ herramientas/sincronizar.bat → lo llaman "Abrir academia.bat" y "Guardar progr
 modulos/<nn>-<pilar>/   → una lección por archivo: <id-leccion>.js
 laboratorio/  assets/  docs/ (fuentes en docs/fuentes.md)
 campus/                 → MÁSTER v5 (se construye al lado de la web antigua y la irá sustituyendo módulo a módulo)
-  index.html            → carcasa "campus institucional" (navy, Source Serif 4 + Inter) y estilos de impresión A4
+  index.html            → carcasa con el diseño «Mezcla» (desde 2026-11-26) y estilos de impresión A4. Tokens en tailwind.config: navy = tinta casi negra #141414 (estructura y botones), acento #F2621C (SOLO la acción principal y lo actual; clase .btn-pri), accion #C24A0E (enlaces, legible sobre blanco), oro #F4C24D (destacar un dato), ok #1E8A5A (completado), fondo #FAFAF8. Tipografía: Archivo (títulos muy negros y condensados con font-serif/.titular; .cifra para números grandes) y Literata (.lectura, texto largo). Una sola animación al entrar (barras del mapa de competencias, .barra-sube), que respeta «reducir movimiento». Propuestas de diseño locales en propuestas-diseno/ (no se publican)
   js/datos/temario.js   → 8 módulos (docs/temario-v5.md) y dominios de la certificación
   js/acceso.js          → pantalla de acceso (correo y contraseña, solo por invitación; registro libre desactivado en Supabase). Sin sesión no se muestra el campus
   js/estado.js          → estado del alumno (lecciones, prácticas, pruebas, actividad, objetivos, metas) en local y en la tabla campus_progreso; fusión por marca de tiempo

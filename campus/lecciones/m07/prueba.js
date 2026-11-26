@@ -38,5 +38,11 @@ window.PRUEBAS_V5['07'] = {
     { d: '07.4 · D5', p: 'El modelo de tu proceso pasa a «obsoleto». ¿Qué haces?',
       o: ['Esperar a que deje de funcionar', 'Probar el sustituto con tu evaluación y migrar antes de la fecha de retirada', 'Cambiar sin probar', 'Nada: no cambia'], c: 1,
       e: 'Hay al menos 60 días de aviso: úsalos para migrar con evaluación.' },
+    { d: '07.1 · D5', p: 'Tu extractor de cambios del dato maestro acierta el 92 % de los campos, pero en 3 de 40 casos inventa la fecha de efecto. ¿Qué haces?',
+      o: ['Usarlo: un 92 % es muy buena media', 'Tratar «0 datos inventados» como criterio que no puede fallar y cambiar el prompt para que diga «falta: …»', 'Probar con otro modelo y otro prompt a la vez', 'Corregir las fechas a mano cuando se note'], c: 1,
+      e: 'Hay criterios de media y criterios de tolerancia cero: una fecha inventada en People Connect es un error de nómina. Un cambio cada vez, medido con los mismos 40 casos.' },
+    { d: '07.1 · D5', p: '¿Qué criterio del extractor corregirías con un modelo y una rúbrica, y no con código?',
+      o: ['Que el código de empleado coincida', 'Que la fecha de efecto sea la correcta', 'Que el motivo resumido recoja lo que pide la persona sin añadir nada', 'Que el campo afectado sea el correcto'], c: 2,
+      e: 'Donde hay una respuesta exacta, código; donde hace falta juicio, un modelo con rúbrica, validado antes contra una muestra corregida por ti.' },
   ],
 };

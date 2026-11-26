@@ -17,7 +17,10 @@ window.VistaRoles = (function () {
   function dominio(cid) {
     const Ls = obligatorias().filter((x) => x.cs.includes(cid));
     const h = Ls.filter((x) => E().hecha(x.L.id)).length;
-    return { h, t: Ls.length, pct: Ls.length ? Math.round((h / Ls.length) * 100) : 0, siguiente: Ls.find((x) => !E().hecha(x.L.id))?.L };
+    // Entregables con rúbrica de las lecciones de esta competencia (competente = todos los criterios en competente o experto)
+    const conEnt = Ls.filter((x) => x.L.entregable);
+    const ent = { h: conEnt.filter((x) => E().entregableCompetente(x.L.id, x.L.entregable.rubrica.length)).length, t: conEnt.length };
+    return { h, t: Ls.length, ent, pct: Ls.length ? Math.round((h / Ls.length) * 100) : 0, siguiente: Ls.find((x) => !E().hecha(x.L.id))?.L };
   }
   function preparacion(r) {
     const ps = [...r.clave.map((c) => [c, PESO.clave]), ...r.importante.map((c) => [c, PESO.importante])];
@@ -69,7 +72,7 @@ window.VistaRoles = (function () {
         <section class="space-y-4"><div><h2 class="font-serif text-2xl font-semibold text-navy">Mapa de competencias</h2>
           <p class="mt-1 text-[15px] text-tenue">Las 12 competencias que piden estos puestos. Cada lección indica cuáles trabaja; las opcionales no cuentan.</p></div>
           <ol class="grid gap-3 md:grid-cols-2">${window.COMPETENCIAS.map((c) => { const d = dominio(c.id); return `<li class="space-y-2 rounded-lg border border-linea p-4">
-            <div class="flex justify-between gap-3"><p class="font-medium text-navy"><span class="text-accion">${c.id}</span> ${esc(c.titulo)}</p><span class="shrink-0 text-sm text-tenue">${d.h}/${d.t} lecciones</span></div>
+            <div class="flex justify-between gap-3"><p class="font-medium text-navy"><span class="text-accion">${c.id}</span> ${esc(c.titulo)}</p><span class="shrink-0 text-right text-sm text-tenue">${d.h}/${d.t} lecciones${d.ent.t ? `<br>${d.ent.h}/${d.ent.t} entregables` : ''}</span></div>
             ${barra(d.pct)}<p class="text-sm text-tenue">${esc(c.detalle)}</p></li>`; }).join('')}</ol>
         </section>
         <section class="space-y-4"><div><h2 class="font-serif text-2xl font-semibold text-navy">Catálogo de roles</h2>

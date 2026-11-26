@@ -16,9 +16,9 @@ window.App = (function () {
       const [h, t] = avance(M);
       const Ls = window.C.leccionesDe(M.id);
       return `<div>
-        <a href="${disponible(M) ? `#/modulo/${M.id}` : '#/'}" class="flex items-center gap-3 rounded px-2 py-2 ${activo ? 'bg-white/10 text-white' : disponible(M) ? 'text-white/80 hover:bg-white/5 hover:text-white' : 'text-white/40 hover:text-white/60'}">
-          <span class="w-6 text-xs font-semibold text-white/50">${M.id}</span><span class="flex-1">${M.titulo}</span>
-          ${disponible(M) ? `<span class="text-xs text-white/50">${h}/${t}</span>` : '<span class="text-[10px] uppercase tracking-wide text-white/30">pronto</span>'}</a>
+        <a href="${disponible(M) ? `#/modulo/${M.id}` : '#/'}" class="flex items-center gap-3 rounded px-2 py-2 ${activo ? 'bg-white font-semibold text-tinta' : disponible(M) ? 'text-white/80 hover:bg-white/5 hover:text-white' : 'text-white/40 hover:text-white/60'}">
+          <span class="w-6 text-xs font-semibold ${activo ? 'text-acento2' : 'text-white/50'}">${M.id}</span><span class="flex-1">${M.titulo}</span>
+          ${disponible(M) ? `<span class="text-xs tabular-nums ${activo ? 'text-acento2' : 'text-white/50'}">${h}/${t}</span>` : '<span class="text-[10px] uppercase tracking-wide text-white/30">pronto</span>'}</a>
         ${activo && Ls.length ? `<ol class="mb-2 ml-9 space-y-0.5 border-l border-white/15">${Ls.map((L) => `
           <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes(L.id) ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}">
           <span class="${progreso.hecha(L.id) ? 'text-[#7FD1A6]' : 'text-white/30'}">${progreso.hecha(L.id) ? '✓' : '○'}</span>${L.titulo}</a></li>`).join('')}
@@ -31,37 +31,88 @@ window.App = (function () {
     document.querySelectorAll('.enlace-lateral').forEach((a) => a.classList.toggle('bg-white/10', ruta.includes(a.dataset.ruta)));
   }
 
-  // ---------- Portada ----------
+  // ---------- Portada (diseño «Mezcla»): qué toca hoy, tus cifras, tu mapa de competencias y los módulos ----------
   function inicio() {
     const total = window.TEMARIO.reduce((s, M) => s + (M.lecciones || []).length, 0);
     const u = window.Acceso && window.Acceso.usuario;
     const aviso = u && u.fallos && u.fallos.length
       ? `<div class="mb-8">${window.C.caja('ojo', 'Contenido no disponible', `no se pudo cargar el módulo ${u.fallos.join(', ')}. ${u.admin ? 'Publícalo desde <a href="#/publicar" class="font-medium text-accion underline">Publicar contenido</a>.' : 'Inténtalo más tarde o avisa al responsable del campus.'}`)}</div>` : '';
-    raiz.innerHTML = `${aviso}`;
-    raiz.innerHTML += `
-      <header class="mb-10 border-b border-linea pb-8">
-        <p class="text-sm font-semibold text-accion">Máster en Arquitectura de IA</p>
-        <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">De usar Claude a diseñar sistemas con IA</h1>
-        <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${window.TEMARIO.length} módulos (el último, tu proyecto final) y unas ${total} lecciones. Cada lección: la idea, cómo se hace, práctica con tu trabajo y lo esencial a un clic.</p>
-      </header>
-      <div class="grid gap-4 md:grid-cols-2">${window.TEMARIO.map((M, i) => {
-        const ok = disponible(M); const [h, t] = avance(M);
-        return `<a href="${ok ? `#/modulo/${M.id}` : '#/'}" class="group flex flex-col rounded-lg border p-6 ${ok ? 'border-navy hover:bg-suave' : 'border-linea opacity-70'} ${i === 1 && ok ? 'print-color bg-navy text-white hover:bg-navy2' : ''}">
-          <div class="flex items-baseline justify-between"><span class="font-serif text-3xl font-semibold ${i === 1 && ok ? 'text-white/40' : 'text-linea'}">${M.id}</span>
-          <span class="text-xs font-semibold ${ok ? (i === 1 ? 'text-[#7FD1A6]' : 'text-ok') : 'text-tenue'}">${ok ? `Disponible · ${h}/${t}` : 'Próximamente'}</span></div>
-          <p class="mt-3 font-serif text-2xl font-semibold ${i === 1 && ok ? '' : 'text-navy'}">${M.titulo}</p>
-          <p class="mt-1 text-[15px] ${i === 1 && ok ? 'text-white/80' : 'text-tenue'}">${M.lema}</p></a>`;
-      }).join('')}</div>
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <a href="#/entrevista" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Modo entrevista</p><p class="mt-1 text-sm text-tenue">Preguntas de entrevista y de repaso al azar, con respuesta modelo.</p></a>
-        <a href="#/selector" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Selector de prompts</p><p class="mt-1 text-sm text-tenue">¿Chat, agente o sistema? ¿Empiezas, continúas, mejoras o corriges? Tu plantilla exacta.</p></a>
-        <a href="#/roles" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi rol objetivo</p><p class="mt-1 text-sm text-tenue">Los puestos a los que apuntas, las competencias que piden y cuánto te falta.</p></a>
-        <a href="#/plan" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi plan</p><p class="mt-1 text-sm text-tenue">Qué toca esta semana, diagnóstico, repaso e hitos hasta tu fecha objetivo.</p></a>
-        <a href="#/progreso" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi progreso</p><p class="mt-1 text-sm text-tenue">Tu nivel, ritmo, calendario y objetivos de la semana.</p></a>
-        <a href="#/biblioteca" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Biblioteca</p><p class="mt-1 text-sm text-tenue">Esquemas, plantillas y tablas de decisión para copiar o descargar.</p></a>
-        <a href="#/manual/02" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Manuales en PDF</p><p class="mt-1 text-sm text-tenue">Cada módulo, maquetado para imprimir y estudiar.</p></a>
-        ${enLocal ? '<a href="../index.html" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Academia anterior</p><p class="mt-1 text-sm text-tenue">El contenido que aún no se ha pasado al formato nuevo.</p></a>' : ''}
-      </div>`;
+    // Datos: siguiente lección del plan, racha, avance, entregables y preparación para el primer rol elegido
+    const plan = window.VistaPlan.calculos();
+    const sig = plan.pendientes.map((it) => it.id && window.C.leccion(it.id)).find(Boolean);
+    const pr = window.VistaProgreso.calculos();
+    const ents = Object.values(window.LECCIONES_V5).filter((L) => L.entregable);
+    const entOk = ents.filter((L) => window.Estado.entregableCompetente(L.id, L.entregable.rubrica.length)).length;
+    const rol = window.ROLES.find((r) => r.id === window.Estado.roles()[0]);
+    const fecha = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    const ficha = (cifra, texto, destacada = false) => `<div class="rounded-2xl border p-4 sm:p-5 ${destacada ? 'border-acento bg-acento' : 'border-white/15 bg-white/[0.06]'}">
+      <p class="cifra text-[34px] text-white sm:text-[40px]">${cifra}</p><p class="mt-1.5 text-[13.5px] leading-snug ${destacada ? 'text-white/85' : 'text-white/65'}">${texto}</p></div>`;
+    // Mapa de competencias: dominio de cada una; en naranja, las clave del rol elegido
+    const clave = rol ? rol.clave : [];
+    const barras = window.COMPETENCIAS.map((c) => { const d = window.VistaRoles.dominio(c.id); return { c, pct: Math.max(d.pct, 2), real: d.pct, clave: clave.includes(c.id) }; });
+    const modActual = sig ? sig.modulo : null;
+    raiz.innerHTML = `${aviso}
+      <section class="print-color relative -mx-4 -mt-8 overflow-hidden bg-navy px-5 pb-9 pt-9 text-white sm:mx-0 sm:mt-0 sm:rounded-3xl sm:px-10 sm:pb-10 lg:-mt-4">
+        <div aria-hidden="true" class="pointer-events-none absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full" style="background:radial-gradient(circle,rgba(242,98,28,.32),rgba(242,98,28,0) 65%)"></div>
+        <div class="relative grid items-end gap-9 xl:grid-cols-[1.3fr_1fr]">
+          <div>
+            <p class="text-[15px] text-white/65">Máster en arquitectura de IA aplicada a la empresa · ${fecha}</p>
+            ${sig ? `<h1 class="titular mt-3 text-[52px] sm:text-[84px]">Hoy toca: ${esc(sig.titulo.charAt(0).toLowerCase() + sig.titulo.slice(1))}</h1>
+            <p class="print-color mt-5 inline-block bg-oro px-3.5 py-1.5 text-[17px] font-extrabold text-navy sm:text-xl" style="font-stretch:82%">Lección ${window.C.etiqueta(sig)} · ${sig.minutos + sig.minPractica} min${sig.entregable ? ' · entregable para tu portafolio' : ''}</p>
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#/leccion/${sig.id}" class="btn-pri rounded-xl px-6 py-3.5 text-base font-extrabold">Continuar la lección</a>
+              <a href="#/plan" class="rounded-xl border-2 border-white/30 px-5 py-3 font-bold text-white hover:border-white">Ver mi plan de la semana</a>
+            </div>`
+            : `<h1 class="titular mt-3 text-[52px] sm:text-[84px]">Has terminado todas las lecciones</h1><p class="mt-4 text-white/75">Repasa con las tarjetas y prepara tus entrevistas.</p>`}
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            ${ficha(`${pr.racha} ${pr.racha === 1 ? 'día' : 'días'}`, 'de racha estudiando', true)}
+            ${ficha(`${pr.hechas}/${total}`, 'lecciones completadas')}
+            ${ficha(entOk, `${entOk === 1 ? 'entregable competente' : 'entregables competentes'} de ${ents.length}`)}
+            ${rol ? ficha(`${window.VistaRoles.preparacion(rol)} %`, `preparación · ${esc(rol.titulo.split(' (')[0])}`)
+                  : `<a href="#/roles" class="rounded-2xl border border-dashed border-white/30 p-4 text-[14px] leading-snug text-white/80 hover:border-white sm:p-5"><span class="block text-base font-bold text-white">Elige tu rol objetivo</span>y verás cuánto te falta</a>`}
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-12">
+        <div class="flex flex-wrap items-end justify-between gap-2"><div><h2 class="font-serif text-3xl text-navy">Tu mapa de competencias</h2>
+          <p class="mt-1 text-[15px] text-tenue">Las 12 que piden los puestos a los que apuntas.${rol ? ' En naranja, las clave para tu rol.' : ''}</p></div>
+          <a href="#/roles" class="text-sm font-semibold text-accion hover:underline">Ver el detalle por rol</a></div>
+        <div class="mt-5 rounded-2xl border-2 border-navy bg-white p-5 sm:p-6">
+          <div class="grid h-36 grid-cols-12 items-end gap-1.5 sm:gap-2.5">${barras.map((b) => `<div class="relative h-full overflow-hidden rounded-lg bg-suave" title="${b.c.id} ${esc(b.c.titulo)}: ${b.real} %">
+            <div class="barra-sube absolute inset-x-0 bottom-0 rounded-lg ${b.clave ? 'bg-acento' : 'bg-navy'}" style="height:${b.pct}%"></div></div>`).join('')}</div>
+          <div class="mt-2 grid grid-cols-12 gap-1.5 text-center text-[11px] font-bold text-tenue sm:gap-2.5 sm:text-xs">${barras.map((b) => `<span>${b.c.id}</span>`).join('')}</div>
+          ${rol ? `<p class="mt-3 flex gap-5 text-[13.5px] text-tinta/80"><span><i class="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm bg-acento"></i>Clave para tu rol</span><span><i class="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm bg-navy"></i>Resto</span></p>` : ''}
+        </div>
+      </section>
+
+      <section class="mt-12">
+        <h2 class="font-serif text-3xl text-navy">Módulos</h2>
+        <p class="mt-1 text-[15px] text-tenue">${window.TEMARIO.length} módulos (el último, tu proyecto final) y ${total} lecciones, más las opcionales para ampliar.</p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">${window.TEMARIO.map((M) => {
+          const ok = disponible(M); const [h, t] = avance(M); const act = M.id === modActual;
+          return `<a href="${ok ? `#/modulo/${M.id}` : '#/'}" class="flex min-h-[190px] flex-col gap-2.5 rounded-2xl border-2 p-5 ${act ? 'print-color border-acento bg-acento text-white' : ok ? 'border-navy bg-white hover:bg-suave' : 'border-linea bg-white opacity-60'}">
+            <span class="cifra text-[34px] ${act ? 'text-white/60' : 'text-linea'}">${M.id}</span>
+            <span class="text-[19px] font-extrabold leading-tight ${act ? '' : 'text-navy'}">${M.titulo}</span>
+            <span class="text-[14px] ${act ? 'text-white/85' : 'text-tenue'}">${M.lema}</span>
+            ${act ? '<span class="self-start rounded-full bg-white px-2.5 py-1 text-[13px] font-extrabold text-acento2">Estás aquí</span>' : ''}
+            <span class="mt-auto flex items-center gap-3 text-[13px] font-bold tabular-nums"><span class="h-2 flex-1 overflow-hidden rounded-full ${act ? 'bg-white/30' : 'bg-suave'}"><span class="block h-full rounded-full ${act ? 'bg-white' : 'bg-ok'}" style="width:${t ? Math.round((h / t) * 100) : 0}%"></span></span>${ok ? `${h} de ${t}` : 'Próximamente'}</span></a>`;
+        }).join('')}</div>
+      </section>
+
+      <section class="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        ${[['#/roles', 'Mi rol objetivo', 'Los puestos a los que apuntas, las competencias que piden y cuánto te falta.'],
+           ['#/plan', 'Mi plan', 'Qué toca esta semana, diagnóstico, repaso e hitos hasta tu fecha objetivo.'],
+           ['#/selector', 'Selector de prompts', '¿Chat, agente o sistema? ¿Empiezas, continúas o corriges? Tu plantilla exacta.'],
+           ['#/entrevista', 'Modo entrevista', 'Preguntas de entrevista y de repaso al azar, con respuesta modelo.'],
+           ['#/tarjetas', 'Tarjetas de repaso', 'Términos y preguntas de tus lecciones, con repaso espaciado.'],
+           ['#/progreso', 'Mi progreso', 'Tu nivel, ritmo, calendario y objetivos de la semana.'],
+           ['#/biblioteca', 'Biblioteca', 'Esquemas, plantillas y tablas de decisión para copiar o descargar.'],
+           ['#/manual/02', 'Manuales en PDF', 'Cada módulo, maquetado para imprimir y estudiar.'],
+           ...(enLocal ? [['../index.html', 'Academia anterior', 'El contenido que aún no se ha pasado al formato nuevo.']] : [])]
+          .map(([h, t, d]) => `<a href="${h}" class="rounded-2xl border border-linea bg-white p-5 hover:border-navy"><p class="font-extrabold text-navy">${t}</p><p class="mt-1 text-sm text-tenue">${d}</p></a>`).join('')}
+      </section>`;
   }
 
   // ---------- Página de módulo ----------

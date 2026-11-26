@@ -1,9 +1,10 @@
-// Lección 05.2 · Especificar antes de construir (formato v5: solo datos)
+// Lección 05.2 · Especificar antes de construir (formato v6: ejemplo resuelto + entregable con rúbrica, 2026-11-26)
+// Caso del ejemplo resuelto: calidad del dato maestro del sistema de RR. HH. (datos ficticios).
 window.LECCIONES_V5['05-02'] = {
   id: '05-02', modulo: '05', orden: 2,
   titulo: 'Especificar antes de construir',
   subtitulo: 'Escribir qué significa «terminado» antes de pedir la primera línea',
-  minutos: 20, minPractica: 30, dominios: ['D1', 'D5'],
+  minutos: 20, minPractica: 55, dominios: ['D1', 'D5'],
   aprender: [
     ['Escribir una especificación', 'Una o dos páginas: objetivo, alcance, requisitos, restricciones y decisiones abiertas.'],
     ['Hacer requisitos comprobables', 'Cada requisito con la forma de comprobarlo, para que «terminado» no sea una opinión.'],
@@ -30,6 +31,19 @@ window.LECCIONES_V5['05-02'] = {
     ['Construye en una sesión nueva', 'Con la especificación escrita, empieza otra conversación que la lea. La guía de Claude Code lo recomienda: contexto limpio y una definición de terminado por escrito.'],
   ],
   regla: 'si no puedes decir cómo se comprueba un requisito, todavía no es un requisito: es un deseo.',
+  resuelto: {
+    titulo: 'De «quiero que detecte los errores del dato maestro» a una especificación de una página',
+    situacion: 'Cada mes alguien revisa a mano la exportación de People Connect buscando errores: fechas imposibles, áreas vacías, jornadas que no cuadran. Tu responsable te pide «algo con IA que detecte los errores». Antes de pedir nada a un agente, lo especificas.',
+    decisiones: [
+      ['¿Para qué y para quién?', 'Para el equipo de administración de personal, que hoy tarda unas 6 horas al mes. Objetivo: una lista de incidencias revisable en 30 minutos.'],
+      ['¿Qué NO entra?', 'Corregir datos en People Connect: el sistema solo detecta y lista; corrige una persona en el sistema oficial. Es la frase que más discusiones ahorra.'],
+      ['¿Cómo convierto «que detecte errores» en requisitos?', 'Una regla por tipo de error y, para cada una, cómo se comprueba: una exportación ficticia con cinco errores sembrados a propósito que deben aparecer todos en la lista.'],
+      ['¿Hace falta IA?', 'Para las reglas fijas (fechas, campos vacíos), no: son fórmulas. La IA solo redacta el resumen para el responsable. Lo dejo escrito como restricción.'],
+    ],
+    resultado: { donde: 'agente', nombre: 'SPEC.md · revisión mensual del dato maestro (extracto)',
+      texto: '# Revisión mensual del dato maestro\n\n## Objetivo\nLista de incidencias de la exportación mensual, revisable en 30 min (hoy: 6 h a mano).\n\n## Alcance\n- Entra: detectar y listar incidencias; resumen para el responsable.\n- No entra: corregir datos en People Connect (lo hace una persona).\n\n## Requisitos\n- R1. Toda baja con fecha anterior a su alta aparece en la lista.\n  Comprobación: exportación ficticia con 2 casos sembrados → los 2 en la lista.\n- R2. Todo empleado activo sin área aparece en la lista.\n  Comprobación: 1 caso sembrado → aparece.\n- R3. El total de empleados de la lista de control coincide con la exportación.\n  Comprobación: comparar recuentos.\n\n## Restricciones\n- Reglas con fórmulas, sin IA; la IA solo redacta el resumen.\n- Datos ficticios para construir; solo id_empleado, sin nombres.\n\n## Decisiones abiertas\n- ¿Quién recibe la lista y en qué día del mes?' },
+    clave: 'cada requisito dice cómo se comprueba, y el «no entra» deja claro que el sistema avisa pero no toca el dato oficial.',
+  },
   antesDespues: [
     ['Hazme una web para que mi equipo aprenda IA.',
      'Antes de construir nada, entrevístame con preguntas de opción múltiple, de una en una, sobre objetivo, público, alcance, datos y restricciones, hasta que puedas escribir una especificación. Después escríbela en SPEC.md con: objetivo, alcance (entra / no entra), requisitos con su comprobación, restricciones y decisiones abiertas.',
@@ -55,10 +69,27 @@ window.LECCIONES_V5['05-02'] = {
     ['Construir en la misma conversación de la entrevista.', 'Sesión nueva que lea la especificación.'],
   ],
   practica: [
-    ['Especifica un proyecto tuyo', 'Por ejemplo, automatizar el informe mensual de rotación. Escribe objetivo, alcance y cinco requisitos con su comprobación.', 15],
+    ['Especifica un proyecto tuyo', 'Por ejemplo, el aviso de documentación pendiente en el onboarding. Escribe objetivo, alcance y cinco requisitos con su comprobación.', 15],
     ['Que Claude te entreviste', 'Usa la plantilla de entrevista sobre ese mismo proyecto. Anota qué preguntas no te habías hecho.', 10],
     ['De deseo a requisito', 'Toma cinco frases tipo «que sea fácil de usar» y conviértelas en requisitos comprobables.', 5],
   ],
+  entregable: {
+    titulo: 'La SPEC.md de un proyecto tuyo',
+    enunciado: 'Escribe la especificación de una o dos páginas de una automatización que podrías hacer en tu trabajo (por ejemplo, la revisión del dato maestro, el aviso de documentación pendiente en el onboarding o los certificados que piden los empleados). Primero deja que Claude te entreviste; después escríbela tú. Datos ficticios.',
+    entrega: [
+      'SPEC.md con objetivo, público, alcance (entra / no entra), requisitos, restricciones y decisiones abiertas.',
+      'Al menos cinco requisitos, cada uno con su comprobación y el resultado esperado.',
+      'Una línea al final: qué preguntas de la entrevista no te habías hecho.',
+    ],
+    rubrica: [
+      ['Objetivo y público', 'Vago («mejorar el proceso»).', 'Dice para quién y qué problema resuelve.', 'Con la cifra de partida y la meta («de 6 h a 30 min»).'],
+      ['Alcance', 'Solo lo que entra.', 'Entra y no entra.', 'Y el «no entra» evita el riesgo principal (por ejemplo, tocar el dato oficial).'],
+      ['Requisitos comprobables', 'Deseos («que sea fiable»).', 'Cada requisito con su comprobación.', 'Con casos sembrados o cifras de control que cualquiera puede repetir.'],
+      ['Restricciones y datos', 'No dice qué datos usa.', 'Datos ficticios o mínimos y tecnología permitida.', 'Y dónde va la IA y dónde no, con su porqué.'],
+      ['Decisiones abiertas', 'No hay: parece que todo está decidido.', 'Lista lo que falta decidir.', 'Y quién lo decide y para cuándo.'],
+    ],
+    revisar: 'Actúa como jefe de proyecto exigente. Evalúa mi especificación con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<especificacion>\n[pega aquí tu SPEC.md]\n</especificacion>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita que lo justifique y una mejora concreta.\nDespués, señala los dos requisitos más difíciles de comprobar y cómo los reescribirías.',
+  },
   esencial: {
     resumen: [
       'Proyecto grande sin especificación: o lo intenta todo a la vez o se da por terminado antes de tiempo.',

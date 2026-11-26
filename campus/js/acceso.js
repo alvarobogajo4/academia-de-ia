@@ -25,7 +25,7 @@ window.Acceso = (function () {
   // ---------- Pantallas ----------
   const campo = (id, etiqueta, tipo, extra = '') => `<label class="block"><span class="text-sm font-medium text-navy">${etiqueta}</span>
     <input id="${id}" type="${tipo}" ${extra} required class="mt-1 w-full rounded-md border border-linea px-3 py-2.5 text-[15px] focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10"></label>`;
-  const boton = (t) => `<button class="w-full rounded-md bg-navy px-4 py-3 font-medium text-white hover:bg-navy2 disabled:opacity-60">${t}</button>`;
+  const boton = (t) => `<button class="btn-pri w-full rounded-xl px-4 py-3 font-extrabold disabled:opacity-60">${t}</button>`;
 
   function pantalla(cual, mensaje = '') {
     document.getElementById('app').classList.add('hidden');
@@ -51,9 +51,9 @@ window.Acceso = (function () {
     raiz.innerHTML = `
       <div class="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
         <div class="print-color flex flex-col justify-between bg-navy p-8 text-white sm:p-12">
-          <div class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded bg-white font-serif text-xl font-semibold text-navy">A</span><span class="text-lg font-semibold">Academia de IA</span></div>
+          <div class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-lg bg-acento text-xl font-black text-white">A</span><span class="text-lg font-extrabold">Academia de IA</span></div>
           <div class="my-12 lg:my-0">
-            <p class="text-sm font-semibold tracking-wide text-white/60">CAMPUS · MÁSTER EN ARQUITECTURA DE IA</p>
+            <p class="text-[15px] text-white/60">Máster en arquitectura de IA aplicada a la empresa</p>
             <p class="mt-4 max-w-md font-serif text-4xl font-semibold leading-tight sm:text-5xl">De usar Claude a diseñar sistemas con IA.</p>
             <p class="mt-4 max-w-md text-white/70">Doce módulos, práctica con tu propio trabajo y lo esencial a un clic.</p>
           </div>

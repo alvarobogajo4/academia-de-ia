@@ -693,5 +693,34 @@ const BITACORA = [
     ],
     porque: 'Profundizar no es añadir: es quitar lo que no rinde para el objetivo y conectar cada lección con una competencia que alguien contrata.',
     concepto: 'Diseño hacia atrás: del puesto a la competencia y de la competencia a la lección', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Fase 2 · Lección piloto 02.3 en formato v6',
+    hicimos: [
+      'Motor nuevo de la lección: ejemplo resuelto y entregable con rúbrica de tres niveles, autoevaluación guardada en la cuenta y prompt de revisión con la rúbrica completa.',
+      '02.3 Esquemas de prompt rehecha: test de tamaño (cinco señales), cadena explorar → planificar → validar → ejecutar, casos de onboarding, desempeño y clima, y dos casos nuevos en «Decide tú».',
+      'Comprobado en ordenador, en móvil (la rúbrica pasa a tarjetas) y en la vista de impresión del manual.',
+    ],
+    porque: 'Un test demuestra que lo has entendido; un entregable revisado con una rúbrica demuestra que sabes hacerlo, y es lo que se enseña en una entrevista.',
+    concepto: 'Ejemplo resuelto, práctica guiada y entregable con rúbrica', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Diseño nuevo del campus («Mezcla»)',
+    hicimos: [
+      'Tres propuestas con capturas (A clara, B oscura y C mezcla de cuatro referencias reales); el alumno eligió la C.',
+      'Sistema de diseño en un solo sitio (tokens de index.html): tinta casi negra, un único naranja para la acción, oro para destacar y verde para lo completado; Archivo y Literata.',
+      'Portada nueva: «Hoy toca» con la siguiente lección del plan, cifras clave, mapa de competencias animado y módulos con el actual resaltado.',
+    ],
+    porque: 'Un buen diseño no decora: dice qué hacer ahora y deja que el color signifique algo.',
+    concepto: 'Sistema de diseño con tokens y jerarquía visual', pilar: null,
+  },
+  {
+    fecha: '2026-11-26', titulo: 'Fase 2 · Cuatro lecciones clave más en formato v6 (05.2, 09.1, 07.1 y 08.3)',
+    hicimos: [
+      '05.2 Especificar: SPEC resuelta de la revisión mensual del dato maestro y entregable «La SPEC.md de un proyecto tuyo».',
+      '09.1 Mapear procesos: SIPOC, matriz para elegir el primer proceso (certificados, onboarding, calibración) y entregable «Ficha de proceso lista para automatizar».',
+      '07.1 Evaluaciones: ficha resuelta de un extractor de cambios del dato maestro (criterio de tolerancia cero, línea base y un cambio medido) y entregable «La ficha de evaluación de un sistema tuyo».',
+      '08.3 Caso de negocio: caso resuelto del organigrama mensual (coste completo, ahorro neto, recuperación y criterio de parada) y entregable «Tu caso de negocio en una página». Dos preguntas nuevas en cada prueba.',
+    ],
+    porque: 'Son las cuatro piezas que forman un portafolio de arquitecto: especificar, elegir el proceso, medir si funciona y convencer a dirección. Los casos pasan a procesos que no tenían ninguno (dato maestro, organigramas, onboarding).',
+    concepto: 'Portafolio de entregables evaluados con rúbrica', pilar: null,
   },
 ];

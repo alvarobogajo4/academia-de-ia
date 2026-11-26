@@ -31,7 +31,7 @@ window.VistaLeccion = (function () {
       </div></section>
 
     <section class="space-y-5">${titulo(imprimir ? `${id}-idea` : 'idea', 2, 'La idea')}
-      ${L.idea.texto.map((p) => `<p class="max-w-3xl text-[17px] leading-relaxed">${p}</p>`).join('')}
+      ${L.idea.texto.map((p) => `<p class="lectura max-w-[38rem] text-[18px] leading-[1.75]">${p}</p>`).join('')}
       ${visual(L.idea.visual)}
       ${L.idea.nota ? caja('consejo', L.idea.nota[0], L.idea.nota[1]) : ''}
     </section>
@@ -42,6 +42,7 @@ window.VistaLeccion = (function () {
         <div><p class="font-semibold text-navy">${t}</p><p class="mt-1 max-w-3xl text-[15px] leading-relaxed text-tenue">${d}</p></div></li>`).join('')}
       </ol>
       ${L.regla ? caja('regla', 'Regla', L.regla) : ''}
+      ${L.resuelto ? resuelto(L.resuelto) : ''}
     </section>
 
     <section class="space-y-5">${titulo(imprimir ? `${id}-antes` : 'antes', 4, 'Antes y después')}
@@ -69,7 +70,8 @@ window.VistaLeccion = (function () {
           ${imprimir ? '<span class="mt-1 h-4 w-4 shrink-0 rounded border-2 border-navy"></span>' : `<input type="checkbox" data-practica="${i}" ${hechos.includes(i) ? 'checked' : ''} class="mt-1 h-5 w-5 shrink-0 accent-[#1F7A4D]">`}
           <span><span class="font-semibold text-navy">${dos(i + 1)} · ${t}</span> <span class="text-sm text-tenue">· ${m} min</span>
           <span class="mt-1 block text-[15px] leading-relaxed text-tenue">${d}</span></span></label>`).join('')}
-      </div></section>
+      </div>
+      ${L.entregable ? entregable(L, imprimir) : ''}</section>
 
     <section class="space-y-5">${titulo(imprimir ? `${id}-esencial` : 'esencial', 8, 'Lo esencial')}
       <div class="sin-corte print-color rounded-lg bg-navy p-6 text-white"><ul class="space-y-2 text-[15px] leading-relaxed">${L.esencial.resumen.map((r) => `<li class="flex gap-3"><span class="text-white/50">—</span><span>${r}</span></li>`).join('')}</ul></div>
@@ -87,6 +89,45 @@ window.VistaLeccion = (function () {
       ${imprimir ? '' : '</details>'}
       <p class="mt-6 text-sm text-tenue">Fuentes: ${L.fuentes.map(([n, u]) => `<a class="text-accion hover:underline" href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>
     </section>`;
+  }
+
+  // Ejemplo resuelto (formato v6): una situación, las decisiones del experto con su porqué y el resultado copiable.
+  // resuelto = { titulo, situacion, decisiones: [[pregunta, decisión]], resultado: { donde, nombre, texto }, clave }
+  function resuelto(R) {
+    return `<div class="sin-corte overflow-hidden rounded-lg border border-navy">
+      <div class="print-color bg-navy px-5 py-3 text-white"><p class="text-xs font-semibold text-white/70">Ejemplo resuelto · así lo piensa un experto</p><p class="font-semibold">${R.titulo}</p></div>
+      <div class="space-y-4 p-5">
+        <p class="max-w-3xl text-[15px] leading-relaxed">${R.situacion}</p>
+        <ol class="space-y-3">${R.decisiones.map(([p, d], i) => `<li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-suave text-xs font-semibold text-navy">${i + 1}</span>
+          <div><p class="text-[15px] font-semibold text-navy">${p}</p><p class="mt-0.5 max-w-3xl text-[15px] leading-relaxed text-tenue">${d}</p></div></li>`).join('')}</ol>
+        ${R.resultado ? plantilla({ tipo: 'Resultado', ...R.resultado }) : ''}
+        ${R.clave ? `<p class="text-[15px]"><span class="font-semibold text-ok">Por qué funciona:</span> ${R.clave}</p>` : ''}
+      </div></div>`;
+  }
+
+  // El prompt de revisión lleva la rúbrica completa (marcador {rubrica}): una sola fuente para la tabla y el prompt
+  const textoRevision = (En) => En.revisar.replace('{rubrica}', En.rubrica.map(([c, a, b, d], i) => `${i + 1}. ${c}\n   Insuficiente: ${a}\n   Competente: ${b}\n   Experto: ${d}`).join('\n'));
+
+  // Entregable con rúbrica (formato v6): lo que se entrega, la rúbrica de tres niveles con autoevaluación y el prompt de revisión.
+  // entregable = { titulo, enunciado, entrega: [..], rubrica: [[criterio, insuficiente, competente, experto]], revisar }
+  function entregable(L, imprimir) {
+    const En = L.entregable; const N = window.Estado.NIVELES; const mios = imprimir ? {} : window.Estado.entregable(L.id);
+    const ok = !imprimir && window.Estado.entregableCompetente(L.id, En.rubrica.length);
+    const celda = (i, n, txt) => imprimir ? `<td class="border-t border-linea p-3 align-top">${txt}</td>`
+      : `<td class="border-t border-linea p-2 align-top"><button data-nivel="${i}:${n}" class="h-full w-full rounded-md border p-2 text-left text-sm leading-snug ${mios[i] === n ? 'border-navy bg-navy text-white' : 'border-transparent hover:border-linea'}">${txt}</button></td>`;
+    return `<div class="sin-corte mt-6 space-y-4 rounded-lg border-2 ${ok ? 'border-ok' : 'border-navy'} p-5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2"><p class="font-serif text-xl font-semibold text-navy">Entregable · ${En.titulo}</p>
+        <span class="text-sm ${ok ? 'font-semibold text-ok' : 'text-tenue'}">${ok ? '✓ Competente: guárdalo en tu portafolio' : 'Cuenta para tu portafolio y para Mi rol objetivo'}</span></div>
+      <p class="max-w-3xl text-[15px] leading-relaxed">${En.enunciado}</p>
+      <div><p class="text-sm font-semibold text-navy">Qué entregas</p><ul class="mt-1 list-disc space-y-1 pl-5 text-[15px] text-tenue">${En.entrega.map((e) => `<li>${e}</li>`).join('')}</ul></div>
+      <div><p class="text-sm font-semibold text-navy">Rúbrica${imprimir ? '' : ' · pulsa el nivel que alcanza tu entregable en cada criterio'}</p>
+        ${imprimir ? '' : `<div class="mt-2 space-y-3 sm:hidden">${En.rubrica.map(([c, ...niv], i) => `<div class="rounded-lg border border-linea p-3"><p class="font-medium text-navy">${c}</p>
+          <div class="mt-2 space-y-1.5">${niv.map((t, n) => `<button data-nivel="${i}:${n}" class="block w-full rounded-md border p-2 text-left text-sm leading-snug ${mios[i] === n ? 'border-navy bg-navy text-white' : 'border-linea'}"><span class="font-semibold">${N[n]}:</span> ${t}</button>`).join('')}</div></div>`).join('')}</div>`}
+        <div class="mt-2 overflow-x-auto rounded-lg border border-linea ${imprimir ? '' : 'hidden sm:block'}"><table class="w-full min-w-[640px] text-left text-[15px]">
+          <thead class="print-color bg-suave text-sm"><tr><th class="p-3 font-semibold text-navy">Criterio</th>${N.map((n) => `<th class="p-3 font-semibold text-navy">${n}</th>`).join('')}</tr></thead>
+          <tbody>${En.rubrica.map(([c, ...niv], i) => `<tr><td class="border-t border-linea p-3 align-top font-medium text-navy">${c}</td>${niv.map((t, n) => celda(i, n, t)).join('')}</tr>`).join('')}</tbody></table></div></div>
+      ${En.revisar ? plantilla({ tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Revisión de tu entregable con la rúbrica', uso: 'Pega tu entregable donde se indica: Claude lo puntúa criterio a criterio y te dice qué mejorar.', texto: textoRevision(En) }) : ''}
+    </div>`;
   }
 
   // «Decide tú»: los casos de las pruebas que pertenecen a esta lección (campo d = «MM.O · Dx»).
@@ -133,11 +174,12 @@ window.VistaLeccion = (function () {
       <main class="min-w-0 flex-1">
         <header class="mb-10 border-b border-linea pb-8">
           <p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · ${opcional ? `Lección opcional ${L.orden} <span class="font-normal text-tenue">· ampliación: no cuenta para tu avance ni para tu plan</span>` : `Lección ${L.orden} de ${hermanas.length}`}</p>
-          <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">${L.titulo}</h1>
-          <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${L.subtitulo}</p>
+          <h1 class="mt-3 font-serif text-5xl text-navy sm:text-7xl">${L.titulo}</h1>
+          <p class="lectura mt-4 max-w-2xl text-xl leading-relaxed text-tinta/80">${L.subtitulo}</p>
+          <div class="mt-6 flex flex-wrap gap-x-8 gap-y-3">${[[`${L.minutos} min`, 'de lectura'], [`${L.minPractica} min`, 'de práctica'], [L.esencial.plantillas.length, L.esencial.plantillas.length === 1 ? 'plantilla' : 'plantillas'], ...(L.entregable ? [[1, 'entregable con rúbrica']] : [])]
+            .map(([c, e]) => `<div><p class="cifra text-[28px] text-navy">${c}</p><p class="mt-1 text-[13px] text-tenue">${e}</p></div>`).join('')}</div>
           ${window.C.superficies(L).length ? `<p class="mt-5 flex flex-wrap items-center gap-2 text-sm text-tenue"><span>Sus prompts se usan en:</span>${window.C.superficies(L).map(window.C.sello).join('')}<a href="#/leccion/01-00" class="ml-1 text-accion hover:underline">¿Qué significa?</a></p>` : ''}
           <p class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-tenue">
-            <span>Lectura · ${L.minutos} min</span><span>Práctica · ${L.minPractica} min</span><span>${L.esencial.plantillas.length} plantillas</span>
             ${(L.dominios || []).map((d) => `<span title="${window.DOMINIOS[d]}">Certificación · ${d}</span>`).join('')}
           </p>
           ${(window.LECCION_COMPETENCIAS?.[L.id] || []).length ? `<p class="mt-2 flex flex-wrap items-center gap-2 text-sm"><a href="#/roles" class="text-tenue hover:text-accion">Competencias:</a>${window.LECCION_COMPETENCIAS[L.id].map((c) => `<span class="rounded-full bg-suave px-2.5 py-0.5 text-navy">${c} · ${window.COMPETENCIAS.find((x) => x.id === c).titulo}</span>`).join('')}</p>` : ''}
@@ -164,6 +206,11 @@ window.VistaLeccion = (function () {
     // Interacción
     raiz.querySelector('#completar').onclick = () => { progreso.alternar(L.id); render(L, raiz); window.App.lateral(); };
     raiz.querySelectorAll('[data-practica]').forEach((c) => (c.onchange = () => progreso.marcarPractica(L.id, +c.dataset.practica, c.checked)));
+    // Autoevaluación del entregable: se guarda y se vuelve a pintar en el mismo sitio
+    raiz.querySelectorAll('[data-nivel]').forEach((b) => (b.onclick = () => {
+      const [i, n] = b.dataset.nivel.split(':').map(Number); const y = window.scrollY;
+      window.Estado.fijarNivel(L.id, i, n); render(L, raiz); window.scrollTo(0, y);
+    }));
     // Decide tú: corrección al momento; si fallas, la pregunta pasa al repaso espaciado de Mi plan
     raiz.querySelectorAll('[data-caso]').forEach((caja) => caja.querySelectorAll('[data-op]').forEach((b) => (b.onclick = () => {
       const i = +caja.dataset.caso; const mid = caja.dataset.mid; const q = window.PRUEBAS_V5[mid].preguntas[i]; const ok = +b.dataset.op === q.c;

@@ -38,5 +38,11 @@ window.PRUEBAS_V5['08'] = {
     { d: '08.5 · D1', p: '¿Qué frase de CV demuestra mejor criterio de arquitecto?',
       o: ['«Experto en Claude y ChatGPT»', '«Diseñé un sistema de informes con IA: de 16 a 3 h/mes, cifras cuadradas automáticamente y validado con el DPD»', '«Conocimientos de prompts»', '«Apasionado de la IA»'], c: 1,
       e: 'Resultados medidos y decisiones, no herramientas.' },
+    { d: '08.3 · D1', p: 'El organigrama mensual pasa de 12 h a 2,5 h con revisión incluida y el mantenimiento será 1 h al mes. Si el desarrollo cuesta 16 h, ¿en cuánto se recupera?',
+      o: ['En unos 2 meses (8,5 h netas al mes)', 'En 1 mes', 'En unos 6 meses', 'No se puede saber sin el precio de la API'], c: 0,
+      e: 'Ahorro neto = 12 − 2,5 − 1 = 8,5 h al mes; 16 / 8,5 ≈ 1,9 meses. El mantenimiento también resta.' },
+    { d: '08.3 · D1', p: '¿Para qué sirve el criterio de parada en un caso de negocio?',
+      o: ['Para que el proyecto no termine nunca', 'Para que dirección sepa cuánto arriesga como máximo y cuándo se corta si no funciona', 'Es un requisito legal', 'Para justificar más presupuesto'], c: 1,
+      e: 'Decir antes cuándo pararías da credibilidad: no pides un cheque en blanco.' },
   ],
 };
