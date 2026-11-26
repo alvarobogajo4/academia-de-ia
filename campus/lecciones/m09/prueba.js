@@ -38,5 +38,11 @@ window.PRUEBAS_V5['09'] = {
     { d: '09.7 · D1', p: 'Todos tus flujos usan conexiones de tu cuenta y no hay documentación. ¿Qué riesgo hay?',
       o: ['Ninguno', 'Si te vas, dejan de funcionar o nadie sabe mantenerlos', 'Que vayan más lentos', 'Que gasten más'], c: 1,
       e: 'Una automatización terminada funciona sin ti y está documentada.' },
+    { d: '09.5 · D4', p: 'Subes tu guía de bienvenida (.html) a una biblioteca de SharePoint Online y, al abrirla, se descarga en vez de mostrarse. ¿Por qué?',
+      o: ['El archivo está roto', 'SharePoint Online trabaja por defecto con un manejo estricto de archivos y no ejecuta HTML con código', 'Falta una licencia de Copilot', 'El navegador está desactualizado'], c: 1,
+      e: 'Es una protección de seguridad. La vía buena es alojarla en un servidor HTTPS aprobado e insertarla con el elemento web «Insertar».' },
+    { d: '09.5 · D4', p: '¿Qué necesitas de TI para mostrar tu HTML con el elemento web «Insertar»?',
+      o: ['Nada: se pega el código con sus scripts', 'Un alojamiento HTTPS aprobado y que su dominio esté permitido para insertar contenido en el sitio', 'Que permitan insertar desde cualquier dominio', 'Una cuenta de administrador global para ti'], c: 1,
+      e: 'Se inserta un iframe HTTPS de un dominio permitido; Microsoft desaconseja permitir cualquier dominio.' },
   ],
 };

@@ -215,3 +215,18 @@ Los casos se cambian al profundizar cada lección en la fase 2, no aparte.
 - Ideas del curso del Drive ya comprobadas: memoria automática (03.2), ámbitos, transporte, variables y Tool Search de MCP (04.5), tipos de hook y eventos que no se bloquean con 2 (06.7), campo effort y cómo abaratar Explore (06.4). Reglas por ruta (05.4) y modos de permiso (06.3) ya estaban. «Auto dream» y la cifra del 95 % no entran: no aparecen en la documentación oficial.
 - Competencia C6: opcionales 04.A1 «Cifras que se pueden defender» y 04.A2 «Power BI con Claude» (medidas DAX comprobadas a mano y servidor MCP oficial de Power BI, según Microsoft Learn).
 - Pendiente para la fase 3: RDL 39/2026 en el BOE, Copilot Chat y Power Automate, pestaña «Sitio web» de Teams, lección 09.5.
+
+## 9. Fase 3: comprobaciones (2026-11-26)
+| Tema | Resultado | Fuente |
+|---|---|---|
+| RDL 39/2026 | **Existe**: BOE-A-2026-24121, BOE núm. 287 de 18/11/2026. Leído literal (preámbulo): las ofertas de empleo incluirán la retribución inicial del puesto; prohibido preguntar el historial retributivo; derecho a recibir por escrito en dos meses la retribución individual y medias por sexo; empresas de 50 o más: información sobre la brecha. Primera información de brecha de ciertas empresas, a más tardar el 7/6/2027 (calendario de la Directiva). **Sin leer literal**: umbrales 150/100, fechas 8/6/2027 y 8/6/2031, el 5 %, la entrada en vigor. Leer el articulado antes de enseñarlos. | boe.es/diario_boe/txt.php?id=BOE-A-2026-24121 |
+| Copilot Chat | Chat con protección de datos empresarial, sin coste extra, que no entrena con tus datos; sin licencia de Microsoft 365 Copilot no usa los datos de la organización salvo que los subas o pegues; los agentes con datos de trabajo son de pago por uso | learn.microsoft.com/en-us/copilot/overview y /copilot/plan/privacy-and-protections |
+| IA en Power Automate | Copilot crea flujos desde lenguaje natural; la acción «Run a prompt» (AI Builder) llama a un prompt; un flujo con acciones de AI Builder es premium; AI Builder por capacidad (créditos) | learn.microsoft.com/en-us/power-automate/copilot-overview, /ai-builder/use-a-custom-prompt-in-flow, /ai-builder/administer-licensing |
+| Teams, pestaña «Sitio web» | Algunos sitios impiden ser incrustados; Teams ofrece abrirlo en el navegador | support.microsoft.com (The Website tab isn't loading) |
+| SharePoint | Elemento web «Insertar»: dominios permitidos por el administrador (seguridad de campos HTML), se desaconseja «cualquier dominio». Manejo estricto por defecto: el .html se descarga; Microsoft menciona renombrar a .aspx (requiere administración del sitio) | support.microsoft.com y learn.microsoft.com (security-permissivesetting) |
+| NIST AI RMF | Voluntario; funciones Govern, Map, Measure, Manage; en revisión | nist.gov/itl/ai-risk-management-framework |
+| ADKAR | Awareness, Desire, Knowledge, Ability, Reinforcement; modelo de cambio individual | prosci.com/methodology/adkar |
+| Kirkpatrick | Reacción, Aprendizaje, Comportamiento, Resultados; cíclico, no lineal | kirkpatrickpartners.com |
+| ISO/IEC 42001:2023 | La página de ISO devolvió 403: **sin comprobar**; no se enseña hasta leer una fuente oficial | — |
+
+Hecho: 09.5 en formato v6 (guía de bienvenida en la intranet y en Teams; solicitud a TI).

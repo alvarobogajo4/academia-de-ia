@@ -1,10 +1,10 @@
-// Lección 09.5 · Qué pasa cuando creas y publicas un HTML (formato v5: solo datos)
+// Lección 09.5 · Qué pasa cuando creas y publicas un HTML (formato v6: ejemplo resuelto + entregable con rúbrica)
 // Fuentes: OWASP XSS Prevention Cheat Sheet, MDN (CSP y Subresource Integrity), Claude Docs · Authentication; caso real: este campus (verificadas el 2026-11-25).
 window.LECCIONES_V5['09-05'] = {
   id: '09-05', modulo: '09', orden: 5,
   titulo: 'Qué pasa cuando publicas un HTML',
   subtitulo: 'Las páginas que crea la IA son programas: dónde viven, quién las ve, qué llevan dentro y cómo se protegen',
-  minutos: 25, minPractica: 25, dominios: ['D4', 'D5'],
+  minutos: 30, minPractica: 55, dominios: ['D4', 'D5'],
   aprender: [
     ['Saber dónde vive y quién la ve', 'Archivo local, artefacto, alojamiento web o intranet: cada uno con su público.'],
     ['Saber qué lleva dentro', 'Todo lo que hay en la página, incluidos datos y claves, lo puede leer quien la abre.'],
@@ -30,6 +30,19 @@ window.LECCIONES_V5['09-05'] = {
     ['Escapa todo texto ajeno', 'Mostrar como texto lo que viene de usuarios, correos o archivos; y una CSP si la publicas.'],
   ],
   regla: 'un HTML publicado es <strong>público en todo lo que contiene</strong>: sin datos, sin claves, con scripts controlados y el texto ajeno escapado.',
+  resuelto: {
+    titulo: 'Llevar la guía de bienvenida en HTML a la intranet y a Teams',
+    situacion: 'Con Claude has creado una guía interactiva de bienvenida para las nuevas incorporaciones: un HTML con el primer día, la primera semana, a quién preguntar cada cosa y un buscador de dudas. No lleva datos de personas. Tu responsable quiere verla en la página de onboarding de la intranet de SharePoint y como pestaña en el canal de Teams de nuevas incorporaciones.',
+    decisiones: [
+      ['¿La subo a una biblioteca de documentos?', 'No funciona como esperas: SharePoint Online trabaja por defecto con un manejo estricto de archivos y un .html con código se descarga o se muestra como contenido en vez de ejecutarse. La guía de Microsoft menciona renombrarlo a .aspx, pero exige permisos de administración del sitio: es una decisión de TI, no un truco para hacer por tu cuenta.'],
+      ['¿Y el elemento web «Insertar»?', 'Es la vía buena, con condiciones: solo inserta contenido de los dominios que el administrador permite (configuración de seguridad de campos HTML), y Microsoft desaconseja permitir cualquier dominio. Lo que se inserta es un iframe con una dirección HTTPS, así que la guía tiene que estar alojada en un servidor que TI apruebe.'],
+      ['¿Y en Teams?', 'Una pestaña «Sitio web» con la misma dirección. Microsoft avisa de que algunos sitios impiden que se los incruste, y en ese caso Teams ofrece abrirla en el navegador. Hay que probarlo antes de anunciarlo.'],
+      ['¿Qué le llevo a TI?', 'Una petición que puedan aprobar rápido: qué es, que no lleva datos personales ni claves, qué scripts externos carga, quién la mantiene y qué necesito de ellos (alojamiento HTTPS y dominio permitido). Y una alternativa si dicen que no: rehacerla con elementos web nativos de SharePoint o con Power Apps.'],
+    ],
+    resultado: { nombre: 'Solicitud a TI · publicar la guía de bienvenida en la intranet',
+      texto: 'Asunto: Publicar la guía de bienvenida (HTML) en la página de onboarding de SharePoint y en Teams\n\nQué es: una guía interactiva para nuevas incorporaciones (primer día, primera semana, contactos por tema y buscador de dudas). Un solo archivo HTML, creado con Claude y revisado por RR. HH.\nDatos: no contiene datos de personas ni de la empresa no publicables en la intranet. Sin claves, tokens ni contraseñas (revisado con «ver código fuente»).\nCódigo: carga [librería] desde [CDN] con versión exacta; el texto del buscador se muestra escapado.\nQué necesito:\n1. Alojarla en un servidor HTTPS aprobado por TI.\n2. Añadir ese dominio a los permitidos para insertar contenido en el sitio de onboarding (seguridad de campos HTML).\n3. Insertarla con el elemento web «Insertar» y como pestaña «Sitio web» en el canal de nuevas incorporaciones.\nResponsable del contenido: [nombre], RR. HH. Revisión: cada trimestre o cuando cambie el proceso.\nSi no es posible: la rehacemos con elementos web nativos de SharePoint o con Power Apps; dime cuál preferís.' },
+    clave: 'en una empresa, publicar no es subir un archivo: es pedir a TI un alojamiento y un permiso, con todo lo que necesitan para decir que sí. La lista de seguridad de esta lección es lo que hace que lo aprueben.',
+  },
   antesDespues: [
     ['Un cuadro de mando de absentismo en HTML con los datos de 300 empleados incrustados, subido a un alojamiento gratuito «solo con el enlace».',
      'Datos agregados por área, sin personas; publicado en SharePoint con permisos del equipo. Y, si debe ser web, que cargue los datos de un servicio con inicio de sesión.',
@@ -57,7 +70,25 @@ window.LECCIONES_V5['09-05'] = {
     ['Inspecciona una página', 'Abre un HTML que te haya generado Claude, pulsa «ver código fuente» y busca datos, claves o comentarios que no deberían estar.', 10],
     ['Estudia este campus', 'Mira cómo lo hace esta academia: lecciones en un almacén privado con inicio de sesión, función esc para el texto, versiones fijas de scripts y el archivo _headers que genera herramientas/construir_web.py.', 10],
     ['Tu lista de publicación', 'Aplica la plantilla a la próxima página que vayas a compartir.', 5],
+    ['Averigua las reglas de tu intranet', 'Pregunta a TI (o mira en tu sitio, si eres propietario) qué dominios se pueden insertar y quién los aprueba.', 10],
   ],
+  entregable: {
+    titulo: 'La solicitud a TI para publicar un HTML tuyo',
+    enunciado: 'Elige una página HTML que hayas creado o quieras crear con Claude para tu equipo (una guía, un simulador, un panel sin datos personales) y prepara la solicitud a TI para publicarla en la intranet o en Teams, como en el ejemplo. Antes, pasa la lista de seguridad de la lección. Después, revísala con el prompt de abajo y marca tu nivel en cada criterio.',
+    entrega: [
+      'Qué es la página, para quién y qué datos lleva (y cuáles no).',
+      'La lista de seguridad pasada: claves, scripts externos, texto escapado.',
+      'Qué pides a TI, quién la mantiene y la alternativa si no se aprueba.',
+    ],
+    rubrica: [
+      ['Datos', 'Lleva datos de personas o no lo dice.', 'Sin datos personales ni claves, comprobado con «ver código fuente».', 'Y si necesitara datos, propone cargarlos de un servicio con permisos en vez de incrustarlos.'],
+      ['Seguridad del código', 'No se ha revisado.', 'Scripts externos con versión exacta y texto ajeno escapado.', 'Y lista cada recurso externo que carga para que TI lo apruebe.'],
+      ['Vía de publicación', 'Subir el .html a una biblioteca o a un alojamiento público.', 'Alojamiento HTTPS aprobado, dominio permitido y elemento web «Insertar» o pestaña de Teams.', 'Y explica por qué descarta las otras vías.'],
+      ['Petición', 'Vaga («¿lo podéis subir?»).', 'Pide exactamente lo que necesita de TI.', 'Y propone una alternativa (elementos web nativos o Power Apps) si no se aprueba.'],
+      ['Mantenimiento', 'Sin responsable.', 'Responsable y frecuencia de revisión.', 'Y qué pasa si el proceso cambia o la persona responsable se va.'],
+    ],
+    revisar: 'Actúa como el responsable de TI que aprueba qué se publica en la intranet de una empresa grande. Evalúa mi solicitud con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<solicitud>\n[pega aquí la solicitud y la lista de seguridad]\n</solicitud>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita de mi solicitud que lo justifique y una mejora concreta.\nDime también qué pregunta me harías antes de aprobarla.\nNo reescribas la solicitud: señala.',
+  },
   esencial: {
     resumen: [
       'Un HTML es un programa: todo lo que contiene lo puede leer quien lo abre.',
@@ -95,5 +126,8 @@ window.LECCIONES_V5['09-05'] = {
     ['MDN · Content Security Policy', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP'],
     ['MDN · Subresource Integrity', 'https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity'],
     ['Claude Docs · Authentication (claves de la API)', 'https://platform.claude.com/docs/en/manage-claude/authentication'],
+    ['Microsoft Support · Allow or restrict the ability to embed content on SharePoint pages', 'https://support.microsoft.com/en-us/office/allow-or-restrict-the-ability-to-embed-content-on-sharepoint-pages-e7baf83f-09d0-4bd1-9058-4aa483ee137b'],
+    ['Microsoft Learn · Migrating from permissive to strict browser file handling', 'https://learn.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-permissivesetting'],
+    ['Microsoft Support · The Website tab isn\'t loading in Microsoft Teams', 'https://support.microsoft.com/en-us/office/the-website-tab-isn-t-loading-in-microsoft-teams-683dd8f7-a8cf-4b9f-aab9-118b9a67b2ea'],
   ],
 };

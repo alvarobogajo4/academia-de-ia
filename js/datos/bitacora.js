@@ -754,4 +754,13 @@ const BITACORA = [
     porque: 'Un curso de un particular puede inspirar, pero en la academia solo entra lo que confirma la fuente oficial: lo que no aparece («auto dream», «un 95 % menos de contexto») se queda fuera.',
     concepto: 'Verificar antes de enseñar', pilar: null,
   },
+  {
+    fecha: '2026-11-26', titulo: 'Fase 3 · Comprobaciones y lección 09.5: tu HTML en la intranet',
+    hicimos: [
+      'Comprobadas en fuentes oficiales: el Real Decreto-ley 39/2026 en el BOE, Copilot Chat, la IA de Power Automate, la pestaña de Teams, el elemento web «Insertar» de SharePoint, NIST, ADKAR y Kirkpatrick. Lo que no se pudo leer literal (fechas y umbrales del real decreto, ISO 42001) queda apuntado y fuera de la academia.',
+      '09.5 en formato v6: llevar la guía de bienvenida en HTML a la intranet y a Teams (por qué no basta subir el .html, el elemento web «Insertar», la pestaña de Teams) y entregable «La solicitud a TI para publicar un HTML tuyo».',
+    ],
+    porque: 'Era la pregunta del alumno desde el principio: cómo llevar algo hecho con IA a la web de la empresa. En una empresa, publicar es pedir a TI un alojamiento y un permiso con todo lo que necesitan para aprobarlo.',
+    concepto: 'Publicar dentro de las reglas de TI', pilar: null,
+  },
 ];
