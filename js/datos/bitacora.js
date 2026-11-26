@@ -744,4 +744,14 @@ const BITACORA = [
     porque: 'Con estas tres, el alumno tiene 12 entregables revisables con rúbrica: un portafolio que cubre especificar, diseñar, delegar, blindar, evaluar, revisar y convencer.',
     concepto: 'Diseñar antes de construir: límites, patrones y permisos', pilar: null,
   },
+  {
+    fecha: '2026-11-26', titulo: 'Fase 2 cerrada: ideas del curso comprobadas y dos opcionales de análisis de datos',
+    hicimos: [
+      'Ideas del curso del Drive llevadas a sus lecciones solo cuando la documentación oficial las confirma: memoria automática, ámbitos y transporte de MCP, Tool Search, tipos de hook y el campo effort de los subagentes.',
+      'Dos lecciones opcionales para la competencia C6: 04.A1 «Cifras que se pueden defender» (perfilar, definir, calcular, cuadrar y presentar) y 04.A2 «Power BI con Claude» (medidas DAX comprobadas en un trimestre a mano y servidor MCP oficial de Power BI).',
+      'Plan actualizado: fase 2 hecha y lo pendiente para la fase 3.',
+    ],
+    porque: 'Un curso de un particular puede inspirar, pero en la academia solo entra lo que confirma la fuente oficial: lo que no aparece («auto dream», «un 95 % menos de contexto») se queda fuera.',
+    concepto: 'Verificar antes de enseñar', pilar: null,
+  },
 ];

@@ -83,6 +83,7 @@ window.LECCIONES_V5['03-02'] = {
   masAlla: [
     ['Lo que nunca se guarda', 'Según el centro de ayuda, por defecto no se guardan temas sensibles (salud, política, religión…) salvo que lo permitas, y algunos datos no se guardan nunca, como números de documentos oficiales o de cuentas financieras.'],
     ['Memoria en Cowork', 'Las sesiones de Cowork en la nube comparten memoria con el chat; las sesiones locales no.'],
+    ['Memoria automática en Claude Code', 'Claude Code también puede guardar por su cuenta lo que aprende de un proyecto (preferencias, decisiones, rutas) en archivos de memoria que vuelve a leer en las sesiones siguientes. Revísalos de vez en cuando como revisarías tu CLAUDE.md. Se gestiona y se desactiva desde /memory, con el ajuste autoMemoryEnabled o con la variable CLAUDE_CODE_DISABLE_AUTO_MEMORY.'],
   ],
   glosario: [
     ['Memoria', 'Información que Claude guarda de vuestras conversaciones para usarla después.'],

@@ -53,7 +53,8 @@ window.TEMARIO = [
       'Sacar más trabajo de tu plan con hábitos de uso eficiente.',
     ],
     lecciones: ['04-01', '04-02', '04-03', '04-04', '04-05', '04-06'],
-    archivos: ['m04/conectores.js', 'm04/microsoft-365.js', 'm04/office.js', 'm04/cowork.js', 'm04/mcp.js', 'm04/uso-eficiente.js', 'm04/prueba.js'] },
+    opcionales: ['04-07', '04-08'],
+    archivos: ['m04/conectores.js', 'm04/microsoft-365.js', 'm04/office.js', 'm04/cowork.js', 'm04/mcp.js', 'm04/uso-eficiente.js', 'm04/analisis-cifras.js', 'm04/power-bi.js', 'm04/prueba.js'] },
   { id: '05', titulo: 'Proyectos grandes', lema: 'Especificar, dividir y sostener el contexto en trabajos largos',
     objetivos: [
       'Escribir una especificación con requisitos comprobables antes de construir.',

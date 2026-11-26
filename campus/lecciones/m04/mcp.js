@@ -79,7 +79,9 @@ window.LECCIONES_V5['04-05'] = {
   masAlla: [
     ['Capas del protocolo', 'MCP tiene una capa de datos (mensajes JSON-RPC 2.0 y primitivas) dentro de una capa de transporte (conexión, formato y autenticación).'],
     ['El cliente también ofrece cosas', 'Un servidor puede pedir información al usuario a través del cliente (elicitation). En la versión del protocolo de julio de 2026 algunas funciones del cliente, como sampling y roots, quedaron obsoletas.'],
-    ['MCP en Claude Code', 'En Claude Code puedes añadir servidores al proyecto o a tu usuario, y darlos a subagentes concretos (lección 06.4).'],
+    ['MCP en Claude Code: ámbitos', 'Un servidor se añade con uno de tres ámbitos: local (solo tú, en este proyecto), project (en el archivo .mcp.json del repositorio, para todo el equipo) o user (tú, en todos tus proyectos). También puedes darlo solo a subagentes concretos (lección 06.4).'],
+    ['Transporte y claves', 'Para servidores remotos, el transporte recomendado es HTTP; SSE está obsoleto. En .mcp.json puedes escribir ${NOMBRE_VARIABLE} en lugar de una clave: se sustituye al arrancar y la clave no queda en el repositorio.'],
+    ['Muchos servidores sin llenar el contexto', 'Claude Code trae activada por defecto la búsqueda de herramientas (Tool Search): en lugar de cargar al inicio las definiciones de todas las herramientas de tus servidores, las carga cuando hacen falta.'],
   ],
   glosario: [
     ['MCP', 'Model Context Protocol: estándar para conectar aplicaciones de IA con sistemas externos.'],

@@ -113,9 +113,9 @@ window.LECCIONES_V5['06-07'] = {
     ['¿Por qué un hook sobre Edit no basta para proteger un archivo?', 'Porque Claude podría cambiarlo por otra vía, como un comando de terminal; hay que combinarlo con permisos.'],
   ],
   masAlla: [
-    ['Más momentos', 'La guía recoge muchos más: PermissionRequest, SubagentStart y SubagentStop, PreCompact y PostCompact, SessionEnd, Notification y otros. Empieza por los cinco de la tabla.'],
+    ['Más momentos', 'La referencia recoge más de treinta eventos: PermissionRequest, SubagentStart y SubagentStop, PreCompact y PostCompact, SessionEnd, Notification y otros. Empieza por los cinco de la tabla. Ojo: no todos se bloquean igual; PermissionRequest no se bloquea saliendo con 2, sino devolviendo una decisión en JSON.'],
     ['Decisiones en JSON', 'En lugar del código de salida, un hook PreToolUse puede devolver JSON con una decisión (permitir, preguntar, denegar). Si varios hooks coinciden, gana la decisión más restrictiva.'],
-    ['Tipos de hook', 'Además de ejecutar un comando, un hook puede llamar a una URL, a una herramienta MCP o pedir una evaluación a un modelo. Para empezar, un comando es lo más fácil de entender y probar.'],
+    ['Tipos de hook', 'Hay cinco: command (ejecuta un programa), http (llama a una URL), mcp_tool (usa una herramienta de un servidor MCP), prompt (pide una evaluación a un modelo) y agent (lanza un agente que comprueba; es experimental). Para empezar, un comando es lo más fácil de entender y probar.'],
   ],
   glosario: [
     ['Hook', 'Programa que Claude Code ejecuta automáticamente en un momento concreto.'],

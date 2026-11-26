@@ -208,3 +208,10 @@ Resultado: 81 lecciones → 72 obligatorias + 6 opcionales (+1 nueva sobre compr
 | Movilidad internacional | 0 | Subir a 2 |
 | Organigramas y reporting a dirección | 0 | Subir a 2 |
 Los casos se cambian al profundizar cada lección en la fase 2, no aparte.
+
+## 8. Fase 2 hecha (2026-11-26)
+- 12 lecciones clave en formato v6 (ejemplo resuelto + entregable con rúbrica de tres niveles): 02.3, 03.3, 04.2, 05.2, 06.2, 06.4, 06.7, 07.1, 08.3, 09.1, 10.3 y 11.2.
+- Casos nuevos en procesos que no tenían: dato maestro, organigramas, onboarding, movilidad interna e internacional, brecha salarial, vacaciones y permisos, selección (ofertas, sin decidir sobre candidatos).
+- Ideas del curso del Drive ya comprobadas: memoria automática (03.2), ámbitos, transporte, variables y Tool Search de MCP (04.5), tipos de hook y eventos que no se bloquean con 2 (06.7), campo effort y cómo abaratar Explore (06.4). Reglas por ruta (05.4) y modos de permiso (06.3) ya estaban. «Auto dream» y la cifra del 95 % no entran: no aparecen en la documentación oficial.
+- Competencia C6: opcionales 04.A1 «Cifras que se pueden defender» y 04.A2 «Power BI con Claude» (medidas DAX comprobadas a mano y servidor MCP oficial de Power BI, según Microsoft Learn).
+- Pendiente para la fase 3: RDL 39/2026 en el BOE, Copilot Chat y Power Automate, pestaña «Sitio web» de Teams, lección 09.5.

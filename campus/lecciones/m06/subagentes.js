@@ -112,7 +112,7 @@ window.LECCIONES_V5['06-04'] = {
     ['¿Por qué un revisor debería tener solo herramientas de lectura?', 'Para que no pueda cambiar lo que revisa: menos riesgo y revisión más limpia.'],
   ],
   masAlla: [
-    ['Otros campos útiles', 'La documentación recoge más opciones: permissionMode, maxTurns (límite de turnos), disallowedTools, hooks propios, mcpServers, memory e isolation: worktree para que trabaje en una copia aislada del repositorio.'],
+    ['Otros campos útiles', 'La documentación recoge más opciones: permissionMode, effort (cuánto razona), maxTurns (límite de turnos), disallowedTools, hooks propios, mcpServers, memory e isolation: worktree para que trabaje en una copia aislada del repositorio.'],
     ['Explore y Plan empiezan ligeros', 'Los subagentes Explore y Plan arrancan sin CLAUDE.md ni el estado de git: van rápido y no gastan contexto en reglas que no necesitan para buscar.'],
     ['Abaratar un subagente de serie', 'Los subagentes de serie no se editan, pero si creas uno propio con el mismo nombre (por ejemplo, Explore en ~/.claude/agents/ con model: haiku), el tuyo tiene prioridad sobre el de serie. Útil para que las búsquedas, que son muchas, usen el modelo más barato.'],
     ['Dónde vive cada uno','Hay subagentes gestionados por la organización, de sesión (opción --agents), de proyecto (.claude/agents/), personales (~/.claude/agents/) y de plugins; si dos tienen el mismo nombre, gana el de mayor prioridad.'],
