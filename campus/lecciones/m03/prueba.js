@@ -38,5 +38,11 @@ window.PRUEBAS_V5['03'] = {
     { d: '03.6 · D5', p: 'Vas a subir un documento de origen desconocido. ¿Qué riesgo hay?',
       o: ['Ninguno', 'Instrucciones escondidas que intenten que Claude saque datos', 'Que sea muy largo', 'Que cambie el idioma'], c: 1,
       e: 'Inyección de instrucciones: vigila la tarea y no lo mezcles con datos sensibles.' },
+    { d: '03.3 · D2', p: 'Montas el proyecto compartido de consultas de vacaciones y permisos. ¿Qué NO subes al conocimiento?',
+      o: ['La política vigente de vacaciones y permisos', 'El calendario de festivos por centro', 'La exportación con el saldo de vacaciones de cada persona', 'El procedimiento de solicitud'], c: 2,
+      e: 'Lo que subes a un proyecto compartido lo ven todos sus usuarios: nada de datos personales, y solo versiones vigentes.' },
+    { d: '03.3 · D2', p: 'Un empleado pregunta por una excepción a la política para su caso concreto. ¿Qué deben decir las instrucciones del proyecto?',
+      o: ['Que Claude decida con criterio', 'Que no la resuelva e indique quién la decide y qué información necesitará', 'Que aplique siempre la regla general', 'Nada: no hace falta'], c: 1,
+      e: 'Las instrucciones marcan los límites: las excepciones las decide una persona.' },
   ],
 };

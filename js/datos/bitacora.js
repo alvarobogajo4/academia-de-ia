@@ -734,4 +734,14 @@ const BITACORA = [
     porque: 'Son las cuatro decisiones de un arquitecto que no programa: dónde buscar con permisos, a quién delegar y con qué modelo, qué no puede fallar nunca y cómo aceptar un trabajo que no sabe leer.',
     concepto: 'Delegar, blindar y revisar con evidencia', pilar: null,
   },
+  {
+    fecha: '2026-11-26', titulo: 'Fase 2 · Tanda 4: 12 lecciones clave con entregable (03.3, 06.2 y 11.2)',
+    hicimos: [
+      '03.3 Proyectos bien montados: proyecto compartido de consultas de vacaciones y permisos (conocimiento vigente y sin datos personales, límites en las instrucciones, prueba de diez preguntas) y entregable «Un proyecto listo para compartir».',
+      '06.2 Patrones de agentes: flujo resuelto de revisión de ofertas de empleo (cadena, puerta en código, votación para el lenguaje discriminatorio, evaluador con 3 vueltas; la decisión sobre candidatos, fuera) y entregable «El diseño del flujo de un proceso tuyo».',
+      '11.2 Varios usuarios: tabla de permisos y prueba de ataque de una app de vacaciones y permisos (el motivo del permiso, en su propio nivel de acceso) y entregable con la misma estructura. Seis preguntas nuevas en las pruebas 03, 06 y 11.',
+    ],
+    porque: 'Con estas tres, el alumno tiene 12 entregables revisables con rúbrica: un portafolio que cubre especificar, diseñar, delegar, blindar, evaluar, revisar y convencer.',
+    concepto: 'Diseñar antes de construir: límites, patrones y permisos', pilar: null,
+  },
 ];

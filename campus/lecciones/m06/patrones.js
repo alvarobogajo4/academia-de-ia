@@ -1,10 +1,10 @@
-// Lección 06.2 · Patrones de agentes (formato v5: solo datos)
+// Lección 06.2 · Patrones de agentes (formato v6: ejemplo resuelto + entregable con rúbrica)
 // Fuente: Anthropic «Building effective agents» (verificada el 2026-11-25).
 window.LECCIONES_V5['06-02'] = {
   id: '06-02', modulo: '06', orden: 2,
   titulo: 'Patrones de agentes',
   subtitulo: 'Cinco formas probadas de combinar llamadas al modelo antes de dar autonomía total',
-  minutos: 25, minPractica: 25, dominios: ['D1'],
+  minutos: 30, minPractica: 50, dominios: ['D1'],
   aprender: [
     ['Reconocer los cinco patrones', 'Encadenar, enrutar, paralelizar, orquestar trabajadores y evaluar-optimizar.'],
     ['Elegir el patrón por la forma de la tarea', 'Pasos en serie, tipos de entrada distintos, partes independientes o calidad que se itera.'],
@@ -31,6 +31,20 @@ window.LECCIONES_V5['06-02'] = {
     ['Añade evaluación solo si hay criterios', 'Un evaluador sin criterios escritos solo gasta. Escribe la lista de comprobación antes.'],
   ],
   regla: 'elige el patrón por <strong>la forma de la tarea</strong>, no por lo sofisticado que suena.',
+  resuelto: {
+    titulo: 'El flujo de revisión de las ofertas de empleo antes de publicarlas',
+    situacion: 'Selección publica unas 20 ofertas al mes. Cada una sale de la ficha del puesto y la revisan dos personas: que los requisitos coincidan con la ficha, que no pida nada que discrimine (edad, sexo, nacionalidad sin motivo) y que incluya la banda salarial, porque la directiva europea de transparencia retributiva obliga a informar de ella a quien se presenta, antes de la entrevista. Te piden «un agente que lo haga». Las fichas de práctica son ficticias.',
+    decisiones: [
+      ['¿Agente o flujo?', 'Flujo. Los pasos se conocen de antemano y siempre son los mismos, así que una cadena fija es más barata, más predecible y más fácil de auditar que un agente que decide qué hacer. Y es una tarea de selección: cuanto más predecible, mejor.'],
+      ['¿Qué patrón lleva cada parte?', 'Cadena: redactar desde la ficha → comprobar → revisar el lenguaje → publicar. La revisión de lenguaje discriminatorio va por votación: tres revisiones independientes, y si cualquiera marca algo, pasa a una persona. Un falso «todo bien» sale más caro que una revisión de más.'],
+      ['¿Dónde pongo puertas en código?', 'Tras redactar: la oferta tiene los campos obligatorios, la banda salarial coincide con la de la ficha y cada requisito aparece en la ficha. Si falla, no sigue. No hace falta un modelo para comparar dos cifras.'],
+      ['¿Evaluador-optimizador?', 'Sí, para la claridad del texto, porque hay criterios escritos (lenguaje llano, menos de 400 palabras, funciones antes que requisitos) y como máximo 3 vueltas. Si no aprueba, va a una persona con la lista de fallos.'],
+      ['¿Qué no automatizo?', 'La publicación (la aprueba una persona) y cualquier decisión sobre candidatos: elegir o descartar personas es un uso de alto riesgo según el reglamento europeo de IA (lección 08.2), y queda fuera de este flujo.'],
+    ],
+    resultado: { nombre: 'Diseño del flujo · revisión de ofertas de empleo',
+      texto: '1. REDACTAR (modelo) · entrada: ficha del puesto → borrador de oferta en formato fijo\n   PUERTA (código): campos obligatorios presentes · banda salarial = la de la ficha · cada requisito existe en la ficha → si falla, vuelve con el motivo\n2. REVISAR LENGUAJE (modelo, votación ×3) · ¿pide algo por edad, sexo, nacionalidad, estado civil o salud sin relación con el puesto?\n   Si una de las tres revisiones marca algo → a una persona de Selección con la frase marcada\n3. MEJORAR CLARIDAD (evaluador-optimizador, máximo 3 vueltas) · criterios: lenguaje llano · menos de 400 palabras · funciones antes que requisitos · sin siglas internas\n   Si no aprueba en 3 vueltas → a una persona con la lista de fallos\n4. APROBAR Y PUBLICAR (persona) · ve la oferta, las tres revisiones y el resultado de la puerta\nFuera del flujo: cribado y valoración de candidaturas (alto riesgo, lección 08.2)\nMedición: % de ofertas que pasan sin intervención, ofertas marcadas por lenguaje, tiempo de la ficha a la publicación' },
+    clave: 'se pidió «un agente» y la respuesta experta es una cadena con una puerta en código, una votación donde equivocarse sale caro y un evaluador con límite de vueltas. Cada pieza tiene un motivo, y la decisión sobre personas queda fuera.',
+  },
   antesDespues: [
     ['Un único prompt enorme: «lee los 400 comentarios de la encuesta, clasifícalos, resume cada área y redacta el informe».',
      'Cadena con puertas: 1) clasificar cada comentario por tema (en paralelo por lotes); 2) comprobar en código que los 400 tienen tema; 3) resumir por área; 4) redactar. Cada paso se revisa por separado.',
@@ -60,6 +74,23 @@ window.LECCIONES_V5['06-02'] = {
     ['Dibuja una cadena con puertas', 'Para tu informe más repetido, escribe los pasos y qué comprobación en código pondrías entre cada uno.', 10],
     ['Escribe los criterios del evaluador', 'Para un texto que generas a menudo (comunicado, resumen), escribe 5 criterios comprobables.', 5],
   ],
+  entregable: {
+    titulo: 'El diseño del flujo de un proceso tuyo',
+    enunciado: 'Elige un proceso de tu trabajo que alguien quiera «automatizar con un agente» (las consultas de vacaciones y permisos, las cartas de cambio de condiciones, el informe mensual, la revisión de ofertas) y diseña su flujo con los patrones de la lección, como en el ejemplo. No hace falta construirlo. Después, revísalo con el prompt de abajo y marca tu nivel en cada criterio.',
+    entrega: [
+      'El flujo paso a paso, con el patrón de cada parte y por qué.',
+      'Las puertas en código y los puntos donde decide una persona.',
+      'Lo que queda fuera del flujo y cómo medirás si funciona.',
+    ],
+    rubrica: [
+      ['Elección del patrón', 'Un agente autónomo o un prompt gigante sin justificar.', 'El patrón más simple que encaja con la forma de cada parte.', 'Y explica qué patrón más complejo descartó y por qué.'],
+      ['Puertas', 'Ninguna comprobación entre pasos.', 'Comprobaciones en código donde hay una respuesta exacta.', 'Y cada puerta dice qué pasa si falla (vuelve, para o va a una persona).'],
+      ['Evaluación y votación', 'Evaluador sin criterios o bucle sin límite.', 'Criterios escritos y límite de vueltas.', 'Y usa votación solo donde un error sale caro, con el motivo.'],
+      ['Personas', 'No hay ninguna o están en todos los pasos.', 'Una persona aprueba lo que sale fuera y lo que el flujo no resuelve.', 'Y lo que afecta a decisiones sobre personas queda fuera, con su motivo.'],
+      ['Medición', 'Sin indicadores.', 'Indicadores de calidad y de tiempo.', 'Y un criterio para decidir si una pieza sobra.'],
+    ],
+    revisar: 'Actúa como un arquitecto de sistemas de IA que prefiere siempre la solución más simple que funciona. Evalúa el diseño de mi flujo con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<flujo>\n[pega aquí el proceso y el diseño completo del flujo]\n</flujo>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita de mi diseño que lo justifique y una mejora concreta.\nDime también qué pieza quitarías y qué riesgo no he cubierto.\nNo rediseñes el flujo: señala.',
+  },
   esencial: {
     resumen: [
       'Cinco patrones: encadenar, enrutar, paralelizar, orquestador-trabajadores y evaluador-optimizador.',
@@ -97,5 +128,6 @@ window.LECCIONES_V5['06-02'] = {
   ],
   fuentes: [
     ['Anthropic · Building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents'],
+    ['EUR-Lex · Directiva (UE) 2023/970 de transparencia retributiva (artículo 5)', 'https://eur-lex.europa.eu/eli/dir/2023/970/oj'],
   ],
 };

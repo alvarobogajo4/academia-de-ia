@@ -38,5 +38,11 @@ window.PRUEBAS_V5['11'] = {
     { d: '11.6 · D5', p: 'Un proveedor dice que su app «es segura». ¿Qué haces?',
       o: ['Confiar', 'Pedir evidencia de cada punto de la lista de seguridad', 'Pedir un descuento', 'Probarla con datos reales'], c: 1,
       e: 'Evidencia, no reputación.' },
+    { d: '11.2 · D5', p: 'En la app de vacaciones y permisos, ¿quién debería ver el motivo de un permiso?',
+      o: ['Todos los perfiles', 'Solo la persona que lo pide y RR. HH.', 'El responsable, para aprobarlo', 'Nóminas'], c: 1,
+      e: 'El motivo puede revelar salud: va en su propio nivel de acceso. El responsable aprueba con el tipo de permiso y las fechas.' },
+    { d: '11.2 · D5', p: '¿Qué envías a la IA para que avise de solapamientos de ausencias en un equipo?',
+      o: ['La exportación completa', 'Nombre, motivo y fechas', 'Código de persona, equipo y fechas', 'Nada: no se puede hacer'], c: 2,
+      e: 'Solo lo que la tarea necesita: para detectar solapamientos bastan el código, el equipo y las fechas.' },
   ],
 };

@@ -1,11 +1,11 @@
-// Lección 11.2 · Varios usuarios: quién entra y qué ve (formato v5: solo datos)
+// Lección 11.2 · Varios usuarios: quién entra y qué ve (formato v6: ejemplo resuelto + entregable con rúbrica)
 // Fuentes: Supabase docs (Auth, Row Level Security, API keys) y Claude Docs · API and data retention. Caso real: este campus. Verificadas el 2026-11-26.
 // Incluye la antigua lección 07.6 (Usuarios y datos), fusionada el 2026-11-26.
 window.LECCIONES_V5['11-02'] = {
   id: '11-02', modulo: '11', orden: 2,
   titulo: 'Varios usuarios: quién entra y qué ve',
   subtitulo: 'Autenticación, autorización, claves y reglas por usuario: cómo una app separa los datos de cada persona y qué envía a la IA',
-  minutos: 25, minPractica: 30, dominios: ['D5'],
+  minutos: 30, minPractica: 60, dominios: ['D5'],
   aprender: [
     ['Distinguir autenticación y autorización', 'Quién eres frente a qué puedes ver y hacer.'],
     ['Saber dónde está la protección y probarla', 'En reglas de la base de datos, no en la pantalla; con un segundo usuario y sin sesión.'],
@@ -34,6 +34,20 @@ window.LECCIONES_V5['11-02'] = {
     ['Minimiza lo que envías a la IA', 'Solo los campos necesarios, sin identificadores directos.'],
   ],
   regla: 'la separación entre usuarios la imponen <strong>las reglas de la base de datos</strong>; la pantalla solo pinta lo que estas permiten.',
+  resuelto: {
+    titulo: 'Quién ve qué en una app de solicitudes de vacaciones y permisos',
+    situacion: 'Tu equipo quiere una pequeña app, construida con un agente, para pedir vacaciones y permisos: la persona solicita, su responsable aprueba y RR. HH. lo ve todo. Además, una función con IA avisará al responsable si se solapan demasiadas ausencias en su equipo. Antes de encargarla, tienes que dejar escrito quién ve qué y cómo se comprobará. Datos ficticios en la versión de prueba.',
+    decisiones: [
+      ['¿Cómo se entra?', 'Con la cuenta de Microsoft de la empresa, no con contraseñas propias: quien deja la empresa pierde el acceso el mismo día, sin que nadie se acuerde de darle de baja en la app.'],
+      ['¿Qué ve cada perfil?', 'Empleado: sus solicitudes. Responsable: las de su equipo, para aprobarlas. RR. HH.: todas. Nóminas: solo las aprobadas y sin el motivo. Lo escribo en una tabla antes de construir nada, porque esa tabla es la que el agente traduce a reglas.'],
+      ['¿Y el motivo del permiso?', 'Algunos motivos revelan salud (hospitalización de un familiar, por ejemplo). Va en un campo aparte que solo ven la persona y RR. HH. El responsable aprueba viendo el tipo de permiso y las fechas, no el detalle.'],
+      ['¿Qué recibe la IA?', 'Para avisar de solapamientos le basta con un código de persona, el equipo y las fechas. Ni nombres ni motivos: la tarea no los necesita.'],
+      ['¿Cómo sé que es verdad?', 'Con una prueba de ataque escrita antes de construir: cada perfil intenta lo que no debe, también sin sesión. La app no se usa hasta que pasa entera.'],
+    ],
+    resultado: { nombre: 'Tabla de permisos y prueba de ataque · app de vacaciones y permisos',
+      texto: 'PERFIL        | VE                                   | PUEDE HACER\nEmpleado      | sus solicitudes (con motivo)         | crear y cancelar las suyas pendientes\nResponsable   | las de su equipo (sin motivo)        | aprobar o rechazar las de su equipo\nRR. HH.       | todas (con motivo)                   | corregir y anular\nNóminas       | solo aprobadas, sin motivo           | nada\nSin sesión    | nada                                 | nada\n\nPRUEBA DE ATAQUE (debe fallar cada intento; se repite tras cada cambio de reglas)\n1. Un empleado lee las solicitudes de un compañero → nada\n2. Un empleado aprueba su propia solicitud → rechazado\n3. Un responsable lee solicitudes de otro equipo → nada\n4. Un responsable lee el campo motivo → vacío o rechazado\n5. Nóminas lee una solicitud pendiente → nada\n6. Sin sesión, cualquier lectura o escritura → rechazado\n7. Un empleado crea una solicitud a nombre de otro → rechazado\n\nENVÍO A LA IA (aviso de solapamientos): código de persona, equipo, fecha de inicio y de fin. Nada más.' },
+    clave: 'tres decisiones antes de construir: entrar con la cuenta de la empresa, separar el dato sensible (el motivo) en su propio nivel de acceso y escribir la prueba de ataque como condición para usar la app. Con eso, el agente sabe qué construir y tú sabes qué comprobar.',
+  },
   antesDespues: [
     ['Un cuadro de mando que esconde los datos de otras áreas con un filtro en la pantalla.',
      'Reglas por fila: cada responsable solo recibe las filas de su área. Aunque alguien manipule la página, la base de datos no le da más.',
@@ -64,6 +78,23 @@ window.LECCIONES_V5['11-02'] = {
     ['Minimiza un envío', 'Toma una exportación ficticia y decide qué columnas salen hacia la IA y cuáles no.', 5],
     ['Las preguntas al proveedor', 'Usa la plantilla con un proveedor o con Claude sobre una app que te propongan.', 10],
   ],
+  entregable: {
+    titulo: 'La tabla de permisos y la prueba de ataque de una app tuya',
+    enunciado: 'Elige una app con varios perfiles que tu equipo podría usar (solicitudes de vacaciones y permisos, un panel de indicadores por área, un seguimiento de onboarding, un portal de vacantes internas) y escribe, antes de construirla, su tabla de permisos, su prueba de ataque y lo que enviará a la IA. Si la construyes con un agente, ejecuta la prueba y anota el resultado. Después, revísalo con el prompt de abajo y marca tu nivel en cada criterio.',
+    entrega: [
+      'Cómo se entra y la tabla de permisos: qué ve y qué puede hacer cada perfil.',
+      'La prueba de ataque: al menos seis intentos, incluido sin sesión.',
+      'Qué datos se envían a la IA, para qué y por qué bastan.',
+    ],
+    rubrica: [
+      ['Acceso', 'Registro libre o contraseñas compartidas.', 'Invitación o cuenta de la empresa, con el motivo.', 'Y dice qué pasa con el acceso cuando alguien deja la empresa.'],
+      ['Permisos', 'Perfiles sin definir o «todos ven todo».', 'Tabla de qué ve y qué hace cada perfil, incluido sin sesión.', 'Y separa los datos sensibles en su propio nivel de acceso.'],
+      ['Dónde se protege', 'En la pantalla (filtros, botones ocultos).', 'En la base de datos, con reglas en todas las tablas.', 'Y la clave secreta queda fuera de la web, con el sitio donde vive.'],
+      ['Prueba de ataque', 'Probado solo con el propio usuario.', 'Seis o más intentos de otros perfiles y sin sesión.', 'Y se repite tras cada cambio de reglas, con el resultado anotado.'],
+      ['Envío a la IA', 'Se envía la exportación completa.', 'Solo los campos necesarios, sin identificadores directos.', 'Y justifica campo a campo por qué hace falta.'],
+    ],
+    revisar: 'Actúa como un auditor de seguridad y protección de datos que revisa una app interna de RR. HH. antes de que se use. Evalúa mi diseño con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<app>\n[pega aquí cómo se entra, la tabla de permisos, la prueba de ataque y el envío a la IA]\n</app>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita de mi texto que lo justifique y una mejora concreta.\nDime también qué intento de ataque añadirías.\nNo rediseñes la app: señala.',
+  },
   esencial: {
     resumen: [
       'Autenticación = quién eres. Autorización = qué puedes ver y hacer.',

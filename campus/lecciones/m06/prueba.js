@@ -50,5 +50,11 @@ window.PRUEBAS_V5['06'] = {
     { d: '06.7 · D5', p: 'Tu hook PreToolUse sobre Edit|Write protege datos/originales/. ¿Qué vía sigue abierta?',
       o: ['Ninguna', 'Un comando de terminal que cambie el archivo', 'Leer el archivo', 'Que Claude lo mencione en el chat'], c: 1,
       e: 'El hook solo vigila lo que comprueba. Combínalo con un permiso deny y el atributo de solo lectura.' },
+    { d: '06.2 · D1', p: 'Te piden «un agente» que revise las ofertas de empleo antes de publicarlas. Los pasos son siempre los mismos. ¿Qué propones?',
+      o: ['Un agente autónomo que decida qué hacer', 'Una cadena fija con una puerta en código y una persona que aprueba', 'Un orquestador con trabajadores', 'Un solo prompt gigante'], c: 1,
+      e: 'Si los pasos se conocen, una cadena es más barata, predecible y auditable que un agente.' },
+    { d: '06.2 · D1', p: '¿Dónde tiene sentido la votación (tres revisiones independientes) en ese flujo?',
+      o: ['En comprobar que la banda salarial coincide con la ficha', 'En revisar si la oferta pide algo discriminatorio', 'En contar las palabras', 'En publicar'], c: 1,
+      e: 'La votación se reserva para donde un falso «todo bien» sale caro; comparar dos cifras se hace en código.' },
   ],
 };
