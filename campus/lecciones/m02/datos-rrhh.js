@@ -1,6 +1,6 @@
-// Lección 02.7 · Peticiones sobre datos de RR. HH. (formato v5: solo datos)
+// Lección 02.6 · Peticiones sobre datos de RR. HH. (formato v5: solo datos)
 window.LECCIONES_V5['02-07'] = {
-  id: '02-07', modulo: '02', orden: 7,
+  id: '02-07', modulo: '02', orden: 6,
   titulo: 'Peticiones sobre datos de personas',
   subtitulo: 'Cifras que se pueden comprobar y personas que no quedan expuestas',
   minutos: 20, minPractica: 25, dominios: ['D5'],

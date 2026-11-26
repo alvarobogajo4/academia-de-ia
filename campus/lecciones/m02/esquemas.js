@@ -1,6 +1,6 @@
-// Lección 02.4 · Esquemas de prompt (formato v5: solo datos)
+// Lección 02.3 · Esquemas de prompt (formato v5: solo datos)
 window.LECCIONES_V5['02-02'] = {
-  id: '02-02', modulo: '02', orden: 4,
+  id: '02-02', modulo: '02', orden: 3,
   titulo: 'Esquemas de prompt',
   subtitulo: 'Cinco estructuras para cinco tipos de encargo, y cómo elegir la adecuada',
   minutos: 20, minPractica: 25, dominios: ['D3', 'D5'],
@@ -21,7 +21,7 @@ window.LECCIONES_V5['02-02'] = {
       ['4 · Encargo a un agente', 'Tarea delegada de varios pasos (Cowork, Claude Code)', 'Por secciones, con criterio de terminado'],
       ['5 · Mensaje inicial de proyecto', 'Arrancar algo grande que llevará varias sesiones', 'Corto: el detalle va en archivos'],
     ] },
-    nota: ['Y la petición de cinco piezas', 'es el esquema de uso diario (lección 02.2). Los de esta lección son sus variantes para cuando la tarea crece.'],
+    nota: ['Y la petición de cinco piezas', 'es el esquema de uso diario (lección 02.1). Los de esta lección son sus variantes para cuando la tarea crece.'],
   },
   pasos: [
     ['Clasifica la tarea', '¿Es simple, tiene muchas reglas, mezcla material, la va a hacer un agente sin ti o es el arranque de un proyecto? Esa respuesta elige el esquema.'],
@@ -44,7 +44,7 @@ window.LECCIONES_V5['02-02'] = {
   ],
   decision: { cab: ['Si la tarea…', 'Usa'], filas: [
     ['Cabe en una frase y no tiene reglas', 'Esquema corto.'],
-    ['Tiene un resultado concreto y algo de material', 'Petición de cinco piezas (02.2).'],
+    ['Tiene un resultado concreto y algo de material', 'Petición de cinco piezas (02.1).'],
     ['Tiene más de cinco reglas o varios archivos', 'Por secciones, con el porqué de cada regla y un plan antes de producir.'],
     ['Mezcla documentos, ejemplos e instrucciones', 'Con etiquetas; pide la respuesta dentro de su propia etiqueta.'],
     ['La hará un agente sin que estés delante', 'Encargo a un agente: criterio de terminado, qué no tocar e informe final.'],

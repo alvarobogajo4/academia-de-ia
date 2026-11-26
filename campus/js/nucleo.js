@@ -83,6 +83,11 @@ window.C = (function () {
   const modulo = (id) => window.TEMARIO.find((m) => m.id === id);
   const leccion = (id) => window.LECCIONES_V5[id];
   const leccionesDe = (mid) => (modulo(mid).lecciones || []).map((x) => leccion(x)).filter(Boolean);
+  // Lecciones opcionales (ampliación): se cargan y se pueden estudiar, pero no cuentan para el avance ni para el plan
+  const opcionalesDe = (mid) => (modulo(mid).opcionales || []).map((x) => leccion(x)).filter(Boolean);
+  const esOpcional = (id) => window.TEMARIO.some((m) => (m.opcionales || []).includes(id));
+  // Etiqueta «MM.O» de una lección («01.A1» en las opcionales)
+  const etiqueta = (L) => `${L.modulo}.${L.orden}`;
 
-  return { $, esc, resaltar, dos, progreso, titulo, caja, tabla, plantilla, descargar, modulo, leccion, leccionesDe, SELLOS, sello, superficies };
+  return { $, esc, resaltar, dos, progreso, titulo, caja, tabla, plantilla, descargar, modulo, leccion, leccionesDe, opcionalesDe, esOpcional, etiqueta, SELLOS, sello, superficies };
 })();

@@ -1,7 +1,7 @@
-// Lección 07.4 · Coste y latencia (formato v5: solo datos)
+// Lección 07.A2 · Coste y latencia (formato v5: solo datos)
 // Fuentes: Claude Docs · Prompt caching, Batch processing, Pricing y Models overview (verificadas el 2026-11-25).
 window.LECCIONES_V5['07-04'] = {
-  id: '07-04', modulo: '07', orden: 4,
+  id: '07-04', modulo: '07', orden: 'A2',
   titulo: 'Coste y latencia',
   subtitulo: 'Caché, procesamiento por lotes y el modelo adecuado: pagar menos y esperar menos sin perder calidad',
   minutos: 25, minPractica: 25, dominios: ['D5'],
@@ -26,7 +26,7 @@ window.LECCIONES_V5['07-04'] = {
     ['Mide el coste actual', 'Tokens de entrada, de salida y llamadas al mes (lección 01.2).'],
     ['Pon lo fijo al principio y cachéalo', 'Instrucciones y documentos que se repiten, antes de lo que cambia en cada llamada.'],
     ['Mueve lo no urgente a lotes', 'Todo lo que puede esperar horas, a mitad de precio.'],
-    ['Prueba un modelo más pequeño', 'Con tu evaluación (lección 07.2): si cumple, se cambia.'],
+    ['Prueba un modelo más pequeño', 'Con tu evaluación (lección 07.1): si cumple, se cambia.'],
     ['Acorta la salida', 'Formatos cerrados y sin texto de relleno.'],
   ],
   regla: 'primero <strong>caché y lotes</strong>, que no cambian la calidad; después <strong>modelo y salida</strong>, siempre medidos con tu evaluación.',

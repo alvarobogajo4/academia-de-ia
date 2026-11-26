@@ -1,5 +1,5 @@
 // Lección 09.7 · Gobierno de las automatizaciones y caso completo (formato v5: solo datos)
-// Lección de método: integra 09.1-09.6 con el caso de negocio (08.3) y el mantenimiento (07.7).
+// Lección de método: integra 09.1-09.6 con el caso de negocio (08.3) y el mantenimiento (07.4).
 window.LECCIONES_V5['09-07'] = {
   id: '09-07', modulo: '09', orden: 7,
   titulo: 'Gobierno y caso completo',

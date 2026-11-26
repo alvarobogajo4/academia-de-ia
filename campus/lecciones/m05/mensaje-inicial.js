@@ -40,7 +40,7 @@ window.LECCIONES_V5['05-03'] = {
      'Mensaje de arranque de cada sesión'],
   ],
   decision: { filas: [
-    ['El proyecto cabe en una sesión', 'Sin andamiaje: una petición por secciones (02.4) basta.'],
+    ['El proyecto cabe en una sesión', 'Sin andamiaje: una petición por secciones (02.3) basta.'],
     ['Tu mensaje pasa de una página', 'Saca las reglas fijas a CLAUDE.md o a la especificación.'],
     ['Una regla vale para todo el proyecto', 'CLAUDE.md, en una línea y con su porqué.'],
     ['Claude ignora una regla aunque la repitas', 'El archivo es demasiado largo o la regla debe ser un candado (lección 05.4).'],

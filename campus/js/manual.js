@@ -71,8 +71,8 @@ window.VistaManual = (function () {
         <p class="text-[15px] text-tenue">Responde por escrito antes de mirar las soluciones. Si fallas una, vuelve a «La idea» de esa lección.</p>
         ${Ls.map((L) => `<div class="sin-corte space-y-2"><p class="font-semibold text-navy">${mid}.${L.orden} · ${L.titulo}</p>
           <ol class="list-decimal space-y-2 pl-5 text-[15px]">${L.repaso.map(([p]) => `<li>${p}<div class="mt-2 h-10 border-b border-dashed border-linea"></div></li>`).join('')}</ol></div>`).join('')}
-        ${P ? `<div class="space-y-3 pt-4"><p class="font-semibold text-navy">Prueba del módulo (${P.preguntas.length} preguntas)</p>
-          <ol class="list-decimal space-y-4 pl-5 text-[15px]">${P.preguntas.map((q) => `<li class="sin-corte">${q.p}<ul class="mt-2 space-y-1">${q.o.map((o, j) => `<li class="flex gap-2"><span class="font-semibold text-tenue">${'abcd'[j]})</span>${o}</li>`).join('')}</ul></li>`).join('')}</ol></div>` : ''}
+        ${P ? `<div class="space-y-3 pt-4"><p class="font-semibold text-navy">Prueba del módulo (${window.App.preguntasPrueba(mid).length} preguntas)</p>
+          <ol class="list-decimal space-y-4 pl-5 text-[15px]">${window.App.preguntasPrueba(mid).map((q) => `<li class="sin-corte">${q.p}<ul class="mt-2 space-y-1">${q.o.map((o, j) => `<li class="flex gap-2"><span class="font-semibold text-tenue">${'abcd'[j]})</span>${o}</li>`).join('')}</ul></li>`).join('')}</ol></div>` : ''}
       </section>
 
       <section class="salto space-y-6 pt-10">
@@ -80,7 +80,7 @@ window.VistaManual = (function () {
         ${Ls.map((L) => `<div class="sin-corte space-y-2"><p class="font-semibold text-navy">${mid}.${L.orden} · ${L.titulo}</p>
           <ol class="list-decimal space-y-1 pl-5 text-[15px] text-tenue">${L.repaso.map(([, r]) => `<li>${r}</li>`).join('')}</ol></div>`).join('')}
         ${P ? `<div class="space-y-2 pt-2"><p class="font-semibold text-navy">Prueba del módulo</p>
-          <ol class="list-decimal space-y-1 pl-5 text-[15px] text-tenue">${P.preguntas.map((q) => `<li><span class="font-semibold text-tinta">${'abcd'[q.c]})</span> ${q.e}</li>`).join('')}</ol></div>` : ''}
+          <ol class="list-decimal space-y-1 pl-5 text-[15px] text-tenue">${window.App.preguntasPrueba(mid).map((q) => `<li><span class="font-semibold text-tinta">${'abcd'[q.c]})</span> ${q.e}</li>`).join('')}</ol></div>` : ''}
       </section>
 
       ${glosario.length ? `<section class="salto space-y-6 pt-10">

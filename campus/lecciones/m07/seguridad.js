@@ -1,7 +1,7 @@
-// Lección 07.5 · Seguridad (formato v5: solo datos)
+// Lección 07.3 · Seguridad (formato v5: solo datos)
 // Fuentes: Claude Docs · Mitigate jailbreaks and prompt injections y Authentication (verificadas el 2026-11-25).
 window.LECCIONES_V5['07-05'] = {
-  id: '07-05', modulo: '07', orden: 5,
+  id: '07-05', modulo: '07', orden: 3,
   titulo: 'Seguridad',
   subtitulo: 'Instrucciones escondidas, claves y permisos: proteger un sistema con IA que lee contenido ajeno',
   minutos: 25, minPractica: 25, dominios: ['D4', 'D5'],
@@ -43,7 +43,7 @@ window.LECCIONES_V5['07-05'] = {
     ['Recibe texto de usuarios', 'Filtro previo y validación.'],
     ['Lee documentos o correos de terceros', 'Como resultado de herramienta, marcado como no fiable.'],
     ['Puede escribir, enviar o borrar', 'Aprobación humana.'],
-    ['Accede a datos personales', 'Mínimo privilegio y reglas en el servidor (lección 07.6).'],
+    ['Accede a datos personales', 'Mínimo privilegio y reglas en el servidor (lección 11.2).'],
     ['Usa claves de API', 'Gestor de secretos, rotación y nunca en el navegador.'],
   ] },
   alarma: 'ninguna instrucción de sistema hace imposible la inyección. Si la seguridad de tu sistema depende de que el modelo «no se deje engañar», no es seguro: el límite tiene que estar en los permisos.',

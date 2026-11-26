@@ -1,7 +1,7 @@
-// Lección 01.7 · Por dentro: el transformer y la atención (formato v5: solo datos)
+// Lección 01.A1 · Por dentro: el transformer y la atención (formato v5: solo datos)
 // Fuentes: Vaswani et al. «Attention Is All You Need» (arXiv 1706.03762) y Anthropic «Tracing the thoughts of a large language model». Verificadas el 2026-11-26.
 window.LECCIONES_V5['01-07'] = {
-  id: '01-07', modulo: '01', orden: 7,
+  id: '01-07', modulo: '01', orden: 'A1',
   titulo: 'Por dentro: el transformer y la atención',
   subtitulo: 'La arquitectura en la que se basan los modelos actuales, explicada para poder contarla en una entrevista',
   minutos: 20, minPractica: 15, dominios: ['D1'],

@@ -1,5 +1,5 @@
 // Lección 11.5 · ¿Depende de la IA? (formato v5: solo datos)
-// Lección de método; enlaza con 07.3 (fiabilidad), 07.4 (coste), 07.6 (datos) y 07.7 (obsolescencia de modelos).
+// Lección de método; enlaza con 07.2 (fiabilidad), 07.A2 (coste), 11.2 (datos) y 07.4 (obsolescencia de modelos).
 window.LECCIONES_V5['11-05'] = {
   id: '11-05', modulo: '11', orden: 5,
   titulo: '¿Depende de la IA?',
@@ -13,7 +13,7 @@ window.LECCIONES_V5['11-05'] = {
   idea: {
     texto: [
       'Esta academia se construyó con IA, pero <strong>no depende de la IA para funcionar</strong>: si mañana no hubiera Claude, la web seguiría abierta. Eso es <strong>IA para construir</strong>. En cambio, el buzón automatizado del módulo 09 llama a un modelo con cada correo: es <strong>IA dentro del producto</strong>, y eso cambia todo.',
-      'Con IA dentro aparecen cinco preguntas: <strong>coste</strong> por cada uso (lección 07.4), qué pasa si el servicio <strong>falla</strong> (07.3), qué <strong>datos</strong> se envían (07.6), cómo se mide la <strong>calidad</strong> (07.2) y qué pasa cuando el modelo se <strong>retira</strong> (07.7). Si una regla fija resuelve el paso, no pongas IA.',
+      'Con IA dentro aparecen cinco preguntas: <strong>coste</strong> por cada uso (lección 07.A2), qué pasa si el servicio <strong>falla</strong> (07.2), qué <strong>datos</strong> se envían (11.2), cómo se mide la <strong>calidad</strong> (07.1) y qué pasa cuando el modelo se <strong>retira</strong> (07.4). Si una regla fija resuelve el paso, no pongas IA.',
     ],
     visual: { tipo: 'tabla', titulo: 'Dos formas de usar IA', ancho: 660, cab: ['', 'IA para construir', 'IA dentro del producto'], filas: [
       ['Ejemplo', 'Esta academia', 'Buzón de RR. HH. que clasifica correos'],
@@ -59,7 +59,7 @@ window.LECCIONES_V5['11-05'] = {
       'Con IA dentro: coste por uso, plan B, datos mínimos, evaluación y revisión de modelo.',
     ],
     tabla: { titulo: 'Las cinco preguntas de la IA dentro', cab: ['Pregunta', 'Lección'], filas: [
-      ['¿Cuánto cuesta por uso?', '07.4'], ['¿Y si falla?', '07.3'], ['¿Qué datos salen?', '07.6'], ['¿Cómo medimos la calidad?', '07.2'], ['¿Y si retiran el modelo?', '07.7'],
+      ['¿Cuánto cuesta por uso?', '07.A2'], ['¿Y si falla?', '07.2'], ['¿Qué datos salen?', '11.2'], ['¿Cómo medimos la calidad?', '07.1'], ['¿Y si retiran el modelo?', '07.4'],
     ] },
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Ficha de dependencia de IA', uso: 'Para cada proyecto que presentes.',

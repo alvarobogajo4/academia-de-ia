@@ -1,6 +1,6 @@
-// Lección 02.2 · Las piezas de una buena petición (formato v5: solo datos)
+// Lección 02.1 · Las piezas de una buena petición (formato v5: solo datos)
 window.LECCIONES_V5['02-01'] = {
-  id: '02-01', modulo: '02', orden: 2,
+  id: '02-01', modulo: '02', orden: 1,
   titulo: 'Las piezas de una buena petición',
   subtitulo: 'Contexto, tarea, formato, material y límites: lo que Claude necesita para acertar a la primera',
   minutos: 15, minPractica: 25, dominios: ['D3'],
@@ -39,7 +39,7 @@ window.LECCIONES_V5['02-01'] = {
   decision: { filas: [
     ['Es una pregunta o una tarea sencilla', 'Petición corta: una o dos frases con la tarea y el formato.'],
     ['Hay material y un resultado concreto', 'Petición media: un párrafo con contexto, pasos numerados y formato.'],
-    ['Hay muchas reglas o varios archivos', 'Petición por secciones (lección 02.4) y pide un plan antes de producir.'],
+    ['Hay muchas reglas o varios archivos', 'Petición por secciones (lección 02.3) y pide un plan antes de producir.'],
     ['No sabes bien qué quieres', 'Pide primero opciones o preguntas: «propón tres enfoques» o «hazme las preguntas que necesites».'],
     ['Repites el mismo contexto cada día', 'No es trabajo de la petición: llévalo a tus instrucciones o a un proyecto (módulo 03).'],
   ] },
@@ -82,7 +82,7 @@ window.LECCIONES_V5['02-01'] = {
   masAlla: [
     ['Por qué funciona explicar el porqué', 'La guía de Anthropic pone un ejemplo: en lugar de prohibir los puntos suspensivos sin más, explicar que el texto lo leerá un sintetizador de voz. Con el motivo, Claude entiende la intención y la aplica también a casos parecidos que no habías mencionado.'],
     ['Los modelos recientes hacen lo que pides, no más', 'Siguen las instrucciones con mucha precisión. Si quieres que vaya más allá (más detalle, más opciones, propuestas que no has pedido), pídelo de forma explícita: no lo deducirá.'],
-    ['Rol en una frase', 'Una frase al principio, como «Actúas como analista de People Analytics que prepara material para la dirección», orienta el enfoque y el tono. Lo verás a fondo en la lección 02.5.'],
+    ['Rol en una frase', 'Una frase al principio, como «Actúas como analista de People Analytics que prepara material para la dirección», orienta el enfoque y el tono. Lo verás a fondo en la lección 02.4.'],
   ],
   glosario: [
     ['Prompt', 'La petición que se le da al modelo: instrucciones, contexto y material.'],

@@ -1,15 +1,16 @@
 // Lección 01.0 · La brújula: chat, agente o sistema (formato v5: solo datos)
 // Fuentes: Anthropic «Building effective agents», Claude Code · Best practices y Claude Help Center · Cowork (verificadas el 2026-11-25).
+// Incluye la antigua lección 02.1 (Chat, Cowork o agente), fusionada el 2026-11-26.
 // Es la lección de referencia del sello de cada prompt (Chat · Agente · Chat o agente · Sistema) y del selector de prompts.
 window.LECCIONES_V5['01-00'] = {
   id: '01-00', modulo: '01', orden: 0,
   titulo: 'La brújula: chat, agente o sistema',
   subtitulo: 'Antes de escribir un prompt, dos preguntas: dónde estás hablando y en qué momento de la conversación estás',
-  minutos: 20, minPractica: 20, dominios: ['D1', 'D3'],
+  minutos: 25, minPractica: 25, dominios: ['D1', 'D2', 'D3'],
   aprender: [
     ['Distinguir los tres sitios', 'Chat (te responde), agente (actúa en tus archivos) y sistema (se ejecuta sin ti).'],
     ['Reconocer los cinco momentos', 'Empezar, continuar, mejorar, corregir y cerrar: cada uno con su forma de pedir.'],
-    ['Escribir sin repetir el contexto', 'Cuando el contexto ya está dado, el prompt solo dice qué cambia, cómo lo reconocerás y qué no tocar.'],
+    ['Pedir según el sitio y el momento', 'Al delegar, un encargo con criterio de terminado; tras el primer mensaje, solo qué cambia, cómo lo reconocerás y qué no tocar.'],
   ],
   idea: {
     texto: [
@@ -22,17 +23,20 @@ window.LECCIONES_V5['01-00'] = {
       ['Quién actúa', 'Tú, con lo que te responde', 'Claude, en tus archivos', 'El proceso, sin ti'],
       ['Úsalo para', 'Pensar, redactar, analizar lo que adjuntas', 'Crear o cambiar archivos, proyectos y webs en varios pasos', 'Lo que se repite igual muchas veces'],
       ['Cómo se escribe', 'Pregunta o petición completa', 'Encargo con límites, plan y comprobación', 'Instrucción fija con salida exacta (JSON)'],
+      ['Cuándo corriges', 'En cada respuesta', 'En el plan, en las aprobaciones y al final', 'Nadie: lo comprueba el propio proceso'],
       ['Riesgo típico', 'Creer lo que dice sin comprobar', 'Que toque lo que no debe', 'Que falle sin que nadie lo vea'],
     ] },
+    nota: ['La regla que lo resume', 'cuanto menos vas a estar en el bucle, más tiene que llevar la petición: cuándo está terminado, qué no tocar, cómo comprobarlo y cuándo parar a preguntar.'],
   },
   pasos: [
     ['Pregúntate qué necesitas al final', 'Una respuesta o un texto → chat. Archivos creados o cambiados → agente. Algo que se repite solo → sistema.'],
     ['Pregúntate en qué momento estás', 'Empezar, continuar (retomar otro día), mejorar algo que ya existe, corregir un resultado o cerrar la sesión.'],
     ['Empezar: da el contexto completo', 'Objetivo, datos, formato, límites y cómo se comprueba (módulo 02 para el chat, 05.3 para el agente).'],
+    ['Al delegar, escribe un encargo', 'Criterio de terminado verificable («el total coincide con la suma de los 12 archivos»), qué no tocar y por qué, plan antes de actuar e informe final.'],
     ['Después: pide en forma de cambio', 'Qué cambia + cómo lo reconoceré + qué no tocar. Nada de repetir el contexto inicial.'],
     ['Cierra dejando el estado por escrito', 'Resumen o archivo de progreso: así el siguiente «continuar» es una línea.'],
   ],
-  regla: 'primero <strong>dónde</strong> (chat, agente o sistema), después <strong>cuándo</strong> (empezar, continuar, mejorar, corregir, cerrar); y tras el primer mensaje, <strong>pide cambios, no repitas contexto</strong>.',
+  regla: 'primero <strong>dónde</strong> (chat, agente o sistema), después <strong>cuándo</strong> (empezar, continuar, mejorar, corregir, cerrar); al delegar, <strong>un encargo con criterio de terminado</strong>; y tras el primer mensaje, <strong>pide cambios, no repitas contexto</strong>.',
   antesDespues: [
     ['En Claude Code, sobre la web que ya funciona: «Mejora la página de inicio».',
      '«En la página de inicio, las tarjetas de módulos se ven todas iguales y no sé cuál toca. Quiero que el módulo en curso destaque y muestre su avance. No cambies el menú lateral ni los colores. Antes de tocar nada, dime qué archivos cambiarás. Al terminar, enséñame una captura a 1280 y a 390 px».',
@@ -43,6 +47,9 @@ window.LECCIONES_V5['01-00'] = {
     ['Pedir en el chat «organiza estos 12 Excel de mi carpeta».',
      'Eso es trabajo de agente: Cowork o Claude Code sobre una carpeta con copias. En el chat, pide «¿cómo organizarías estos archivos?» y aplícalo tú.',
      'Si hay que actuar sobre archivos, agente'],
+    ['A Cowork: «Mira la carpeta de altas y a ver qué puedes hacer».',
+     'En la carpeta «Altas 2026» hay un CSV por mes exportado de People Connect. Crea un único Excel con una pestaña por mes y otra con el total por departamento.\nTerminado cuando: el total de altas coincide con la suma de los 12 archivos.\nNo modifiques ni borres los originales.\nAl acabar, dime el total y si algún mes tenía columnas distintas.',
+     'Encargo: resultado, comprobación, límites e informe'],
   ],
   decision: { cab: ['Si necesitas…', 'Habla con'], filas: [
     ['Una respuesta, una idea, un texto o un análisis de algo que adjuntas', 'Chat.'],
@@ -51,6 +58,9 @@ window.LECCIONES_V5['01-00'] = {
     ['Pensar el diseño de algo que luego construirá un agente', 'Chat para pensar, agente para construir.'],
     ['Mejorar algo que ya existe en tu proyecto', 'Agente, con un prompt de mejora.'],
     ['No lo tienes claro', 'Empieza en el chat preguntando cómo lo harías; si la respuesta es «crea o cambia archivos», pásalo a un agente.'],
+    ['El agente sugiere en vez de hacer', 'Verbo de acción: «cambia», «crea», «corrige».'],
+    ['El agente hace de más', 'Pide la solución mínima y di qué queda fuera.'],
+    ['No sabes qué ha hecho', 'Pide un informe final: qué hizo, cómo lo comprobó y qué queda.'],
   ] },
   alarma: 'el mismo texto no sirve en los tres sitios. Un prompt de chat pegado en un agente le da libertad para tocar archivos sin límites; un prompt de agente pegado en un flujo de Power Automate se ejecutará cientos de veces sin nadie que revise. Mira siempre el sello antes de copiar una plantilla.',
   errores: [
@@ -59,16 +69,20 @@ window.LECCIONES_V5['01-00'] = {
     ['«Mejóralo» sin más.', 'Decir qué no te gusta, qué quieres y cómo se comprueba.'],
     ['Copiar un prompt de agente dentro de un flujo.', 'Prompt de sistema con salida exacta.'],
     ['Cerrar la sesión sin dejar el estado escrito.', 'Resumen o progreso.md.'],
+    ['Delegar sin criterio de terminado.', 'Comprobaciones verificables.'],
+    ['Aprobar sin leer.', 'Lee qué va a hacer antes de pulsar «Permitir».'],
   ],
   practica: [
     ['Clasifica tu semana', 'Escribe diez cosas que has pedido a Claude esta semana y marca dónde deberían haber ido: chat, agente o sistema.', 5],
     ['Reescribe una mejora', 'Toma una petición vaga que hayas hecho («mejora esto») y reescríbela con la plantilla de mejora.', 10],
+    ['Escribe un encargo completo', 'Para una tarea de varios archivos, escribe el encargo con la plantilla: objetivo, terminado cuando, qué no tocar e informe final. Pruébalo con copias.', 15],
     ['Prueba el selector', 'Abre el selector de prompts con tres situaciones reales tuyas y compara su plantilla con lo que habrías escrito.', 5],
   ],
   esencial: {
     resumen: [
       'Chat: conversas y decides tú. Agente: Claude actúa en tus archivos. Sistema: el prompt se ejecuta solo dentro de un proceso.',
       'Cinco momentos: empezar, continuar, mejorar, corregir y cerrar.',
+      'Al delegar: terminado cuando, qué no tocar, plan antes de actuar e informe final.',
       'Solo el primer mensaje lleva todo el contexto; después, pide cambios.',
       'Mira el sello de cada plantilla antes de usarla.',
     ],
@@ -86,16 +100,22 @@ window.LECCIONES_V5['01-00'] = {
         texto: 'Bien. Ahora [siguiente paso concreto].\nMantén [lo que ya está bien].\nCambia solo [qué].' },
       { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Retomar un proyecto en una sesión nueva', uso: 'Primer mensaje del día en un proyecto que ya existe.',
         texto: 'Lee CLAUDE.md y progreso.md.\nResume en 3 líneas dónde estamos y qué queda pendiente.\nHoy quiero [objetivo de la sesión].\nNo empieces hasta que confirme tu resumen.' },
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Encargo para una tarea con archivos (Cowork)', uso: 'Varios archivos de una carpeta y un resultado claro.',
+        texto: 'En la carpeta «[carpeta]» hay [qué archivos].\n[Tarea: qué crear o cambiar].\nTerminado cuando: [comprobación verificable].\nNo modifiques ni borres [originales / carpeta].\nGuarda el resultado en [dónde] con el nombre [nombre].\nAl acabar, dime [cifra de control] y cualquier archivo que no encajara.' },
+      { tipo: 'Plantilla', donde: 'agente', secundaria: true, nombre: 'Informe final del agente', uso: 'Añádelo al final de cualquier encargo delegado.',
+        texto: 'Al terminar, resume:\n1. Qué has hecho (archivos creados o cambiados).\n2. Cómo has comprobado que funciona.\n3. Qué no has podido comprobar o queda pendiente.\n4. Cualquier decisión que hayas tomado sin preguntarme.' },
     ],
   },
   repaso: [
     ['¿Qué diferencia hay entre hablar con el chat y con un agente?', 'En el chat Claude responde y tú actúas; en un agente Claude actúa en tus archivos o proyecto en varios pasos.'],
     ['¿Qué es un prompt de «sistema» en este máster?', 'Uno que vive dentro de un flujo o de la API y se ejecuta solo, sin ti, cada vez que llega un caso.'],
     ['¿Qué tres cosas lleva una petición de mejora?', 'Qué cambia, cómo lo reconocerás y qué no se debe tocar.'],
+    ['El agente responde con sugerencias en vez de cambiar el archivo. ¿Qué haces?', 'Usar un verbo de acción («corrige», «cambia»): sigue la instrucción al pie de la letra.'],
   ],
   masAlla: [
     ['Por qué el agente necesita límites', 'Un agente decide sus pasos y usa herramientas sobre tus archivos. La guía de agentes de Anthropic insiste en condiciones de parada, entornos aislados y puntos de revisión humana (lección 06.1). Por eso sus prompts llevan siempre «no toques» y «enséñame la evidencia».'],
-    ['Continuar no es repetir', 'La guía de buenas prácticas de Claude Code recomienda limpiar la conversación entre tareas y guardar lo importante en archivos que se leen al empezar. Así cada sesión nueva arranca con una línea en lugar de un párrafo (lecciones 05.3 y 05.6).'],
+    ['Continuar no es repetir', 'La guía de buenas prácticas de Claude Code recomienda limpiar la conversación entre tareas y guardar lo importante en archivos que se leen al empezar. Así cada sesión nueva arranca con una línea en lugar de un párrafo (lecciones 05.3 y 10.4).'],
+    ['Flujos fijos o agentes', 'Anthropic distingue entre flujos de trabajo (los pasos los fija el código o tú) y agentes (el modelo decide los pasos), y recomienda empezar por lo más simple que funcione. Lo verás a fondo en el módulo 06.'],
     ['Cowork y Claude Code', 'Los dos son agentes. Cowork no requiere terminal y es ideal para trabajo con documentos; Claude Code es más potente para proyectos, webs y código. El sello «Agente» vale para ambos.'],
   ],
   glosario: [
@@ -103,10 +123,13 @@ window.LECCIONES_V5['01-00'] = {
     ['Agente', 'Claude actuando en tus archivos o proyecto en varios pasos.'],
     ['Sistema', 'Prompt fijo dentro de un proceso automático que se ejecuta sin ti.'],
     ['Petición de mejora', 'Mensaje que pide un cambio sobre algo que ya existe, sin repetir el contexto inicial.'],
+    ['Criterio de terminado', 'Comprobación verificable que dice cuándo un encargo está acabado.'],
+    ['Punto de control', 'Momento en que revisas antes de seguir: el plan, una aprobación o una fase terminada.'],
   ],
   fuentes: [
     ['Anthropic · Building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents'],
     ['Claude Code · Best practices', 'https://code.claude.com/docs/en/best-practices'],
+    ['Anthropic · Prompting best practices', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices'],
     ['Claude Help Center · Get started with Claude Cowork', 'https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork'],
   ],
 };

@@ -39,7 +39,7 @@ window.LECCIONES_V5['05-02'] = {
      'Un deseo convertido en requisito con su comprobación'],
   ],
   decision: { filas: [
-    ['La tarea cabe en una sesión', 'No hace falta especificación: basta una petición con criterio de terminado (02.4).'],
+    ['La tarea cabe en una sesión', 'No hace falta especificación: basta una petición con criterio de terminado (02.3).'],
     ['Durará varias sesiones o participan varias personas', 'SPEC.md en el proyecto.'],
     ['Un agente trabajará sin ti', 'Lista de requisitos con estado «pasa: sí/no» que solo puede marcar, no editar.'],
     ['No sabes todo lo que quieres', 'Que Claude te entreviste antes de escribir nada.'],

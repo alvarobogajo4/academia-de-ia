@@ -1,5 +1,5 @@
 // Campus: enrutador, portada, página de módulo y prueba de módulo.
-// Direcciones: #/ · #/modulo/02 · #/leccion/02-05[/seccion] · #/biblioteca · #/manual/02 · #/prueba/02 · #/plan · #/progreso
+// Direcciones: #/ · #/modulo/02 · #/leccion/02-05[/seccion] · #/biblioteca · #/manual/02 · #/prueba/02 · #/plan · #/roles · #/progreso
 window.App = (function () {
   const { $, esc, dos, progreso } = window.C;
   const raiz = $('#contenido');
@@ -22,6 +22,9 @@ window.App = (function () {
         ${activo && Ls.length ? `<ol class="mb-2 ml-9 space-y-0.5 border-l border-white/15">${Ls.map((L) => `
           <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes(L.id) ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}">
           <span class="${progreso.hecha(L.id) ? 'text-[#7FD1A6]' : 'text-white/30'}">${progreso.hecha(L.id) ? '✓' : '○'}</span>${L.titulo}</a></li>`).join('')}
+          ${window.C.opcionalesDe(M.id).map((L) => `
+          <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] italic ${ruta.includes(L.id) ? 'border-white text-white' : 'border-transparent text-white/45 hover:text-white'}">
+          <span class="${progreso.hecha(L.id) ? 'text-[#7FD1A6]' : 'text-white/30'}">${progreso.hecha(L.id) ? '✓' : '+'}</span>${L.titulo}</a></li>`).join('')}
           ${window.PRUEBAS_V5[M.id] ? `<li><a href="#/prueba/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/prueba/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◆</span>Prueba del módulo</a></li>` : ''}</ol>` : ''}
       </div>`;
     }).join('');
@@ -52,6 +55,7 @@ window.App = (function () {
       <div class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <a href="#/entrevista" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Modo entrevista</p><p class="mt-1 text-sm text-tenue">Preguntas de entrevista y de repaso al azar, con respuesta modelo.</p></a>
         <a href="#/selector" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Selector de prompts</p><p class="mt-1 text-sm text-tenue">¿Chat, agente o sistema? ¿Empiezas, continúas, mejoras o corriges? Tu plantilla exacta.</p></a>
+        <a href="#/roles" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi rol objetivo</p><p class="mt-1 text-sm text-tenue">Los puestos a los que apuntas, las competencias que piden y cuánto te falta.</p></a>
         <a href="#/plan" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi plan</p><p class="mt-1 text-sm text-tenue">Qué toca esta semana, diagnóstico, repaso e hitos hasta tu fecha objetivo.</p></a>
         <a href="#/progreso" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Mi progreso</p><p class="mt-1 text-sm text-tenue">Tu nivel, ritmo, calendario y objetivos de la semana.</p></a>
         <a href="#/biblioteca" class="rounded-lg bg-suave p-5 hover:bg-linea/60"><p class="font-semibold text-navy">Biblioteca</p><p class="mt-1 text-sm text-tenue">Esquemas, plantillas y tablas de decisión para copiar o descargar.</p></a>
@@ -63,6 +67,7 @@ window.App = (function () {
   // ---------- Página de módulo ----------
   function modulo(mid) {
     const M = window.C.modulo(mid); const Ls = window.C.leccionesDe(mid); const P = window.PRUEBAS_V5[mid];
+    const Os = window.C.opcionalesDe(mid);
     const nota = progreso.prueba(mid);
     raiz.innerHTML = `
       <header class="mb-10 border-b border-linea pb-8">
@@ -81,8 +86,15 @@ window.App = (function () {
                 <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${L.titulo}</span><span class="block text-sm text-tenue">${L.subtitulo}</span></span>
                 <span class="hidden shrink-0 text-sm text-tenue sm:block">${L.minutos + L.minPractica} min</span></a></li>`).join('')}
               ${P ? `<li><a href="#/prueba/${mid}" class="flex items-center gap-4 px-5 py-4 hover:bg-suave"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full ${nota >= P.aprobado ? 'bg-ok text-white' : 'bg-navy text-white'} text-sm">◆</span>
-                <span class="flex-1"><span class="block font-medium text-navy">Prueba del módulo</span><span class="block text-sm text-tenue">${P.preguntas.length} preguntas · se aprueba con ${P.aprobado} %${nota != null ? ` · tu mejor nota: ${nota} %` : ''}</span></span></a></li>` : ''}
+                <span class="flex-1"><span class="block font-medium text-navy">Prueba del módulo</span><span class="block text-sm text-tenue">${preguntasPrueba(mid).length} preguntas · se aprueba con ${P.aprobado} %${nota != null ? ` · tu mejor nota: ${nota} %` : ''}</span></span></a></li>` : ''}
             </ol></section>
+          ${Os.length ? `<section class="space-y-3"><h2 class="font-serif text-2xl font-semibold text-navy">Para ampliar <span class="font-sans text-base font-normal text-tenue">· opcionales: no cuentan para tu avance ni para tu plan</span></h2>
+            <ol class="divide-y divide-linea rounded-lg border border-dashed border-linea">${Os.map((L) => `
+              <li><a href="#/leccion/${L.id}" class="flex items-center gap-4 px-5 py-4 hover:bg-suave">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full ${progreso.hecha(L.id) ? 'bg-ok text-white' : 'border border-dashed border-tenue text-tenue'} text-xs font-semibold">${progreso.hecha(L.id) ? '✓' : L.orden}</span>
+                <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${L.titulo}</span><span class="block text-sm text-tenue">${L.subtitulo}</span></span>
+                <span class="hidden shrink-0 text-sm text-tenue sm:block">${L.minutos + L.minPractica} min</span></a></li>`).join('')}
+            </ol></section>` : ''}
         </div>
         <aside class="space-y-3">
           <p class="font-semibold text-navy">Material del módulo</p>
@@ -95,19 +107,25 @@ window.App = (function () {
   }
 
   // ---------- Prueba de módulo ----------
+  // Preguntas que cuentan: se quitan las de lecciones opcionales («MM.A1») y las de lecciones de otro módulo
+  // (una lección fusionada conserva sus casos aquí, pero se estudian en su nueva lección). Cada una guarda su índice original (repaso).
+  function preguntasPrueba(mid) {
+    const P = window.PRUEBAS_V5[mid]; if (!P) return [];
+    return P.preguntas.map((q, i) => ({ ...q, i })).filter((q) => { const et = (q.d || '').split(' · ')[0]; return !/\.A\d/.test(et) && (!et || et.startsWith(`${mid}.`)); });
+  }
   function prueba(mid) {
-    const P = window.PRUEBAS_V5[mid]; const M = window.C.modulo(mid);
+    const P = window.PRUEBAS_V5[mid]; const M = window.C.modulo(mid); const Q = preguntasPrueba(mid);
     raiz.innerHTML = `
       <header class="mb-8 border-b border-linea pb-8">
         <p class="text-sm font-semibold text-accion">Módulo ${mid} · ${M.titulo}</p>
         <h1 class="mt-2 font-serif text-4xl font-semibold text-navy">Prueba del módulo</h1>
-        <p class="mt-3 font-serif text-xl text-tenue">${P.preguntas.length} casos prácticos. Se aprueba con un ${P.aprobado} %. Al corregir verás por qué cada respuesta es la buena.</p>
+        <p class="mt-3 font-serif text-xl text-tenue">${Q.length} casos prácticos. Se aprueba con un ${P.aprobado} %. Al corregir verás por qué cada respuesta es la buena.</p>
       </header>
-      <form id="prueba" class="max-w-3xl space-y-6">${P.preguntas.map((q, i) => `
-        <fieldset class="rounded-lg border border-linea p-5" data-q="${i}">
-          <legend class="px-1 text-sm font-semibold text-tenue">Pregunta ${i + 1}${q.d ? ` · ${q.d}` : ''}</legend>
+      <form id="prueba" class="max-w-3xl space-y-6">${Q.map((q, n) => `
+        <fieldset class="rounded-lg border border-linea p-5" data-q="${q.i}">
+          <legend class="px-1 text-sm font-semibold text-tenue">Pregunta ${n + 1}${q.d ? ` · ${q.d}` : ''}</legend>
           <p class="text-[16px] font-medium leading-relaxed text-navy">${q.p}</p>
-          <div class="mt-3 space-y-2">${q.o.map((o, j) => `<label class="flex cursor-pointer gap-3 rounded-md border border-linea px-3 py-2 text-[15px] hover:border-navy"><input type="radio" name="q${i}" value="${j}" class="mt-1 accent-[#14234B]"><span>${o}</span></label>`).join('')}</div>
+          <div class="mt-3 space-y-2">${q.o.map((o, j) => `<label class="flex cursor-pointer gap-3 rounded-md border border-linea px-3 py-2 text-[15px] hover:border-navy"><input type="radio" name="q${q.i}" value="${j}" class="mt-1 accent-[#14234B]"><span>${o}</span></label>`).join('')}</div>
           <p class="explicacion mt-3 hidden text-[15px] leading-relaxed"></p>
         </fieldset>`).join('')}
         <div class="flex flex-wrap items-center gap-4"><button class="rounded-md bg-navy px-5 py-3 font-medium text-white hover:bg-navy2">Corregir</button><p id="nota" class="text-[15px]"></p></div>
@@ -115,16 +133,16 @@ window.App = (function () {
     $('#prueba').onsubmit = (e) => {
       e.preventDefault();
       let bien = 0; const fallos = [];
-      P.preguntas.forEach((q, i) => {
-        const f = raiz.querySelector(`[data-q="${i}"]`); const r = f.querySelector('input:checked');
-        const ok = r && +r.value === q.c; if (ok) bien++; else fallos.push(i);
+      Q.forEach((q) => {
+        const f = raiz.querySelector(`[data-q="${q.i}"]`); const r = f.querySelector('input:checked');
+        const ok = r && +r.value === q.c; if (ok) bien++; else fallos.push(q.i);
         f.className = `rounded-lg border-2 p-5 ${ok ? 'border-ok' : 'border-[#B91C1C]'}`;
         const ex = f.querySelector('.explicacion'); ex.classList.remove('hidden');
         ex.innerHTML = `<span class="font-semibold ${ok ? 'text-ok' : 'text-[#B91C1C]'}">${ok ? 'Correcto.' : `La buena es la ${'abcd'[q.c]}).`}</span> ${q.e}`;
       });
-      const pct = Math.round((bien / P.preguntas.length) * 100);
+      const pct = Math.round((bien / Q.length) * 100);
       progreso.guardarPrueba(mid, pct); window.Estado.registrarFallos(mid, fallos); lateral();
-      $('#nota').innerHTML = `<span class="font-semibold ${pct >= P.aprobado ? 'text-ok' : 'text-[#B91C1C]'}">${bien}/${P.preguntas.length} · ${pct} % · ${pct >= P.aprobado ? 'Aprobado' : 'Repasa las lecciones de las preguntas falladas y vuelve a intentarlo'}</span>`;
+      $('#nota').innerHTML = `<span class="font-semibold ${pct >= P.aprobado ? 'text-ok' : 'text-[#B91C1C]'}">${bien}/${Q.length} · ${pct} % · ${pct >= P.aprobado ? 'Aprobado' : 'Repasa las lecciones de las preguntas falladas y vuelve a intentarlo'}</span>`;
     };
   }
 
@@ -176,6 +194,7 @@ window.App = (function () {
       else if (vista === 'biblioteca') { window.VistaBiblioteca.render(raiz); miga = 'Biblioteca'; }
       else if (vista === 'progreso') { window.VistaProgreso.render(raiz); miga = 'Mi progreso'; }
       else if (vista === 'plan') { window.VistaPlan.render(raiz); miga = 'Mi plan'; }
+      else if (vista === 'roles') { window.VistaRoles.render(raiz); miga = 'Mi rol objetivo'; }
       else if (vista === 'tarjetas') { window.VistaTarjetas.render(raiz); miga = 'Tarjetas de repaso'; }
       else if (vista === 'entrevista') { window.VistaEntrevista.render(raiz); miga = 'Modo entrevista'; }
       else if (vista === 'selector') { window.VistaSelector.render(raiz); miga = 'Selector de prompts'; }
@@ -208,5 +227,5 @@ window.App = (function () {
     mostrar();
   }
 
-  return { lateral, mostrar, iniciar };
+  return { lateral, mostrar, iniciar, preguntasPrueba };
 })();

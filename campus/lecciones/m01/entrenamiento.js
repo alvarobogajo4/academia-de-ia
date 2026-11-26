@@ -1,7 +1,7 @@
-// Lección 01.8 · Cómo se entrena un modelo (formato v5: solo datos)
+// Lección 01.A2 · Cómo se entrena un modelo (formato v5: solo datos)
 // Fuentes: Anthropic (arXiv 2204.05862 RLHF; arXiv 2212.08073 Constitutional AI) y la constitución de Claude. Verificadas el 2026-11-26.
 window.LECCIONES_V5['01-08'] = {
-  id: '01-08', modulo: '01', orden: 8,
+  id: '01-08', modulo: '01', orden: 'A2',
   titulo: 'Cómo se entrena un modelo',
   subtitulo: 'Preentrenamiento, aprendizaje con preferencias humanas e IA constitucional: de dónde salen su conocimiento y su comportamiento',
   minutos: 20, minPractica: 15, dominios: ['D1'],
@@ -39,7 +39,7 @@ window.LECCIONES_V5['01-08'] = {
     ['¿Cómo aprende un modelo?', 'Preentrenamiento + ajuste, en dos frases.'],
     ['¿Qué es RLHF?', 'Preferencias humanas convertidas en recompensa.'],
     ['¿Qué tiene de especial Claude?', 'IA constitucional y su constitución publicada.'],
-    ['¿Podemos entrenarlo con nuestros datos?', 'Antes: contexto, proyectos y RAG (lección 01.9).'],
+    ['¿Podemos entrenarlo con nuestros datos?', 'Antes: contexto, proyectos y RAG (lección 01.7).'],
   ] },
   alarma: 'el ajuste hace que el modelo quiera ayudar y agradar. Por eso puede darte la razón demasiado rápido: pide críticas explícitas y contrasta lo importante.',
   errores: [

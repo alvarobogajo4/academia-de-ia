@@ -1,7 +1,7 @@
-// Lección 07.2 · Evaluaciones (formato v5: solo datos)
+// Lección 07.1 · Evaluaciones (formato v5: solo datos)
 // Fuente: Claude Docs · Define success criteria and build evaluations (verificada el 2026-11-25).
 window.LECCIONES_V5['07-02'] = {
-  id: '07-02', modulo: '07', orden: 2,
+  id: '07-02', modulo: '07', orden: 1,
   titulo: 'Evaluaciones',
   subtitulo: 'Saber con datos si tu sistema funciona, y si un cambio lo mejora o lo empeora',
   minutos: 25, minPractica: 35, dominios: ['D5'],

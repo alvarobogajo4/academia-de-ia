@@ -85,7 +85,7 @@ window.LECCIONES_V5['06-06'] = {
   masAlla: [
     ['La interfaz agente-ordenador', 'La guía de agentes de Anthropic propone dedicar a la interfaz con las herramientas el mismo esfuerzo que a una interfaz para personas: formatos fáciles de escribir para el modelo, cercanos a lo que ha visto en internet, sin obligarle a contar líneas o escapar texto.'],
     ['Límite de respuesta en Claude Code', 'El artículo sobre herramientas indica que Claude Code limita por defecto las respuestas de herramientas a 25.000 tokens. Es otra razón para paginar y filtrar.'],
-    ['Evaluar herramientas', 'Anthropic recomienda tareas realistas de varios pasos con resultado comprobable, ejecutarlas de forma automática, leer las transcripciones y guardar un conjunto de pruebas aparte. Lo verás en la lección 07.2.'],
+    ['Evaluar herramientas', 'Anthropic recomienda tareas realistas de varios pasos con resultado comprobable, ejecutarlas de forma automática, leer las transcripciones y guardar un conjunto de pruebas aparte. Lo verás en la lección 07.1.'],
   ],
   glosario: [
     ['Herramienta', 'Función que el agente puede llamar, descrita por nombre, descripción y parámetros.'],

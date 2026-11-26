@@ -1,7 +1,7 @@
-// Lección 07.3 · Fiabilidad (formato v5: solo datos)
+// Lección 07.2 · Fiabilidad (formato v5: solo datos)
 // Fuentes: Claude Docs · Errors, Rate limits y Structured outputs (verificadas el 2026-11-25).
 window.LECCIONES_V5['07-03'] = {
-  id: '07-03', modulo: '07', orden: 3,
+  id: '07-03', modulo: '07', orden: 2,
   titulo: 'Fiabilidad',
   subtitulo: 'Qué hacer cuando la API falla, se satura o devuelve algo que tu programa no espera',
   minutos: 20, minPractica: 25, dominios: ['D5'],
@@ -81,7 +81,7 @@ window.LECCIONES_V5['07-03'] = {
   ],
   masAlla: [
     ['Límites de rampa', 'Además de los límites por minuto, la documentación describe límites de rampa: un aumento brusco de uso puede dar 429 aunque no superes los límites por minuto. Sube el volumen poco a poco.'],
-    ['Caché y límites', 'Las lecturas de caché no cuentan para el límite de tokens de entrada por minuto: otra razón para usar caché (lección 07.4).'],
+    ['Caché y límites', 'Las lecturas de caché no cuentan para el límite de tokens de entrada por minuto: otra razón para usar caché (lección 07.A2).'],
     ['El lote tiene sus propios límites', 'El procesamiento por lotes tiene límites separados, útil para mover el trabajo no urgente fuera del tráfico en tiempo real.'],
   ],
   glosario: [

@@ -1,14 +1,15 @@
 // Lección 10.4 · Conversaciones: seguir, retomar o empezar de cero (formato v5: solo datos)
 // Fuentes: Claude Code · Best practices y Common workflows (--continue, --resume, /clear, /compact, /rename). Verificadas el 2026-11-26.
+// Incluye la antigua lección 05.6 (Sesiones largas: el estado vive en archivos), fusionada el 2026-11-26.
 window.LECCIONES_V5['10-04'] = {
   id: '10-04', modulo: '10', orden: 4,
   titulo: 'Seguir, retomar o empezar de cero',
-  subtitulo: 'Cuándo continuar la misma conversación, cuándo retomarla otro día y cuándo limpiar y empezar de nuevo',
-  minutos: 15, minPractica: 20, dominios: ['D5'],
+  subtitulo: 'Cuándo continuar, retomar otro día o limpiar, y cómo dejar el estado en archivos para que el trabajo sobreviva a cada conversación',
+  minutos: 20, minPractica: 25, dominios: ['D5'],
   aprender: [
-    ['Elegir entre seguir, retomar o limpiar', 'Según la tarea, el tiempo y cómo va la conversación.'],
+    ['Elegir entre seguir, retomar o limpiar', 'Según la tarea, el tiempo y cómo va la conversación; y tras dos correcciones fallidas, limpiar y pedir mejor.'],
     ['Usar las órdenes de sesión', '--continue, --resume, /clear, /compact y /rename.'],
-    ['Saber cuándo rendirse', 'Tras dos correcciones fallidas, limpiar y pedir mejor.'],
+    ['Guardar el estado fuera', 'Especificación, progreso.md, git y CLAUDE.md: lo importante vive en archivos, no en la conversación.'],
   ],
   idea: {
     texto: [
@@ -22,6 +23,7 @@ window.LECCIONES_V5['10-04'] = {
       ['Tarea nueva', 'Empezar de cero', '/clear y mensaje de arranque'],
       ['Dos correcciones fallidas', 'Empezar de cero', '/clear y petición nueva con lo aprendido'],
     ] },
+    nota: ['Lo que hace posible empezar de cero', 'si algo solo está en la conversación, se perderá. Qué hay que construir (SPEC.md), qué está hecho y qué sigue (progreso.md), cada cambio (git) y las reglas permanentes (CLAUDE.md) viven en archivos: con ellos, una conversación nueva se pone al día en minutos.'],
   },
   pasos: [
     ['Pregúntate si es la misma tarea', 'Sí → seguir o retomar. No → /clear.'],
@@ -29,8 +31,9 @@ window.LECCIONES_V5['10-04'] = {
     ['Escribe lo aprendido', '«Ya probamos X y falló porque Y». Eso va en la petición nueva.'],
     ['Limpia y arranca', '/clear y el mensaje de arranque (lee CLAUDE.md y progreso.md).'],
     ['Pon nombre a las sesiones largas', '/rename, para encontrarlas al retomar.'],
+    ['Cierra cada sesión dejando el estado escrito', 'progreso.md (Hecho, Siguiente, Abierto), commit con mensaje claro y, lo que corriges dos veces, a CLAUDE.md.'],
   ],
-  regla: '<strong>misma tarea → seguir o retomar; tarea nueva o dos fallos → /clear</strong> y una petición mejor.',
+  regla: '<strong>misma tarea → seguir o retomar; tarea nueva o dos fallos → /clear</strong> y una petición mejor. Y <strong>lo importante vive en archivos</strong>, no en la conversación.',
   antesDespues: [
     ['Cuarta corrección en la misma conversación: «que no, que el botón tiene que ir arriba».',
      '/clear y: «En la cabecera de la lección, añade el botón X arriba a la derecha. Ya probamos ponerlo en el pie y no se veía en móvil. No toques el resto de la cabecera».',
@@ -38,6 +41,9 @@ window.LECCIONES_V5['10-04'] = {
     ['Abrir Claude Code al día siguiente y explicar el proyecto otra vez.',
      'claude --continue (o --resume y elegir la sesión) y «seguimos: ¿dónde estábamos?».',
      'Retomar sin repetir'],
+    ['Al terminar, apunta lo que has hecho.',
+     'Al terminar, actualiza progreso.md con tres apartados: Hecho (con la evidencia de cada cosa), Siguiente (la próxima pieza) y Abierto (problemas o dudas). Haz commit con un mensaje que explique qué y por qué.',
+     'Un formato fijo que la siguiente sesión sabe leer'],
   ],
   decision: { cab: ['Si…', 'Usa'], filas: [
     ['Vuelves a la última sesión de esa carpeta', 'claude --continue.'],
@@ -45,6 +51,8 @@ window.LECCIONES_V5['10-04'] = {
     ['Cambias de tarea', '/clear.'],
     ['La sesión es larga pero va bien', '/compact.'],
     ['Llevas dos correcciones fallidas', '/clear y petición nueva.'],
+    ['Una instrucción se olvida tras resumir', 'Estaba solo en la conversación: pásala a CLAUDE.md.'],
+    ['No recuerdas por qué se decidió algo', 'Empieza un decisiones.md: decisión, fecha y porqué.'],
   ] },
   alarma: 'retomar una sesión antigua recupera también sus errores y malentendidos. Si la última vez acabó mal, es mejor empezar limpio con un buen mensaje de arranque que retomarla.',
   errores: [
@@ -52,8 +60,10 @@ window.LECCIONES_V5['10-04'] = {
     ['Corregir cinco veces lo mismo.', 'A la segunda, /clear.'],
     ['Repetir el contexto cada día.', '--continue o archivos de estado.'],
     ['Retomar una sesión que acabó mal.', 'Empezar limpio.'],
+    ['Un progreso.md que nadie actualiza.', 'Forma parte del cierre de cada sesión.'],
   ],
   practica: [
+    ['Crea tu progreso.md', 'En un proyecto tuyo, con los tres apartados: Hecho, Siguiente y Abierto.', 5],
     ['Retoma', 'Mañana, abre tu proyecto con claude --continue y comprueba qué recuerda.', 5],
     ['Practica la regla de dos', 'En tu próxima corrección fallida, para, escribe lo aprendido y haz /clear con la petición nueva.', 10],
     ['Nombra sesiones', 'Pon nombre con /rename a tus dos sesiones principales y recupéralas con --resume.', 5],
@@ -64,6 +74,7 @@ window.LECCIONES_V5['10-04'] = {
       '--continue: última sesión; --resume: elegir sesión; /clear: limpiar; /compact: resumir.',
       'Dos correcciones fallidas → /clear y petición nueva con lo aprendido.',
       'No retomes sesiones que acabaron mal.',
+      'El estado vive en archivos: SPEC.md, progreso.md, git y CLAUDE.md.',
     ],
     tabla: { titulo: 'Órdenes de sesión', cab: ['Orden', 'Para qué'], filas: [
       ['claude --continue', 'Retomar la última'], ['claude --resume', 'Elegir una anterior'], ['/clear', 'Empezar de cero'], ['/compact', 'Resumir y seguir'], ['/rename', 'Nombrar la sesión'],
@@ -71,23 +82,36 @@ window.LECCIONES_V5['10-04'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Petición nueva tras dos fallos', uso: 'Después de /clear.',
         texto: 'Objetivo: [qué quiero].\nYa probamos [intento 1] y [intento 2]; fallaron porque [motivo].\nRestricciones: [qué no tocar].\nSe comprueba así: [evidencia].\nAntes de cambiar nada, propón un enfoque distinto a los anteriores.' },
+      { tipo: 'Plantilla', secundaria: true, nombre: 'progreso.md', uso: 'Archivo de estado de cualquier proyecto de varias sesiones.',
+        texto: '# Progreso de [proyecto]\nÚltima actualización: [fecha]\n\n## Hecho\n- [qué] · comprobado con [evidencia]\n\n## Siguiente\n- [la próxima pieza, con su comprobación]\n\n## Abierto\n- [problemas, dudas o decisiones pendientes]' },
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Cierre de sesión', uso: 'Al final de cada sesión de trabajo con un agente.',
+        texto: 'Antes de terminar:\n1. Comprueba que lo hecho funciona y enséñame la evidencia.\n2. Haz commit con un mensaje que explique qué y por qué.\n3. Actualiza progreso.md (Hecho, Siguiente, Abierto).\n4. Si te he corregido algo dos veces, propón la línea para CLAUDE.md.' },
+      { tipo: 'Esquema de prompt', donde: 'ambos', secundaria: true, nombre: 'Resumen para continuar', uso: 'Antes de cerrar una conversación larga.',
+        texto: 'Resume lo acordado para continuar en una conversación nueva:\n- Objetivo\n- Decisiones tomadas (y por qué)\n- Qué está hecho\n- Qué falta, en orden\n- Qué no ha funcionado y por qué\nFormato: lista breve. No incluyas nada que no hayamos acordado.' },
     ],
   },
   repaso: [
     ['¿Qué diferencia hay entre --continue y --resume?', '--continue retoma la última sesión de la carpeta; --resume te deja elegir de una lista.'],
     ['¿Qué haces tras dos correcciones fallidas?', '/clear y una petición nueva que incluya lo aprendido.'],
     ['¿Para qué sirve /compact?', 'Para resumir una conversación larga que va bien y seguir con menos contexto.'],
+    ['¿Por qué no basta con el resumen automático?', 'Porque no siempre transmite instrucciones claras y la sesión puede acabar a mitad sin notas; el estado debe estar en archivos.'],
   ],
   masAlla: [
-    ['En el chat también', 'En claude.ai la regla es la misma: conversación nueva por tarea y, tras dos correcciones fallidas, una petición nueva con lo aprendido (lección 02.3).'],
+    ['Notas estructuradas', 'El artículo de Anthropic sobre ingeniería de contexto describe que el agente escriba notas fuera de su contexto (un archivo de progreso o de pendientes) y las vuelva a leer cuando las necesita. Es lo que hace progreso.md.'],
+    ['CLAUDE.md sobrevive al resumen', 'La documentación de Claude Code explica que CLAUDE.md se vuelve a leer del disco después de resumir la conversación, mientras que lo que solo se dijo en el chat puede perderse.'],
+    ['En el chat también', 'En claude.ai la regla es la misma: conversación nueva por tarea y, tras dos correcciones fallidas, una petición nueva con lo aprendido (lección 02.2).'],
     ['Sesiones con nombre', 'La guía menciona /rename para dar nombre a una sesión y encontrarla después; la página de sesiones de la documentación explica más opciones.'],
   ],
   glosario: [
     ['/clear', 'Orden que vacía la conversación para empezar una tarea limpia.'],
     ['/compact', 'Orden que resume la conversación para seguir con menos contexto.'],
     ['--continue / --resume', 'Opciones para retomar sesiones anteriores al abrir Claude Code.'],
+    ['Mensaje de arranque', 'Petición estándar para retomar el trabajo leyendo progreso, historial y especificación.'],
   ],
   fuentes: [
+    ['Anthropic · Effective harnesses for long-running agents', 'https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents'],
+    ['Anthropic · Effective context engineering for AI agents', 'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents'],
+    ['Claude Code · How Claude remembers your project (CLAUDE.md)', 'https://code.claude.com/docs/en/memory'],
     ['Claude Code · Best practices', 'https://code.claude.com/docs/en/best-practices'],
     ['Claude Code · Common workflows', 'https://code.claude.com/docs/en/common-workflows'],
   ],

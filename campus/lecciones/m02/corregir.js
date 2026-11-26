@@ -1,6 +1,6 @@
-// Lección 02.3 · Cuando no te gusta el resultado (formato v5: solo datos; nació como prototipo/leccion-piloto.html)
+// Lección 02.2 · Cuando no te gusta el resultado (formato v5: solo datos; nació como prototipo/leccion-piloto.html)
 window.LECCIONES_V5['02-05'] = {
-  id: '02-05', modulo: '02', orden: 3,
+  id: '02-05', modulo: '02', orden: 2,
   titulo: 'Cuando no te gusta el resultado',
   subtitulo: 'Diagnostica qué ha fallado y pide el cambio para que salga bien a la siguiente',
   minutos: 15, minPractica: 20, dominios: ['D3'],

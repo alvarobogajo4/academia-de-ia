@@ -1,6 +1,6 @@
-// Lección 02.6 · Salidas estructuradas (formato v5: solo datos)
+// Lección 02.5 · Salidas estructuradas (formato v5: solo datos)
 window.LECCIONES_V5['02-04'] = {
-  id: '02-04', modulo: '02', orden: 6,
+  id: '02-04', modulo: '02', orden: 5,
   titulo: 'Salidas estructuradas',
   subtitulo: 'Tablas, CSV y JSON con forma fija, para reutilizar el resultado sin retocarlo',
   minutos: 15, minPractica: 25, dominios: ['D3', 'D5'],

@@ -1,6 +1,6 @@
-// Lección 02.5 · Ejemplos, rol y razonamiento (formato v5: solo datos)
+// Lección 02.4 · Ejemplos, rol y razonamiento (formato v5: solo datos)
 window.LECCIONES_V5['02-03'] = {
-  id: '02-03', modulo: '02', orden: 5,
+  id: '02-03', modulo: '02', orden: 4,
   titulo: 'Ejemplos, rol y razonamiento',
   subtitulo: 'Tres palancas para guiar el resultado cuando las instrucciones no bastan',
   minutos: 15, minPractica: 20, dominios: ['D3'],

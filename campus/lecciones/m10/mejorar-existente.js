@@ -80,7 +80,7 @@ window.LECCIONES_V5['10-02'] = {
     ['¿Cómo enseñas a Claude Code lo que ves en pantalla?', 'Pegando una captura (Alt+V en Windows) o dando la ruta de la imagen.'],
   ],
   masAlla: [
-    ['Varias mejoras a la vez', 'Si son independientes y tocan archivos distintos, pueden ir en paralelo en worktrees (lección 06.9). Si tocan los mismos archivos, una detrás de otra.'],
+    ['Varias mejoras a la vez', 'Si son independientes y tocan archivos distintos, pueden ir en paralelo en worktrees (lección 06.A1). Si tocan los mismos archivos, una detrás de otra.'],
     ['Esta academia como caso', 'Casi todo este campus se ha construido con peticiones de mejora: el sello de cada prompt, el selector, Mi plan. Revisa la bitácora: cada entrada es un ciclo de mejora con su porqué.'],
   ],
   glosario: [

@@ -1,7 +1,7 @@
-// Lección 06.9 · Worktrees (formato v5: solo datos)
+// Lección 06.A1 · Worktrees (formato v5: solo datos)
 // Fuentes: Claude Code · Common workflows y Subagents (verificadas el 2026-11-25).
 window.LECCIONES_V5['06-09'] = {
-  id: '06-09', modulo: '06', orden: 9,
+  id: '06-09', modulo: '06', orden: 'A1',
   titulo: 'Worktrees',
   subtitulo: 'Varias sesiones de Claude a la vez sobre el mismo proyecto, sin pisarse',
   minutos: 15, minPractica: 25, dominios: ['D2'],

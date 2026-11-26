@@ -1,5 +1,5 @@
 // Lección 11.6 · Seguridad y costes de una app, en una página (formato v5: solo datos)
-// Integra 07.5, 07.6, 09.4, 09.5, 11.2 y 11.3. Fuentes: Supabase API keys, Stripe security guide, OWASP (verificadas el 2026-11-26).
+// Integra 07.3, 11.2, 09.4, 09.5, 11.2 y 11.3. Fuentes: Supabase API keys, Stripe security guide, OWASP (verificadas el 2026-11-26).
 window.LECCIONES_V5['11-06'] = {
   id: '11-06', modulo: '11', orden: 6,
   titulo: 'Seguridad y costes de una app',

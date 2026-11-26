@@ -176,7 +176,7 @@ window.VistaProgreso = (function () {
             <div class="space-y-1"><div class="flex justify-between text-sm"><span>Minutos de estudio</span><span class="text-tenue">${c.minSemana} / ${metas.minutosSemana}</span></div>${barra(c.minSemana, metas.minutosSemana, c.minSemana >= metas.minutosSemana ? 'bg-ok' : 'bg-navy')}</div>
             <div><p class="mb-2 mt-2 text-xs font-semibold tracking-wide text-tenue">OBJETIVOS DE LA SEMANA</p>
               ${deSemana.length ? `<ul class="space-y-1">${deSemana.map(objetivo).join('')}</ul>` : '<p class="text-sm text-tenue">Aún no has puesto objetivos para esta semana.</p>'}
-              <form data-nuevo-semana class="mt-3 flex gap-2"><input name="texto" required placeholder="Ej.: terminar las lecciones 02.3 y 02.4" class="min-w-0 flex-1 rounded-md border border-linea px-3 py-2 text-sm focus:border-navy focus:outline-none"><button class="rounded-md bg-navy px-3 py-2 text-sm font-medium text-white hover:bg-navy2">Añadir</button></form></div>
+              <form data-nuevo-semana class="mt-3 flex gap-2"><input name="texto" required placeholder="Ej.: terminar las lecciones 02.2 y 02.3" class="min-w-0 flex-1 rounded-md border border-linea px-3 py-2 text-sm focus:border-navy focus:outline-none"><button class="rounded-md bg-navy px-3 py-2 text-sm font-medium text-white hover:bg-navy2">Añadir</button></form></div>
             <div><p class="mb-2 mt-2 text-xs font-semibold tracking-wide text-tenue">HOY</p>
               ${deHoy.length ? `<ul class="space-y-1">${deHoy.map(objetivo).join('')}</ul>` : '<p class="text-sm text-tenue">Sin objetivos para hoy. Añádelos desde el calendario.</p>'}</div>
           </section>

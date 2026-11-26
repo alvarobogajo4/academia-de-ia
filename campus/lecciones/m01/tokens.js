@@ -80,7 +80,7 @@ window.LECCIONES_V5['01-02'] = {
     ['¿Cuántas palabras son, más o menos, un millón de tokens?', 'Unas 555.000 palabras, según la documentación; varía con el idioma y el contenido.'],
   ],
   masAlla: [
-    ['Formas de abaratar en la API', 'La documentación de precios recoge el procesamiento por lotes (50 % de descuento para tareas que no corren prisa) y la caché de instrucciones (lo repetido se cobra a una fracción del precio). Lo verás en la lección 07.4.'],
+    ['Formas de abaratar en la API', 'La documentación de precios recoge el procesamiento por lotes (50 % de descuento para tareas que no corren prisa) y la caché de instrucciones (lo repetido se cobra a una fracción del precio). Lo verás en la lección 07.A2.'],
     ['Qué pasa al llegar al límite', 'Si la entrada no cabe, la API devuelve un error; si la respuesta se queda sin espacio, se corta. Para conversaciones largas existe la compactación: resumir lo anterior para seguir.'],
     ['En el chat no pagas por token', 'En claude.ai pagas una suscripción con límites de uso; los tokens siguen importando porque las conversaciones largas consumen más y rinden peor.'],
   ],

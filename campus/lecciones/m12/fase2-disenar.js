@@ -1,5 +1,5 @@
 // Proyecto final · Fase 2 · Diseñar arquitectura y seguridad (formato v5: solo datos)
-// Integra 06.1-06.2, 07.5, 09.2-09.4, 11.1-11.6.
+// Integra 06.1-06.2, 07.3, 09.2-09.4, 11.1-11.6.
 window.LECCIONES_V5['12-02'] = {
   id: '12-02', modulo: '12', orden: 2,
   titulo: 'Fase 2 · Diseñar la arquitectura y la seguridad',
@@ -25,7 +25,7 @@ window.LECCIONES_V5['12-02'] = {
   pasos: [
     ['Dibuja las piezas', 'Con la tabla como modelo; una fila por parte.'],
     ['Marca dónde va la IA', 'Solo donde hay que entender o redactar (lección 11.5).'],
-    ['Escribe el modelo de amenazas', 'Plantilla de la lección 07.5.'],
+    ['Escribe el modelo de amenazas', 'Plantilla de la lección 07.3.'],
     ['Decide los controles', 'Permisos, hooks, aprobación, validación, plan B y registro.'],
     ['Revisa el diseño con Claude', 'Pídele que busque huecos antes de construir.'],
   ],
@@ -49,7 +49,7 @@ window.LECCIONES_V5['12-02'] = {
   ],
   practica: [
     ['Tu tabla de arquitectura', 'Rellena la tabla para tu caso.', 20],
-    ['Modelo de amenazas', 'Una página con la plantilla de la lección 07.5.', 25],
+    ['Modelo de amenazas', 'Una página con la plantilla de la lección 07.3.', 25],
     ['Revisión del diseño', 'Pide a Claude que busque huecos con la plantilla y corrige.', 30],
   ],
   esencial: {

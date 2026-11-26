@@ -89,16 +89,17 @@ window.VistaLeccion = (function () {
     </section>`;
   }
 
-  // «Decide tú»: los casos de la prueba del módulo que pertenecen a esta lección (misma fuente que la prueba)
+  // «Decide tú»: los casos de las pruebas que pertenecen a esta lección (campo d = «MM.O · Dx»).
+  // Se buscan en todas las pruebas: una lección fusionada conserva sus casos en la prueba de su módulo de origen.
   function casos(L) {
-    const P = window.PRUEBAS_V5[L.modulo]; if (!P) return [];
-    const etiqueta = `${L.modulo}.${L.orden}`;
-    return P.preguntas.map((q, i) => ({ ...q, i })).filter((q) => (q.d || '').split(' · ')[0] === etiqueta);
+    const etiqueta = window.C.etiqueta(L);
+    return Object.entries(window.PRUEBAS_V5).flatMap(([mid, P]) => P.preguntas.map((q, i) => ({ ...q, i, mid })))
+      .filter((q) => (q.d || '').split(' · ')[0] === etiqueta);
   }
   function decideTu(L) {
     const cs = casos(L); if (!cs.length) return '';
     return `<div class="space-y-4 pt-2"><p class="font-semibold text-navy">Decide tú <span class="font-normal text-tenue">· ${cs.length} ${cs.length === 1 ? 'caso' : 'casos'} con corrección al momento</span></p>
-      ${cs.map((q) => `<div class="rounded-lg border border-linea p-5" data-caso="${q.i}">
+      ${cs.map((q) => `<div class="rounded-lg border border-linea p-5" data-caso="${q.i}" data-mid="${q.mid}">
         <p class="text-[16px] font-medium leading-relaxed text-navy">${q.p}</p>
         <div class="mt-3 space-y-2">${q.o.map((o, j) => `<button data-op="${j}" class="block w-full rounded-md border border-linea px-3 py-2 text-left text-[15px] hover:border-navy">${o}</button>`).join('')}</div>
         <p class="explicacion mt-3 hidden text-[15px] leading-relaxed"></p></div>`).join('')}</div>`;
@@ -114,7 +115,7 @@ window.VistaLeccion = (function () {
   // Contenido del panel "Lo esencial"
   function panelEsencial(L) {
     return `
-      <div><p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · Lección ${L.orden}</p><p class="font-serif text-2xl font-semibold text-navy">${L.titulo}</p></div>
+      <div><p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · Lección ${window.C.esOpcional(L.id) ? 'opcional ' : ''}${L.orden}</p><p class="font-serif text-2xl font-semibold text-navy">${L.titulo}</p></div>
       <ul class="space-y-2 text-[15px] leading-relaxed">${L.esencial.resumen.map((r) => `<li class="flex gap-3"><span class="text-navy">—</span><span>${r}</span></li>`).join('')}</ul>
       ${L.esencial.tabla ? `<div><p class="mb-2 font-semibold text-navy">${L.esencial.tabla.titulo}</p>${tabla(L.esencial.tabla.cab, L.esencial.tabla.filas, 0)}</div>` : ''}
       <div class="space-y-3"><p class="font-semibold text-navy">Plantillas</p>${plantillasPlegadas(L)}</div>`;
@@ -122,7 +123,8 @@ window.VistaLeccion = (function () {
 
   function render(L, raiz) {
     const M = window.C.modulo(L.modulo);
-    const hermanas = window.C.leccionesDe(L.modulo);
+    const opcional = window.C.esOpcional(L.id);
+    const hermanas = opcional ? window.C.opcionalesDe(L.modulo) : window.C.leccionesDe(L.modulo);
     const pos = hermanas.findIndex((x) => x.id === L.id);
     const ant = hermanas[pos - 1], sig = hermanas[pos + 1];
     const hecha = progreso.hecha(L.id);
@@ -130,7 +132,7 @@ window.VistaLeccion = (function () {
     <div class="flex gap-10">
       <main class="min-w-0 flex-1">
         <header class="mb-10 border-b border-linea pb-8">
-          <p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · Lección ${L.orden} de ${hermanas.length}</p>
+          <p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · ${opcional ? `Lección opcional ${L.orden} <span class="font-normal text-tenue">· ampliación: no cuenta para tu avance ni para tu plan</span>` : `Lección ${L.orden} de ${hermanas.length}`}</p>
           <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">${L.titulo}</h1>
           <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${L.subtitulo}</p>
           ${window.C.superficies(L).length ? `<p class="mt-5 flex flex-wrap items-center gap-2 text-sm text-tenue"><span>Sus prompts se usan en:</span>${window.C.superficies(L).map(window.C.sello).join('')}<a href="#/leccion/01-00" class="ml-1 text-accion hover:underline">¿Qué significa?</a></p>` : ''}
@@ -138,6 +140,7 @@ window.VistaLeccion = (function () {
             <span>Lectura · ${L.minutos} min</span><span>Práctica · ${L.minPractica} min</span><span>${L.esencial.plantillas.length} plantillas</span>
             ${(L.dominios || []).map((d) => `<span title="${window.DOMINIOS[d]}">Certificación · ${d}</span>`).join('')}
           </p>
+          ${(window.LECCION_COMPETENCIAS?.[L.id] || []).length ? `<p class="mt-2 flex flex-wrap items-center gap-2 text-sm"><a href="#/roles" class="text-tenue hover:text-accion">Competencias:</a>${window.LECCION_COMPETENCIAS[L.id].map((c) => `<span class="rounded-full bg-suave px-2.5 py-0.5 text-navy">${c} · ${window.COMPETENCIAS.find((x) => x.id === c).titulo}</span>`).join('')}</p>` : ''}
         </header>
         <div class="space-y-14">${cuerpo(L)}</div>
         <footer class="mt-14 space-y-6 border-t border-linea pt-8">
@@ -145,6 +148,7 @@ window.VistaLeccion = (function () {
           <nav class="grid gap-3 sm:grid-cols-2">
             ${ant ? `<a href="#/leccion/${ant.id}" class="rounded-lg border border-linea p-4 hover:border-navy"><span class="text-xs text-tenue">← Anterior</span><span class="mt-1 block font-medium text-navy">${ant.titulo}</span></a>` : '<span></span>'}
             ${sig ? `<a href="#/leccion/${sig.id}" class="rounded-lg border border-linea p-4 text-right hover:border-navy"><span class="text-xs text-tenue">Siguiente →</span><span class="mt-1 block font-medium text-navy">${sig.titulo}</span></a>`
+                  : opcional ? `<a href="#/modulo/${L.modulo}" class="rounded-lg border border-linea p-4 text-right hover:border-navy"><span class="text-xs text-tenue">Volver →</span><span class="mt-1 block font-medium text-navy">Módulo ${M.id} · ${M.titulo}</span></a>`
                   : `<a href="#/prueba/${L.modulo}" class="rounded-lg border border-navy bg-navy p-4 text-right text-white hover:bg-navy2"><span class="text-xs text-white/70">Para terminar →</span><span class="mt-1 block font-medium">Prueba del módulo ${M.id}</span></a>`}
           </nav>
         </footer>
@@ -162,9 +166,9 @@ window.VistaLeccion = (function () {
     raiz.querySelectorAll('[data-practica]').forEach((c) => (c.onchange = () => progreso.marcarPractica(L.id, +c.dataset.practica, c.checked)));
     // Decide tú: corrección al momento; si fallas, la pregunta pasa al repaso espaciado de Mi plan
     raiz.querySelectorAll('[data-caso]').forEach((caja) => caja.querySelectorAll('[data-op]').forEach((b) => (b.onclick = () => {
-      const i = +caja.dataset.caso; const q = window.PRUEBAS_V5[L.modulo].preguntas[i]; const ok = +b.dataset.op === q.c;
+      const i = +caja.dataset.caso; const mid = caja.dataset.mid; const q = window.PRUEBAS_V5[mid].preguntas[i]; const ok = +b.dataset.op === q.c;
       caja.querySelectorAll('[data-op]').forEach((x) => { x.disabled = true; if (+x.dataset.op === q.c) x.classList.add('border-ok', 'border-2'); });
-      if (!ok) { b.classList.add('border-[#B91C1C]', 'border-2'); window.Estado.registrarFallos(L.modulo, [i]); }
+      if (!ok) { b.classList.add('border-[#B91C1C]', 'border-2'); window.Estado.registrarFallos(mid, [i]); }
       const ex = caja.querySelector('.explicacion'); ex.classList.remove('hidden');
       ex.innerHTML = `<span class="font-semibold ${ok ? 'text-ok' : 'text-[#B91C1C]'}">${ok ? 'Correcto.' : 'No es esa: irá a tu repaso.'}</span> ${q.e}`;
     })));

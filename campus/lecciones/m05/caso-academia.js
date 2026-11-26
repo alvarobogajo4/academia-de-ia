@@ -1,7 +1,7 @@
-// Lección 05.7 · Caso completo: esta academia (formato v5: solo datos)
+// Lección 05.A1 · Caso completo: esta academia (formato v5: solo datos)
 // Caso real: los datos salen del historial de git y de la bitácora del proyecto.
 window.LECCIONES_V5['05-07'] = {
-  id: '05-07', modulo: '05', orden: 7,
+  id: '05-07', modulo: '05', orden: 'A1',
   titulo: 'Caso completo: esta academia',
   subtitulo: 'Cómo se construyó, con Claude, el campus que estás usando: fases, reglas, candados, errores y decisiones',
   minutos: 25, minPractica: 30, dominios: ['D1', 'D2', 'D5'],
@@ -19,7 +19,7 @@ window.LECCIONES_V5['05-07'] = {
       ['Reglas permanentes', 'CLAUDE.md con el objetivo, la forma de trabajar y la regla «explica el porqué antes de actuar»', '05.3'],
       ['Especificación', 'Un temario escrito (docs/temario-v5.md) antes de rehacer las lecciones', '05.2'],
       ['Candados', 'Permisos que prohíben borrar en masa, forzar pushes y leer .env; un hook que comprueba cada archivo JavaScript', '05.4'],
-      ['Estado fuera de la conversación', 'Una bitácora por paso y git como punto de vuelta', '05.6'],
+      ['Estado fuera de la conversación', 'Una bitácora por paso y git como punto de vuelta', '10.4'],
       ['Fases', 'Un paso cada vez, comprobado en el navegador y con commit al cerrarlo', '05.5'],
       ['Prototipar antes de migrar', 'Una lección piloto en un archivo aparte antes de rehacer decenas', '05.5'],
       ['Seguridad en el servidor', 'Reglas por fila y almacén privado, probados con un segundo usuario simulado', 'Módulo 07'],

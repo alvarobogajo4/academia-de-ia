@@ -37,7 +37,7 @@ window.VistaEntrevista = (function () {
             <button data-nota="medias" class="rounded-md border border-linea px-3 py-1.5 text-sm font-medium hover:border-navy">A medias</button>
             <button data-nota="mal" class="rounded-md border border-[#B91C1C] px-3 py-1.5 text-sm font-medium text-[#B91C1C] hover:bg-[#B91C1C] hover:text-white">No la sabía</button></div>
         </div></div>` : '<p class="text-tenue">No hay preguntas disponibles: publica o carga los módulos.</p>'}
-      <p class="mt-6 max-w-3xl text-sm text-tenue">Consejo: para practicar con preguntas nuevas y corrección, usa la plantilla «Entrevistador técnico» de la lección 01.7 con «Practicar en Claude».</p>`;
+      <p class="mt-6 max-w-3xl text-sm text-tenue">Consejo: para practicar con preguntas nuevas y corrección, usa la plantilla «Entrevistador técnico» de la lección 01.A1 con «Practicar en Claude».</p>`;
     raiz.querySelectorAll('[data-fuente]').forEach((b) => (b.onclick = () => { fuente = b.dataset.fuente; cola = []; actual = null; render(raiz); }));
     const ver = raiz.querySelector('#ver');
     if (ver) ver.onclick = () => { raiz.querySelector('#modelo').classList.remove('hidden'); ver.classList.add('hidden'); };

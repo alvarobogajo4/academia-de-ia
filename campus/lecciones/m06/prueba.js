@@ -35,7 +35,7 @@ window.PRUEBAS_V5['06'] = {
     { d: '06.8 · D5', p: 'Tienes deny Bash(git push *) y allow Bash(git push origin main). ¿Qué ocurre con git push origin main?',
       o: ['Se permite: la regla concreta gana', 'Se deniega: deny se evalúa primero y gana', 'Pregunta', 'Depende del modelo'], c: 1,
       e: 'Orden deny → ask → allow; una denegación amplia no se abre con un allow concreto.' },
-    { d: '06.9 · D2', p: 'Quieres que dos sesiones de Claude trabajen a la vez en tareas independientes del mismo repositorio. ¿Cómo?',
+    { d: '06.A1 · D2', p: 'Quieres que dos sesiones de Claude trabajen a la vez en tareas independientes del mismo repositorio. ¿Cómo?',
       o: ['Las dos en la misma carpeta', 'Un worktree por sesión (claude --worktree nombre)', 'Copiando la carpeta a mano sin git', 'No se puede'], c: 1,
       e: 'Cada worktree es una copia de trabajo en su rama: no se pisan y se revisan por separado.' },
   ],

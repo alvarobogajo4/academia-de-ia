@@ -1,7 +1,7 @@
-// Lección 07.1 · La API de Claude (formato v5: solo datos)
+// Lección 07.A1 · La API de Claude (formato v5: solo datos)
 // Fuentes: Claude Docs · Working with messages, Authentication y Structured outputs (verificadas el 2026-11-25).
 window.LECCIONES_V5['07-01'] = {
-  id: '07-01', modulo: '07', orden: 1,
+  id: '07-01', modulo: '07', orden: 'A1',
   titulo: 'La API de Claude',
   subtitulo: 'Claude dentro de tus programas: una petición, una respuesta, y todo lo demás lo controlas tú',
   minutos: 25, minPractica: 30, dominios: ['D3'],
@@ -83,7 +83,7 @@ window.LECCIONES_V5['07-01'] = {
   masAlla: [
     ['Salidas estructuradas', 'Con output_config.format y un esquema JSON, la respuesta queda obligada a cumplirlo. Cada objeto debe declarar additionalProperties: false, y algunas construcciones (oneOf, esquemas recursivos…) no se admiten.'],
     ['Parámetros que ya no se usan', 'En los modelos recientes, temperature, top_p y top_k no se admiten. Si copias ejemplos antiguos, quítalos.'],
-    ['Del bucle a los agentes', 'Si tu programa necesita herramientas y varios pasos, la plataforma ofrece el Agent SDK y Managed Agents, que ya traen el bucle de agente (lecciones 06.1 y 07.7).'],
+    ['Del bucle a los agentes', 'Si tu programa necesita herramientas y varios pasos, la plataforma ofrece el Agent SDK y Managed Agents, que ya traen el bucle de agente (lecciones 06.1 y 07.4).'],
   ],
   glosario: [
     ['API', 'Interfaz para usar Claude desde programas.'],

@@ -1,5 +1,5 @@
 // Proyecto final · Fase 4 · Evaluar y medir (formato v5: solo datos)
-// Integra 07.2, 07.4, 08.3 y 10.3.
+// Integra 07.1, 07.A2, 08.3 y 10.3.
 window.LECCIONES_V5['12-04'] = {
   id: '12-04', modulo: '12', orden: 4,
   titulo: 'Fase 4 · Evaluar y medir',
@@ -72,7 +72,7 @@ window.LECCIONES_V5['12-04'] = {
     ['¿Qué haces con un criterio que no pasa?', 'Dejarlo como pendiente con plan, sin esconderlo.'],
   ],
   masAlla: [
-    ['De la evaluación a la mejora', 'Con los fallos clasificados puedes mejorar el prompt y volver a medir con los mismos 50 casos: el ciclo de la lección 07.2, que también es una buena historia para la entrevista.'],
+    ['De la evaluación a la mejora', 'Con los fallos clasificados puedes mejorar el prompt y volver a medir con los mismos 50 casos: el ciclo de la lección 07.1, que también es una buena historia para la entrevista.'],
   ],
   glosario: [
     ['Conjunto etiquetado', 'Casos con su respuesta correcta conocida, para evaluar.'],

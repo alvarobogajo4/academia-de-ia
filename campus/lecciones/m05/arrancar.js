@@ -87,7 +87,7 @@ window.LECCIONES_V5['05-01'] = {
   masAlla: [
     ['Dónde vive cada CLAUDE.md', 'Según la documentación de Claude Code, hay instrucciones de organización (gestionadas por la empresa), de usuario (~/.claude/CLAUDE.md), de proyecto (CLAUDE.md, compartido) y locales (CLAUDE.local.md, personal). Se suman de lo más general a lo más concreto.'],
     ['Los permisos de proyecto son del equipo', 'El archivo .claude/settings.json se sube al repositorio y aplica a todas las personas del proyecto; tus ajustes personales van en .claude/settings.local.json, que no se comparte.'],
-    ['Este mismo proyecto', 'La academia que estás usando arrancó así: CLAUDE.md, permisos que prohíben borrar en masa y leer .env, un hook que comprueba cada archivo JavaScript y git desde el primer día. Lo verás en la lección 05.7.'],
+    ['Este mismo proyecto', 'La academia que estás usando arrancó así: CLAUDE.md, permisos que prohíben borrar en masa y leer .env, un hook que comprueba cada archivo JavaScript y git desde el primer día. Lo verás en la lección 05.A1.'],
   ],
   glosario: [
     ['Esqueleto', 'Estructura inicial de un proyecto: carpetas, archivos de instrucciones, git y permisos.'],

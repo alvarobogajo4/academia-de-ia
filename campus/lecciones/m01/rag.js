@@ -1,7 +1,7 @@
-// Lección 01.9 · Embeddings, RAG y cuándo no hacen falta (formato v5: solo datos)
+// Lección 01.7 · Embeddings, RAG y cuándo no hacen falta (formato v5: solo datos)
 // Fuentes: Claude Docs · Embeddings y Prompt engineering overview; Anthropic «Introducing Contextual Retrieval». Verificadas el 2026-11-26.
 window.LECCIONES_V5['01-09'] = {
-  id: '01-09', modulo: '01', orden: 9,
+  id: '01-09', modulo: '01', orden: 7,
   titulo: 'Embeddings, RAG y cuándo no hacen falta',
   subtitulo: 'Cómo «conoce» un sistema los documentos de tu empresa, y por qué muchas veces basta con dárselos',
   minutos: 25, minPractica: 15, dominios: ['D1', 'D5'],

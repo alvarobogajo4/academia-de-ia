@@ -7,7 +7,16 @@ window.Estado = (function () {
   const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const vacio = () => ({ v: 2, completadas: {}, practica: {}, pruebas: {}, actividad: [], objetivos: {}, metas: { leccionesSemana: 3, minutosSemana: 180, t: 0 },
-    plan: { objetivo: '2027-03-31', horas: 9, t: 0 }, repaso: {}, hitos: {} });
+    plan: { objetivo: '2027-03-31', horas: 9, t: 0 }, repaso: {}, hitos: {}, roles: { ids: [], t: 0 } });
+  // Lecciones fusionadas (2026-11-26): si completaste la antigua, cuenta como completada la que la absorbió
+  const FUSIONADAS = { '02-06': '01-00', '05-06': '10-04', '07-06': '11-02' };
+  function migrar(e) {
+    Object.entries(FUSIONADAS).forEach(([viejo, nuevo]) => {
+      const v = e.completadas?.[viejo];
+      if (v?.v && !e.completadas[nuevo]?.v) e.completadas[nuevo] = { v: true, t: v.t || 1 };
+    });
+    return e;
+  }
   // Repaso espaciado: una pregunta fallada vuelve a los 2, 7 y 21 días
   const INTERVALOS = [2, 7, 21];
   const enDias = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -20,7 +29,7 @@ window.Estado = (function () {
   function cargar() {
     try {
       const e = JSON.parse(localStorage.getItem(K));
-      if (e && e.v === 2) return { ...vacio(), ...e };
+      if (e && e.v === 2) return migrar({ ...vacio(), ...e });
       // Migración del formato anterior del campus (solo en este navegador)
       const viejo = JSON.parse(localStorage.getItem('campus-progreso'));
       const n = vacio();
@@ -53,6 +62,7 @@ window.Estado = (function () {
       objetivos: masNuevo(a.objetivos, b.objetivos), metas: (b.metas?.t || 0) > (a.metas?.t || 0) ? b.metas : a.metas,
       plan: (b.plan?.t || 0) > (a.plan?.t || 0) ? b.plan : (a.plan || vacio().plan),
       repaso: masNuevo(a.repaso, b.repaso), hitos: masNuevo(a.hitos, b.hitos),
+      roles: (b.roles?.t || 0) > (a.roles?.t || 0) ? b.roles : (a.roles || vacio().roles),
     };
   }
 
@@ -67,7 +77,7 @@ window.Estado = (function () {
       set: async (d) => { const { error } = await tabla().upsert({ user_id: usuarioId, datos: d }); if (error) throw error; },
     };
     const remoto = await nube.get();
-    if (remoto) estado = unir(estado, remoto);
+    if (remoto) estado = migrar(unir(estado, remoto));
     persistir(false);
     await nube.set(estado);
   }
@@ -137,6 +147,12 @@ window.Estado = (function () {
     // Hitos de carrera
     hito: (id) => !!estado.hitos?.[id]?.v,
     alternarHito(id) { estado.hitos[id] = { v: !api.hito(id), t: Date.now() }; persistir(); },
+    // Mi rol objetivo: roles elegidos (ids de js/datos/competencias.js)
+    roles: () => (estado.roles || vacio().roles).ids,
+    alternarRol(id) {
+      const ids = api.roles(); const nuevos = ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id];
+      estado.roles = { ids: nuevos, t: Date.now() }; persistir();
+    },
   };
   return api;
 })();

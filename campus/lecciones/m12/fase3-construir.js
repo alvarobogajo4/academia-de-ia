@@ -1,5 +1,5 @@
 // Proyecto final · Fase 3 · Construir por fases con agentes (formato v5: solo datos)
-// Integra 05.1-05.6, 06.3, 06.7-06.8, 09.3 y 10.1-10.4.
+// Integra 05.1-10.4, 06.3, 06.7-06.8, 09.3 y 10.1-10.4.
 window.LECCIONES_V5['12-03'] = {
   id: '12-03', modulo: '12', orden: 3,
   titulo: 'Fase 3 · Construir por fases con agentes',

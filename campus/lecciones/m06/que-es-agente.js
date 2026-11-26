@@ -83,7 +83,7 @@ window.LECCIONES_V5['06-01'] = {
   masAlla: [
     ['El modelo aumentado', 'La pieza de partida de todo sistema agéntico: un modelo que puede buscar, usar herramientas y recordar. El propio modelo decide qué buscar, qué herramienta usar y qué guardar. MCP es una de las formas de conectarle herramientas (lo verás en el módulo 04).'],
     ['La «verdad del entorno»', 'Un agente funciona porque en cada paso recibe un resultado real: la salida de un comando, el contenido de un archivo, una prueba que pasa o falla. Sin esas señales no sabe si va bien. Por eso un agente sin forma de comprobar su trabajo es un agente a ciegas.'],
-    ['Dónde los vas a encontrar', 'Claude Code es un agente que trabaja en tu ordenador. El Claude Agent SDK ofrece ese mismo bucle de agente, sus herramientas y su gestión del contexto como librería para construir los tuyos. En la API también puedes escribir tú el bucle. Lo verás en las lecciones 06.3 y 07.1.'],
+    ['Dónde los vas a encontrar', 'Claude Code es un agente que trabaja en tu ordenador. El Claude Agent SDK ofrece ese mismo bucle de agente, sus herramientas y su gestión del contexto como librería para construir los tuyos. En la API también puedes escribir tú el bucle. Lo verás en las lecciones 06.3 y 07.A1.'],
     ['Frameworks, con cuidado', 'La guía recomienda empezar con la API directamente: muchos patrones son pocas líneas. Un framework ahorra código, pero puede ocultar qué se envía al modelo y complicar encontrar errores.'],
   ],
   glosario: [

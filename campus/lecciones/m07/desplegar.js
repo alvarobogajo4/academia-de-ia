@@ -1,7 +1,7 @@
-// Lección 07.7 · Desplegar y mantener (formato v5: solo datos)
+// Lección 07.4 · Desplegar y mantener (formato v5: solo datos)
 // Fuentes: Claude Docs · Model deprecations; caso real: este campus (herramientas/construir_web.py). Verificadas el 2026-11-25.
 window.LECCIONES_V5['07-07'] = {
-  id: '07-07', modulo: '07', orden: 7,
+  id: '07-07', modulo: '07', orden: 4,
   titulo: 'Desplegar y mantener',
   subtitulo: 'Publicar de forma reproducible y mantener vivo un sistema cuyos modelos cambian',
   minutos: 20, minPractica: 25, dominios: ['D5'],

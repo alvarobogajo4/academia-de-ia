@@ -684,5 +684,14 @@ const BITACORA = [
     ],
     porque: '«Publicado» no es «visible»: entre el almacén y el alumno hay cachés. Se verifica mirando lo que recibe el usuario final, no lo que se subió.',
     concepto: 'Cachés y verificación de extremo a extremo', pilar: null,
+  },  {
+    fecha: '2026-11-26', titulo: 'Academia más profunda: fases 0 y 1',
+    hicimos: [
+      'Revisión como experto en aprendizaje y director de RR. HH. con IA; plan en cuatro fases (docs/plan-profundidad.md).',
+      'Fase 0: el curso del Drive contrastado con la documentación oficial («auto dream», «/dream» y el «95 %» de Tool Search no aparecen; Explore ya no usa Haiku). Vías reales de llevar un HTML a SharePoint. Transparencia retributiva: RDL 39/2026 según despachos, pendiente del BOE.',
+      'Fase 1: tres fusiones (progreso trasladado), seis lecciones opcionales, renumeración de referencias, mapa de 12 competencias, catálogo de 25 roles y vista «Mi rol objetivo».',
+    ],
+    porque: 'Profundizar no es añadir: es quitar lo que no rinde para el objetivo y conectar cada lección con una competencia que alguien contrata.',
+    concepto: 'Diseño hacia atrás: del puesto a la competencia y de la competencia a la lección', pilar: null,
   },
 ];

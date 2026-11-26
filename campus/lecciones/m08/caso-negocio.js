@@ -1,5 +1,5 @@
 // Lección 08.3 · Caso de negocio (formato v5: solo datos)
-// Lección de método: combina el cálculo de coste (lecciones 01.2 y 07.4) con la evaluación (07.2). Precios: Claude Docs · Pricing (2026-11-25).
+// Lección de método: combina el cálculo de coste (lecciones 01.2 y 07.A2) con la evaluación (07.1). Precios: Claude Docs · Pricing (2026-11-25).
 window.LECCIONES_V5['08-03'] = {
   id: '08-03', modulo: '08', orden: 3,
   titulo: 'Caso de negocio',
@@ -13,7 +13,7 @@ window.LECCIONES_V5['08-03'] = {
   idea: {
     texto: [
       'Una buena idea de IA no se aprueba por ser buena: se aprueba cuando alguien con presupuesto ve <strong>valor medible</strong>, <strong>coste completo</strong> y <strong>riesgo controlado</strong>. El error típico es presentar solo el coste de la IA (tokens) y olvidar lo que más pesa: el tiempo de desarrollo, el mantenimiento y las horas de supervisión humana.',
-      'El caso de negocio de un arquitecto tiene además dos piezas que lo distinguen: un <strong>piloto pequeño con evaluación</strong> antes de la inversión grande (lección 07.2) y un <strong>análisis de riesgos</strong> que incluye datos personales y regulación (lecciones 08.1 y 08.2). Así dirección no tiene que creer: puede comprobar.',
+      'El caso de negocio de un arquitecto tiene además dos piezas que lo distinguen: un <strong>piloto pequeño con evaluación</strong> antes de la inversión grande (lección 07.1) y un <strong>análisis de riesgos</strong> que incluye datos personales y regulación (lecciones 08.1 y 08.2). Así dirección no tiene que creer: puede comprobar.',
     ],
     visual: { tipo: 'tabla', titulo: 'Ejemplo: informe mensual de rotación (cifras ficticias)', ancho: 640, cab: ['Concepto', 'Hoy', 'Con IA'], filas: [
       ['Horas al mes de preparación', '16 h', '3 h (revisión incluida)'],
