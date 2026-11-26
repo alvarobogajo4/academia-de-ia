@@ -1,10 +1,10 @@
-// Lección 06.7 · Hooks (formato v5: solo datos)
+// Lección 06.7 · Hooks (formato v6: ejemplo resuelto + entregable con rúbrica)
 // Fuente: Claude Code · Hooks guide (verificada el 2026-11-25).
 window.LECCIONES_V5['06-07'] = {
   id: '06-07', modulo: '06', orden: 7,
   titulo: 'Hooks',
   subtitulo: 'Lo que debe pasar siempre, sin depender de que el modelo se acuerde',
-  minutos: 25, minPractica: 30, dominios: ['D2', 'D5'],
+  minutos: 30, minPractica: 55, dominios: ['D2', 'D5'],
   aprender: [
     ['Entender qué los hace distintos', 'Son código que se ejecuta en momentos fijos: no se olvidan ni se interpretan.'],
     ['Elegir el momento', 'Antes de usar una herramienta, después, al enviar un mensaje, al terminar o al arrancar.'],
@@ -31,6 +31,19 @@ window.LECCIONES_V5['06-07'] = {
     ['Pruébalo a propósito', 'Pide a Claude justo lo que debe bloquear y comprueba que se para y entiende por qué.'],
   ],
   regla: 'si incumplir una regla una sola vez es inaceptable, <strong>no la escribas más fuerte: conviértela en un hook</strong>.',
+  resuelto: {
+    titulo: 'Los candados del proyecto de brecha salarial',
+    situacion: 'Montas en Claude Code el proyecto del informe anual de brecha salarial, que con la transparencia retributiva tendrá que poder explicarse. Trabajas con una exportación de retribución de People Connect (ficticia para practicar). Tienes siete reglas en mente y quieres saber cuáles merecen un hook.',
+    decisiones: [
+      ['¿Qué va a cada sitio?', 'Formato de las tablas y tono del informe: CLAUDE.md (si falla, se corrige). El procedimiento de cálculo de la brecha: una skill. No usar internet: permiso deny. Y dos reglas que no pueden fallar ni una vez: los originales no se tocan y ningún grupo del informe tiene menos de 5 personas (con menos, se puede identificar el salario de alguien).'],
+      ['¿Antes o después?', 'Originales: antes (PreToolUse), porque hay que impedir la edición. Grupos pequeños: después (PostToolUse), porque hay que mirar el archivo ya escrito; si sale con 2, Claude recibe el motivo y lo corrige en el momento.'],
+      ['¿Qué no cubren?', 'Un hook sobre Edit y Write no vigila un comando de terminal que cambie el archivo. Por eso los originales también tienen permiso deny y el atributo de solo lectura en el sistema de archivos: tres capas, no una.'],
+      ['¿Cómo sé que funcionan?', 'Intentándolo a propósito: pido a Claude que corrija un dato en datos/originales/ (debe bloquearse) y que genere una tabla con un grupo de 3 personas (debe avisarle y que agrupe).'],
+    ],
+    resultado: { nombre: '.claude/settings.json (extracto) y .claude/hooks/grupos-minimos.js',
+      texto: '{\n  "hooks": {\n    "PreToolUse": [\n      { "matcher": "Edit|Write",\n        "hooks": [ { "type": "command", "command": "node .claude/hooks/proteger-originales.js" } ] }\n    ],\n    "PostToolUse": [\n      { "matcher": "Edit|Write",\n        "hooks": [ { "type": "command", "command": "node .claude/hooks/grupos-minimos.js" } ] }\n    ]\n  }\n}\n\n// grupos-minimos.js: tras escribir una tabla del informe, comprueba que ningún grupo tiene menos de 5 personas\nlet d = "";\nprocess.stdin.on("data", (c) => (d += c));\nprocess.stdin.on("end", () => {\n  const ruta = ((JSON.parse(d).tool_input || {}).file_path || "").replace(/\\\\/g, "/");\n  if (!/informes\\/.*\\.csv$/.test(ruta)) process.exit(0); // solo las tablas del informe\n  const filas = require("fs").readFileSync(ruta, "utf8").trim().split(/\\r?\\n/);\n  const col = filas.shift().split(";").indexOf("personas");\n  const pequenos = filas.map((f) => f.split(";")).filter((c) => Number(c[col]) < 5).map((c) => c[0]);\n  if (pequenos.length) {\n    console.error("Grupos con menos de 5 personas: " + pequenos.join(", ") + ". Agrúpalos con otro grupo o suprímelos.");\n    process.exit(2); // 2 = Claude recibe el motivo\n  }\n  process.exit(0);\n});' },
+    clave: 'de siete reglas, solo dos son hooks: las que no admiten ni un fallo. Las demás van donde cuestan menos de mantener, y cada hook se prueba intentando saltárselo.',
+  },
   antesDespues: [
     ['CLAUDE.md: «NUNCA modifiques los archivos de datos/originales/» (y una vez lo hizo).',
      'Hook PreToolUse con matcher Edit|Write que sale con código 2 si la ruta contiene datos/originales/: «Los originales son de solo lectura; trabaja con una copia en datos/trabajo/».',
@@ -60,6 +73,23 @@ window.LECCIONES_V5['06-07'] = {
     ['Protege tus originales', 'Copia la plantilla del hook de originales en un proyecto de prueba y regístrala.', 15],
     ['Intenta saltártelo', 'Pide a Claude que edite un archivo de datos/originales/. Comprueba que se bloquea y qué te dice.', 5],
   ],
+  entregable: {
+    titulo: 'Los candados de tu proyecto',
+    enunciado: 'Elige un proyecto tuyo de Claude Code con datos de personas (o uno de prueba con datos ficticios). Haz el inventario de sus reglas y decide dónde va cada una. Escribe y activa al menos un hook para la regla más crítica y pruébalo intentando saltártelo. Después, revísalo con el prompt de abajo y marca tu nivel en cada criterio.',
+    entrega: [
+      'El inventario: cada regla con su sitio (CLAUDE.md, skill, permiso o hook) y por qué.',
+      'El hook: su registro en .claude/settings.json y su script.',
+      'La prueba: qué pediste para saltártelo, qué pasó y qué vía no cubre el hook.',
+    ],
+    rubrica: [
+      ['Clasificación', 'Todo en CLAUDE.md, o todo en hooks.', 'Cada regla en su sitio: preferencias en CLAUDE.md, procedimientos en skills, prohibiciones simples en permisos, lo crítico en hooks.', 'Y justifica en una línea por qué cada hook no podía ser solo un permiso.'],
+      ['Momento y matcher', 'Momento equivocado (comprueba antes lo que solo existe después) o matcher que lo atrapa todo.', 'Momento correcto y matcher limitado a las herramientas que importan.', 'Y el hook es rápido: lo pesado va al final.'],
+      ['Bloqueo', 'Sale con código 1 o sin mensaje.', 'Sale con 2 y un mensaje que dice por qué y qué hacer.', 'Y deja pasar sin coste todo lo que no le afecta (sale con 0 enseguida).'],
+      ['Prueba', 'No se ha probado.', 'Probado pidiendo justo lo que debe bloquear.', 'Y prueba también un caso que debe dejar pasar.'],
+      ['Límites', 'Cree que el hook lo cubre todo.', 'Dice qué vía no cubre.', 'Y añade otra capa para esa vía (permiso deny, solo lectura).'],
+    ],
+    revisar: 'Actúa como un responsable de seguridad que revisa la configuración de un proyecto de IA con datos de personas. Evalúa mis reglas y mi hook con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<proyecto>\n[pega aquí el inventario de reglas, el registro del hook, su script y el resultado de la prueba]\n</proyecto>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita de mi texto que lo justifique y una mejora concreta.\nDime también por qué vía podría saltarse mi hook.\nNo reescribas el hook: señala.',
+  },
   esencial: {
     resumen: [
       'Hook = código que se ejecuta siempre en un momento fijo: control determinista.',

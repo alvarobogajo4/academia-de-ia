@@ -1,10 +1,10 @@
-// Lección 06.4 · Subagentes (formato v5: solo datos)
+// Lección 06.4 · Subagentes (formato v6: ejemplo resuelto + entregable con rúbrica)
 // Fuente: Claude Code · Subagents (verificada el 2026-11-25).
 window.LECCIONES_V5['06-04'] = {
   id: '06-04', modulo: '06', orden: 4,
   titulo: 'Subagentes',
   subtitulo: 'Especialistas con su propio contexto, sus herramientas y sus permisos, que devuelven solo un resumen',
-  minutos: 25, minPractica: 30, dominios: ['D1', 'D2'],
+  minutos: 30, minPractica: 55, dominios: ['D1', 'D2'],
   aprender: [
     ['Entender para qué sirven', 'Sacar del contexto principal el trabajo ruidoso, limitar herramientas y especializar.'],
     ['Escribir uno', 'Un archivo Markdown con nombre, descripción, herramientas y modelo, y sus instrucciones.'],
@@ -30,6 +30,19 @@ window.LECCIONES_V5['06-04'] = {
     ['Pruébalo por su nombre', '«Usa el subagente revisor-cifras con este informe». Luego comprueba si Claude lo elige solo.'],
   ],
   regla: 'un subagente es para <strong>trabajo que no necesitas ver entero</strong>: lo hace aparte y te devuelve la conclusión.',
+  resuelto: {
+    titulo: 'El equipo de subagentes del informe trimestral de movilidad internacional',
+    situacion: 'Cada trimestre preparas el informe de movilidad internacional para dirección a partir de unos 40 expedientes de asignación (carta de asignación, país, fechas de inicio y fin, paquete). Hasta ahora lo hacías en la conversación principal y a mitad del trabajo el contexto ya estaba lleno de expedientes. Para practicar: expedientes ficticios con la misma forma.',
+    decisiones: [
+      ['¿Qué delego y qué no?', 'Leer los 40 expedientes es ruidoso y solo necesito una tabla: subagente. Redactar el informe necesita lo que hemos hablado y el criterio del comité: conversación principal. Revisar las cifras debe hacerlo alguien que no las haya escrito: otro subagente.'],
+      ['¿Qué herramientas le doy a cada uno?', 'Los dos subagentes solo leen (Read, Grep, Glob). Escribir el informe lo hace únicamente la conversación principal, que es la que reviso. Si un subagente no puede escribir, no puede estropear nada.'],
+      ['¿Qué modelo pongo?', 'El lector de expedientes extrae fechas y países de documentos con formatos distintos: sonnet, porque un error aquí se arrastra a todo el informe. El revisor también: sonnet. Para buscar archivos basta Explore. Si dejo el campo model vacío, el subagente hereda el modelo de mi sesión, que puede ser el más caro.'],
+      ['¿Qué me devuelve?', 'Una tabla fija con las mismas columnas siempre, no una explicación. Así el contexto principal recibe 40 filas, no 40 expedientes, y puedo comprobarla contra la exportación de People Connect.'],
+    ],
+    resultado: { nombre: '.claude/agents/lector-expedientes.md',
+      texto: '---\nname: lector-expedientes\ndescription: Lee expedientes de asignaciones internacionales (cartas de asignación y anexos) y devuelve una tabla con sus datos clave. Úsalo cuando haya que extraer datos de varios expedientes de movilidad.\ntools: Read, Grep, Glob\nmodel: sonnet\n---\nEres un analista de movilidad internacional. No escribes ni cambias archivos.\nPara cada expediente de la carpeta que te indiquen:\n1. Extrae: código de empleado, país de origen, país de destino, tipo (larga duración, corta duración, traslado), fecha de inicio, fecha de fin prevista.\n2. Si un dato no aparece en el documento, escribe FALTA. No lo deduzcas.\n3. Si dos documentos del mismo expediente se contradicen, marca CONFLICTO y cita ambos.\nDevuelve solo una tabla con esas columnas y una línea final: expedientes leídos, con FALTA y con CONFLICTO.\nNo incluyas datos del paquete retributivo: no hacen falta para este informe.' },
+    clave: 'cada subagente tiene una sola tarea, solo las herramientas que esa tarea necesita y un modelo elegido a propósito; y lo que devuelve es pequeño y comprobable.',
+  },
   antesDespues: [
     ['Pedir en la conversación principal que lea 30 archivos de exportaciones para encontrar dónde cambia el código de área.',
      'Delegarlo en Explore: busca en los 30 archivos y devuelve «el código cambia en las exportaciones desde junio, columna AREA_ID». Tu contexto queda limpio.',
@@ -59,6 +72,23 @@ window.LECCIONES_V5['06-04'] = {
     ['Escribe tu revisor', 'Crea .claude/agents/revisor-cifras.md con la plantilla, solo con herramientas de lectura.', 15],
     ['Pruébalo con un fallo', 'Mete a propósito una cifra mal en un informe de prueba y comprueba si el revisor la encuentra.', 10],
   ],
+  entregable: {
+    titulo: 'Un subagente para una tarea de tu trabajo',
+    enunciado: 'Elige una tarea de tu trabajo con mucha lectura o que pida una revisión independiente (leer expedientes, revisar cifras, comprobar un checklist de onboarding contra la exportación) y escribe su subagente. Pruébalo en un proyecto de prueba con datos ficticios, incluyendo un caso con un fallo metido a propósito. Después, revísalo con el prompt de abajo y marca tu nivel en cada criterio.',
+    entrega: [
+      'El archivo del subagente (.claude/agents/[nombre].md) completo.',
+      'Por qué esa tarea va a un subagente y no a la conversación principal o a una skill.',
+      'El resultado de la prueba: qué devolvió y si encontró el fallo metido a propósito.',
+    ],
+    rubrica: [
+      ['Descripción', 'Vaga («ayuda con informes»).', 'Dice qué hace y cuándo usarlo.', 'Y Claude lo elige solo en la prueba, sin nombrarlo.'],
+      ['Herramientas', 'Sin campo tools (las hereda todas) o con escritura sin necesitarla.', 'Solo las que la tarea necesita.', 'Y justifica por qué no le da escritura (o por qué sí, y dónde).'],
+      ['Modelo', 'Sin pensar: campo vacío o el más caro por defecto.', 'Elegido según la tarea (haiku para buscar, sonnet para extraer o revisar con precisión).', 'Y explica el coste de equivocarse frente al ahorro.'],
+      ['Contexto e instrucciones', 'Supone que sabe lo que habéis hablado.', 'Lleva las definiciones y reglas que necesita.', 'Y dice qué hacer cuando falta un dato o hay una contradicción.'],
+      ['Salida y prueba', 'Devuelve texto libre y no se ha probado.', 'Devuelve un formato fijo y se ha probado.', 'Y la prueba incluye un fallo a propósito que encuentra.'],
+    ],
+    revisar: 'Actúa como un arquitecto de sistemas de agentes, exigente con el coste y la seguridad. Evalúa mi subagente con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<subagente>\n[pega aquí el archivo .md completo, por qué es un subagente y el resultado de la prueba]\n</subagente>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita de mi texto que lo justifique y una mejora concreta.\nDime también qué herramienta o permiso le sobra y qué caso de prueba añadirías.\nNo reescribas el archivo: señala.',
+  },
   esencial: {
     resumen: [
       'Subagente = contexto propio + instrucciones + herramientas + permisos; devuelve un resumen.',
@@ -84,7 +114,8 @@ window.LECCIONES_V5['06-04'] = {
   masAlla: [
     ['Otros campos útiles', 'La documentación recoge más opciones: permissionMode, maxTurns (límite de turnos), disallowedTools, hooks propios, mcpServers, memory e isolation: worktree para que trabaje en una copia aislada del repositorio.'],
     ['Explore y Plan empiezan ligeros', 'Los subagentes Explore y Plan arrancan sin CLAUDE.md ni el estado de git: van rápido y no gastan contexto en reglas que no necesitan para buscar.'],
-    ['Dónde vive cada uno', 'Hay subagentes gestionados por la organización, de sesión (opción --agents), de proyecto (.claude/agents/), personales (~/.claude/agents/) y de plugins; si dos tienen el mismo nombre, gana el de mayor prioridad.'],
+    ['Abaratar un subagente de serie', 'Los subagentes de serie no se editan, pero si creas uno propio con el mismo nombre (por ejemplo, Explore en ~/.claude/agents/ con model: haiku), el tuyo tiene prioridad sobre el de serie. Útil para que las búsquedas, que son muchas, usen el modelo más barato.'],
+    ['Dónde vive cada uno','Hay subagentes gestionados por la organización, de sesión (opción --agents), de proyecto (.claude/agents/), personales (~/.claude/agents/) y de plugins; si dos tienen el mismo nombre, gana el de mayor prioridad.'],
   ],
   glosario: [
     ['Subagente', 'Asistente especializado con su propio contexto, herramientas y permisos, que devuelve un resumen.'],

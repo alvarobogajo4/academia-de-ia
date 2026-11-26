@@ -1,10 +1,10 @@
-// Lección 10.3 · Revisar el trabajo de un agente sin saber programar (formato v5: solo datos)
+// Lección 10.3 · Revisar el trabajo de un agente sin saber programar (formato v6: ejemplo resuelto + entregable con rúbrica)
 // Fuentes: Claude Code · Best practices («Give Claude a check to run», /code-review) y Checkpointing (verificadas el 2026-11-26).
 window.LECCIONES_V5['10-03'] = {
   id: '10-03', modulo: '10', orden: 3,
   titulo: 'Revisar sin saber programar',
   subtitulo: 'No necesitas leer el código para saber si un trabajo está bien: necesitas evidencia y las preguntas correctas',
-  minutos: 25, minPractica: 30, dominios: ['D5'],
+  minutos: 30, minPractica: 55, dominios: ['D5'],
   aprender: [
     ['Revisar por resultados', 'Pruebas que pasan, capturas, cifras que cuadran y comportamiento real.'],
     ['Hacer las preguntas clave', 'Qué ha cambiado, qué podría romperse, qué datos toca y qué no ha comprobado.'],
@@ -31,6 +31,19 @@ window.LECCIONES_V5['10-03'] = {
     ['Pruébalo tú', 'Úsalo como lo usaría un usuario durante cinco minutos.'],
   ],
   regla: 'no revises el código: <strong>revisa la evidencia, haz las cuatro preguntas y pide una segunda mirada</strong>.',
+  resuelto: {
+    titulo: 'Revisar el cambio en el formulario de altas (onboarding)',
+    situacion: 'Encargaste a Claude Code un cambio en la pequeña app de onboarding de tu equipo: añadir la fecha de incorporación al formulario de alta y enviar un aviso al responsable de la persona. Claude responde: «Hecho, todo funciona correctamente». No sabes leer el código. Datos ficticios en la app de prueba.',
+    decisiones: [
+      ['¿Qué evidencia pido?', 'La que corresponde al trabajo: capturas del formulario a 1280 y 390 px, y un alta ficticia enviada de principio a fin con el aviso que recibe el responsable. «Funciona» no es evidencia.'],
+      ['¿Qué destapan las cuatro preguntas?', 'Cambió 3 archivos: bien. Lo que podría romperse: las altas ya guardadas no tienen fecha, y la lista de altas falla con ellas. Los datos que toca: el aviso incluye el DNI, que el responsable no necesita. Lo que no ha comprobado: un alta sin responsable asignado.'],
+      ['¿Quién hace la segunda mirada?', 'Una sesión nueva, sin el historial de esta: «revisa el último commit buscando fallos; no cambies nada». Encuentra que la dirección del aviso de prueba está escrita a mano en el código.'],
+      ['¿Cuándo lo doy por bueno?', 'Cuando están corregidos los tres hallazgos, vuelvo a ver la evidencia y lo uso yo cinco minutos como lo usaría alguien del equipo, incluida un alta sin responsable.'],
+    ],
+    resultado: { nombre: 'Acta de revisión · formulario de altas (fecha de incorporación y aviso)',
+      texto: 'Cambio: fecha de incorporación en el alta + aviso al responsable\nEvidencia pedida: capturas 1280/390 px · alta ficticia de principio a fin · aviso recibido\nCuatro preguntas:\n1. Archivos cambiados: 3 (formulario, guardado, aviso) → coherente con el encargo\n2. Qué podría romperse: altas antiguas sin fecha → la lista fallaba → CORREGIDO (muestra «sin fecha»)\n3. Datos que toca: el aviso incluía el DNI → CORREGIDO (solo nombre, puesto y fecha)\n4. Qué no se comprobó: alta sin responsable → probado → el aviso va a RR. HH. → OK\nSegunda mirada (sesión nueva, solo lectura): dirección de prueba escrita en el código → CORREGIDO\nPrueba de usuario (5 min): 4 altas ficticias, una sin responsable → sin fallos\nDecisión: se acepta el cambio · revisado por [tu nombre] el [fecha]' },
+    clave: 'ninguno de los tres fallos estaba a la vista con «todo funciona»; aparecieron al pedir evidencia, al preguntar qué no se había comprobado y al cambiar de ojos. En esta misma academia, que un módulo dijera «Publicado» no bastó: hasta abrir la lección como un alumno no se vio que el navegador seguía mostrando la versión antigua.',
+  },
   antesDespues: [
     ['«¿Está bien?» «Sí, todo funciona correctamente».',
      '«Enséñame la prueba ejecutada y su salida, capturas a dos anchos y la lista de archivos cambiados. ¿Qué no has comprobado?» → «No probé el modo sin sesión». Se prueba y aparece un fallo.',
@@ -58,6 +71,23 @@ window.LECCIONES_V5['10-03'] = {
     ['Segunda mirada', 'Abre una sesión nueva y pide revisar el último commit sin cambiar nada.', 10],
     ['Prueba de usuario', 'Usa la función cambiada cinco minutos y apunta lo raro.', 10],
   ],
+  entregable: {
+    titulo: 'El acta de revisión de un cambio real',
+    enunciado: 'Encarga a un agente un cambio pequeño en un proyecto tuyo (una app de prueba, un informe automatizado, esta forma de trabajar aplicada a tu equipo) y revísalo sin leer el código. Recoge todo en un acta como la del ejemplo. Después, revísala con el prompt de abajo y marca tu nivel en cada criterio.',
+    entrega: [
+      'El encargo y la evidencia que pediste según el tipo de trabajo.',
+      'Las respuestas a las cuatro preguntas y lo que destaparon.',
+      'La segunda mirada, tu prueba de usuario y la decisión final.',
+    ],
+    rubrica: [
+      ['Evidencia', 'Acepta «funciona».', 'Pide la evidencia que corresponde al trabajo (capturas, cifra cuadrada, prueba con usuarios, casos raros).', 'Y la evidencia cubre también lo que ya existía antes del cambio.'],
+      ['Cuatro preguntas', 'Hace alguna o ninguna.', 'Hace las cuatro y anota las respuestas.', 'Y cada respuesta acaba en una acción (corregir, probar, aceptar).'],
+      ['Segunda mirada', 'Revisa el mismo agente que lo hizo.', 'Sesión nueva o subagente de solo lectura.', 'Y le da un encargo concreto (fallos, seguridad, datos) sin dejarle cambiar nada.'],
+      ['Datos y seguridad', 'No mira qué datos toca.', 'Comprueba qué datos o accesos toca.', 'Y reduce los datos al mínimo necesario.'],
+      ['Cierre', 'Sin decisión ni prueba de usuario.', 'Prueba de usuario y decisión explícita.', 'Con fecha y nombre, y los hallazgos corregidos vueltos a comprobar.'],
+    ],
+    revisar: 'Actúa como un jefe de proyecto exigente que audita cómo se aceptan los cambios hechos por agentes de IA. Evalúa mi acta de revisión con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<acta>\n[pega aquí el encargo y tu acta completa]\n</acta>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita de mi acta que lo justifique y una mejora concreta.\nDime también qué pregunta más habrías hecho tú.\nNo reescribas el acta: señala.',
+  },
   esencial: {
     resumen: [
       'Revisa resultados y riesgos, no código.',

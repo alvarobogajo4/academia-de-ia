@@ -38,5 +38,11 @@ window.PRUEBAS_V5['04'] = {
     { d: '04.6 · D5', p: '¿Por qué un proyecto ayuda a ahorrar uso con material que repites?',
       o: ['No ayuda', 'El contenido en caché cuenta menos', 'Los proyectos son gratis', 'Porque borra el historial'], c: 1,
       e: 'El material de referencia del proyecto se reutiliza en caché.' },
+    { d: '04.2 · D4', p: 'Preparas con el conector de Microsoft 365 el briefing de la nueva política de movilidad. En el mismo sitio de SharePoint hay expedientes de traslado a los que tienes acceso. ¿Qué haces?',
+      o: ['Buscar en todo el sitio: Claude ya sabe qué es relevante', 'Acotar a la carpeta de políticas, el hilo y el canal, y pedir que no copie datos personales', 'Descargar todo y adjuntarlo', 'Pedir a TI que te quite el acceso antes'], c: 1,
+      e: 'Claude ve lo que tú ves (permisos delegados): el límite lo pone la acotación de tu prompt.' },
+    { d: '04.2 · D4', p: '¿Qué pides en el prompt para poder comprobar el briefing?',
+      o: ['Que sea breve', 'Un enlace al documento o mensaje de origen de cada dato, y que diga lo que no encuentra', 'Que use un tono formal', 'Que lo envíe directamente al comité'], c: 1,
+      e: 'Con el enlace compruebas cada dato; sin él, solo puedes creerlo.' },
   ],
 };

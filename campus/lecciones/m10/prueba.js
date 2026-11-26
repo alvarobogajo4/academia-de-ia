@@ -38,5 +38,11 @@ window.PRUEBAS_V5['10'] = {
     { d: '10.6 · D5', p: 'El agente vuelve a modificar los datos originales pese a decírselo dos veces. ¿Causa y arreglo?',
       o: ['Le falta esfuerzo: súbelo', 'Falta un candado: permiso deny y hook sobre datos/originales', 'Es aleatorio: ignóralo', 'Escribe la regla en mayúsculas'], c: 1,
       e: 'Lo que no puede pasar nunca se impone con el sistema, no con el prompt.' },
+    { d: '10.3 · D5', p: 'Claude dice «Hecho, todo funciona» tras cambiar el formulario de altas. ¿Qué pregunta destapa los huecos en sus pruebas?',
+      o: ['«¿Estás seguro?»', '«¿Qué no has comprobado?»', '«¿Has usado buenas prácticas?»', '«¿Cuánto has tardado?»'], c: 1,
+      e: 'En el ejemplo destapó el alta sin responsable, que nadie había probado.' },
+    { d: '10.3 · D5', p: '¿Quién debería hacer la segunda mirada a un cambio?',
+      o: ['El mismo agente, en la misma conversación', 'Una sesión nueva o un subagente de solo lectura, con encargo de solo informar', 'Nadie si las pruebas pasan', 'Un usuario final sin avisarle'], c: 1,
+      e: 'Quien hizo el trabajo tiende a no ver sus fallos; ojos nuevos sin poder cambiar nada.' },
   ],
 };

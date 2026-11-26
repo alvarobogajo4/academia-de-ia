@@ -723,4 +723,15 @@ const BITACORA = [
     porque: 'Son las cuatro piezas que forman un portafolio de arquitecto: especificar, elegir el proceso, medir si funciona y convencer a dirección. Los casos pasan a procesos que no tenían ninguno (dato maestro, organigramas, onboarding).',
     concepto: 'Portafolio de entregables evaluados con rúbrica', pilar: null,
   },
+  {
+    fecha: '2026-11-26', titulo: 'Fase 2 · Tanda 3: Microsoft 365, subagentes, hooks y revisión (04.2, 06.4, 06.7 y 10.3)',
+    hicimos: [
+      '04.2 Microsoft 365: briefing resuelto de la nueva política de movilidad interna con el conector (búsqueda acotada, enlace por dato, solo borradores) y entregable «Un briefing con fuentes».',
+      '06.4 Subagentes: equipo resuelto para el informe de movilidad internacional (qué se delega, herramientas de solo lectura, modelo elegido a propósito) y entregable «Un subagente para tu trabajo».',
+      '06.7 Hooks: candados resueltos del proyecto de brecha salarial (dos de siete reglas son hooks; grupos de menos de 5 personas) con el script probado de verdad, y entregable «Los candados de tu proyecto».',
+      '10.3 Revisar sin programar: acta resuelta del cambio en el formulario de altas y entregable «El acta de revisión de un cambio real». Ocho preguntas nuevas en las pruebas 04, 06 y 10.',
+    ],
+    porque: 'Son las cuatro decisiones de un arquitecto que no programa: dónde buscar con permisos, a quién delegar y con qué modelo, qué no puede fallar nunca y cómo aceptar un trabajo que no sabe leer.',
+    concepto: 'Delegar, blindar y revisar con evidencia', pilar: null,
+  },
 ];
