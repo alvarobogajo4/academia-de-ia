@@ -121,7 +121,7 @@ window.VistaLeccionV7 = (function () {
         ${imprimir ? sub('Para ir más allá') : `<details><summary class="cursor-pointer font-serif text-xl text-navy">Para ir más allá <span class="font-sans text-sm font-normal text-tenue">· matices y casos avanzados</span></summary>`}
           <div class="${imprimir ? '' : 'mt-5'} space-y-4">${L.masAlla.map(([t, d]) => `<div class="sin-corte"><p class="font-semibold text-navy">${t}</p><p class="mt-1 text-[15px] leading-relaxed text-tenue">${d}</p></div>`).join('')}</div>
         ${imprimir ? '' : '</details>'}
-        <p class="mt-6 text-sm text-tenue">Fuentes: ${L.fuentes.map(([n, u]) => `<a class="text-accion hover:underline" href="${u}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>
+        <p class="mt-6 text-sm text-tenue">Fuentes: ${L.fuentes.map(([n, u]) => `<a class="text-accion hover:underline" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('; ')}.</p>
       </section>
     </div>`;
   }

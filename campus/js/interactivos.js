@@ -34,7 +34,7 @@ window.Interactivos = (function () {
       return marco(k, P, `<div class="mt-3 space-y-2">${P.o.map(([t], j) => `<button data-op="${j}" class="opcion block w-full rounded-lg border ${previa === String(j) ? 'border-2 border-navy' : 'border-linea'} px-4 py-2.5 text-left text-[15px] hover:border-navy">${t}</button>`).join('')}</div>
         ${previa != null ? '<p class="mt-3 text-sm text-tenue">Ya respondiste: tu elección está marcada. La comentamos en el cierre de la lección.</p>' : ''}`);
     }
-    if (P.tipo === 'clasificar') return marco(k, P, `<p class="mt-1 text-sm text-tenue">Pulsa la caja que corresponde a cada encargo y después comprueba.</p>
+    if (P.tipo === 'clasificar') return marco(k, P, `<p class="mt-1 text-sm text-tenue">Elige una opción en cada fila y después comprueba.</p>
       <ol class="mt-3 space-y-3">${P.items.map(([t], i) => `<li class="item rounded-lg border border-linea p-3" data-item="${i}">
         <p class="text-[15px] text-tinta">${t}</p>
         <div class="mt-2 flex flex-wrap gap-1.5">${P.cajas.map((c, j) => `<button data-caja="${j}" aria-pressed="false" class="rounded-full border border-linea px-3 py-1 text-[13px] text-tenue hover:border-navy hover:text-navy">${c}</button>`).join('')}</div>

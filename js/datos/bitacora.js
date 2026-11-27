@@ -806,4 +806,15 @@ const BITACORA = [
     porque: 'Para estudiar de verdad hace falta una idea cada vez, practicar cada pocos minutos y aprender el vocabulario con el que un experto explica y defiende sus decisiones.',
     concepto: 'Diseño instruccional: carga cognitiva, ejemplo resuelto y práctica de recuperación', pilar: null,
   },
+  {
+    fecha: '2026-11-27', titulo: 'Módulo 02 completo en formato v7',
+    hicimos: [
+      'Las otras cinco lecciones del módulo 02 pasan a v7, cada una con un encargo de un proceso de RR. HH. distinto: absentismo para el comité de planta (02.1), comunicado de turnos (02.2), programa de mentoring (02.4), candidaturas hacia Power BI (02.5) y rotación para dirección (02.6).',
+      'Cada sesión añade su término del oficio con «Dilo como un experto» (especificación de la tarea, análisis de causa raíz, evaluador-optimizador, few-shot, contrato de datos, supervisión humana, minimización, trazabilidad de una métrica…).',
+      'Un entregable con rúbrica nuevo en cada lección: el módulo pasa de 1 a 6 entregables para el portafolio.',
+      'Las 16 afirmaciones nuevas comprobadas en la fuente (guía de Anthropic, AI Act y RGPD); dos se matizaron para ajustarse al texto exacto.',
+    ],
+    porque: 'El módulo 02 es la base de todo lo demás: con él completo, el alumno puede estudiar un módulo entero con el formato nuevo y valorar si migramos el resto así.',
+    concepto: 'Verificar cada afirmación en su fuente antes de enseñarla', pilar: null,
+  },
 ];
