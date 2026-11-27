@@ -828,4 +828,15 @@ const BITACORA = [
     porque: 'Un máster no son lecciones sueltas: cada módulo necesita decir por qué importa, por dónde empezar según lo que ya sabes y cerrar con una pieza que lo demuestre.',
     concepto: 'Diseño de programa: diagnóstico inicial, síntesis y evaluación integradora', pilar: null,
   },
+  {
+    fecha: '2026-11-27', titulo: 'Módulo 01 completo en formato v7 y publicado',
+    hicimos: [
+      'Las ocho lecciones del módulo 01 (Entiende la IA) en v7: cada una con su encargo de RR. HH., tres sesiones de una idea, «Por dentro», «Dilo como un experto», ejercicios interactivos y un entregable con rúbrica.',
+      'Apertura del módulo con diagnóstico de ocho preguntas, y cierre con síntesis, vocabulario y el proyecto «Informe de viabilidad de un caso de IA».',
+      'Afirmaciones nuevas comprobadas en las fuentes (interpretabilidad, alucinaciones, buenas prácticas de Claude Code, agentes); los precios se mantienen con la verificación del 25 de noviembre.',
+      'Publicados en el campus los módulos 01 y 02.',
+    ],
+    porque: 'El alumno empieza el máster por el módulo 01: sin él en el formato nuevo no podía estudiar con el método nuevo desde el principio.',
+    concepto: 'Priorizar por el recorrido real del usuario, no por el orden del plan', pilar: null,
+  },
 ];

@@ -22,7 +22,7 @@ window.TEMARIO = [
     ],
     lecciones: ['01-00', '01-01', '01-02', '01-03', '01-04', '01-05', '01-06', '01-09'],
     opcionales: ['01-07', '01-08'],
-    archivos: ['m01/brujula.js', 'm01/como-funciona.js', 'm01/tokens.js', 'm01/mas-contexto.js', 'm01/modelos.js', 'm01/verificar.js', 'm01/mapa.js', 'm01/transformer.js', 'm01/entrenamiento.js', 'm01/rag.js', 'm01/prueba.js'] },
+    archivos: ['m01/guia.js', 'm01/brujula.js', 'm01/como-funciona.js', 'm01/tokens.js', 'm01/mas-contexto.js', 'm01/modelos.js', 'm01/verificar.js', 'm01/mapa.js', 'm01/transformer.js', 'm01/entrenamiento.js', 'm01/rag.js', 'm01/prueba.js'] },
   { id: '02', titulo: 'Cómo hablarle a Claude', lema: 'Pedir bien a la primera y corregir con precisión',
     objetivos: [
       'Escribir peticiones completas con las cinco piezas y elegir su extensión.',
