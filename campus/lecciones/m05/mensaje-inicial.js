@@ -1,99 +1,227 @@
-// Lección 05.3 · El prompt inicial de un proyecto enorme (formato v5: solo datos)
+// Lección 05.3 · El prompt inicial de un proyecto enorme — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Encargo que recorre la lección: el generador de certificados para empleados, un proyecto de varias semanas en Claude Code (datos ficticios).
+// Fuentes verificadas el 2026-11-27: Anthropic · Effective harnesses for long-running agents (primera sesión que prepara:
+// init.sh, claude-progress.txt, primer commit; mismas herramientas, solo cambia el mensaje; cada sesión lee progreso y git
+// y hace una prueba básica antes de seguir) y Claude Code · Best practices / Memory.
 window.LECCIONES_V5['05-03'] = {
-  id: '05-03', modulo: '05', orden: 3,
+  id: '05-03', modulo: '05', orden: 3, formato: 7,
   titulo: 'El prompt inicial de un proyecto enorme',
   subtitulo: 'Qué va en el primer mensaje, qué va en archivos y cómo arrancar cada sesión sin perder el rumbo',
-  minutos: 20, minPractica: 25, dominios: ['D2', 'D3', 'D5'],
+  minutos: 27, minPractica: 25, dominios: ['D2', 'D3', 'D5'],
   aprender: [
     ['Repartir la información', 'Mensaje, especificación, CLAUDE.md, reglas, skills y archivo de progreso: cada cosa en su sitio.'],
     ['Escribir el primer mensaje', 'Corto, que no construye: prepara el terreno y pide un plan.'],
     ['Arrancar cada sesión', 'Un mensaje de arranque estándar para retomar el trabajo en minutos.'],
   ],
-  idea: {
-    texto: [
-      'El error típico es pegar todo en el primer mensaje: 40 reglas, el contexto, el diseño y la tarea. Se diluye, se mezcla lo permanente con lo de hoy y se pierde en cuanto la conversación se resume o cambias de sesión.',
-      'En los experimentos de Anthropic con agentes de larga duración, la primera sesión tiene un mensaje distinto al de las demás: <strong>no construye, prepara</strong>. Deja escrita la lista de requisitos, un archivo de progreso, la forma de arrancar y probar el proyecto, y un primer commit. Las sesiones siguientes avanzan una pieza cada vez.',
+
+  apertura: {
+    encargo: [
+      'Administración de personal recibe cada mes unas <strong>300 peticiones de certificados</strong>: de empresa, de retenciones, de vacaciones disfrutadas. Vas a construir con Claude Code un generador que los prepara a partir de la exportación de People Connect, para que una persona solo los revise y firme. Calculas <strong>cuatro o cinco semanas</strong> de sesiones.',
+      'Ya tienes la SPEC.md (lección 05.2). Y tienes un documento de cuatro páginas con todo lo que sabes: los tipos de certificado, las reglas de cada uno, el estilo de la carta, la tecnología, los datos que no pueden salir… Tu idea es pegarlo entero en el primer mensaje y terminar con «empieza».',
     ],
-    visual: { tipo: 'tabla', titulo: 'Dónde vive cada cosa', ancho: 600, cab: ['Información', 'Dónde', 'Por qué'], filas: [
-      ['Objetivo, alcance y requisitos', 'SPEC.md (lección 05.2)', 'La leen todas las sesiones'],
-      ['Reglas permanentes y cortas: comandos, convenciones, trampas', 'CLAUDE.md o instrucciones del proyecto', 'Se cargan en cada sesión'],
-      ['Reglas de una sola parte', 'Reglas por carpeta (.claude/rules) o sección de la especificación', 'Solo cuando se trabaja en esa parte'],
-      ['Procedimientos que se repiten', 'Skill', 'Se cargan cuando hacen falta'],
-      ['Qué está hecho y qué falta', 'progreso.md e historial de git', 'La siguiente sesión se pone al día'],
-      ['Lo de esta sesión', 'El mensaje', 'Solo vale para hoy'],
-    ] },
+    preguntas: [
+      { tipo: 'elegir', diferida: true, p: '¿Qué debería hacer la primera sesión con Claude?',
+        o: [
+          ['Construir el primer tipo de certificado completo, para avanzar cuanto antes', false, 'Avanzar sin andamiaje obliga a cada sesión siguiente a adivinar dónde estabais. Construir empieza en la segunda.'],
+          ['Preparar el terreno: estructura, archivo de progreso, cómo arrancar y probar el proyecto, primer commit y un plan por fases', true, 'Es lo que hacía la primera sesión en los experimentos de Anthropic: no construye, prepara. Sesión 2.'],
+          ['Leer las cuatro páginas y resumirlas', false, 'Resumirlas no las lleva a ningún sitio donde la siguiente sesión pueda leerlas.'],
+        ] },
+    ],
   },
-  pasos: [
-    ['Prepara la especificación y un CLAUDE.md corto', 'La especificación con los requisitos; CLAUDE.md solo con lo que Claude no puede deducir leyendo el proyecto.'],
-    ['Escribe un primer mensaje corto', 'Objetivo, dónde está la especificación, qué está decidido, qué dudas tienes y «no construyas todavía: propón un plan por fases y hazme preguntas».'],
-    ['Que la primera sesión monte el andamiaje', 'Estructura de carpetas, archivo de progreso, cómo se arranca y se prueba el proyecto, y un primer commit.'],
-    ['Revisa el plan antes de aprobarlo', 'Fases pequeñas, cada una con entregable y comprobación. Corregir un plan cuesta una frase; corregir código, una tarde.'],
-    ['Desde la segunda sesión, mensaje de arranque', 'Lee progreso, historial y especificación; comprueba que lo hecho sigue funcionando; elige la siguiente pieza y haz solo esa.'],
+
+  sesiones: [
+    {
+      id: 's1', corto: 'Repartir', minutos: 9,
+      titulo: 'Las cuatro páginas, repartidas en archivos',
+      pregunta: '¿Por qué no pegar todo en el primer mensaje?',
+      problema: 'Tus cuatro páginas mezclan lo que vale siempre (las reglas de privacidad), lo que vale para una parte (el formato del certificado de retenciones), un procedimiento (cómo se valida cada certificado) y lo que es solo de hoy.',
+      idea: [
+        'Pegarlo todo en el mensaje tiene tres problemas. Se <strong>diluye</strong>: las reglas importantes compiten con todo lo demás. Se <strong>mezcla</strong> lo permanente con lo de hoy. Y se <strong>pierde</strong>: en cuanto la conversación se resume o empiezas otra sesión, lo que estaba solo en el mensaje desaparece.',
+        'La solución es la misma que viste en la lección 03.1, aplicada a un proyecto grande: cada información en el sitio que la carga cuando hace falta. A esta disciplina se le llama <strong>ingeniería de contexto</strong>: decidir qué ve el modelo, cuándo y desde dónde.',
+      ],
+      visual: { tipo: 'tarjetas', numeros: false, titulo: 'Dónde vive cada cosa en un proyecto grande', items: [
+        ['SPEC.md', 'Objetivo, alcance y requisitos. La leen todas las sesiones.', 'Los cinco tipos de certificado y cómo se comprueba cada uno'],
+        ['CLAUDE.md', 'Reglas cortas que valen siempre. Se carga en cada sesión.', 'Solo id_empleado en los datos de trabajo'],
+        ['Reglas por carpeta o skill', 'Lo de una parte o un procedimiento. Se carga cuando toca.', 'Cómo se valida un certificado de retenciones'],
+        ['progreso.md y git', 'Qué está hecho y qué falta. Pone al día a la siguiente sesión.', 'Hecho: certificado de empresa. Sigue: retenciones'],
+      ] },
+      porDentro: [
+        'Una conversación larga en Claude Code acaba <strong>compactándose</strong>: el sistema resume lo anterior para dejar sitio. Ese resumen conserva lo esencial, pero no garantiza que una regla dicha de pasada siga ahí. Los archivos, en cambio, se vuelven a leer: CLAUDE.md al empezar cada sesión, y la especificación y el progreso cuando el mensaje lo pide.',
+        'Por eso, en un proyecto de semanas, el estado del trabajo debe vivir <strong>fuera de la conversación</strong>. La conversación es la mesa de trabajo de hoy; los archivos son el archivo del proyecto.',
+      ],
+      dilo: {
+        termino: 'Ingeniería de contexto', en: 'context engineering',
+        define: 'Diseño deliberado de qué información recibe un modelo, desde qué fuente y en qué momento, para que tenga lo necesario para cada tarea sin cargar lo irrelevante.',
+        equipo: 'Lo que vale siempre va en CLAUDE.md, lo del proyecto en la SPEC y el avance en progreso.md: el mensaje solo trae lo de hoy.',
+        tecnico: 'Externalizamos el estado a archivos versionados y dejamos en el contexto de cada sesión solo lo necesario para la tarea actual.',
+        direccion: 'El proyecto no depende de una conversación: todo lo decidido está escrito, y cualquiera puede retomarlo.',
+      },
+      comprueba: [
+        { tipo: 'clasificar', p: 'Trozos de tus cuatro páginas. ¿Dónde va cada uno?',
+          cajas: ['SPEC.md', 'CLAUDE.md', 'Skill o regla por carpeta', 'El mensaje'],
+          items: [
+            ['«El certificado de empresa debe incluir antigüedad y tipo de contrato; se comprueba con 3 casos ficticios.»', 0, 'Es un requisito con su comprobación.'],
+            ['«En datos/trabajo solo id_empleado, nunca nombres ni DNI, porque se comparte con el equipo.»', 1, 'Regla corta que vale en todo el proyecto.'],
+            ['«Para validar un certificado de retenciones: 1) cuadra la base con nómina, 2) revisa el tipo, 3) …»', 2, 'Procedimiento de una parte concreta.'],
+            ['«Hoy, solo el certificado de vacaciones disfrutadas.»', 3, 'Solo vale para esta sesión.'],
+          ] },
+      ],
+      llevate: 'Nada importante solo en el mensaje: SPEC para el qué, CLAUDE.md para lo de siempre, skills y reglas para lo de una parte, progreso.md para el avance.',
+    },
+    {
+      id: 's2', corto: 'El primer mensaje', minutos: 9,
+      titulo: 'El primer mensaje no construye: prepara',
+      pregunta: '¿Qué le pido en la primera sesión?',
+      problema: 'Con todo repartido en archivos, tu primer mensaje ya no tiene cuatro páginas. ¿Qué le pides entonces? Lo natural sería «empieza por el certificado de empresa».',
+      idea: [
+        'En los experimentos de Anthropic con agentes de larga duración, la primera sesión recibía un mensaje distinto al de las demás. <strong>No construía: preparaba</strong>. Dejaba montado lo que cualquier sesión posterior necesita para trabajar sola: la lista de requisitos, un archivo de progreso, un script para arrancar y probar el proyecto y un primer commit.',
+        'A ese trabajo previo se le llama <strong>andamiaje</strong>. Y tiene una ventaja más: antes de escribir código, Claude propone un plan por fases y te hace preguntas. Corregir un plan cuesta una frase; corregir código, una tarde.',
+      ],
+      porDentro: [
+        'Lo más interesante del experimento es que el agente que preparaba y el que construía eran <strong>el mismo</strong>: mismas instrucciones de sistema, mismas herramientas, mismo entorno. Solo cambiaba el primer mensaje. No hace falta un sistema complejo para trabajar en proyectos largos; hace falta saber qué pedir en cada momento.',
+        'El script de arranque y prueba importa más de lo que parece. Si cada sesión puede ejecutar «arranca y comprueba» con un comando, empieza sabiendo si lo anterior funciona, en lugar de descubrirlo a mitad de trabajo.',
+      ],
+      ejemplo: { tipo: 'antesDespues', items: [
+        ['[Cuatro páginas con los cinco tipos de certificado, 40 reglas, estilo de la carta, tecnología y «empieza ya»]',
+         'QUÉ QUEREMOS: un generador de certificados para administración de personal.\nTERMINADO CUANDO: se cumplen los requisitos de SPEC.md.\nDECIDIDO: tecnología y reglas, en SPEC.md y CLAUDE.md.\nDUDAS: cómo firmar los certificados.\nPRIMERA SESIÓN: no construyas todavía. Monta la estructura, un progreso.md y un script para arrancar y probar el proyecto; haz el primer commit. Después propón un plan por fases (entregable y comprobación de cada una) y hazme las preguntas que necesites.',
+         'pasa de cuatro páginas a diez líneas: el detalle vive en archivos y la primera sesión prepara en lugar de construir.'],
+      ] },
+      dilo: {
+        termino: 'Andamiaje', en: 'scaffolding',
+        define: 'Infraestructura mínima que se monta al inicio de un proyecto para que el trabajo posterior se pueda hacer por partes: estructura, registro de progreso, forma de arrancar y probar, y control de versiones.',
+        equipo: 'La primera sesión no hace certificados: deja montado todo para que las siguientes los hagan de uno en uno.',
+        tecnico: 'Sesión de inicialización: estructura, script de arranque y pruebas, archivo de progreso y commit inicial; el desarrollo empieza en la siguiente.',
+        direccion: 'Dedicamos la primera sesión a preparar el proyecto: después avanza más rápido y con menos errores.',
+      },
+      comprueba: [
+        { tipo: 'detectar', p: 'Tu primer mensaje. Una línea va en contra de lo que debe hacer la primera sesión. ¿Cuál?',
+          lineas: [
+            'TERMINADO CUANDO: se cumplen los requisitos de SPEC.md.',
+            'Monta la estructura, un progreso.md y un script para arrancar y probar el proyecto.',
+            'Después, construye los cinco tipos de certificado para que podamos probarlos todos.',
+            'Propón un plan por fases y hazme las preguntas que necesites.',
+          ],
+          fallo: 2,
+          porque: 'La primera sesión prepara; construirlo todo de golpe es justo uno de los dos fallos típicos.',
+          arreglo: 'Quitarla: los certificados se construyen de uno en uno desde la segunda sesión.' },
+      ],
+      llevate: 'Primera sesión = andamiaje: estructura, progreso.md, script de arranque y prueba, primer commit y plan por fases. Construir empieza después.',
+    },
+    {
+      id: 's3', corto: 'Cada sesión', minutos: 9,
+      titulo: 'El mensaje de arranque de cada sesión',
+      pregunta: '¿Cómo retomo el proyecto tras días sin tocarlo?',
+      problema: 'Han pasado cuatro días. Abres Claude Code y escribes «sigue con los certificados». Claude no sabe que el de retenciones quedó a medias ni que el de empresa dejó de funcionar al cambiar la plantilla.',
+      idea: [
+        'Desde la segunda sesión, cada una empieza con el mismo <strong>mensaje de arranque</strong>: ponerse al día leyendo el archivo de progreso, el historial de git y la especificación; arrancar el proyecto y comprobar que lo ya hecho sigue funcionando; y solo entonces elegir la siguiente pieza pendiente y hacer únicamente esa.',
+        'Es exactamente lo que hacía cada sesión en el experimento de Anthropic: leer progreso y git, ejecutar una prueba básica de principio a fin y, si algo fallaba, arreglarlo antes de añadir nada nuevo. Así un fallo nunca se acumula debajo de trabajo nuevo.',
+      ],
+      porDentro: [
+        'Cada sesión empieza sin recuerdo de las anteriores: su contexto está vacío salvo lo que cargan los archivos. Por eso el traspaso entre sesiones funciona como un <strong>relevo de turno</strong> en una planta: quien entra lee el parte, comprueba el estado y continúa. El archivo de progreso es el parte.',
+        'El historial de git complementa al progreso: los mensajes de commit dicen qué cambió y cuándo, y permiten volver al último punto bueno si la comprobación inicial falla.',
+      ],
+      dilo: {
+        termino: 'Traspaso entre sesiones', en: 'session handoff',
+        define: 'Mecanismo por el que una sesión de trabajo deja por escrito el estado (hecho, pendiente, problemas abiertos) para que la siguiente, sin memoria de la anterior, lo retome sin perder información.',
+        equipo: 'Cada sesión acaba actualizando progreso.md y empieza leyéndolo: así nadie depende de acordarse.',
+        tecnico: 'El estado se externaliza en progreso.md y en el historial de git; cada sesión arranca con una comprobación de extremo a extremo antes de tocar nada.',
+        direccion: 'El proyecto se puede pausar y retomar sin pérdidas, lo continúe quien lo continúe.',
+      },
+      comprueba: [
+        { tipo: 'ordenar', p: 'Ordena lo que hace cada sesión a partir de la segunda.',
+          pasos: [
+            ['Leer progreso.md, el historial de git y la SPEC', 'ponerse al día.'],
+            ['Arrancar el proyecto y comprobar que lo hecho funciona', 'si algo falla, se arregla primero.'],
+            ['Elegir la siguiente pieza pendiente y hacer solo esa', 'una funcionalidad por sesión.'],
+            ['Comprobarla, hacer commit y actualizar progreso.md', 'el parte para la siguiente sesión.'],
+          ] },
+      ],
+      llevate: 'Cada sesión: ponerse al día, comprobar lo anterior, hacer una sola pieza y dejar el parte escrito.',
+    },
   ],
-  regla: 'el primer mensaje de un proyecto grande <strong>no construye: prepara</strong>. Construir empieza en la segunda sesión.',
-  antesDespues: [
-    ['[Cuatro páginas con objetivo, 40 reglas, diseño, colores, tecnología y «empieza ya»]',
-     'QUÉ QUEREMOS: una web de estudio para un equipo de RR. HH.\nTERMINADO CUANDO: se cumplen los requisitos de SPEC.md.\nDECIDIDO: tecnología y estilo, en SPEC.md y CLAUDE.md.\nDUDAS: cómo proteger el contenido.\nPRIMERA SESIÓN: no construyas todavía. Monta la estructura, un progreso.md y la forma de arrancar y probar el proyecto; haz el primer commit. Después propón un plan por fases (entregable y comprobación de cada una) y hazme las preguntas que necesites.',
-     'Corto: el detalle vive en archivos'],
-    ['Sigue con la web.',
-     'Lee progreso.md, el historial de git y SPEC.md. Arranca el proyecto y comprueba que lo ya hecho funciona; si algo falla, arréglalo primero. Después elige la siguiente funcionalidad pendiente de mayor prioridad, haz solo esa, compruébala, haz commit y actualiza progreso.md.',
-     'Mensaje de arranque de cada sesión'],
-  ],
-  decision: { filas: [
-    ['El proyecto cabe en una sesión', 'Sin andamiaje: una petición por secciones (02.3) basta.'],
-    ['Tu mensaje pasa de una página', 'Saca las reglas fijas a CLAUDE.md o a la especificación.'],
-    ['Una regla vale para todo el proyecto', 'CLAUDE.md, en una línea y con su porqué.'],
-    ['Claude ignora una regla aunque la repitas', 'El archivo es demasiado largo o la regla debe ser un candado (lección 05.4).'],
-    ['No sabes por dónde empezar', 'Pide el plan por fases y las preguntas antes de nada.'],
-    ['Retomas el proyecto tras días', 'Mensaje de arranque: progreso, historial y especificación.'],
-  ] },
-  alarma: 'si cada sesión empieza con «te recuerdo que…», falta un archivo. Lo que repites va en CLAUDE.md, en la especificación o en progreso.md.',
-  errores: [
-    ['Pegar todas las reglas en el mensaje.', 'Llévalas a archivos que se cargan solos.'],
-    ['Pedir que construya en el primer mensaje.', 'Primero andamiaje y plan; construir, después.'],
-    ['No tener archivo de progreso.', 'La siguiente sesión adivina dónde estabais.'],
-    ['Un CLAUDE.md larguísimo.', 'Corto: la documentación indica que más de 200 líneas reduce el cumplimiento.'],
-    ['Describir en CLAUDE.md la estructura de carpetas.', 'Claude lee el proyecto; apunta solo lo que no puede deducir.'],
-  ],
+
+  taller: {
+    intro: 'Primero, un mensaje de arranque para mejorar. Después, los dos mensajes de tu proyecto.',
+    comprueba: [
+      { tipo: 'mejorar', p: 'Reescribe este mensaje para que sirva de arranque en cualquier sesión a partir de la segunda.',
+        original: 'Sigue con los certificados. Acuérdate de que no se pueden poner nombres y de que el de retenciones lleva la base. Hazlo todo lo que puedas.',
+        modelo: 'Lee progreso.md, el historial de git reciente y SPEC.md.\nArranca el proyecto y comprueba que lo ya hecho funciona; si algo falla, arréglalo antes de seguir.\nDespués elige la siguiente funcionalidad pendiente de mayor prioridad y haz solo esa.\nAl terminar: compruébala (enséñame la evidencia), haz commit con un mensaje claro y actualiza progreso.md.',
+        mira: [
+          '«Acuérdate de…» desaparece: si hay que recordarlo en cada sesión, va en CLAUDE.md o en la SPEC.',
+          'Antes de avanzar, comprueba lo anterior.',
+          '«Todo lo que puedas» se cambia por una sola pieza.',
+          'Termina dejando el parte escrito.',
+        ] },
+    ],
+  },
+
   practica: [
     ['Reparte la información', 'Toma un proyecto grande tuyo y reparte lo que sabes en la tabla «Dónde vive cada cosa».', 10],
     ['Escribe el primer mensaje', 'Con la plantilla, en menos de 15 líneas. Si no cabe, algo debería estar en un archivo.', 10],
     ['Guarda tu mensaje de arranque', 'Adáptalo a tu proyecto y guárdalo donde lo tengas a mano para cada sesión.', 5],
   ],
+  entregable: {
+    titulo: 'El arranque de un proyecto de semanas',
+    enunciado: 'Para un proyecto tuyo de varias semanas (el generador de certificados, el aviso de documentación del onboarding, el informe de plantilla automatizado), reparte la información en archivos y escribe los dos mensajes: el de la primera sesión y el de arranque de las siguientes.',
+    entrega: [
+      'El reparto: qué va en SPEC.md, CLAUDE.md, skills o reglas por carpeta y el mensaje.',
+      'El primer mensaje, en menos de 15 líneas.',
+      'El mensaje de arranque y la plantilla de progreso.md que usará.',
+    ],
+    rubrica: [
+      ['Reparto', 'Todo en el mensaje o en un archivo.', 'Cada información en su sitio.', 'Y explica qué se perdería si se quedara en la conversación.'],
+      ['Primer mensaje', 'Pide construir.', 'Prepara: andamiaje y plan por fases.', 'Y pide un script de arranque y prueba y las dudas abiertas.'],
+      ['Arranque', '«Sigue con lo de ayer.»', 'Lee progreso, git y SPEC; hace una pieza.', 'Y comprueba lo anterior antes de avanzar y deja el parte.'],
+    ],
+    revisar: 'Actúa como tech lead que va a heredar este proyecto mañana. Evalúa su arranque con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<arranque>\n[pega aquí el reparto, el primer mensaje, el mensaje de arranque y la plantilla de progreso.md]\n</arranque>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita que lo justifique y una mejora concreta.\nAl final, dime qué información te faltaría para continuar el proyecto sin preguntar a nadie.',
+  },
+
+  errores: [
+    ['Pegar todas las reglas en el mensaje.', 'Llévalas a archivos que se cargan solos o cuando toca.'],
+    ['Pedir que construya en el primer mensaje.', 'Primero andamiaje y plan; construir, después.'],
+    ['No tener archivo de progreso.', 'La siguiente sesión adivina dónde estabais.'],
+    ['Avanzar sin comprobar lo anterior.', 'Cada sesión empieza arrancando y probando lo hecho.'],
+  ],
   esencial: {
     resumen: [
-      'Nada importante solo en el mensaje: especificación, CLAUDE.md, reglas, skills y progreso viven en archivos.',
-      'El primer mensaje no construye: monta el andamiaje y pide un plan por fases.',
-      'Cada sesión siguiente empieza con el mismo mensaje de arranque y hace una sola pieza.',
-      'CLAUDE.md corto: comandos, convenciones y trampas que Claude no puede deducir.',
+      'Ingeniería de contexto: nada importante solo en el mensaje; especificación, CLAUDE.md, skills y progreso viven en archivos.',
+      'El primer mensaje no construye: monta el andamiaje (estructura, progreso, script de arranque y prueba, commit) y pide un plan por fases.',
+      'Cada sesión siguiente: ponerse al día, comprobar lo anterior, hacer una sola pieza y dejar el parte.',
+      'El agente que prepara y el que construye son el mismo: solo cambia el mensaje.',
     ],
     tabla: { titulo: 'Dónde vive cada cosa', cab: ['Información', 'Dónde'], filas: [
-      ['Objetivo y requisitos', 'SPEC.md'], ['Reglas permanentes', 'CLAUDE.md'], ['Reglas de una parte', 'Reglas por carpeta'],
-      ['Procedimientos', 'Skill'], ['Estado del trabajo', 'progreso.md + git'], ['Lo de hoy', 'El mensaje'],
+      ['Objetivo, alcance y requisitos', 'SPEC.md'],
+      ['Reglas permanentes y cortas', 'CLAUDE.md'],
+      ['Reglas de una sola parte', 'Reglas por carpeta (.claude/rules)'],
+      ['Procedimientos que se repiten', 'Skill'],
+      ['Qué está hecho y qué falta', 'progreso.md e historial de git'],
+      ['Lo de esta sesión', 'El mensaje'],
     ] },
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Primer mensaje de un proyecto grande', uso: 'Solo para la primera sesión.',
-        texto: 'QUÉ QUEREMOS\n[objetivo y para quién]\n\nTERMINADO CUANDO\nSe cumplen los requisitos de [SPEC.md].\n\nDECIDIDO\n[tecnología, estilo, límites]; el detalle está en [SPEC.md] y [CLAUDE.md].\n\nDUDAS ABIERTAS\n[lo que aún no sabes]\n\nPRIMERA SESIÓN\nNo construyas todavía. Monta la estructura del proyecto, un progreso.md y la forma de arrancar y probar el proyecto, y haz el primer commit.\nDespués propón un plan por fases (cada una con su entregable y cómo se comprueba) y hazme las preguntas que necesites.' },
+        texto: 'QUÉ QUEREMOS\n[objetivo y para quién]\n\nTERMINADO CUANDO\nSe cumplen los requisitos de [SPEC.md].\n\nDECIDIDO\n[tecnología, estilo, límites]; el detalle está en [SPEC.md] y [CLAUDE.md].\n\nDUDAS ABIERTAS\n[lo que aún no sabes]\n\nPRIMERA SESIÓN\nNo construyas todavía. Monta la estructura del proyecto, un progreso.md y un script para arrancar y probar el proyecto, y haz el primer commit.\nDespués propón un plan por fases (cada una con su entregable y cómo se comprueba) y hazme las preguntas que necesites.' },
       { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Mensaje de arranque de cada sesión', uso: 'Para empezar cualquier sesión a partir de la segunda.',
         texto: 'Lee progreso.md, el historial de git reciente y [SPEC.md].\nArranca el proyecto y comprueba que lo ya hecho funciona; si algo falla, arréglalo antes de seguir.\nDespués elige la siguiente funcionalidad pendiente de mayor prioridad y haz solo esa.\nAl terminar: compruébala (enséñame la evidencia), haz commit con un mensaje claro y actualiza progreso.md.' },
+      { tipo: 'Plantilla', secundaria: true, nombre: 'progreso.md', uso: 'El parte que deja cada sesión para la siguiente.',
+        texto: '# Progreso\n\n## Hecho\n- [fecha] [pieza] — comprobada con [cómo]\n\n## Siguiente\n- [pieza de mayor prioridad]\n\n## Problemas abiertos\n- [qué falla o qué falta decidir]\n\n## Cómo arrancar y probar\n- [comando]' },
       { tipo: 'Estructura de carpetas', secundaria: true, nombre: 'Proyecto grande con Claude', uso: 'Estructura de partida: cada archivo tiene un papel claro en el trabajo por fases.',
         texto: 'proyecto/\n├── CLAUDE.md          ← reglas permanentes (corto)\n├── SPEC.md            ← qué construimos y cómo se comprueba\n├── progreso.md        ← qué está hecho y qué sigue\n├── decisiones.md      ← decisiones tomadas y su porqué\n├── .claude/\n│   ├── settings.json  ← permisos y hooks (candados)\n│   ├── rules/         ← reglas de una sola parte\n│   └── skills/        ← procedimientos que se repiten\n├── datos/\n│   ├── originales/    ← solo lectura: exportaciones tal cual\n│   └── trabajo/       ← copias con las que trabaja Claude\n├── src/               ← código\n├── pruebas/           ← comprobaciones\n└── salidas/           ← informes y archivos generados' },
-      { tipo: 'Plantilla', secundaria: true, nombre: 'CLAUDE.md mínimo', uso: 'El archivo de instrucciones permanentes de un proyecto con Claude Code.',
-        texto: '# [Proyecto]\n\n## Comandos\n- Arrancar: [comando]\n- Probar todo: [comando]\n- Probar una parte: [comando]\n\n## Convenciones\n- [regla], porque [motivo]\n\n## Trampas\n- [lo que no es obvio leyendo el código]\n- [lo que has tenido que corregir dos veces]' },
     ],
   },
   repaso: [
     ['¿Qué hace la primera sesión de un proyecto grande?', 'Preparar, no construir: estructura, archivo de progreso, cómo arrancar y probar, primer commit y un plan por fases.'],
-    ['¿Qué merece estar en CLAUDE.md?', 'Lo que Claude no puede deducir leyendo el proyecto: comandos, convenciones, trampas y lo que has corregido dos veces.'],
+    ['¿Por qué no basta con que una regla esté en la conversación?', 'Porque al compactarse la conversación o cambiar de sesión se puede perder; los archivos se vuelven a leer.'],
     ['¿Qué tres fuentes lee el mensaje de arranque?', 'El archivo de progreso, el historial de git y la especificación.'],
+    ['¿Qué hace cada sesión antes de añadir algo nuevo?', 'Arrancar el proyecto y comprobar que lo ya hecho funciona; si falla, arreglarlo primero.'],
   ],
   masAlla: [
-    ['Un mismo agente, dos mensajes', 'En el artículo de Anthropic, el agente que inicia y el que construye son el mismo, con las mismas herramientas: solo cambia el mensaje inicial. No hace falta un sistema complejo; hace falta saber qué pedir en cada momento.'],
-    ['Qué no poner en CLAUDE.md', 'La guía de Claude Code propone una prueba para cada línea: ¿la encontraría Claude leyendo el código? Si sí, sobra. Quédate con el comando de pruebas, las decisiones no documentadas, los lugares engañosos del código y lo que hayas corregido dos veces.'],
-    ['El énfasis no arregla una regla ignorada', 'Según la misma guía, poner una línea en mayúsculas rara vez la arregla: o el archivo es demasiado largo, o la regla no admite excepciones y debe ser un candado (un hook). Lo verás en la lección 05.4.'],
+    ['Qué no poner en CLAUDE.md', 'La guía de Claude Code propone una prueba para cada línea: ¿la encontraría Claude leyendo el código, y la iría a mirar? Si sí, sobra. Quédate con el comando de pruebas, las decisiones no documentadas, los lugares engañosos y lo que hayas corregido dos veces.'],
+    ['Probar como un usuario', 'En el experimento de Anthropic, las pruebas unitarias y las llamadas sueltas dejaban pasar funciones que no funcionaban de principio a fin. Lo que las encontró fue probar como lo haría una persona, con un navegador automatizado. En tu caso: generar un certificado completo y abrirlo, no solo comprobar que el script no da error.'],
+    ['Lo verás también en el módulo 10', 'La lección 10.4 vuelve sobre el estado fuera de la conversación desde el lado técnico: memoria de agentes, compactación y archivos de estado.'],
   ],
   glosario: [
     ['Andamiaje', 'Lo mínimo para trabajar por fases: estructura, archivo de progreso, forma de arrancar y probar, y primer commit.'],
+    ['Ingeniería de contexto', 'Decidir qué información ve el modelo, desde dónde y cuándo.'],
     ['Mensaje de arranque', 'Petición estándar para empezar cada sesión: ponerse al día, comprobar y elegir la siguiente pieza.'],
     ['progreso.md', 'Archivo donde se anota qué está hecho, qué sigue y qué problemas quedan abiertos.'],
   ],

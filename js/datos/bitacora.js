@@ -849,4 +849,15 @@ const BITACORA = [
     porque: 'Es el módulo que convierte pedir bien en organizar el trabajo: lo que permite que un equipo entero obtenga resultados iguales.',
     concepto: 'De la petición al sistema de trabajo', pilar: null,
   },
+  {
+    fecha: '2026-11-27', titulo: 'Módulo 05 completo en formato v7',
+    hicimos: [
+      'Las cinco lecciones del módulo 05 (Proyectos grandes) y la ampliación 05.A1 en v7, con cinco proyectos de RR. HH. distintos: encuesta de clima, dato maestro, certificados, informe de plantilla y cuadro de mando de formación.',
+      'Términos del oficio: reproducibilidad, instrucciones persistentes, defensa en profundidad, criterio de aceptación, caso sembrado, especificación, ingeniería de contexto, andamiaje, traspaso entre sesiones, carga condicional, control determinista, precedencia explícita, corte vertical, definición de terminado y punto de restauración.',
+      'Datos contrastados de nuevo con las fuentes oficiales: CLAUDE.local.md se añade a mano al .gitignore y añadir «IMPORTANT» probablemente no arregla una regla ignorada.',
+      'Apertura con diagnóstico y cierre con el proyecto «Un proyecto de semanas, arrancado y en marcha».',
+    ],
+    porque: 'Es el módulo donde se tuercen la mayoría de los proyectos con IA: el método (especificar, preparar, repartir reglas y avanzar por fases) separa una demo de un proyecto que se entrega.',
+    concepto: 'Gobierno de proyectos largos con agentes', pilar: null,
+  },
 ];

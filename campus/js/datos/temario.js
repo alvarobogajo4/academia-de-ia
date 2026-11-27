@@ -64,7 +64,7 @@ window.TEMARIO = [
     ],
     lecciones: ['05-01', '05-02', '05-03', '05-04', '05-05'],
     opcionales: ['05-07'],
-    archivos: ['m05/arrancar.js', 'm05/caso-academia.js', 'm05/especificar.js', 'm05/mensaje-inicial.js', 'm05/reglas.js', 'm05/fases.js', 'm05/prueba.js'] },
+    archivos: ['m05/guia.js', 'm05/arrancar.js', 'm05/caso-academia.js', 'm05/especificar.js', 'm05/mensaje-inicial.js', 'm05/reglas.js', 'm05/fases.js', 'm05/prueba.js'] },
   { id: '06', titulo: 'Agentes y Claude Code', lema: 'Delegar tareas completas con control',
     objetivos: [
       'Elegir entre una llamada, un flujo de trabajo y un agente según la tarea.',
