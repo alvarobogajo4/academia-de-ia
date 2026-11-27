@@ -839,4 +839,14 @@ const BITACORA = [
     porque: 'El alumno empieza el máster por el módulo 01: sin él en el formato nuevo no podía estudiar con el método nuevo desde el principio.',
     concepto: 'Priorizar por el recorrido real del usuario, no por el orden del plan', pilar: null,
   },
+  {
+    fecha: '2026-11-27', titulo: 'Módulo 03 completo en formato v7 y publicado',
+    hicimos: [
+      'Las seis lecciones del módulo 03 (Organiza tu trabajo) en v7, cada una con su encargo de RR. HH., sesiones de una idea, «Dilo como un experto» y un entregable con rúbrica.',
+      'Términos del oficio del módulo: alcance, divulgación progresiva, fuente única de verdad, memoria persistente, retención de datos, base de conocimiento, prueba de aceptación, disparador de activación, riesgo de cadena de suministro, tokens de diseño, modelo auditable e inyección de instrucciones.',
+      'Apertura con diagnóstico de seis preguntas y cierre con el proyecto «El espacio de trabajo con IA de un proceso de tu equipo».',
+    ],
+    porque: 'Es el módulo que convierte pedir bien en organizar el trabajo: lo que permite que un equipo entero obtenga resultados iguales.',
+    concepto: 'De la petición al sistema de trabajo', pilar: null,
+  },
 ];
