@@ -860,4 +860,15 @@ const BITACORA = [
     porque: 'Es el módulo donde se tuercen la mayoría de los proyectos con IA: el método (especificar, preparar, repartir reglas y avanzar por fases) separa una demo de un proyecto que se entrega.',
     concepto: 'Gobierno de proyectos largos con agentes', pilar: null,
   },
+  {
+    fecha: '2026-11-27', titulo: 'Módulo 04 completo en formato v7',
+    hicimos: [
+      'Las seis lecciones del módulo 04 (Conecta y trabaja con archivos) y las ampliaciones 04.A1 y 04.A2 en v7, con casos de selección, movilidad interna, el Excel de plantilla, el comité de empresa, la réplica de la base de datos y el cierre trimestral.',
+      'Términos del oficio: permisos delegados, mínimo privilegio, inyección de instrucciones, recuperación en origen, consentimiento de administrador, trazabilidad, dependencia aguas abajo, cambio no disruptivo, agente, autonomía graduada, punto de control humano, superficie de herramientas, cuenta de servicio de solo lectura, contexto acumulado, higiene de contexto, perfilado, definición operativa, conciliación y modelo semántico.',
+      'Datos contrastados de nuevo: nombres exactos de los ajustes de herramientas, Microsoft 365 conserva lo que entra en un chat guardado, el permiso de borrado de Cowork no cubre el uso del ordenador y roots y sampling de MCP quedaron obsoletos en julio de 2026.',
+      'Apertura con diagnóstico y cierre con el proyecto «La propuesta de conexión de un proceso de tu equipo».',
+    ],
+    porque: 'Es el módulo en el que la IA llega a los datos reales: el criterio de acceso mínimo y aprobación es lo que permite proponerlo a TI y a protección de datos.',
+    concepto: 'Conectar con mínimo privilegio', pilar: null,
+  },
 ];

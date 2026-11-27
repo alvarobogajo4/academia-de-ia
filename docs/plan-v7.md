@@ -158,6 +158,7 @@ Cada fallo en una pieza va al repaso espaciado (como ya hace «Decide tú»).
 | 4a | **Módulo 01 completo y publicado 2026-11-27** (8 lecciones, apertura y cierre) | Playwright sin errores |
 | 4b | **Módulo 03 completo y publicado 2026-11-27** (6 lecciones, apertura y cierre) | Playwright sin errores |
 | 4c | **Módulo 05 completo 2026-11-27** (5 lecciones + 05.A1, apertura y cierre; fuentes contrastadas de nuevo) | Playwright sin errores |
+| 4d | **Módulo 04 completo 2026-11-27** (6 lecciones + 04.A1 y 04.A2, apertura y cierre; fuentes contrastadas de nuevo) | Playwright sin errores |
 | 4 | Resto de módulos, por orden de la ruta (01, 03, 04, 05, 10, 06…) | Un módulo por bloque de trabajo, y se publica al terminarlo |
 
 Riesgo principal: **84 lecciones** son mucho trabajo. Hay que priorizar los módulos que más se estudian y no migrar las lecciones opcionales hasta el final.
