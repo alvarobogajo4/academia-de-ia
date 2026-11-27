@@ -871,4 +871,15 @@ const BITACORA = [
     porque: 'Es el módulo en el que la IA llega a los datos reales: el criterio de acceso mínimo y aprobación es lo que permite proponerlo a TI y a protección de datos.',
     concepto: 'Conectar con mínimo privilegio', pilar: null,
   },
+  {
+    fecha: '2026-11-27', titulo: 'Módulo 06 completo en formato v7',
+    hicimos: [
+      'Las ocho lecciones del módulo 06 (Agentes y Claude Code) y la ampliación 06.A1 en v7, con casos de RR. HH.: la directora que pide «un agente», las ofertas de empleo, el script de rotación, la movilidad internacional, la limpieza de exportaciones, el agente de consultas de plantilla, la brecha salarial y la política de permisos.',
+      'Términos del oficio: sistema agéntico, errores en cascada, condición de parada, puerta de control, votación, evaluador-optimizador, agente de programación, modo de permisos, prueba de regresión, aislamiento de contexto, revisión independiente, delegación, carga bajo demanda, procedimiento empaquetado, invocación, consolidación de herramientas, poka-yoke, minimización de datos, control determinista, código de salida, cobertura de control, precedencia de denegación, configuración por capas, sandbox, rama, conflicto de fusión y revisión de código.',
+      'Datos corregidos tras contrastar: saltar permisos tampoco pregunta al escribir en .git o .claude, el orden real de prioridad de los ajustes, Explore usa el modelo de la conversación y el efecto del código 2 depende del momento del hook.',
+      'Apertura con diagnóstico de ocho preguntas y cierre con el proyecto «El diseño de un agente para un proceso de tu equipo».',
+    ],
+    porque: 'Es el módulo del salto de «la IA me ayuda» a «la IA hace el trabajo y yo lo superviso», con el criterio para hacerlo con control.',
+    concepto: 'Delegar en agentes con control', pilar: null,
+  },
 ];

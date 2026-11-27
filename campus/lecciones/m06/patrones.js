@@ -1,7 +1,10 @@
-// Lección 06.2 · Patrones de agentes (formato v6: ejemplo resuelto + entregable con rúbrica)
-// Fuente: Anthropic «Building effective agents» (verificada el 2026-11-25).
+// Lección 06.2 · Patrones de agentes — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Encargo que recorre la lección: Selección pide «un agente» para revisar las ofertas de empleo antes de publicarlas (fichas ficticias).
+// Fuentes verificadas el 2026-11-27: Anthropic · Building effective agents (cinco flujos: encadenar con comprobaciones en código
+// «gate», enrutar, paralelizar por secciones o por votación, orquestador-trabajadores y evaluador-optimizador).
+// Marco legal del ejemplo: Directiva (UE) 2023/970 y Real Decreto-ley 39/2026 (lección 08.6); alto riesgo del reglamento de IA (08.2).
 window.LECCIONES_V5['06-02'] = {
-  id: '06-02', modulo: '06', orden: 2,
+  id: '06-02', modulo: '06', orden: 2, formato: 7,
   titulo: 'Patrones de agentes',
   subtitulo: 'Cinco formas probadas de combinar llamadas al modelo antes de dar autonomía total',
   minutos: 30, minPractica: 50, dominios: ['D1'],
@@ -10,65 +13,149 @@ window.LECCIONES_V5['06-02'] = {
     ['Elegir el patrón por la forma de la tarea', 'Pasos en serie, tipos de entrada distintos, partes independientes o calidad que se itera.'],
     ['Combinarlos sin complicarse', 'Empezar por el más simple y añadir piezas solo cuando el resultado lo pida.'],
   ],
-  idea: {
-    texto: [
-      'Entre una sola llamada y un agente autónomo hay un terreno intermedio enorme: los <strong>flujos de trabajo</strong>. La guía de Anthropic describe cinco patrones que aparecen una y otra vez en sistemas que funcionan en producción. Todos usan el mismo ladrillo (un modelo con herramientas) y se diferencian en <strong>quién decide el orden</strong> y <strong>cómo se reparte el trabajo</strong>.',
-      'Saber nombrarlos te da vocabulario de arquitecto: cuando alguien pide «un agente», a menudo lo que necesita es una cadena con una comprobación en medio, o un enrutador que mande cada consulta al especialista adecuado.',
+
+  apertura: {
+    encargo: [
+      'Selección publica unas <strong>20 ofertas de empleo al mes</strong>. Cada una sale de la ficha del puesto y la revisan dos personas: que los requisitos coincidan con la ficha, que no pida nada que discrimine y que incluya la retribución inicial y el convenio aplicable, como exige la normativa de transparencia retributiva (lección 08.6).',
+      'La responsable de Selección te pide <strong>«un agente que lo haga»</strong>. Tú ya sabes (lección 06.1) que los pasos son siempre los mismos. Pero «un flujo» tampoco dice mucho: ¿cómo se monta exactamente?',
     ],
-    visual: { tipo: 'tabla', titulo: 'Los cinco patrones', ancho: 680, cab: ['Patrón', 'Cómo funciona', 'Úsalo cuando'], filas: [
-      ['Encadenar (prompt chaining)', 'Cada paso usa la salida del anterior; entre pasos puede haber una comprobación en código', 'La tarea se parte en pasos fijos y claros'],
-      ['Enrutar (routing)', 'Una primera llamada clasifica la entrada y la manda a un tratamiento especializado', 'Llegan entradas de tipos distintos que se tratan mejor por separado'],
-      ['Paralelizar', 'Por secciones (partes independientes a la vez) o por votación (la misma tarea varias veces)', 'Hay partes independientes, o quieres más confianza en una decisión'],
-      ['Orquestador y trabajadores', 'Un modelo central parte la tarea sobre la marcha y reparte a trabajadores', 'No sabes de antemano qué subtareas habrá'],
-      ['Evaluador-optimizador', 'Uno genera, otro evalúa con criterios y se repite hasta cumplirlos', 'Hay criterios claros y la iteración mejora el resultado'],
-    ] },
-  },
-  pasos: [
-    ['Dibuja la tarea', 'Escribe los pasos en cajas. Si van en fila, es una cadena; si hay un «depende de qué llega», es un enrutador.'],
-    ['Busca lo independiente', 'Las partes que no dependen unas de otras (áreas, países, encuestas) se pueden hacer en paralelo.'],
-    ['Decide si los pasos se conocen', 'Si no puedes enumerarlos antes de empezar, necesitas un orquestador que los decida.'],
-    ['Pon una puerta entre pasos', 'Una comprobación en código (el total cuadra, el JSON es válido) antes de seguir evita arrastrar errores.'],
-    ['Añade evaluación solo si hay criterios', 'Un evaluador sin criterios escritos solo gasta. Escribe la lista de comprobación antes.'],
-  ],
-  regla: 'elige el patrón por <strong>la forma de la tarea</strong>, no por lo sofisticado que suena.',
-  resuelto: {
-    titulo: 'El flujo de revisión de las ofertas de empleo antes de publicarlas',
-    situacion: 'Selección publica unas 20 ofertas al mes. Cada una sale de la ficha del puesto y la revisan dos personas: que los requisitos coincidan con la ficha, que no pida nada que discrimine (edad, sexo, nacionalidad sin motivo) y que incluya la retribución inicial del puesto y el convenio aplicable, que el Real Decreto-ley 39/2026 obliga a poner en las ofertas (lección 08.6). Te piden «un agente que lo haga». Las fichas de práctica son ficticias.',
-    decisiones: [
-      ['¿Agente o flujo?', 'Flujo. Los pasos se conocen de antemano y siempre son los mismos, así que una cadena fija es más barata, más predecible y más fácil de auditar que un agente que decide qué hacer. Y es una tarea de selección: cuanto más predecible, mejor.'],
-      ['¿Qué patrón lleva cada parte?', 'Cadena: redactar desde la ficha → comprobar → revisar el lenguaje → publicar. La revisión de lenguaje discriminatorio va por votación: tres revisiones independientes, y si cualquiera marca algo, pasa a una persona. Un falso «todo bien» sale más caro que una revisión de más.'],
-      ['¿Dónde pongo puertas en código?', 'Tras redactar: la oferta tiene los campos obligatorios, la retribución inicial coincide con la de la ficha, figura el convenio aplicable y cada requisito aparece en la ficha. Si falla, no sigue. No hace falta un modelo para comparar dos cifras.'],
-      ['¿Evaluador-optimizador?', 'Sí, para la claridad del texto, porque hay criterios escritos (lenguaje llano, menos de 400 palabras, funciones antes que requisitos) y como máximo 3 vueltas. Si no aprueba, va a una persona con la lista de fallos.'],
-      ['¿Qué no automatizo?', 'La publicación (la aprueba una persona) y cualquier decisión sobre candidatos: elegir o descartar personas es un uso de alto riesgo según el reglamento europeo de IA (lección 08.2), y queda fuera de este flujo.'],
+    preguntas: [
+      { tipo: 'elegir', diferida: true, p: '¿Cómo revisarías que una oferta no contiene lenguaje discriminatorio?',
+        o: [
+          ['Una sola revisión del modelo, con un buen prompt', false, 'Un único fallo decide; en una revisión de sesgo, un falso «todo bien» sale caro.'],
+          ['Varias revisiones independientes, y si cualquiera marca algo, pasa a una persona', true, 'Es la paralelización por votación: más confianza donde equivocarse sale caro. Sesión 2.'],
+          ['Que el agente decida cuántas veces revisarla', false, 'Deja en manos del modelo justo lo que quieres controlar.'],
+        ] },
     ],
-    resultado: { nombre: 'Diseño del flujo · revisión de ofertas de empleo',
-      texto: '1. REDACTAR (modelo) · entrada: ficha del puesto → borrador de oferta en formato fijo\n   PUERTA (código): campos obligatorios presentes · retribución inicial = la de la ficha · convenio aplicable presente · cada requisito existe en la ficha → si falla, vuelve con el motivo\n2. REVISAR LENGUAJE (modelo, votación ×3) · ¿pide algo por edad, sexo, nacionalidad, estado civil o salud sin relación con el puesto?\n   Si una de las tres revisiones marca algo → a una persona de Selección con la frase marcada\n3. MEJORAR CLARIDAD (evaluador-optimizador, máximo 3 vueltas) · criterios: lenguaje llano · menos de 400 palabras · funciones antes que requisitos · sin siglas internas\n   Si no aprueba en 3 vueltas → a una persona con la lista de fallos\n4. APROBAR Y PUBLICAR (persona) · ve la oferta, las tres revisiones y el resultado de la puerta\nFuera del flujo: cribado y valoración de candidaturas (alto riesgo, lección 08.2)\nMedición: % de ofertas que pasan sin intervención, ofertas marcadas por lenguaje, tiempo de la ficha a la publicación' },
-    clave: 'se pidió «un agente» y la respuesta experta es una cadena con una puerta en código, una votación donde equivocarse sale caro y un evaluador con límite de vueltas. Cada pieza tiene un motivo, y la decisión sobre personas queda fuera.',
   },
-  antesDespues: [
-    ['Un único prompt enorme: «lee los 400 comentarios de la encuesta, clasifícalos, resume cada área y redacta el informe».',
-     'Cadena con puertas: 1) clasificar cada comentario por tema (en paralelo por lotes); 2) comprobar en código que los 400 tienen tema; 3) resumir por área; 4) redactar. Cada paso se revisa por separado.',
-     'Partir en pasos permite comprobar entre ellos'],
-    ['Todas las consultas del buzón de RR. HH. van al mismo prompt genérico.',
-     'Enrutador: una llamada clasifica (nómina, vacaciones, formación, otra) y cada tipo va a un prompt con sus instrucciones y su documentación.',
-     'Cada tipo de entrada, su especialista'],
+
+  sesiones: [
+    {
+      id: 's1', corto: 'Encadenar y enrutar', minutos: 10,
+      titulo: 'Pasos en fila y tipos de entrada',
+      pregunta: '¿Cuáles son los patrones más básicos?',
+      problema: 'La revisión de una oferta tiene pasos que van en orden: redactar desde la ficha, comprobar, revisar el lenguaje y publicar. Y el buzón de Selección, además, recibe consultas de tipos muy distintos.',
+      idea: [
+        '<strong>Encadenar</strong> (prompt chaining): cada paso usa la salida del anterior. Su ventaja es que entre pasos puedes poner una <strong>puerta</strong>, una comprobación en código: «¿la oferta tiene todos los campos? ¿la retribución coincide con la ficha?». Si falla, no sigue. No hace falta un modelo para comparar dos cifras.',
+        '<strong>Enrutar</strong> (routing): una primera llamada clasifica la entrada y la manda a un tratamiento especializado. Las consultas del buzón (nómina, vacaciones, formación) no se tratan con el mismo prompt genérico: cada tipo va a su especialista, con sus instrucciones y su documentación.',
+      ],
+      porDentro: [
+        'La guía de Anthropic describe cinco patrones que aparecen una y otra vez en sistemas que funcionan. Todos usan el mismo ladrillo (un modelo con herramientas) y se diferencian en <strong>quién decide el orden</strong> y <strong>cómo se reparte el trabajo</strong>.',
+        'La puerta en código es lo que hace fiable una cadena: detiene un error en el paso donde se produce, antes de que contamine los siguientes. Es la respuesta directa a los errores en cascada de la lección 06.1.',
+      ],
+      dilo: {
+        termino: 'Puerta de control', en: 'gate',
+        define: 'Comprobación programática entre dos pasos de una cadena que valida la salida del paso anterior (formato, totales, campos obligatorios) y detiene el flujo si no se cumple.',
+        equipo: 'Entre paso y paso, una comprobación automática: si algo no cuadra, el flujo se para.',
+        tecnico: 'Prompt chaining con gates deterministas entre etapas; las validaciones exactas se hacen en código, no con el modelo.',
+        direccion: 'El proceso se detiene solo si detecta un error, antes de que llegue a publicarse.',
+      },
+      comprueba: [
+        { tipo: 'clasificar', p: '¿Qué patrón encaja en cada proceso?',
+          cajas: ['Encadenar', 'Enrutar'],
+          items: [
+            ['Redactar la oferta, comprobar los campos, revisar el lenguaje y publicar', 0, 'Pasos fijos en orden.'],
+            ['El buzón de Selección: consultas de nómina, vacaciones y formación', 1, 'Tipos de entrada distintos.'],
+            ['Clasificar 400 comentarios por tema, comprobar que todos tienen tema, resumir y redactar', 0, 'Una cadena con una puerta en medio.'],
+            ['Solicitudes de certificado: de empresa, de retenciones o de vacaciones', 1, 'Cada tipo, su plantilla y sus reglas.'],
+          ] },
+      ],
+      llevate: 'Pasos en fila: encadenar, con puertas en código entre pasos. Tipos de entrada distintos: enrutar a especialistas.',
+    },
+    {
+      id: 's2', corto: 'Paralelizar y orquestar', minutos: 9,
+      titulo: 'A la vez, o repartido sobre la marcha',
+      pregunta: '¿Y cuando hay partes independientes o subtareas que no se conocen?',
+      problema: 'Además de la revisión, Selección quiere un informe trimestral con las ofertas de ocho países. Y la revisión del lenguaje discriminatorio te preocupa: una sola revisión puede dejar pasar algo.',
+      idea: [
+        '<strong>Paralelizar</strong> tiene dos variantes. Por <strong>secciones</strong>: partes independientes a la vez (los ocho países, cada uno en su llamada). Por <strong>votación</strong>: la misma tarea varias veces, y se comparan los resultados; encaja en decisiones delicadas, donde un falso «todo bien» sale caro.',
+        '<strong>Orquestador y trabajadores</strong>: un modelo central parte la tarea en subtareas <strong>sobre la marcha</strong> y las reparte. Se usa cuando no sabes de antemano qué subtareas habrá. Si las conoces (los ocho países), basta paralelizar: más barato y predecible.',
+      ],
+      porDentro: [
+        'La diferencia entre paralelizar por secciones y orquestar es <strong>quién define las partes</strong>: en la primera, tú, antes de empezar; en la segunda, el modelo, mientras trabaja. El orquestador da más flexibilidad y cuesta más: solo se justifica cuando las partes no se pueden prever.',
+        'La votación no exige tres modelos distintos: basta lanzar la misma revisión varias veces o con enfoques distintos. La regla de decisión la pones tú: «si cualquiera marca algo, a una persona».',
+      ],
+      dilo: {
+        termino: 'Votación', en: 'voting',
+        define: 'Variante de la paralelización en la que la misma tarea se ejecuta varias veces de forma independiente y se combinan los resultados con una regla explícita, para aumentar la confianza en decisiones delicadas.',
+        equipo: 'En la revisión de sesgo, tres revisiones independientes: si una marca algo, lo mira una persona.',
+        tecnico: 'Parallelization con voting (n=3) y regla de agregación conservadora para la detección de lenguaje discriminatorio.',
+        direccion: 'Donde un error sale caro, el sistema revisa varias veces y ante la duda decide una persona.',
+      },
+      comprueba: [
+        { tipo: 'elegir', p: 'El informe trimestral necesita analizar las ofertas de ocho países, cada uno por separado. ¿Qué patrón?',
+          o: [
+            ['Orquestador y trabajadores', false, 'Las partes ya se conocen (los ocho países): no hace falta que el modelo las decida.'],
+            ['Paralelizar por secciones', true, 'Partes independientes y conocidas: en paralelo y después se juntan.'],
+            ['Votación', false, 'No es la misma tarea repetida, sino ocho tareas distintas.'],
+          ] },
+      ],
+      llevate: 'Partes independientes y conocidas: paralelizar por secciones. Decisión delicada: votación. Subtareas que no se conocen: orquestador.',
+    },
+    {
+      id: 's3', corto: 'Evaluar y combinar', minutos: 11,
+      titulo: 'Iterar con criterios, y montar el flujo completo',
+      pregunta: '¿Cómo mejoro la calidad del texto y cómo junto todo?',
+      problema: 'Las ofertas salen correctas pero farragosas: 700 palabras, requisitos antes que funciones y siglas internas. Quieres que el sistema las mejore solo, sin dar vueltas eternas.',
+      idea: [
+        '<strong>Evaluador-optimizador</strong>: un modelo genera, otro evalúa con <strong>criterios escritos</strong> y se repite hasta cumplirlos. Funciona si los criterios son comprobables («menos de 400 palabras», «funciones antes que requisitos») y si hay un <strong>límite de vueltas</strong>. Un evaluador sin criterios solo gasta.',
+        'Los patrones se combinan. Un sistema real suele ser una cadena con alguna puerta, una votación donde equivocarse sale caro y un evaluador con límite al final. La regla: empieza por una pieza, mide y añade la siguiente solo si mejora el resultado.',
+      ],
+      porDentro: [
+        'Cada patrón añade llamadas, coste y tiempo. La pregunta antes de añadir uno es: ¿qué fallo concreto resuelve? Si una sola llamada bien preparada da el resultado, no añadas patrones.',
+      ],
+      ejemplo: { tipo: 'resuelto',
+        titulo: 'El flujo de revisión de las ofertas de empleo antes de publicarlas',
+        situacion: 'Te piden «un agente». Diseñas el flujo con los patrones de la lección. Fichas de práctica ficticias.',
+        decisiones: [
+          ['¿Agente o flujo?', 'Flujo. Los pasos se conocen de antemano y siempre son los mismos, así que una cadena fija es más barata, más predecible y más fácil de auditar. Y es una tarea de selección: cuanto más predecible, mejor.'],
+          ['¿Qué patrón lleva cada parte?', 'Cadena: redactar desde la ficha → comprobar → revisar el lenguaje → publicar. La revisión de lenguaje discriminatorio va por votación: tres revisiones, y si cualquiera marca algo, pasa a una persona.'],
+          ['¿Dónde pongo puertas en código?', 'Tras redactar: la oferta tiene los campos obligatorios, la retribución inicial coincide con la de la ficha, figura el convenio aplicable y cada requisito aparece en la ficha. Si falla, no sigue.'],
+          ['¿Evaluador-optimizador?', 'Sí, para la claridad del texto, porque hay criterios escritos y como máximo 3 vueltas. Si no aprueba, va a una persona con la lista de fallos.'],
+          ['¿Qué no automatizo?', 'La publicación (la aprueba una persona) y cualquier decisión sobre candidatos: elegir o descartar personas es un uso de alto riesgo según el reglamento europeo de IA (lección 08.2), y queda fuera de este flujo.'],
+        ],
+        resultado: { nombre: 'Diseño del flujo · revisión de ofertas de empleo',
+          texto: '1. REDACTAR (modelo) · entrada: ficha del puesto → borrador de oferta en formato fijo\n   PUERTA (código): campos obligatorios presentes · retribución inicial = la de la ficha · convenio aplicable presente · cada requisito existe en la ficha → si falla, vuelve con el motivo\n2. REVISAR LENGUAJE (modelo, votación ×3) · ¿pide algo por edad, sexo, nacionalidad, estado civil o salud sin relación con el puesto?\n   Si una de las tres revisiones marca algo → a una persona de Selección con la frase marcada\n3. MEJORAR CLARIDAD (evaluador-optimizador, máximo 3 vueltas) · criterios: lenguaje llano · menos de 400 palabras · funciones antes que requisitos · sin siglas internas\n   Si no aprueba en 3 vueltas → a una persona con la lista de fallos\n4. APROBAR Y PUBLICAR (persona) · ve la oferta, las tres revisiones y el resultado de la puerta\nFuera del flujo: cribado y valoración de candidaturas (alto riesgo, lección 08.2)\nMedición: % de ofertas que pasan sin intervención, ofertas marcadas por lenguaje, tiempo de la ficha a la publicación' },
+        clave: 'se pidió «un agente» y la respuesta experta es una cadena con una puerta en código, una votación donde equivocarse sale caro y un evaluador con límite de vueltas. La decisión sobre personas queda fuera.',
+      },
+      dilo: {
+        termino: 'Evaluador-optimizador', en: 'evaluator-optimizer',
+        define: 'Patrón en el que un modelo genera un resultado y otro lo evalúa contra criterios explícitos, devolviendo correcciones, en un bucle con un número máximo de iteraciones.',
+        equipo: 'Una IA redacta y otra la revisa con una lista de criterios; como mucho tres vueltas.',
+        tecnico: 'Bucle generator-evaluator con rúbrica comprobable y max_iterations=3; si no converge, escalado a revisión humana.',
+        direccion: 'Las ofertas se revisan con criterios fijos de calidad antes de que las vea una persona.',
+      },
+      comprueba: [
+        { tipo: 'detectar', p: 'Tu diseño del paso de mejora de claridad. Una línea lo convierte en un riesgo de coste. ¿Cuál?',
+          lineas: [
+            'Criterios: lenguaje llano, menos de 400 palabras, funciones antes que requisitos.',
+            'El evaluador devuelve cumple / no cumple por criterio, citando el fragmento.',
+            'Se repite hasta que el evaluador apruebe la oferta.',
+            'Si no aprueba, va a una persona con la lista de fallos.',
+          ],
+          fallo: 2,
+          porque: 'Sin límite de vueltas, el bucle puede no terminar nunca y gastar sin control.',
+          arreglo: 'Máximo 3 vueltas; después, a una persona.' },
+      ],
+      llevate: 'Evaluador con criterios escritos y límite de vueltas. Combina patrones, pero cada pieza con un fallo concreto que resolver.',
+    },
   ],
-  decision: { cab: ['Si la tarea…', 'Patrón'], filas: [
-    ['Tiene pasos fijos en orden', 'Encadenar, con comprobaciones entre pasos.'],
-    ['Recibe entradas de tipos distintos', 'Enrutar a tratamientos especializados.'],
-    ['Tiene partes independientes', 'Paralelizar por secciones.'],
-    ['Es una decisión delicada (¿hay sesgo en esta oferta?)', 'Paralelizar por votación: varias revisiones y comparar.'],
-    ['No se sabe qué subtareas tendrá', 'Orquestador y trabajadores.'],
-    ['Tiene criterios de calidad claros', 'Evaluador-optimizador, con un número máximo de vueltas.'],
-  ] },
-  alarma: 'cada patrón añade llamadas, coste y tiempo. Si una sola llamada bien preparada da el resultado, no añadas patrones: la guía insiste en empezar por lo simple.',
-  errores: [
-    ['Un prompt gigante para una tarea de varios pasos.', 'Cadena: un paso por llamada y comprobación entre pasos.'],
-    ['Orquestador para pasos que ya conoces.', 'Una cadena fija es más barata y predecible.'],
-    ['Evaluador sin criterios escritos.', 'Lista de comprobación concreta antes de iterar.'],
-    ['Bucle de mejora sin límite.', 'Máximo de vueltas (por ejemplo, 3).'],
-    ['Paralelizar partes que dependen entre sí.', 'Solo lo independiente va en paralelo.'],
-  ],
+
+  taller: {
+    intro: 'Primero, un prompt gigante para partir en una cadena. Después, el flujo de un proceso tuyo.',
+    comprueba: [
+      { tipo: 'mejorar', p: 'Convierte este prompt único en una cadena con puertas.',
+        original: 'Lee los 400 comentarios de la encuesta de clima, clasifícalos por tema, resume cada área y redacta el informe para dirección.',
+        modelo: '1. CLASIFICAR (modelo, en paralelo por lotes de 50): cada comentario → un tema de la lista cerrada.\n   PUERTA (código): los 400 comentarios tienen tema; ninguno fuera de la lista.\n2. RESUMIR POR ÁREA (modelo, en paralelo por área): 5 ideas por área con su número de comentarios.\n   PUERTA (código): la suma de comentarios por área = 400; ningún grupo de menos de 5 personas.\n3. REDACTAR (modelo): informe de una página con las ideas principales.\n4. REVISAR (persona) antes de enviar.',
+        mira: [
+          'Un paso por llamada, con salida comprobable.',
+          'Puertas en código donde hay una respuesta exacta.',
+          'Paralelización donde las partes son independientes.',
+          'Una persona antes de que salga.',
+        ] },
+    ],
+  },
+
   practica: [
     ['Nombra el patrón', 'Toma tres procesos de tu área (informe mensual, buzón de consultas, revisión de ofertas) y di qué patrón encaja en cada uno y por qué.', 10],
     ['Dibuja una cadena con puertas', 'Para tu informe más repetido, escribe los pasos y qué comprobación en código pondrías entre cada uno.', 10],
@@ -91,15 +178,27 @@ window.LECCIONES_V5['06-02'] = {
     ],
     revisar: 'Actúa como un arquitecto de sistemas de IA que prefiere siempre la solución más simple que funciona. Evalúa el diseño de mi flujo con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<flujo>\n[pega aquí el proceso y el diseño completo del flujo]\n</flujo>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita de mi diseño que lo justifique y una mejora concreta.\nDime también qué pieza quitarías y qué riesgo no he cubierto.\nNo rediseñes el flujo: señala.',
   },
+
+  errores: [
+    ['Un prompt gigante para una tarea de varios pasos.', 'Cadena: un paso por llamada y puertas entre pasos.'],
+    ['Orquestador para pasos que ya conoces.', 'Una cadena o una paralelización fija es más barata y predecible.'],
+    ['Evaluador sin criterios escritos.', 'Lista de comprobación concreta antes de iterar.'],
+    ['Bucle de mejora sin límite.', 'Máximo de vueltas (por ejemplo, 3).'],
+  ],
   esencial: {
     resumen: [
-      'Cinco patrones: encadenar, enrutar, paralelizar, orquestador-trabajadores y evaluador-optimizador.',
-      'Pasos conocidos → cadena; tipos de entrada → enrutador; partes independientes → paralelo.',
-      'Subtareas imprevisibles → orquestador; criterios claros → evaluador con límite de vueltas.',
-      'Comprobaciones en código entre pasos para no arrastrar errores.',
+      'Cinco patrones: encadenar, enrutar, paralelizar (secciones o votación), orquestador-trabajadores y evaluador-optimizador.',
+      'Pasos conocidos → cadena con puertas; tipos de entrada → enrutador; partes independientes → paralelo.',
+      'Decisión delicada → votación; subtareas imprevisibles → orquestador; criterios claros → evaluador con límite.',
+      'Cada patrón añade coste: empieza por una pieza y añade la siguiente solo si mejora.',
     ],
-    tabla: { titulo: 'Patrón según la tarea', cab: ['Forma de la tarea', 'Patrón'], filas: [
-      ['Pasos en fila', 'Encadenar'], ['Tipos de entrada', 'Enrutar'], ['Partes independientes', 'Paralelizar'], ['Subtareas desconocidas', 'Orquestador'], ['Calidad iterable', 'Evaluador-optimizador'],
+    tabla: { titulo: 'Patrón según la tarea', cab: ['Si la tarea…', 'Patrón'], filas: [
+      ['Tiene pasos fijos en orden', 'Encadenar, con puertas entre pasos.'],
+      ['Recibe entradas de tipos distintos', 'Enrutar a tratamientos especializados.'],
+      ['Tiene partes independientes', 'Paralelizar por secciones.'],
+      ['Es una decisión delicada', 'Paralelizar por votación.'],
+      ['No se sabe qué subtareas tendrá', 'Orquestador y trabajadores.'],
+      ['Tiene criterios de calidad claros', 'Evaluador-optimizador, con un máximo de vueltas.'],
     ] },
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'sistema', nombre: 'Paso de una cadena', uso: 'Cada eslabón de una cadena: una tarea, una salida comprobable.',
@@ -112,13 +211,13 @@ window.LECCIONES_V5['06-02'] = {
   },
   repaso: [
     ['¿Qué diferencia un orquestador-trabajadores de la paralelización por secciones?', 'En la paralelización, las partes se definen de antemano; en el orquestador, el modelo decide las subtareas sobre la marcha.'],
-    ['¿Para qué sirve una comprobación entre pasos de una cadena?', 'Para detectar un error en un paso antes de que contamine los siguientes.'],
+    ['¿Para qué sirve una puerta entre pasos de una cadena?', 'Para detectar un error en un paso antes de que contamine los siguientes.'],
+    ['¿Cuándo usar votación?', 'En decisiones delicadas donde un falso «todo bien» sale caro, como una revisión de sesgo.'],
     ['¿Qué necesita un evaluador-optimizador para funcionar?', 'Criterios claros y comprobables, y un límite de vueltas.'],
   ],
   masAlla: [
-    ['Votación para decisiones delicadas', 'Ejecutar la misma revisión varias veces (o con enfoques distintos) y comparar reduce el riesgo de que un único fallo decida. Encaja en revisiones de sesgo o de datos personales, donde un falso «todo bien» sale caro.'],
-    ['Los patrones se combinan', 'Un sistema real suele ser un enrutador que manda a cadenas, alguna con un paso en paralelo y un evaluador al final. Empieza por una pieza, mide y añade la siguiente solo si mejora.'],
     ['De patrón a agente', 'El agente es el último escalón: el modelo decide los pasos en un bucle con herramientas. Si un orquestador con trabajadores ya resuelve la tarea, no necesitas más autonomía.'],
+    ['Los patrones en esta academia', 'La publicación de la academia es una cadena con puertas: el script de construcción falla si encuentra lecciones o una clave secreta, y no se publica nada. Es una puerta en código, sin modelo.'],
   ],
   glosario: [
     ['Encadenar', 'Dividir una tarea en pasos donde cada uno usa la salida del anterior.'],
