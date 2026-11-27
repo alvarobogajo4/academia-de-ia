@@ -33,7 +33,7 @@ window.TEMARIO = [
     ],
     lecciones: ['02-01', '02-05', '02-02', '02-03', '02-04', '02-07'],   // orden de estudio (los id no cambian para conservar el progreso)
     // Archivos que se empaquetan en m02.js y se publican en el almacén privado (no se sirven en abierto)
-    archivos: ['m02/piezas.js', 'm02/esquemas.js', 'm02/ejemplos.js', 'm02/estructuradas.js', 'm02/corregir.js', 'm02/datos-rrhh.js', 'm02/prueba.js'] },
+    archivos: ['m02/guia.js', 'm02/piezas.js', 'm02/esquemas.js', 'm02/ejemplos.js', 'm02/estructuradas.js', 'm02/corregir.js', 'm02/datos-rrhh.js', 'm02/prueba.js'] },
   { id: '03', titulo: 'Organiza tu trabajo', lema: 'Instrucciones, memoria, proyectos y skills: cada cosa en su sitio',
     objetivos: [
       'Colocar cada información en su sitio: perfil, proyecto, memoria, skill o mensaje.',
@@ -151,3 +151,5 @@ window.BLOQUES = [
 
 window.LECCIONES_V5 = window.LECCIONES_V5 || {};
 window.PRUEBAS_V5 = window.PRUEBAS_V5 || {};
+// Guía de cada módulo (v7): apertura (por qué, caso, requisitos, diagnóstico) y cierre (síntesis y proyecto). Protegida como las lecciones.
+window.GUIAS_MODULO = window.GUIAS_MODULO || {};

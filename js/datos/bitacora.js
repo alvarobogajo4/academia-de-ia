@@ -817,4 +817,15 @@ const BITACORA = [
     porque: 'El módulo 02 es la base de todo lo demás: con él completo, el alumno puede estudiar un módulo entero con el formato nuevo y valorar si migramos el resto así.',
     concepto: 'Verificar cada afirmación en su fuente antes de enseñarla', pilar: null,
   },
+  {
+    fecha: '2026-11-27', titulo: 'Apertura y cierre de módulo (fase 3 del plan v7)',
+    hicimos: [
+      'Página de apertura del módulo 02: por qué importa, el hilo de casos, requisitos y un diagnóstico de una pregunta por lección que marca en el recorrido qué lecciones ir rápido y cuáles estudiar a fondo.',
+      'Página de cierre: las ideas del módulo, qué lección aplicar según el problema, lo esencial lección a lección, el vocabulario del módulo (18 términos) y el estado de los entregables.',
+      'Proyecto del módulo con rúbrica: el kit de peticiones de un proceso del equipo, que une los seis entregables.',
+      'Los textos del módulo van en el almacén privado, como las lecciones (lecciones/m02/guia.js).',
+    ],
+    porque: 'Un máster no son lecciones sueltas: cada módulo necesita decir por qué importa, por dónde empezar según lo que ya sabes y cerrar con una pieza que lo demuestre.',
+    concepto: 'Diseño de programa: diagnóstico inicial, síntesis y evaluación integradora', pilar: null,
+  },
 ];

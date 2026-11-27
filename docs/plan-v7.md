@@ -154,7 +154,7 @@ Cada fallo en una pieza va al repaso espaciado (como ya hace «Decide tú»).
 | 0 | Este documento + decisiones del alumno | Visto bueno · **hecho 2026-11-27** |
 | 1 | Piezas interactivas + vista v7 + piloto 02.3 + navegación por bloques | **Hecho 2026-11-27**: Playwright, 82 lecciones sin errores, móvil a 390 px sin desplazamiento horizontal, modo oscuro y manual 02 en PDF (51 págs.) |
 | 2 | Valoración del piloto por el alumno (estudiarla de verdad) y ajustes | Sus comentarios |
-| 3 | Módulo 02 completo en v7 + apertura y cierre de módulo | **Lecciones hechas 2026-11-27** (6 de 6, cada una con su encargo y su entregable; 16 afirmaciones de fuentes comprobadas). Pendiente: páginas de apertura y cierre de módulo |
+| 3 | Módulo 02 completo en v7 + apertura y cierre de módulo | **Lecciones hechas 2026-11-27** (6 de 6, cada una con su encargo y su entregable; 16 afirmaciones de fuentes comprobadas). Apertura y cierre del módulo 02 **hechos 2026-11-27** (diagnóstico por lección, síntesis, vocabulario del módulo y proyecto con rúbrica) |
 | 4 | Resto de módulos, por orden de la ruta (01, 03, 04, 05, 10, 06…) | Un módulo por bloque de trabajo, y se publica al terminarlo |
 
 Riesgo principal: **84 lecciones** son mucho trabajo. Hay que priorizar los módulos que más se estudian y no migrar las lecciones opcionales hasta el final.

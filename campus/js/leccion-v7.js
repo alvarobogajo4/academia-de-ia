@@ -174,6 +174,7 @@ window.VistaLeccionV7 = (function () {
               ${lAnt ? `<a href="#/leccion/${lAnt.id}" class="rounded-xl border border-linea p-4 hover:border-navy"><span class="text-xs text-tenue">Lección anterior</span><span class="mt-1 block font-medium text-navy">${lAnt.titulo}</span></a>` : '<span></span>'}
               ${lSig ? `<a href="#/leccion/${lSig.id}" class="rounded-xl border border-linea p-4 text-right hover:border-navy"><span class="text-xs text-tenue">Siguiente lección</span><span class="mt-1 block font-medium text-navy">${lSig.titulo}</span></a>`
                 : opcional ? `<a href="#/modulo/${L.modulo}" class="rounded-xl border border-linea p-4 text-right hover:border-navy"><span class="text-xs text-tenue">Volver</span><span class="mt-1 block font-medium text-navy">Módulo ${M.id} · ${M.titulo}</span></a>`
+                : window.VistaModulo?.tiene(L.modulo) ? `<a href="#/cierre/${L.modulo}" class="rounded-xl border border-navy bg-navy p-4 text-right text-white hover:bg-navy2"><span class="text-xs text-white/70">Para terminar</span><span class="mt-1 block font-medium">Cierre del módulo ${M.id}</span></a>`
                 : `<a href="#/prueba/${L.modulo}" class="rounded-xl border border-navy bg-navy p-4 text-right text-white hover:bg-navy2"><span class="text-xs text-white/70">Para terminar</span><span class="mt-1 block font-medium">Prueba del módulo ${M.id}</span></a>`}
             </nav>`}
         </footer>

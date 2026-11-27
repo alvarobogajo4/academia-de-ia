@@ -16,7 +16,7 @@ window.App = (function () {
   function moduloActual(ruta) {
     const [, vista, arg] = ruta.replace(/^#/, '').split('/');
     if (vista === 'leccion') return window.C.leccion(arg)?.modulo;
-    if (['modulo', 'prueba', 'manual'].includes(vista)) return arg;
+    if (['modulo', 'prueba', 'manual', 'cierre'].includes(vista)) return arg;
     return null;
   }
   const leccionActual = (ruta) => (ruta.match(/#\/leccion\/([\w-]+)/) || [])[1];
@@ -40,6 +40,7 @@ window.App = (function () {
           ${window.C.opcionalesDe(M.id).map((L) => `
           <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] italic ${L.id === lAct ? 'border-white text-white' : 'border-transparent text-white/45 hover:text-white'}">
           <span class="${progreso.hecha(L.id) ? 'text-[#7FD1A6]' : 'text-white/30'}">${progreso.hecha(L.id) ? '✓' : '+'}</span>${L.titulo}</a></li>`).join('')}
+          ${window.VistaModulo.tiene(M.id) ? `<li><a href="#/cierre/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/cierre/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◇</span>Cierre del módulo</a></li>` : ''}
           ${window.PRUEBAS_V5[M.id] ? `<li><a href="#/prueba/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/prueba/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◆</span>Prueba del módulo</a></li>` : ''}</ol>` : ''}
       </div>`;
     }).join('')}`).join('');
@@ -283,7 +284,8 @@ window.App = (function () {
       if (seccion && !L.sesiones) setTimeout(() => document.getElementById(seccion)?.scrollIntoView(), 0);
     } else {
       raiz.dataset.vista = ''; raiz.dataset.etapa = '';
-      if (vista === 'modulo' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { modulo(arg); miga = `Módulo ${arg} · ${window.C.modulo(arg).titulo}`; }
+      if (vista === 'modulo' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { if (window.VistaModulo.tiene(arg)) window.VistaModulo.apertura(arg, raiz); else modulo(arg); miga = `Módulo ${arg} · ${window.C.modulo(arg).titulo}`; }
+      else if (vista === 'cierre' && window.VistaModulo.tiene(arg)) { window.VistaModulo.cierre(arg, raiz); miga = `Módulo ${arg} · Cierre`; }
       else if (vista === 'biblioteca') { window.VistaBiblioteca.render(raiz); miga = 'Biblioteca'; }
       else if (vista === 'progreso') { window.VistaProgreso.render(raiz); miga = 'Mi progreso'; }
       else if (vista === 'plan') { window.VistaPlan.render(raiz); miga = 'Mi plan'; }

@@ -97,6 +97,7 @@ Lección piloto: `campus/lecciones/m02/esquemas.js` (02.3). Una lección con `se
 - Piezas interactivas (`campus/js/interactivos.js`): `elegir` (explica cada opción), `clasificar`, `ordenar`, `detectar`, `mejorar`. Al menos una por sesión. Tarjetas que no son una secuencia, con `numeros: false`.
 - En el cuerpo, tablas de 4 filas como mucho; la única tabla de decisión va en el cierre (`esencial.tabla`).
 - El progreso por etapa se guarda en `estado.sesiones` ('LID:etapa'). El manual en PDF imprime todas las etapas con las piezas resueltas.
+- Apertura y cierre de módulo (fase 3): `lecciones/mNN/guia.js` define `window.GUIAS_MODULO['NN'] = { porque, caso, requisitos, diagnostico: [{ l, p, o, c }], sintesis: { ideas, decision }, proyecto }` (protegido; primero en `archivos` del temario). Lo pinta `campus/js/modulo-v7.js` en `#/modulo/NN` y `#/cierre/NN`; el proyecto se autoevalúa con la clave `proyecto-NN`.
 - Navegación (v7.1): `window.BLOQUES` (temario.js) agrupa los módulos en el orden de RUTA; barra lateral ocultable (se recuerda en `campus-lateral`) y panel «Temario» en la barra superior.
 
 ### Secciones de apoyo
