@@ -90,6 +90,15 @@ Lección piloto: `campus/lecciones/m02/esquemas.js` (02.3). Es el formato v5 má
 - Las preguntas nuevas de una prueba se añaden **al final** del array: así no cambian los índices del repaso.
 - Los casos se reparten entre procesos de RR. HH. distintos, no solo rotación o buzón (tabla en el plan).
 
+### Formato v7 (desde 2026-11-27, plan docs/plan-v7.md)
+Lección piloto: `campus/lecciones/m02/esquemas.js` (02.3). Una lección con `sesiones` se pinta con `campus/js/leccion-v7.js` **por etapas, una pantalla cada vez**: El encargo (`apertura { encargo, preguntas }`, con preguntas `diferida` que se resuelven en el cierre) → 2-4 sesiones de 8-12 min → Taller (`taller { intro, comprueba }` + `practica` + `entregable`) → Cierre (lo esencial, vocabulario, una tabla de decisión, errores ≤ 4, plantillas, repaso). Las lecciones sin `sesiones` siguen en v6.
+- Cada sesión: `{ id, corto, titulo, pregunta, minutos, problema, idea, visual, porDentro, ejemplo, dilo, comprueba, llevate }`. Una idea por sesión; el `problema` es siempre el mismo encargo de la apertura, que avanza.
+- **Doble registro de lenguaje**: la idea primero en claro y después el término del oficio en negrita, definido una vez. `porDentro` explica el mecanismo (con fuente verificada). `dilo` = «Dilo como un experto»: término, definición y cómo decirlo a tu equipo, a un perfil técnico y a dirección.
+- Piezas interactivas (`campus/js/interactivos.js`): `elegir` (explica cada opción), `clasificar`, `ordenar`, `detectar`, `mejorar`. Al menos una por sesión. Tarjetas que no son una secuencia, con `numeros: false`.
+- En el cuerpo, tablas de 4 filas como mucho; la única tabla de decisión va en el cierre (`esencial.tabla`).
+- El progreso por etapa se guarda en `estado.sesiones` ('LID:etapa'). El manual en PDF imprime todas las etapas con las piezas resueltas.
+- Navegación (v7.1): `window.BLOQUES` (temario.js) agrupa los módulos en el orden de RUTA; barra lateral ocultable (se recuerda en `campus-lateral`) y panel «Temario» en la barra superior.
+
 ### Secciones de apoyo
 - **Tecnologías**: qué es, cuándo usarla, cuándo no y cómo pedirla en un prompt. Nivel "saber elegir", no experto.
 - **Mis proyectos**: proyectos reales pensados para venderse a clientes.

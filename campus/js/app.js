@@ -9,27 +9,66 @@ window.App = (function () {
   const disponible = (M) => window.C.leccionesDe(M.id).length > 0;
   const avance = (M) => { const Ls = window.C.leccionesDe(M.id); return [Ls.filter((L) => progreso.hecha(L.id)).length, Ls.length]; };
 
-  // ---------- Barra lateral ----------
+  // ---------- Bloques: módulos en el orden de estudio (window.BLOQUES en js/datos/temario.js) ----------
+  const bloques = () => (window.BLOQUES || [{ id: '1', titulo: 'Módulos', lema: '', modulos: window.TEMARIO.map((M) => M.id) }])
+    .map((B) => ({ ...B, Ms: B.modulos.map((id) => window.C.modulo(id)).filter(Boolean) }));
+  // Módulo y lección de la dirección actual (antes se buscaba el número en el texto de la dirección y fallaba: «/02» casaba con «/02-05»)
+  function moduloActual(ruta) {
+    const [, vista, arg] = ruta.replace(/^#/, '').split('/');
+    if (vista === 'leccion') return window.C.leccion(arg)?.modulo;
+    if (['modulo', 'prueba', 'manual'].includes(vista)) return arg;
+    return null;
+  }
+  const leccionActual = (ruta) => (ruta.match(/#\/leccion\/([\w-]+)/) || [])[1];
+
+  // ---------- Barra lateral: bloques → módulos; el módulo actual, desplegado ----------
   function lateral(ruta = location.hash) {
-    $('#modulos').innerHTML = window.TEMARIO.map((M) => {
-      const activo = ruta.includes(`/${M.id}`) || ruta.includes(`/${M.id}-`);
+    const mAct = moduloActual(ruta); const lAct = leccionActual(ruta);
+    $('#modulos').innerHTML = bloques().map((B, bi) => `
+      <p class="px-2 pb-1 ${bi ? 'pt-5' : ''} text-[12px] font-semibold text-white/45">Bloque ${B.id} · ${B.titulo}</p>
+      ${B.Ms.map((M) => {
+      const activo = M.id === mAct;
       const [h, t] = avance(M);
       const Ls = window.C.leccionesDe(M.id);
       return `<div>
-        <a href="${disponible(M) ? `#/modulo/${M.id}` : '#/'}" class="flex items-center gap-3 rounded px-2 py-2 ${activo ? 'bg-white font-semibold text-tinta' : disponible(M) ? 'text-white/80 hover:bg-white/5 hover:text-white' : 'text-white/40 hover:text-white/60'}">
+        <a href="${disponible(M) ? `#/modulo/${M.id}` : '#/'}" ${activo ? 'aria-current="true"' : ''} class="flex items-center gap-3 rounded px-2 py-2 ${activo ? 'bg-white font-semibold text-tinta' : disponible(M) ? 'text-white/80 hover:bg-white/5 hover:text-white' : 'text-white/40 hover:text-white/60'}">
           <span class="w-6 text-xs font-semibold ${activo ? 'text-acento2' : 'text-white/50'}">${M.id}</span><span class="flex-1">${M.titulo}</span>
-          ${disponible(M) ? `<span class="text-xs tabular-nums ${activo ? 'text-acento2' : 'text-white/50'}">${h}/${t}</span>` : '<span class="text-[10px] uppercase tracking-wide text-white/30">pronto</span>'}</a>
+          ${disponible(M) ? `<span class="text-xs tabular-nums ${activo ? 'text-acento2' : 'text-white/50'}">${h}/${t}</span>` : '<span class="text-[11px] text-white/30">pronto</span>'}</a>
         ${activo && Ls.length ? `<ol class="mb-2 ml-9 space-y-0.5 border-l border-white/15">${Ls.map((L) => `
-          <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes(L.id) ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}">
+          <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${L.id === lAct ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}">
           <span class="${progreso.hecha(L.id) ? 'text-[#7FD1A6]' : 'text-white/30'}">${progreso.hecha(L.id) ? '✓' : '○'}</span>${L.titulo}</a></li>`).join('')}
           ${window.C.opcionalesDe(M.id).map((L) => `
-          <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] italic ${ruta.includes(L.id) ? 'border-white text-white' : 'border-transparent text-white/45 hover:text-white'}">
+          <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] italic ${L.id === lAct ? 'border-white text-white' : 'border-transparent text-white/45 hover:text-white'}">
           <span class="${progreso.hecha(L.id) ? 'text-[#7FD1A6]' : 'text-white/30'}">${progreso.hecha(L.id) ? '✓' : '+'}</span>${L.titulo}</a></li>`).join('')}
           ${window.PRUEBAS_V5[M.id] ? `<li><a href="#/prueba/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/prueba/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◆</span>Prueba del módulo</a></li>` : ''}</ol>` : ''}
       </div>`;
-    }).join('');
+    }).join('')}`).join('');
     document.querySelectorAll('.enlace-lateral').forEach((a) => a.classList.toggle('bg-white/10', ruta.includes(a.dataset.ruta)));
   }
+
+  // ---------- Panel «Temario»: todo el máster de un vistazo, por bloques ----------
+  function temario() {
+    const ruta = location.hash; const mAct = moduloActual(ruta); const lAct = leccionActual(ruta);
+    const total = window.TEMARIO.reduce((s, M) => s + (M.lecciones || []).length, 0);
+    const hechas = window.TEMARIO.reduce((s, M) => s + avance(M)[0], 0);
+    $('#temario-cuerpo').innerHTML = `
+      <p class="max-w-2xl text-[15px] text-tenue">${bloques().length} bloques, ${window.TEMARIO.length} módulos y ${total} lecciones, en el orden en que se estudian. Llevas ${hechas} de ${total}.</p>
+      <div class="mt-8 space-y-10">${bloques().map((B) => `
+        <section class="grid gap-5 lg:grid-cols-[13rem_1fr]">
+          <div><p class="cifra text-4xl text-navy">Bloque ${B.id}</p><p class="mt-1 text-lg font-extrabold text-navy">${B.titulo}</p><p class="mt-1 text-sm text-tenue">${B.lema}</p></div>
+          <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">${B.Ms.map((M) => {
+            const Ls = window.C.leccionesDe(M.id); const [h, t] = avance(M); const act = M.id === mAct;
+            return `<div class="rounded-2xl border-2 ${act ? 'border-acento' : 'border-linea'} bg-white p-4">
+              <a href="${disponible(M) ? `#/modulo/${M.id}` : '#/'}" class="flex items-baseline gap-3 hover:text-accion"><span class="cifra text-2xl text-tenue">${M.id}</span><span class="font-extrabold leading-tight text-navy">${M.titulo}</span></a>
+              <p class="mt-1 text-[13px] tabular-nums text-tenue">${disponible(M) ? `${h} de ${t} lecciones${act ? ' · estás aquí' : ''}` : 'Próximamente'}</p>
+              ${Ls.length ? `<ol class="mt-3 space-y-0.5">${Ls.map((L) => `<li><a href="#/leccion/${L.id}" class="flex gap-2 rounded px-1.5 py-1 text-[13.5px] leading-snug ${L.id === lAct ? 'bg-suave font-semibold text-navy' : 'text-tinta hover:bg-suave'}">
+                <span class="w-9 shrink-0 tabular-nums ${progreso.hecha(L.id) ? 'font-semibold text-ok' : 'text-tenue'}">${progreso.hecha(L.id) ? '✓' : window.C.etiqueta(L)}</span><span>${L.titulo}</span></a></li>`).join('')}</ol>` : ''}
+            </div>`;
+          }).join('')}</div>
+        </section>`).join('')}</div>`;
+  }
+  const abrirTemario = () => { temario(); $('#temario').classList.remove('hidden'); $('#temario-cerrar').focus(); };
+  const cerrarTemario = () => { if ($('#temario').classList.contains('hidden')) return; $('#temario').classList.add('hidden'); $('#ver-temario').focus(); };
 
   // ---------- Portada (diseño «Mezcla»): qué toca hoy, tus cifras, tu mapa de competencias y los módulos ----------
   function inicio() {
@@ -89,8 +128,9 @@ window.App = (function () {
 
       <section class="mt-12">
         <h2 class="font-serif text-3xl text-navy">Módulos</h2>
-        <p class="mt-1 text-[15px] text-tenue">${window.TEMARIO.length} módulos (el último, tu proyecto final) y ${total} lecciones, más las opcionales para ampliar.</p>
-        <div class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">${window.TEMARIO.map((M) => {
+        <p class="mt-1 text-[15px] text-tenue">${window.TEMARIO.length} módulos en ${bloques().length} bloques, en el orden en que se estudian, y ${total} lecciones (más las opcionales para ampliar).</p>
+        ${bloques().map((B) => `<div class="mt-8"><p class="text-[15px]"><span class="font-extrabold text-navy">Bloque ${B.id} · ${B.titulo}</span> <span class="text-tenue">· ${B.lema}</span></p>
+        <div class="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">${B.Ms.map((M) => {
           const ok = disponible(M); const [h, t] = avance(M); const act = M.id === modActual;
           return `<a href="${ok ? `#/modulo/${M.id}` : '#/'}" class="flex min-h-[190px] flex-col gap-2.5 rounded-2xl border-2 p-5 ${act ? 'print-color border-acento bg-acento text-white' : ok ? 'border-navy bg-white hover:bg-suave' : 'border-linea bg-white opacity-60'}">
             <span class="cifra text-[34px] ${act ? 'text-white/60' : 'text-linea'}">${M.id}</span>
@@ -98,7 +138,7 @@ window.App = (function () {
             <span class="text-[14px] ${act ? 'text-white/85' : 'text-tenue'}">${M.lema}</span>
             ${act ? '<span class="self-start rounded-full bg-white px-2.5 py-1 text-[13px] font-extrabold text-acento2">Estás aquí</span>' : ''}
             <span class="mt-auto flex items-center gap-3 text-[13px] font-bold tabular-nums"><span class="h-2 flex-1 overflow-hidden rounded-full ${act ? 'bg-white/30' : 'bg-suave'}"><span class="block h-full rounded-full ${act ? 'bg-white' : 'bg-ok'}" style="width:${t ? Math.round((h / t) * 100) : 0}%"></span></span>${ok ? `${h} de ${t}` : 'Próximamente'}</span></a>`;
-        }).join('')}</div>
+        }).join('')}</div></div>`).join('')}
       </section>
 
       <section class="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -228,19 +268,21 @@ window.App = (function () {
   function mostrar() {
     const partes = (location.hash.replace(/^#\/?/, '') || '').split('/');
     const [vista, arg, seccion] = partes;
-    const panel = $('#panel'); panel.classList.add('hidden');
-    $('#acciones').innerHTML = ''; $('#lateral').classList.add('-translate-x-full'); $('#velo').classList.add('hidden');
+    const panel = $('#panel'); panel.classList.add('hidden'); $('#temario').classList.add('hidden');
+    $('#acciones').innerHTML = ''; cerrarMovil();
     let miga = 'Campus';
     if (vista === 'leccion' && window.C.leccion(arg)) {
       const L = window.C.leccion(arg); const M = window.C.modulo(L.modulo);
       miga = `Módulo ${M.id} · ${M.titulo} <span class="mx-1">/</span> <span class="text-tinta">${L.titulo}</span>`;
       $('#acciones').innerHTML = `<button id="ver-esencial" class="rounded-md bg-navy px-3 py-2 text-sm font-medium text-white hover:bg-navy2">Lo esencial</button>`;
       $('#ver-esencial').onclick = () => { $('#panel-cuerpo').innerHTML = window.VistaLeccion.panelEsencial(L); panel.classList.remove('hidden'); };
-      if (!raiz.dataset.vista || raiz.dataset.vista !== arg) { window.VistaLeccion.render(L, raiz); window.scrollTo(0, 0); }
-      raiz.dataset.vista = arg;
-      if (seccion) setTimeout(() => document.getElementById(seccion)?.scrollIntoView(), 0);
+      // Las lecciones v7 se repintan al cambiar de etapa; las v6 solo saltan a la sección
+      const etapa = seccion || '';
+      if (raiz.dataset.vista !== arg || (L.sesiones && raiz.dataset.etapa !== etapa)) { window.VistaLeccion.render(L, raiz, etapa); window.scrollTo(0, 0); }
+      raiz.dataset.vista = arg; raiz.dataset.etapa = etapa;
+      if (seccion && !L.sesiones) setTimeout(() => document.getElementById(seccion)?.scrollIntoView(), 0);
     } else {
-      raiz.dataset.vista = '';
+      raiz.dataset.vista = ''; raiz.dataset.etapa = '';
       if (vista === 'modulo' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { modulo(arg); miga = `Módulo ${arg} · ${window.C.modulo(arg).titulo}`; }
       else if (vista === 'biblioteca') { window.VistaBiblioteca.render(raiz); miga = 'Biblioteca'; }
       else if (vista === 'progreso') { window.VistaProgreso.render(raiz); miga = 'Mi progreso'; }
@@ -261,10 +303,27 @@ window.App = (function () {
   }
 
   // Menú móvil y panel
-  $('#abrir').onclick = () => { $('#lateral').classList.remove('-translate-x-full'); $('#velo').classList.remove('hidden'); };
-  $('#velo').onclick = () => { $('#lateral').classList.add('-translate-x-full'); $('#velo').classList.add('hidden'); };
+  // En el móvil el menú se abre encima; en el ordenador se oculta o se muestra y se recuerda en este navegador
+  const escritorio = () => window.matchMedia('(min-width: 1024px)').matches;
+  function cerrarMovil() { $('#lateral').classList.add('-translate-x-full'); $('#velo').classList.add('hidden'); if (!escritorio()) $('#abrir').setAttribute('aria-expanded', 'false'); }
+  function fijarOculto(si) {
+    $('#app').classList.toggle('sin-lateral', si);
+    $('#abrir').setAttribute('aria-expanded', String(!si));
+    try { localStorage.setItem('campus-lateral', si ? 'oculto' : 'visible'); } catch (e) {}
+  }
+  try { if (localStorage.getItem('campus-lateral') === 'oculto') $('#app').classList.add('sin-lateral'); } catch (e) {}
+  $('#abrir').setAttribute('aria-expanded', String(escritorio() && !$('#app').classList.contains('sin-lateral')));
+  $('#abrir').onclick = () => {
+    if (escritorio()) return fijarOculto(!$('#app').classList.contains('sin-lateral'));
+    $('#lateral').classList.remove('-translate-x-full'); $('#velo').classList.remove('hidden'); $('#abrir').setAttribute('aria-expanded', 'true');
+  };
+  $('#velo').onclick = cerrarMovil;
+  $('#ver-temario').onclick = abrirTemario;
+  $('#temario-cerrar').onclick = $('#temario-velo').onclick = cerrarTemario;
+  // Pulsar un enlace del temario cierra el panel (también si lleva a la página en la que ya estás)
+  $('#temario-cuerpo').addEventListener('click', (e) => { if (e.target.closest('a')) $('#temario').classList.add('hidden'); });
   $('#cerrar').onclick = $('#panel-velo').onclick = () => $('#panel').classList.add('hidden');
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#panel').classList.add('hidden'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#panel').classList.add('hidden'); cerrarTemario(); cerrarMovil(); } });
   // Arranca cuando js/acceso.js ha comprobado la sesión
   let iniciado = false;
   function iniciar() {

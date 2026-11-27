@@ -7,7 +7,7 @@ window.Estado = (function () {
   const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const vacio = () => ({ v: 2, completadas: {}, practica: {}, pruebas: {}, actividad: [], objetivos: {}, metas: { leccionesSemana: 3, minutosSemana: 180, t: 0 },
-    plan: { objetivo: '2027-03-31', horas: 9, t: 0 }, repaso: {}, hitos: {}, roles: { ids: [], t: 0 }, entregables: {} });
+    plan: { objetivo: '2027-03-31', horas: 9, t: 0 }, repaso: {}, hitos: {}, roles: { ids: [], t: 0 }, entregables: {}, sesiones: {} });
   // Niveles de la rúbrica de un entregable: 0 insuficiente · 1 competente · 2 experto
   const NIVELES = ['Insuficiente', 'Competente', 'Experto'];
   // Lecciones fusionadas (2026-11-26): si completaste la antigua, cuenta como completada la que la absorbió
@@ -65,7 +65,7 @@ window.Estado = (function () {
       plan: (b.plan?.t || 0) > (a.plan?.t || 0) ? b.plan : (a.plan || vacio().plan),
       repaso: masNuevo(a.repaso, b.repaso), hitos: masNuevo(a.hitos, b.hitos),
       roles: (b.roles?.t || 0) > (a.roles?.t || 0) ? b.roles : (a.roles || vacio().roles),
-      entregables: masNuevo(a.entregables, b.entregables),
+      entregables: masNuevo(a.entregables, b.entregables), sesiones: masNuevo(a.sesiones, b.sesiones),
     };
   }
 
@@ -101,6 +101,15 @@ window.Estado = (function () {
       const si = !api.hecha(id);
       estado.completadas[id] = { v: si, t: Date.now() };
       if (si) registrar('leccion', id, minutos);
+      persistir();
+    },
+    // Sesiones de una lección v7 (clave 'LID:etapa'): la lección se puede dejar a medias y retomar
+    sesionHecha: (lid, s) => !!(estado.sesiones || {})[`${lid}:${s}`]?.v,
+    marcarSesion(lid, s, minutos) {
+      if (api.sesionHecha(lid, s)) return;
+      estado.sesiones = estado.sesiones || {};
+      estado.sesiones[`${lid}:${s}`] = { v: true, t: Date.now() };
+      registrar('sesion', `${lid}:${s}`, minutos || 0);
       persistir();
     },
     // Ejercicios de práctica

@@ -92,7 +92,7 @@ window.VistaProgreso = (function () {
       </div></div>`;
   }
 
-  const NOMBRE = { leccion: 'Lección completada', practica: 'Ejercicio de práctica', prueba: 'Prueba de módulo', estudio: 'Estudio' };
+  const NOMBRE = { leccion: 'Lección completada', practica: 'Ejercicio de práctica', prueba: 'Prueba de módulo', estudio: 'Estudio', sesion: 'Sesión de lección' };
   function detalleDia() {
     const s = diaVisto; const d = E().datos;
     const act = d.actividad.filter((a) => a.fecha === s);
@@ -101,6 +101,7 @@ window.VistaProgreso = (function () {
       if (a.tipo === 'leccion') { const L = window.LECCIONES_V5[a.ref]; return L ? `${L.modulo}.${L.orden} ${L.titulo}` : a.ref; }
       if (a.tipo === 'practica') { const [id, i] = a.ref.split(':'); const L = window.LECCIONES_V5[id]; return L ? `${L.modulo}.${L.orden} · ${L.practica[+i]?.[0] || ''}` : a.ref; }
       if (a.tipo === 'prueba') return `Módulo ${a.ref}`;
+      if (a.tipo === 'sesion') { const [id, et] = a.ref.split(':'); const L = window.LECCIONES_V5[id]; const S = L?.sesiones?.find((x) => x.id === et); return L ? `${L.modulo}.${L.orden} · ${S ? S.titulo : et}` : a.ref; }
       return a.ref;
     };
     return `<div class="space-y-4 rounded-lg border border-linea p-5">

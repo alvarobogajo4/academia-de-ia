@@ -139,5 +139,15 @@ window.TEMARIO = [
     archivos: ['m12/fase1-especificar.js', 'm12/fase2-disenar.js', 'm12/fase3-construir.js', 'm12/fase4-medir.js', 'm12/fase5-presentar.js', 'm12/prueba.js'] },
 ];
 
+// Bloques del máster (v7.1): agrupan los módulos en el orden de estudio de la ruta (RUTA en js/plan.js).
+// Los pinta la barra lateral, el panel «Temario» y la portada. Los id de módulo no cambian.
+window.BLOQUES = [
+  { id: '1', titulo: 'Fundamentos', lema: 'Entender cómo funciona la IA y pedirle bien', modulos: ['01', '02', '03'] },
+  { id: '2', titulo: 'Trabajo real con IA', lema: 'Proyectos grandes y Claude conectado a tus datos', modulos: ['05', '04'] },
+  { id: '3', titulo: 'Agentes y tecnología', lema: 'Delegar con control y entender lo que encargas', modulos: ['06', '10', '11'] },
+  { id: '4', titulo: 'Empresa y producción', lema: 'Automatizar, medir y gobernar en la empresa', modulos: ['09', '07', '08'] },
+  { id: '5', titulo: 'Proyecto final', lema: 'Tu caso insignia de principio a fin', modulos: ['12'] },
+];
+
 window.LECCIONES_V5 = window.LECCIONES_V5 || {};
 window.PRUEBAS_V5 = window.PRUEBAS_V5 || {};

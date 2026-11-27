@@ -794,4 +794,16 @@ const BITACORA = [
     porque: 'Se estudia muchas horas y a cualquier hora: el tema oscuro cansa menos de noche. Y tener los colores en variables hace que cualquier cambio de diseño futuro se haga en un solo sitio.',
     concepto: 'Sistema de diseño con tokens: un cambio, todo el sitio', pilar: null,
   },
+  {
+    fecha: '2026-11-27', titulo: 'Formato v7: lecciones por sesiones, lenguaje de experto y temario por bloques',
+    hicimos: [
+      'Diagnóstico del formato v6 (tablas que repiten la misma idea, demasiadas ideas por lección, primera pregunta al cabo de 25 minutos) y plan v7 en docs/plan-v7.md, revisado tras el comentario del alumno (v7.1).',
+      'Lección piloto 02.3 en v7: un encargo de calibración del desempeño que recorre tres sesiones de una idea, «Por dentro» con el mecanismo y «Dilo como un experto» (equipo, perfil técnico y dirección).',
+      'Cinco piezas interactivas sin librerías (elegir, clasificar, ordenar, detectar y mejorar) y progreso guardado por sesión.',
+      'Navegación: barra lateral que se puede ocultar, panel «Temario» con los 5 bloques y portada agrupada por bloques. Comprobado con Playwright: 82 lecciones sin errores, móvil sin desplazamiento horizontal, modo oscuro y manual en PDF.',
+      'Fuentes comprobadas una a una; la frase que atribuía a la guía de Claude Code «explorar, planificar y ejecutar» se corrigió porque la guía no lo dice.',
+    ],
+    porque: 'Para estudiar de verdad hace falta una idea cada vez, practicar cada pocos minutos y aprender el vocabulario con el que un experto explica y defiende sus decisiones.',
+    concepto: 'Diseño instruccional: carga cognitiva, ejemplo resuelto y práctica de recuperación', pilar: null,
+  },
 ];

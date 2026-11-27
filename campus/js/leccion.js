@@ -14,14 +14,15 @@ window.VistaLeccion = (function () {
     if (v.tipo === 'tabla') return cab + tabla(v.cab, v.filas, v.ancho);
     if (v.tipo === 'flujo') return cab + `<ol class="grid gap-3 sm:grid-cols-2 ${v.items.length > 4 ? '2xl:grid-cols-5' : 'xl:grid-cols-4'}">${v.items.map(([t, d], i) => `
       <li class="tarjeta relative rounded-lg border border-linea p-4"><p class="text-xs font-semibold text-accion">Paso ${i + 1}</p><p class="mt-1 font-semibold text-navy">${t}</p><p class="mt-1 text-sm leading-relaxed text-tenue">${d}</p></li>`).join('')}</ol>`;
-    // tarjetas: [titulo, síntoma o descripción, arreglo]
+    // tarjetas: [titulo, síntoma o descripción, arreglo]. numeros: false → sin numerar (cuando no son una secuencia)
     return cab + `<ol class="grid gap-3 sm:grid-cols-2 ${v.items.length > 4 ? '2xl:grid-cols-5' : 'xl:grid-cols-4'}">${v.items.map(([t, s, a], i) => `
-      <li class="tarjeta flex flex-col rounded-lg border border-linea p-4"><span class="print-color grid h-7 w-7 place-items-center rounded-full bg-navy text-xs font-semibold text-white">${i + 1}</span>
-      <p class="mt-3 font-semibold text-navy">${t}</p><p class="mt-1 text-sm leading-relaxed text-tenue">${s}</p>${a ? `<p class="mt-auto pt-3 text-sm font-medium text-ok">→ ${a}</p>` : ''}</li>`).join('')}</ol>`;
+      <li class="tarjeta flex flex-col rounded-lg border border-linea p-4">${v.numeros === false ? '' : `<span class="print-color mb-3 grid h-7 w-7 place-items-center rounded-full bg-navy text-xs font-semibold text-white">${i + 1}</span>`}
+      <p class="font-semibold text-navy">${t}</p><p class="mt-1 text-sm leading-relaxed text-tenue">${s}</p>${a ? `<p class="mt-auto pt-3 text-sm font-medium text-ok">→ ${a}</p>` : ''}</li>`).join('')}</ol>`;
   }
 
   // Cuerpo completo de la lección. imprimir = true → todo desplegado y sin controles
   function cuerpo(L, imprimir = false) {
+    if (L.sesiones) return window.VistaLeccionV7.cuerpo(L, imprimir);
     const id = L.id;
     const hechos = imprimir ? [] : progreso.practica(id);
     return `
@@ -146,6 +147,17 @@ window.VistaLeccion = (function () {
         <p class="explicacion mt-3 hidden text-[15px] leading-relaxed"></p></div>`).join('')}</div>`;
   }
 
+  // Decide tú: corrección al momento; si fallas, la pregunta pasa al repaso espaciado de Mi plan
+  function activarCasos(raiz) {
+    raiz.querySelectorAll('[data-caso]').forEach((caja) => caja.querySelectorAll('[data-op]').forEach((b) => (b.onclick = () => {
+      const i = +caja.dataset.caso; const mid = caja.dataset.mid; const q = window.PRUEBAS_V5[mid].preguntas[i]; const ok = +b.dataset.op === q.c;
+      caja.querySelectorAll('[data-op]').forEach((x) => { x.disabled = true; if (+x.dataset.op === q.c) x.classList.add('border-ok', 'border-2'); });
+      if (!ok) { b.classList.add('border-[#B91C1C]', 'border-2'); window.Estado.registrarFallos(mid, [i]); }
+      const ex = caja.querySelector('.explicacion'); ex.classList.remove('hidden');
+      ex.innerHTML = `<span class="font-semibold ${ok ? 'text-ok' : 'text-[#B91C1C]'}">${ok ? 'Correcto.' : 'No es esa: irá a tu repaso.'}</span> ${q.e}`;
+    })));
+  }
+
   // Una plantilla principal a la vista; las secundarias (secundaria: true) plegadas y siempre en la Biblioteca
   function plantillasPlegadas(L) {
     const ps = L.esencial.plantillas; const prin = ps.filter((p) => !p.secundaria); const sec = ps.filter((p) => p.secundaria);
@@ -162,7 +174,8 @@ window.VistaLeccion = (function () {
       <div class="space-y-3"><p class="font-semibold text-navy">Plantillas</p>${plantillasPlegadas(L)}</div>`;
   }
 
-  function render(L, raiz) {
+  function render(L, raiz, etapa) {
+    if (L.sesiones) return window.VistaLeccionV7.render(L, raiz, etapa);
     const M = window.C.modulo(L.modulo);
     const opcional = window.C.esOpcional(L.id);
     const hermanas = opcional ? window.C.opcionalesDe(L.modulo) : window.C.leccionesDe(L.modulo);
@@ -211,14 +224,7 @@ window.VistaLeccion = (function () {
       const [i, n] = b.dataset.nivel.split(':').map(Number); const y = window.scrollY;
       window.Estado.fijarNivel(L.id, i, n); render(L, raiz); window.scrollTo(0, y);
     }));
-    // Decide tú: corrección al momento; si fallas, la pregunta pasa al repaso espaciado de Mi plan
-    raiz.querySelectorAll('[data-caso]').forEach((caja) => caja.querySelectorAll('[data-op]').forEach((b) => (b.onclick = () => {
-      const i = +caja.dataset.caso; const mid = caja.dataset.mid; const q = window.PRUEBAS_V5[mid].preguntas[i]; const ok = +b.dataset.op === q.c;
-      caja.querySelectorAll('[data-op]').forEach((x) => { x.disabled = true; if (+x.dataset.op === q.c) x.classList.add('border-ok', 'border-2'); });
-      if (!ok) { b.classList.add('border-[#B91C1C]', 'border-2'); window.Estado.registrarFallos(mid, [i]); }
-      const ex = caja.querySelector('.explicacion'); ex.classList.remove('hidden');
-      ex.innerHTML = `<span class="font-semibold ${ok ? 'text-ok' : 'text-[#B91C1C]'}">${ok ? 'Correcto.' : 'No es esa: irá a tu repaso.'}</span> ${q.e}`;
-    })));
+    activarCasos(raiz);
     const enlaces = raiz.querySelectorAll('#indice a');
     const obs = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -227,5 +233,5 @@ window.VistaLeccion = (function () {
     SECCIONES.forEach(([sid]) => { const el = document.getElementById(sid); if (el) obs.observe(el); });
   }
 
-  return { render, cuerpo, panelEsencial, SECCIONES };
+  return { render, cuerpo, panelEsencial, SECCIONES, visual, resuelto, entregable, decideTu, activarCasos, plantillasPlegadas };
 })();
