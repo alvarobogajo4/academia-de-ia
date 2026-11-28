@@ -130,9 +130,11 @@
       <button id="abrir" class="shrink-0 rounded-lg p-2 text-navy hover:bg-suave" aria-controls="lateral" aria-expanded="false" aria-label="Mostrar u ocultar el menú lateral" title="Mostrar u ocultar el menú lateral">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M7.5 3.5v13"/></svg>
       </button>
-      <button id="ver-temario" class="shrink-0 rounded-lg border border-linea px-3 py-1.5 text-sm font-semibold text-navy hover:border-navy" aria-haspopup="dialog" aria-controls="temario">Temario</button>
+      <button id="ver-temario" class="shrink-0 rounded-lg border border-linea px-2.5 py-1.5 sm:px-3 text-sm font-semibold text-navy hover:border-navy" aria-haspopup="dialog" aria-controls="temario">Temario</button>
       <p id="miga" class="hidden min-w-0 truncate text-sm text-tenue sm:block"></p>
-      <button id="tema" class="no-imprimir ml-auto shrink-0 rounded-full border border-linea px-3 py-1.5 text-sm text-tenue hover:border-navy hover:text-navy" title="Cambiar el tema: automático (el de tu sistema), claro u oscuro"></button>
+      <!-- Chuleta «Antes de un prompt»: lo que no puede faltar, sacado de las lecciones (campo chuleta; lo pinta js/app.js) -->
+      <button id="ver-chuleta" class="no-imprimir ml-auto shrink-0 rounded-lg border border-linea px-2.5 py-1.5 sm:px-3 text-sm font-semibold text-navy hover:border-navy" aria-haspopup="dialog" aria-controls="panel" title="Lo que no puede faltar al escribir un prompt"><span class="sm:hidden">Chuleta</span><span class="hidden sm:inline">Antes de un prompt</span></button>
+      <button id="tema" class="no-imprimir shrink-0 rounded-full border border-linea px-3 py-1.5 text-sm text-tenue hover:border-navy hover:text-navy" title="Cambiar el tema: automático (el de tu sistema), claro u oscuro"></button>
       <div id="acciones" class="flex shrink-0 gap-2"></div>
     </header>
     <div id="contenido" class="mx-auto max-w-6xl px-4 py-8 sm:px-8 lg:py-12"></div>
@@ -154,9 +156,9 @@
 <!-- Panel "Lo esencial" -->
 <div id="panel" class="fixed inset-0 z-50 hidden">
   <div id="panel-velo" class="absolute inset-0 bg-navy/40"></div>
-  <section class="absolute inset-y-0 right-0 flex w-full max-w-xl flex-col bg-white shadow-2xl" role="dialog" aria-label="Lo esencial">
+  <section class="absolute inset-y-0 right-0 flex w-full max-w-xl flex-col bg-white shadow-2xl" role="dialog" aria-labelledby="panel-titulo">
     <div class="flex h-16 shrink-0 items-center justify-between border-b border-linea px-6">
-      <p class="font-serif text-xl font-semibold text-navy">Lo esencial</p>
+      <p id="panel-titulo" class="font-serif text-xl font-semibold text-navy">Lo esencial</p>
       <button id="cerrar" class="rounded p-2 text-tenue hover:text-tinta" aria-label="Cerrar">✕</button>
     </div>
     <div id="panel-cuerpo" class="flex-1 space-y-6 overflow-y-auto px-6 py-6"></div>

@@ -68,6 +68,21 @@ window.App = (function () {
           }).join('')}</div>
         </section>`).join('')}</div>`;
   }
+  // ---------- Chuleta «Antes de un prompt» (piloto 2026-11-28) ----------
+  // Para tenerla a mano al trabajar: los puntos clave y la plantilla principal de cada lección con campo chuleta.
+  function chuleta() {
+    const Ls = window.TEMARIO.flatMap((M) => window.C.leccionesDe(M.id)).filter((L) => L.chuleta);
+    const pl = (L) => (L.esencial?.plantillas || []).find((p) => p.nombre === L.chuleta.plantilla);
+    return `<p class="text-[15px] leading-relaxed text-tenue">Repásalo antes de escribir. Si no encuentras la plantilla que necesitas, búscala en el <a href="#/selector" class="font-medium text-accion hover:underline">Selector de prompts</a>.</p>
+      ${Ls.length ? Ls.map((L) => `<section class="space-y-3 border-t border-linea pt-5">
+        <p class="font-serif text-lg text-navy">${L.chuleta.titulo}</p>
+        <ul class="space-y-2">${L.chuleta.puntos.map((t) => `<li class="flex gap-3 text-[15px] leading-relaxed text-tinta"><span class="mt-1.5 h-3.5 w-3.5 shrink-0 rounded border-2 border-navy" aria-hidden="true"></span><span>${t}</span></li>`).join('')}</ul>
+        ${pl(L) ? window.C.plantilla(pl(L)) : ''}
+        <p class="text-sm text-tenue">De la lección <a href="#/leccion/${L.id}" class="font-medium text-accion hover:underline">${window.C.etiqueta(L)} · ${L.titulo}</a>${progreso.hecha(L.id) ? '' : ' (aún no la has completado)'}.</p>
+      </section>`).join('') : '<p class="text-[15px] text-tenue">Todavía no hay lecciones con chuleta.</p>'}`;
+  }
+  const abrirChuleta = () => { $('#panel-titulo').textContent = 'Antes de un prompt'; $('#panel-cuerpo').innerHTML = chuleta(); $('#panel').classList.remove('hidden'); $('#cerrar').focus(); };
+
   const abrirTemario = () => { temario(); $('#temario').classList.remove('hidden'); $('#temario-cerrar').focus(); };
   const cerrarTemario = () => { if ($('#temario').classList.contains('hidden')) return; $('#temario').classList.add('hidden'); $('#ver-temario').focus(); };
 
@@ -276,7 +291,7 @@ window.App = (function () {
       const L = window.C.leccion(arg); const M = window.C.modulo(L.modulo);
       miga = `Módulo ${M.id} · ${M.titulo} <span class="mx-1">/</span> <span class="text-tinta">${L.titulo}</span>`;
       $('#acciones').innerHTML = `<button id="ver-esencial" class="rounded-md bg-navy px-3 py-2 text-sm font-medium text-white hover:bg-navy2">Lo esencial</button>`;
-      $('#ver-esencial').onclick = () => { $('#panel-cuerpo').innerHTML = window.VistaLeccion.panelEsencial(L); panel.classList.remove('hidden'); };
+      $('#ver-esencial').onclick = () => { $('#panel-titulo').textContent = 'Lo esencial'; $('#panel-cuerpo').innerHTML = window.VistaLeccion.panelEsencial(L); panel.classList.remove('hidden'); };
       // Las lecciones v7 se repintan al cambiar de etapa; las v6 solo saltan a la sección
       const etapa = seccion || '';
       if (raiz.dataset.vista !== arg || (L.sesiones && raiz.dataset.etapa !== etapa)) { window.VistaLeccion.render(L, raiz, etapa); window.scrollTo(0, 0); }
@@ -321,6 +336,8 @@ window.App = (function () {
   };
   $('#velo').onclick = cerrarMovil;
   $('#ver-temario').onclick = abrirTemario;
+  $('#ver-chuleta').onclick = abrirChuleta;
+  $('#panel-cuerpo').addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) $('#panel').classList.add('hidden'); });
   $('#temario-cerrar').onclick = $('#temario-velo').onclick = cerrarTemario;
   // Pulsar un enlace del temario cierra el panel (también si lleva a la página en la que ya estás)
   $('#temario-cuerpo').addEventListener('click', (e) => { if (e.target.closest('a')) $('#temario').classList.add('hidden'); });
@@ -347,11 +364,13 @@ window.App = (function () {
   const b = document.getElementById('tema');
   if (!b) return;
   const orden = ['auto', 'claro', 'oscuro'];
-  const texto = { auto: '◐ Automático', claro: '☀ Claro', oscuro: '☾ Oscuro' };
+  // En el móvil solo el símbolo, para que quepa la barra superior
+  const texto = { auto: ['◐', 'Automático'], claro: ['☀', 'Claro'], oscuro: ['☾', 'Oscuro'] };
   let t = 'auto';
   try { t = localStorage.getItem('campus-tema') || 'auto'; } catch (e) {}
   const pintar = () => {
-    b.textContent = texto[t] || texto.auto;
+    const [ic, nom] = texto[t] || texto.auto;
+    b.innerHTML = `<span aria-hidden="true">${ic}</span><span class="hidden sm:inline"> ${nom}</span>`;
     b.setAttribute('aria-label', `Tema: ${t === 'auto' ? 'automático' : t}. Pulsa para cambiarlo`);
     if (t === 'auto') delete document.documentElement.dataset.tema; else document.documentElement.dataset.tema = t;
   };

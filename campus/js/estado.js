@@ -21,6 +21,7 @@ window.Estado = (function () {
   }
   // Repaso espaciado: una pregunta fallada vuelve a los 2, 7 y 21 días
   const INTERVALOS = [2, 7, 21];
+  const ES_TARJETA = /^[gehr]:/;
   const enDias = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
   let estado = cargar();
@@ -135,9 +136,10 @@ window.Estado = (function () {
     plan: () => estado.plan || vacio().plan,
     fijarPlan(objetivo, horas) { estado.plan = { objetivo, horas, t: Date.now() }; persistir(); },
     // Repaso espaciado (clave 'módulo:pregunta')
-    repasoPendiente: () => Object.entries(estado.repaso || {}).filter(([k, r]) => !/^[gr]:/.test(k) && !r.hecho && r.prox <= hoy()).map(([k, r]) => ({ k, ...r })),
-    tarjetasPendientes: () => Object.entries(estado.repaso || {}).filter(([k, r]) => /^[gr]:/.test(k) && !r.hecho && r.prox <= hoy()).map(([k]) => k),
-    repasoTotal: () => Object.entries(estado.repaso || {}).filter(([k, r]) => !/^[gr]:/.test(k) && !r.hecho).length,
+    // Las claves de tarjeta empiezan por g (glosario), r (repaso), e (error frecuente) o h (hazlo de memoria)
+    repasoPendiente: () => Object.entries(estado.repaso || {}).filter(([k, r]) => !ES_TARJETA.test(k) && !r.hecho && r.prox <= hoy()).map(([k, r]) => ({ k, ...r })),
+    tarjetasPendientes: () => Object.entries(estado.repaso || {}).filter(([k, r]) => ES_TARJETA.test(k) && !r.hecho && r.prox <= hoy()).map(([k]) => k),
+    repasoTotal: () => Object.entries(estado.repaso || {}).filter(([k, r]) => !ES_TARJETA.test(k) && !r.hecho).length,
     // Tras corregir una prueba: las falladas entran (o vuelven) al repaso
     registrarFallos(mid, fallos) {
       fallos.forEach((i) => (estado.repaso[`${mid}:${i}`] = { nivel: 0, prox: enDias(INTERVALOS[0]), hecho: false, t: Date.now() }));
@@ -155,6 +157,14 @@ window.Estado = (function () {
       if (estado.repaso[k]) return api.responderRepaso(k, ok);
       estado.repaso[k] = { nivel: ok ? 1 : 0, prox: enDias(INTERVALOS[ok ? 1 : 0]), hecho: false, t: Date.now() };
       registrar('repaso', k, 1); persistir();
+    },
+    // Hazlo de memoria ('h:LID:j'): si falta algún punto de la lista vuelve en 2 días; si está completo, sube de nivel.
+    // Guarda qué puntos faltaron para enseñárselos al alumno la próxima vez.
+    registrarMemoria(k, faltan) {
+      const r = estado.repaso[k]; const ok = !faltan.length;
+      const nivel = ok ? (r ? r.nivel + 1 : 1) : 0;
+      estado.repaso[k] = nivel >= INTERVALOS.length ? { nivel, hecho: true, faltan, t: Date.now() } : { nivel, prox: enDias(INTERVALOS[nivel]), hecho: false, faltan, t: Date.now() };
+      registrar('repaso', k, 3); persistir();
     },
     // Hitos de carrera
     hito: (id) => !!estado.hitos?.[id]?.v,

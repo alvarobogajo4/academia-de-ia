@@ -882,4 +882,15 @@ const BITACORA = [
     porque: 'Es el módulo del salto de «la IA me ayuda» a «la IA hace el trabajo y yo lo superviso», con el criterio para hacerlo con control.',
     concepto: 'Delegar en agentes con control', pilar: null,
   },
+  {
+    fecha: '2026-11-28', titulo: 'Piloto «recordar al hacer» en la lección 02.3',
+    hicimos: [
+      'Auditoría del campus (82 lecciones) y plan de mejora pactado: no se recorta ni se reordena el temario; se ataca el problema de recordar lo estudiado al escribir prompts.',
+      'Hazlo de memoria (cierre de la 02.3): dos retos, uno de RR. HH. y otro personal (comparar dos ofertas de hipoteca). Se escribe sin mirar, se compara con una lista y lo que falta vuelve a las Tarjetas de repaso en 2 días.',
+      'Tarjetas de repaso con dos tipos nuevos: errores frecuentes («¿qué harías en su lugar?») y retos de escribir de memoria, que recuerdan qué faltó la última vez.',
+      'Botón «Antes de un prompt» en la barra superior: los puntos que no pueden faltar y la plantilla principal, a mano mientras trabajas.',
+    ],
+    porque: 'Leer y reconocer no es lo mismo que producir: al escribir un prompt hay que recuperar lo aprendido sin ayuda, y eso solo se entrena practicándolo (práctica de recuperación) y con una ayuda a mano en el momento de uso.',
+    concepto: 'Práctica de recuperación y ayudas en el momento de uso', pilar: null,
+  },
 ];

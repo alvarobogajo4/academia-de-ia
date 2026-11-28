@@ -225,6 +225,43 @@ window.LECCIONES_V5['02-02'] = {
     ['Mezclar instrucciones y documentos sin separarlos.', 'Etiquetas como &lt;documento&gt; e &lt;instrucciones&gt;, y la pregunta al final.'],
     ['Aceptar «terminado» porque Claude lo dice.', 'Pedir la evidencia: la cifra que cuadra, la lista, la captura.'],
   ],
+  // Piloto «recordar al hacer» (2026-11-28): retos de escribir de memoria en el cierre y en Tarjetas de repaso,
+  // y chuleta para el botón «Antes de un prompt». Un reto de RR. HH. y otro de un ámbito personal.
+  memoria: {
+    retos: [
+      { ambito: 'Recursos humanos',
+        encargo: 'Te piden: «Analiza las bajas voluntarias del último año y propón tres acciones para el comité de dirección». Tienes la exportación de bajas de People Connect (ficticia). Escribe la cadena de prompts que usarías.',
+        mira: [
+          'Un primer paso que explora el material sin calcular nada.',
+          'Un paso que pide opciones y te deja la decisión a ti.',
+          'Un paso que pregunta qué puede salir mal (grupos de menos de cinco personas, datos que identifican a alguien).',
+          'Un último paso con un criterio de terminado que puedes comprobar (un total que cuadra con la exportación), no «que esté bien».',
+          'Al final pide lo que Claude no ha podido comprobar.',
+        ],
+        modelo: '— 1 · EXPLORAR\nTe adjunto bajas_2026_ficticio.xlsx (exportación de bajas de People Connect).\nDime qué columnas tiene, qué motivos de baja aparecen, cuántas bajas hay por área y qué datos faltan o parecen raros.\nNo calcules nada todavía.\n\n— 2 · PLANIFICAR\nPropón tres análisis de las bajas voluntarias para el comité, de menos a más completo, con lo que necesita cada uno y su esfuerzo.\nNo ejecutes nada.\n\n— 3 · VALIDAR\nMe quedo con el segundo. ¿Qué podría salir mal? Piensa en áreas con menos de cinco bajas y en datos que permitan identificar a alguien.\n\n— 4 · EJECUTAR\nHaz el análisis aplicando lo acordado en el paso 3.\nTerminado cuando: el total de bajas por área coincide con la exportación y ningún grupo mostrado tiene menos de cinco personas.\nAl terminar: tabla, tres acciones con la cifra que las apoya y lo que no has podido comprobar.' },
+      { ambito: 'Proyecto personal · vivienda',
+        encargo: 'Tienes las fichas de dos ofertas de hipoteca (la FEIN de cada banco) y quieres que Claude las compare. Escribe el prompt.',
+        mira: [
+          'Cada oferta va dentro de su propia etiqueta, para que no se mezclen.',
+          'La instrucción va al final, después de los documentos.',
+          'Dice qué comparar (TAE, tipo fijo o variable, comisiones, productos vinculados).',
+          'Pide citar de qué apartado sale cada cifra.',
+          'Dice qué hacer si un dato no aparece: decirlo, no suponerlo.',
+        ],
+        modelo: '<oferta_banco_a>\n[pega la ficha FEIN del banco A]\n</oferta_banco_a>\n\n<oferta_banco_b>\n[pega la ficha FEIN del banco B]\n</oferta_banco_b>\n\nCompara las dos ofertas en una tabla: TAE, TIN, tipo (fijo, variable o mixto), comisiones, productos vinculados y coste total.\nPara cada cifra, indica el apartado de la ficha de donde sale.\nSi un dato no aparece en alguna ficha, escribe «no consta»: no lo supongas.\nAl final, dime qué diferencia pesa más en el coste total y qué debería preguntar al banco.' },
+    ],
+  },
+  chuleta: {
+    titulo: 'Dar forma a una petición (02.3)',
+    puntos: [
+      'Tres capas siempre: qué hacer (instrucción), con qué (material) y cómo es un buen resultado (contrato de salida).',
+      'El esquema más corto que no deje huecos: corto, por secciones, con etiquetas o encargo a un agente.',
+      'Varios documentos: cada uno en su etiqueta y la pregunta al final.',
+      'Si falla dos señales del test de tamaño (no cabe en una frase, no sabrías comprobarlo, mezcla trabajos, un fallo deshace lo bueno), no lo alargues: haz una cadena.',
+      'Cadena: explorar, planificar, validar y ejecutar; cada paso con un criterio de terminado que compruebas tú.',
+    ],
+    plantilla: 'Cadena: explorar, planificar, validar y ejecutar',
+  },
   esencial: {
     resumen: [
       'Toda petición tiene instrucción, material y contrato de salida; el esquema las hace visibles.',

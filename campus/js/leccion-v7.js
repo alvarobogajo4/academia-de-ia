@@ -94,6 +94,58 @@ window.VistaLeccionV7 = (function () {
     </div>`;
   }
 
+  // Hazlo de memoria (piloto 2026-11-28 en 02.3): escribir el prompt sin mirar y compararlo con una lista.
+  // Lo que falta vuelve a las Tarjetas de repaso (clave 'h:LID:j', ciclo 2/7/21 días de js/estado.js).
+  // El borrador solo se guarda en este navegador (campus-memoria-LID:j).
+  const borrador = {
+    leer: (k) => { try { return localStorage.getItem(`campus-memoria-${k}`) || ''; } catch (e) { return ''; } },
+    poner: (k, t) => { try { localStorage.setItem(`campus-memoria-${k}`, t); } catch (e) {} },
+  };
+  function retoMemoria(L, R, j, imprimir) {
+    const k = `${L.id}:${j}`; const previo = imprimir ? null : window.Estado.tarjeta(`h:${k}`);
+    const lista = (marcable) => `<ul class="space-y-2">${R.mira.map((m, i) => `<li><label class="flex gap-3 text-[15px] leading-relaxed text-tinta">
+      ${marcable ? `<input type="checkbox" data-mira="${i}" class="mt-1 h-4 w-4 shrink-0 accent-[#1E8A5A]">` : '<span class="mt-1.5 h-3.5 w-3.5 shrink-0 rounded border-2 border-navy"></span>'}<span>${m}</span></label></li>`).join('')}</ul>`;
+    const modelo = `<p class="copiable whitespace-pre-wrap rounded-lg bg-suave p-4 font-mono text-[13px] leading-relaxed text-tinta">${esc(R.modelo)}</p>`;
+    return `<div class="sin-corte space-y-4 rounded-xl border-2 border-navy p-5" data-reto="${j}">
+      ${R.ambito ? `<p class="text-[13px] font-semibold text-accion">${R.ambito}</p>` : ''}
+      <p class="text-[16px] leading-relaxed text-tinta">${R.encargo}</p>
+      ${previo?.faltan?.length ? `<p class="rounded-lg bg-suave px-4 py-3 text-[14px] text-tinta"><span class="font-semibold text-navy">La última vez te faltó:</span> ${previo.faltan.map((i) => R.mira[i]).filter(Boolean).join(' · ')}</p>` : ''}
+      ${imprimir ? `<div class="space-y-3"><p class="font-semibold text-navy">Comprueba que tu prompt tiene:</p>${lista(false)}<p class="font-semibold text-navy">Una versión modelo</p>${modelo}</div>` : `
+        <label class="block"><span class="text-sm text-tenue">Tu prompt, escrito sin mirar la lección</span>
+          <textarea data-memoria="${k}" rows="7" class="mt-1 w-full rounded-lg border border-linea bg-white p-3 font-mono text-[13px] leading-relaxed text-tinta focus:border-navy focus:outline-none">${esc(borrador.leer(k))}</textarea></label>
+        <button data-comparar class="rounded-md bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy2">Comparar con la lista</button>
+        <div data-comparacion class="hidden space-y-4 border-t border-linea pt-4">
+          <p class="font-semibold text-navy">Marca lo que tu prompt sí tiene</p>${lista(true)}
+          <details><summary class="cursor-pointer text-sm font-medium text-accion">Ver una versión modelo</summary><div class="mt-3">${modelo}</div></details>
+          <button data-guardar class="btn-pri rounded-md px-4 py-2 text-sm font-semibold">Guardar resultado</button>
+          <p data-aviso class="text-[14px] text-tinta" role="status"></p>
+        </div>`}
+    </div>`;
+  }
+  function memoria(L, imprimir) {
+    const M = L.memoria; if (!M?.retos?.length) return '';
+    return `<section class="space-y-4">${sub('Hazlo de memoria')}
+      <p class="text-[15px] leading-relaxed text-tenue">Antes de ver el resumen, escribe sin mirar. Recordar cuesta más que releer, y por eso se queda. Después compara con la lista: lo que se te olvide volverá a tus Tarjetas de repaso en 2 días; si lo tienes todo, en 7.</p>
+      ${M.retos.map((R, j) => retoMemoria(L, R, j, imprimir)).join('')}</section>`;
+  }
+  function activarMemoria(L, raiz) {
+    raiz.querySelectorAll('[data-reto]').forEach((caja) => {
+      const j = +caja.dataset.reto; const R = L.memoria.retos[j];
+      const ta = caja.querySelector('[data-memoria]');
+      if (ta) ta.oninput = () => borrador.poner(ta.dataset.memoria, ta.value);
+      const comparar = caja.querySelector('[data-comparar]');
+      if (comparar) comparar.onclick = () => { caja.querySelector('[data-comparacion]').classList.remove('hidden'); comparar.classList.add('hidden'); };
+      const guardar = caja.querySelector('[data-guardar]');
+      if (guardar) guardar.onclick = () => {
+        const faltan = R.mira.map((_, i) => i).filter((i) => !caja.querySelector(`[data-mira="${i}"]`).checked);
+        window.Estado.registrarMemoria(`h:${L.id}:${j}`, faltan);
+        caja.querySelector('[data-aviso]').textContent = faltan.length
+          ? `Guardado. Te faltaron ${faltan.length} de ${R.mira.length} puntos: el reto volverá a tus Tarjetas de repaso en 2 días.`
+          : 'Guardado. Lo tenías todo: el reto volverá dentro de 7 días para afianzarlo.';
+      };
+    });
+  }
+
   function cierre(L, imprimir) {
     const Es = L.esencial;
     const previas = imprimir ? '' : (L.apertura.preguntas || []).map((P, i) => {
@@ -104,6 +156,7 @@ window.VistaLeccionV7 = (function () {
     return `<div class="space-y-10">
       <h2 class="font-serif text-4xl text-navy sm:text-5xl">Cierre</h2>
       ${previas ? `<section class="space-y-4">${sub('Vuelve a tu primera respuesta')}${previas}</section>` : ''}
+      ${memoria(L, imprimir)}
       <section class="space-y-4">${sub('Lo esencial')}
         <div class="sin-corte print-color rounded-xl bg-navy p-6 text-white"><ul class="space-y-2.5 text-[16px] leading-relaxed">${Es.resumen.map((r) => `<li class="flex gap-3"><span class="text-white/50">—</span><span>${r}</span></li>`).join('')}</ul></div></section>
       ${vocab.length ? `<section class="space-y-4">${sub('Vocabulario del oficio')}
@@ -191,6 +244,7 @@ window.VistaLeccionV7 = (function () {
     // Interacción
     I().activar(raiz);
     V().activarCasos(raiz);
+    if (L.memoria) activarMemoria(L, raiz);
     const sb = raiz.querySelector('#siguiente');
     if (sb) sb.onclick = () => { window.Estado.marcarSesion(L.id, actual, 0); location.hash = enlace(sig[0]); };
     const cb = raiz.querySelector('#completar');

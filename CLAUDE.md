@@ -98,6 +98,7 @@ Lección piloto: `campus/lecciones/m02/esquemas.js` (02.3). Una lección con `se
 - En el cuerpo, tablas de 4 filas como mucho; la única tabla de decisión va en el cierre (`esencial.tabla`).
 - El progreso por etapa se guarda en `estado.sesiones` ('LID:etapa'). El manual en PDF imprime todas las etapas con las piezas resueltas.
 - Apertura y cierre de módulo (fase 3): `lecciones/mNN/guia.js` define `window.GUIAS_MODULO['NN'] = { porque, caso, requisitos, diagnostico: [{ l, p, o, c }], sintesis: { ideas, decision }, proyecto }` (protegido; primero en `archivos` del temario). Lo pinta `campus/js/modulo-v7.js` en `#/modulo/NN` y `#/cierre/NN`; el proyecto se autoevalúa con la clave `proyecto-NN`.
+- Recordar al hacer (piloto 2026-11-28 en 02.3, extender si funciona): `memoria: { retos: [{ ambito, encargo, mira: [...], modelo }] }` pinta «Hazlo de memoria» en el cierre (escribir sin mirar → lista → lo que falta vuelve en Tarjetas con la clave 'h:LID:j' y guarda `faltan`); en las lecciones con `memoria`, sus errores también entran en Tarjetas ('e:LID:i'). `chuleta: { titulo, puntos, plantilla }` alimenta el botón «Antes de un prompt» de la barra superior (js/app.js).
 - Navegación (v7.1): `window.BLOQUES` (temario.js) agrupa los módulos en el orden de RUTA; barra lateral ocultable (se recuerda en `campus-lateral`) y panel «Temario» en la barra superior.
 
 ### Secciones de apoyo
@@ -138,7 +139,7 @@ campus/                 → MÁSTER v5 (se construye al lado de la web antigua y
   js/acceso.js          → pantalla de acceso (correo y contraseña, solo por invitación; registro libre desactivado en Supabase). Sin sesión no se muestra el campus
   js/estado.js          → estado del alumno (lecciones, prácticas, pruebas, actividad, objetivos, metas) en local y en la tabla campus_progreso; fusión por marca de tiempo
   js/progreso.js        → Mi progreso: nivel, ritmo y fin estimado, racha, calendario, objetivos diarios/semanales, metas, dominios
-  js/tarjetas.js        → Tarjetas de repaso (glosario y repaso de lecciones; claves 'g:LID:i' y 'r:LID:i' en el repaso espaciado de estado.js). «Decide tú» en cada lección = preguntas de la prueba cuyo campo d empieza por «MM.O»
+  js/tarjetas.js        → Tarjetas de repaso (glosario, repaso, errores y retos de memoria; claves 'g:', 'r:', 'e:' y 'h:LID:i' en el repaso espaciado de estado.js). «Decide tú» en cada lección = preguntas de la prueba cuyo campo d empieza por «MM.O»
   js/entrevista.js      → Modo entrevista: window.ENTREVISTA (lecciones/m08/entrevista.js, protegido) + repaso de todas las lecciones. Filtro «Preparar para» por rol: preguntas con f = familia del rol y las de lecciones que trabajan sus competencias
   js/selector.js        → Selector de prompts: dónde (chat/agente/sistema) × momento × tamaño → plantilla de una lección (busca por id y nombre, no duplica)
   js/roles.js           → Guía de CV y LinkedIn por familia de rol: window.CV_ROLES en lecciones/m08/cv-roles.js (PROTEGIDO: lleva el perfil real del alumno; nunca en js/datos, que es público). contenido.js solo acepta archivos con LECCIONES_V5, PRUEBAS_V5, ENTREVISTA o CV_ROLES
