@@ -13,7 +13,7 @@ window.VistaTarjetas = (function () {
   const tarjeta = (k) => {
     const [tipo, lid, i] = k.split(':'); const L = window.C.leccion(lid); if (!L) return null;
     if (tipo === 'g') { const g = (L.glosario || [])[+i]; return g && { k, L, frente: g[0], dorso: g[1], tipo: 'Glosario' }; }
-    if (tipo === 'e') { const e = (L.errores || [])[+i]; return e && { k, L, frente: `Error frecuente: «${e[0]}» ¿Qué harías en su lugar?`, dorso: e[1], tipo: 'Error frecuente' }; }
+    if (tipo === 'e') { const e = (L.errores || [])[+i]; return e && { k, L, frente: `«${e[0]}» ¿Qué harías en su lugar?`, dorso: e[1], tipo: 'Error frecuente' }; }
     if (tipo === 'h') { const R = (L.memoria?.retos || [])[+i]; return R && { k, L, R, frente: R.encargo, tipo: 'Hazlo de memoria' }; }
     const r = (L.repaso || [])[+i]; return r && { k, L, frente: r[0], dorso: r[1], tipo: 'Repaso' };
   };
