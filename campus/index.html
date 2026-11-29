@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campus · Academia de IA</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23F2621C'/><text x='16' y='22' font-family='Arial' font-weight='900' font-size='18' fill='white' text-anchor='middle'>A</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231E4A37'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='18' fill='%23F4F3EC' text-anchor='middle'>A</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
-  // Tokens del estilo «Mezcla» (v6, 2026-11-26). El color comunica estado, no decora:
-  // navy = tinta casi negra (estructura, títulos, botones) · acento = la acción principal y lo que importa ahora
-  // accion = enlaces (naranja oscuro, legible sobre blanco) · oro = destacar un dato · ok = completado · ojo = aviso
-  // (los nombres navy/accion se mantienen para no tocar cada vista; sus valores son los nuevos)
+  // Tokens del sistema «Claustro» (dirección D, 2026-11-29; sustituye a «Mezcla»). El color comunica estado, no decora:
+  // navy = tinta fuerte (títulos, estructura) · acento = verde perenne: marca, acción principal y lo actual
+  // accion = enlaces (verde perenne) · decision = violeta, SOLO decisiones de arquitecto · ok = completado (azul petróleo, con ✓)
+  // ojo = aviso · oro = resaltar un dato (fondo verde muy claro). Los nombres navy/accion/oro se mantienen para no tocar cada vista.
   tailwind.config = { theme: { extend: {
-    // Los colores que cambian con el tema salen de variables CSS (ver :root más abajo); acento y oro son iguales en los dos
     colors: {
       navy: 'rgb(var(--navy) / <alpha-value>)', navy2: 'rgb(var(--navy2) / <alpha-value>)', tinta: 'rgb(var(--tinta) / <alpha-value>)',
       tenue: 'rgb(var(--tenue) / <alpha-value>)', linea: 'rgb(var(--linea) / <alpha-value>)', suave: 'rgb(var(--suave) / <alpha-value>)',
-      accion: 'rgb(var(--accion) / <alpha-value>)', acento: '#F2621C', acento2: '#C94C0F', oro: '#F4C24D',
+      accion: 'rgb(var(--accion) / <alpha-value>)', acento: 'rgb(var(--acento) / <alpha-value>)', acento2: 'rgb(var(--acento2) / <alpha-value>)', oro: 'rgb(var(--oro) / <alpha-value>)',
+      decision: 'rgb(var(--decision) / <alpha-value>)', sobre: 'rgb(var(--sobre) / <alpha-value>)',
       ok: 'rgb(var(--ok) / <alpha-value>)', ojo: 'rgb(var(--ojo) / <alpha-value>)', fondo: 'rgb(var(--fondo) / <alpha-value>)',
       white: 'rgb(var(--white) / <alpha-value>)',
     },
-    fontFamily: { sans: ['Archivo', 'system-ui', 'sans-serif'], serif: ['Archivo', 'system-ui', 'sans-serif'], lectura: ['Literata', 'Georgia', 'serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+    fontFamily: { sans: ['"Familjen Grotesk"', 'system-ui', 'sans-serif'], serif: ['"Familjen Grotesk"', 'system-ui', 'sans-serif'], lectura: ['Newsreader', 'Georgia', 'serif'], mono: ['"JetBrains Mono"', 'monospace'] },
   } } };
 </script>
 <script>
@@ -33,21 +33,18 @@
 <style>
   /* ---------- Tema: tokens en canales RGB (Tailwind les aplica la opacidad) ---------- */
   :root { color-scheme: light;
-    --navy: 20 20 20; --navy2: 42 42 42; --tinta: 26 26 26; --tenue: 102 100 97; --linea: 228 226 221; --suave: 243 241 236;
-    --accion: 194 74 14; --ok: 30 138 90; --ojo: 183 121 31; --fondo: 250 250 248; --white: 255 255 255; }
+    --navy: 23 32 28; --navy2: 38 52 45; --tinta: 23 32 28; --tenue: 83 92 87; --linea: 207 210 203; --suave: 226 227 220; --accion: 30 74 55; --acento: 30 74 55; --acento2: 20 51 38; --oro: 217 232 222; --decision: 106 59 200; --sobre: 244 243 236; --ok: 14 102 128; --ojo: 146 92 14; --fondo: 236 236 231; --white: 247 247 243; }
   /* Oscuro: «white» es la superficie (tarjetas) y «navy» la tinta fuerte, así cada vista se invierte sin tocarla */
   :root[data-tema="oscuro"] { color-scheme: dark;
-    --navy: 245 243 238; --navy2: 214 211 205; --tinta: 226 223 217; --tenue: 158 154 147; --linea: 56 54 50; --suave: 36 35 33;
-    --accion: 255 140 80; --ok: 80 196 140; --ojo: 230 178 84; --fondo: 17 17 16; --white: 27 27 25; }
+    --navy: 232 236 231; --navy2: 205 212 206; --tinta: 224 229 223; --tenue: 162 171 165; --linea: 45 56 50; --suave: 31 41 36; --accion: 127 196 162; --acento: 127 196 162; --acento2: 95 168 132; --oro: 38 66 52; --decision: 183 155 255; --sobre: 13 26 20; --ok: 108 195 224; --ojo: 230 178 84; --fondo: 17 22 19; --white: 24 32 28; }
   @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { color-scheme: dark;
-    --navy: 245 243 238; --navy2: 214 211 205; --tinta: 226 223 217; --tenue: 158 154 147; --linea: 56 54 50; --suave: 36 35 33;
-    --accion: 255 140 80; --ok: 80 196 140; --ojo: 230 178 84; --fondo: 17 17 16; --white: 27 27 25; } }
-  /* Zonas oscuras de serie (barra lateral, franja «Hoy toca»): siguen oscuras en los dos temas */
-  :root[data-tema="oscuro"] .banda { --navy: 32 31 29; --navy2: 48 47 44; --white: 250 250 248; --tinta: 26 26 26; }
-  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .banda { --navy: 32 31 29; --navy2: 48 47 44; --white: 250 250 248; --tinta: 26 26 26; } }
-  /* Sobre naranja, el texto sigue blanco */
-  :root[data-tema="oscuro"] .bg-acento { --white: 255 255 255; }
-  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .bg-acento { --white: 255 255 255; } }
+    --navy: 232 236 231; --navy2: 205 212 206; --tinta: 224 229 223; --tenue: 162 171 165; --linea: 45 56 50; --suave: 31 41 36; --accion: 127 196 162; --acento: 127 196 162; --acento2: 95 168 132; --oro: 38 66 52; --decision: 183 155 255; --sobre: 13 26 20; --ok: 108 195 224; --ojo: 230 178 84; --fondo: 17 22 19; --white: 24 32 28; } }
+  /* Zonas de marca (barra lateral, panel «Hoy toca»): verde perenne con texto claro en los dos temas */
+  .banda { --navy: 30 74 55; --navy2: 40 92 69; --white: 244 243 236; --tinta: 244 243 236; }
+  :root[data-tema="oscuro"] .banda { --navy: 16 42 31; --navy2: 26 58 44; --white: 232 236 231; --tinta: 232 236 231; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .banda { --navy: 16 42 31; --navy2: 26 58 44; --white: 232 236 231; --tinta: 232 236 231; } }
+  /* Sobre el verde de marca, el texto («white» en las vistas) pasa a «sobre» */
+  .bg-acento { --white: var(--sobre); }
   /* Los pocos colores fijos (errores, sellos pastel), con su versión oscura */
   :root[data-tema="oscuro"] .text-\[\#B91C1C\], :root[data-tema="oscuro"] .border-\[\#B91C1C\] { color: #F87171; border-color: #F87171; }
   :root[data-tema="oscuro"] [class*="bg-[#F"], :root[data-tema="oscuro"] [class*="bg-[#E"] { background-color: rgb(var(--suave)); }
@@ -62,20 +59,26 @@
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   .copiable { white-space: pre-wrap; word-break: break-word; }
-  /* Titulares: Archivo muy negro y algo condensado (font-serif se usa en todos los títulos del campus) */
-  .font-serif, .font-serif.font-semibold { font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-stretch: 88%; letter-spacing: -0.012em; }
-  h1.font-serif { font-weight: 900; font-stretch: 78%; letter-spacing: -0.01em; line-height: 0.98; }
-  .titular { font-weight: 900; font-stretch: 72%; line-height: 0.92; letter-spacing: -0.01em; }
-  /* Texto de lectura larga: serif con líneas cortas */
-  .lectura { font-family: Literata, Georgia, serif; }
-  .cifra { font-weight: 900; font-stretch: 80%; font-variant-numeric: tabular-nums; line-height: 1; }
-  /* Botón principal: el único naranja, con efecto de pulsado */
-  .btn-pri { background: #F2621C; color: #fff; box-shadow: 0 4px 0 #C94C0F; transition: transform .12s, box-shadow .12s, background-color .12s; }
-  .btn-pri:hover { background: #E4560F; } .btn-pri:active { transform: translateY(3px); box-shadow: 0 1px 0 #C94C0F; }
+  /* Titulares: Familjen Grotesk en peso medio, sereno (font-serif se usa en todos los títulos del campus) */
+  .font-serif, .font-serif.font-semibold { font-family: 'Familjen Grotesk', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.02em; }
+  h1.font-serif { font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; }
+  .titular { font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+  /* Texto de lectura larga: Newsreader, serifa académica */
+  .lectura { font-family: Newsreader, Georgia, serif; }
+  /* Claustro no grita: los pesos extra (heredados de Mezcla) se quedan en semibold */
+  .font-extrabold, .font-black { font-weight: 600 !important; }
+  .cifra { font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+  /* Botón principal: verde perenne, en píldora; el texto en «sobre» */
+  .btn-pri { background: rgb(var(--acento)); color: rgb(var(--sobre)); border-radius: 999px !important; transition: background-color .12s; }
+  .btn-pri:hover { background: rgb(var(--acento2)); }
+  /* Curva de marca sin imágenes: añadir .curva a un contenedor relative y overflow-hidden */
+  .curva::before { content: ''; position: absolute; width: 900px; height: 900px; border-radius: 50%; right: -420px; top: -520px; background: rgb(var(--white) / .08); pointer-events: none; }
+  .curva::after { content: ''; position: absolute; width: 620px; height: 620px; border-radius: 50%; right: -260px; bottom: -460px; border: 1px solid rgb(var(--white) / .28); pointer-events: none; }
+  .curva > * { position: relative; z-index: 1; }
   /* Mapa de competencias: la única animación al entrar */
   .barra-sube { animation: sube 1s cubic-bezier(.2,.8,.2,1) both; } @keyframes sube { from { height: 0; } }
   @media (prefers-reduced-motion: reduce) { .barra-sube { animation: none; } .btn-pri { transition: none; } }
-  :focus-visible { outline: 3px solid #F2621C; outline-offset: 2px; }
+  :focus-visible { outline: 3px solid rgb(var(--accion)); outline-offset: 2px; }
   /* Barra lateral oculta en el ordenador (botón de la cabecera) */
   @media (min-width: 1024px) { #app.sin-lateral #lateral { display: none; } }
   details > summary { list-style: none; } details > summary::-webkit-details-marker { display: none; }
@@ -83,7 +86,7 @@
   @page { size: A4; margin: 16mm 15mm 18mm; }
   @media print {
     /* Los PDF salen siempre en claro, sea cual sea el tema */
-    :root { --navy: 20 20 20 !important; --navy2: 42 42 42 !important; --tinta: 26 26 26 !important; --tenue: 102 100 97 !important; --linea: 228 226 221 !important; --suave: 243 241 236 !important; --accion: 194 74 14 !important; --ok: 30 138 90 !important; --ojo: 183 121 31 !important; --fondo: 250 250 248 !important; --white: 255 255 255 !important; color-scheme: light; }
+    :root { --navy: 23 32 28 !important; --navy2: 38 52 45 !important; --tinta: 23 32 28 !important; --tenue: 83 92 87 !important; --linea: 207 210 203 !important; --suave: 226 227 220 !important; --accion: 30 74 55 !important; --acento: 30 74 55 !important; --acento2: 20 51 38 !important; --oro: 217 232 222 !important; --decision: 106 59 200 !important; --sobre: 244 243 236 !important; --ok: 14 102 128 !important; --ojo: 146 92 14 !important; --fondo: 236 236 231 !important; --white: 247 247 243 !important; color-scheme: light; }
     body { background: #fff !important; font-size: 10.5pt; }
     .no-imprimir, #lateral, #barra, #velo, #panel, #temario { display: none !important; }
     #contenido { padding: 0 !important; max-width: none !important; }
@@ -106,8 +109,8 @@
 <div id="app" class="flex min-h-screen hidden">
   <aside id="lateral" aria-label="Menú del campus" class="banda fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-y-auto bg-navy text-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0">
     <a href="#/" class="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5">
-      <span class="grid h-8 w-8 place-items-center rounded-lg bg-acento text-lg font-black text-white">A</span>
-      <span class="text-[17px] font-extrabold tracking-tight">Academia de IA</span>
+      <span aria-hidden="true" class="relative block h-6 w-6 rotate-45 border-[1.5px] border-white/90"><span class="absolute inset-[5px] border-[1.5px] border-white/90"></span></span>
+      <span class="text-[16px] font-medium leading-tight tracking-tight">Academia de IA</span>
     </a>
     <nav id="modulos" aria-label="Módulos del máster" class="flex-1 space-y-0.5 px-3 py-4 text-sm"></nav>
     <div class="shrink-0 border-t border-white/10 px-3 py-3 text-sm">

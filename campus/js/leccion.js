@@ -68,7 +68,7 @@ window.VistaLeccion = (function () {
       <p class="text-[15px] text-tenue">Con tu propio trabajo.${imprimir ? '' : ' Marca cada ejercicio al terminarlo.'}</p>
       <div class="space-y-3">${L.practica.map(([t, d, m], i) => `
         <label class="sin-corte flex cursor-pointer gap-4 rounded-lg border border-linea p-4 hover:border-navy">
-          ${imprimir ? '<span class="mt-1 h-4 w-4 shrink-0 rounded border-2 border-navy"></span>' : `<input type="checkbox" data-practica="${i}" ${hechos.includes(i) ? 'checked' : ''} class="mt-1 h-5 w-5 shrink-0 accent-[#1F7A4D]">`}
+          ${imprimir ? '<span class="mt-1 h-4 w-4 shrink-0 rounded border-2 border-navy"></span>' : `<input type="checkbox" data-practica="${i}" ${hechos.includes(i) ? 'checked' : ''} class="mt-1 h-5 w-5 shrink-0 accent-[#0E6680]">`}
           <span><span class="font-semibold text-navy">${dos(i + 1)} · ${t}</span> <span class="text-sm text-tenue">· ${m} min</span>
           <span class="mt-1 block text-[15px] leading-relaxed text-tenue">${d}</span></span></label>`).join('')}
       </div>

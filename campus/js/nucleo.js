@@ -39,7 +39,7 @@ window.C = (function () {
   const superficies = (L) => ['chat', 'agente', 'ambos', 'sistema'].filter((d) => (L.esencial?.plantillas || []).some((p) => p.donde === d));
 
   // Plantilla copiable y descargable. tipo: 'prompt' | 'carpetas' | 'plantilla'
-  const plantilla = (p, opciones = {}) => `<div class="sin-corte rounded-lg border border-linea bg-white">
+  const plantilla = (p, opciones = {}) => `<div class="sin-corte min-w-0 max-w-full rounded-2xl border border-linea bg-white">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-linea bg-suave px-4 py-2 print-color">
       ${sello(p.donde)}<span class="text-sm font-semibold text-navy">${esc(p.nombre)}</span>
       ${opciones.origen ? `<span class="text-xs text-tenue">${opciones.origen}</span>` : ''}
