@@ -107,7 +107,7 @@ window.LECCIONES_V5['06-01'] = {
     {
       id: 's3', corto: 'Los límites', minutos: 9,
       titulo: 'Autonomía con límites desde el diseño',
-      pregunta: 'Si monto el agente de rotación, ¿qué tengo que decidir antes?',
+      pregunta: 'Si monto un agente para investigar un problema, ¿qué tengo que decidir antes?',
       problema: 'El agente de Logística va a leer exportaciones de bajas, encuestas de salida y datos de turnos. Puede tardar veinte pasos o doscientos. ¿Cómo sabes que parará y que no tocará lo que no debe?',
       idea: [
         'Un agente se diseña con cinco decisiones. <strong>Cuándo termina</strong>: qué es «hecho» y cómo se comprueba. Un <strong>límite de seguridad</strong>: número máximo de pasos, tiempo o coste. <strong>Qué puede tocar</strong>: herramientas mínimas y datos de prueba antes que reales. <strong>Cuándo te pregunta</strong>: antes de borrar, enviar o cuando se bloquea. Y que <strong>muestre su plan</strong> y sus pasos.',

@@ -986,5 +986,14 @@ const BITACORA = [
     ],
     porque: 'En los módulos de proyectos el encargo pesa más: arrancar, especificar y planificar se aprenden mejor sobre un proyecto que se parece al tuyo.',
     concepto: 'Conocimiento del dominio: lo que el modelo no puede deducir', pilar: null,
+  },  {
+    fecha: '2026-11-29', titulo: 'Casos por puesto: toda la ruta crítica',
+    hicimos: [
+      '15 casos más en 06.1 Qué es un agente, 06.2 Patrones y 06.8 Permisos. Las 20 lecciones de la ruta crítica (módulos 01 a 06) tienen ya caso para las cinco familias: 100 casos, todos pendientes de revisión por una persona del ámbito.',
+      'En patrones, la revisión delicada de cada familia se apoya en políticas internas de tu empresa (información confidencial, datos de clientes, cláusulas de riesgo, lenguaje inclusivo), sin afirmaciones legales nuevas.',
+      'Dos frases de las explicaciones que nombraban el caso de RR. HH. quedan en términos generales.',
+    ],
+    porque: 'Con la ruta crítica completa, una persona de cualquier familia puede hacer el núcleo del máster con encargos de su propio trabajo.',
+    concepto: 'Cobertura completa antes que profundidad parcial', pilar: null,
   },
 ];
