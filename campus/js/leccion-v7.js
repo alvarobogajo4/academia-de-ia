@@ -16,17 +16,17 @@ window.VistaLeccionV7 = (function () {
 
   // ---------- Piezas de una sesión ----------
   // El caso: dónde se atasca el encargo en esta sesión
-  const problema = (t) => `<div class="sin-corte print-color rounded-xl bg-suave px-5 py-4"><p class="text-[13px] font-semibold text-accion">El caso</p><p class="mt-1 text-[16px] leading-relaxed text-tinta">${t}</p></div>`;
+  const problema = (t) => `<div class="sin-corte border-b border-t border-b-linea border-t-navy py-4"><p class="text-[13px] font-semibold text-accion">El caso</p><p class="lectura mt-1 text-[17px] leading-relaxed text-tinta">${t}</p></div>`;
 
   // Dilo como un experto: el término del oficio y cómo decirlo en tres registros
   function dilo(D) {
     const reg = [['Con tu equipo', D.equipo], ['Con un perfil técnico', D.tecnico], ['Con dirección', D.direccion]];
-    return `<div class="sin-corte overflow-hidden rounded-xl border-2 border-navy">
-      <div class="px-5 pb-4 pt-5"><p class="text-[13px] font-semibold text-accion">Dilo como un experto</p>
-        <p class="mt-1 font-serif text-[26px] leading-tight text-navy">${D.termino}${D.en ? ` <span class="font-sans text-base font-normal text-tenue">(${D.en})</span>` : ''}</p>
-        <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-tinta">${D.define}</p></div>
-      <div class="grid border-t border-linea sm:grid-cols-3">${reg.map(([q, t], i) => `<div class="p-5 ${i ? 'border-t border-linea sm:border-l sm:border-t-0' : ''}">
-        <p class="text-[13px] font-semibold text-tenue">${q}</p><p class="lectura mt-1.5 text-[15.5px] leading-relaxed text-tinta">«${t}»</p></div>`).join('')}</div></div>`;
+    return `<div class="sin-corte print-color overflow-hidden rounded-3xl bg-acento text-white">
+      <div class="px-6 pb-5 pt-6"><p class="text-[13px] font-medium text-white/80">Dilo como un experto</p>
+        <p class="mt-1 font-serif text-[28px] leading-tight">${D.termino}${D.en ? ` <span class="font-sans text-base font-normal text-white/75">(${D.en})</span>` : ''}</p>
+        <p class="lectura mt-2 max-w-2xl text-[16.5px] leading-relaxed text-white/90">${D.define}</p></div>
+      <div class="grid border-t border-white/20 sm:grid-cols-3">${reg.map(([q, t], i) => `<div class="p-5 ${i ? 'border-t border-white/20 sm:border-l sm:border-t-0' : ''}">
+        <p class="text-[13px] font-medium text-white/75">${q}</p><p class="lectura mt-1.5 text-[15.5px] leading-relaxed text-white">«${t}»</p></div>`).join('')}</div></div>`;
   }
 
   // Ejemplo: antes y después, o ejemplo resuelto (formato v6)
@@ -47,11 +47,11 @@ window.VistaLeccionV7 = (function () {
       ${problema(S.problema)}
       <div class="space-y-5">${lectura(S.idea)}</div>
       ${S.visual ? V().visual(S.visual) : ''}
-      ${S.porDentro ? `<section class="space-y-4 border-l-4 border-navy pl-5">${sub('Por dentro', ' <span class="font-sans text-base font-normal text-tenue">· por qué funciona</span>')}${lectura(S.porDentro)}</section>` : ''}
+      ${S.porDentro ? `<section class="space-y-4 border-l-2 border-acento pl-5">${sub('Por dentro', ' <span class="font-sans text-base font-normal text-tenue">· por qué funciona</span>')}${lectura(S.porDentro)}</section>` : ''}
       ${S.ejemplo ? `<section class="space-y-4">${sub(S.ejemplo.tipo === 'resuelto' ? 'Míralo hecho' : 'Antes y después')}${ejemplo(S.ejemplo)}</section>` : ''}
       ${S.dilo ? dilo(S.dilo) : ''}
       ${S.comprueba?.length ? `<section class="space-y-4">${sub('Compruébalo')}${S.comprueba.map((P, i) => I().pintar(P, `${L.id}:${S.id}:${i}`, imprimir)).join('')}</section>` : ''}
-      ${S.llevate ? `<div class="sin-corte print-color rounded-xl bg-navy px-6 py-5 text-white"><p class="text-[13px] font-semibold text-white/70">Para llevarte</p><p class="mt-1 text-[17px] font-semibold leading-relaxed">${S.llevate}</p></div>` : ''}
+      ${S.llevate ? `<div class="sin-corte print-color rounded-3xl border border-acento bg-oro px-6 py-5"><p class="text-[13px] font-medium text-accion">Para llevarte</p><p class="mt-1 text-[18px] font-medium leading-relaxed text-navy">${S.llevate}</p></div>` : ''}
     </div>`;
   }
 
@@ -86,7 +86,7 @@ window.VistaLeccionV7 = (function () {
       <section class="space-y-4">${sub('Con tu propio trabajo')}
         <div class="space-y-3">${L.practica.map(([t, d, m], i) => `
           <label class="sin-corte flex cursor-pointer gap-4 rounded-xl border border-linea bg-white p-4 hover:border-navy">
-            ${imprimir ? '<span class="mt-1 h-4 w-4 shrink-0 rounded border-2 border-navy"></span>' : `<input type="checkbox" data-practica="${i}" ${hechos.includes(i) ? 'checked' : ''} class="mt-1 h-5 w-5 shrink-0 accent-[#1E8A5A]">`}
+            ${imprimir ? '<span class="mt-1 h-4 w-4 shrink-0 rounded border-2 border-navy"></span>' : `<input type="checkbox" data-practica="${i}" ${hechos.includes(i) ? 'checked' : ''} class="mt-1 h-5 w-5 shrink-0 accent-[#0E6680]">`}
             <span><span class="font-semibold text-navy">${t}</span> <span class="text-sm text-tenue">· ${m} min</span>
             <span class="mt-1 block text-[15px] leading-relaxed text-tenue">${d}</span></span></label>`).join('')}</div></section>
       ${imprimir ? '' : V().decideTu(L)}
@@ -177,9 +177,9 @@ window.VistaLeccionV7 = (function () {
           : `<p class="mt-1 font-semibold text-navy">${L.titulo}</p>`}
         </header>
         <nav aria-label="Etapas de la lección" class="no-imprimir mb-10 border-b border-linea">
-          <ol class="flex flex-wrap gap-x-1">${Es.map(([e, t], i) => `<li><a href="${enlace(e)}" title="${t}" ${e === actual ? 'aria-current="step"' : ''}
-            class="-mb-px flex items-center gap-2 border-b-[3px] px-2.5 py-2.5 text-sm ${e === actual ? 'border-acento font-semibold text-navy' : 'border-transparent text-tenue hover:text-navy'}">
-            <span aria-hidden="true" class="grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold ${hecha(L, e) ? 'bg-ok text-white' : e === actual ? 'bg-navy text-white' : 'border border-linea'}">${hecha(L, e) ? '✓' : i === 0 ? '·' : e === 'taller' ? 'T' : e === 'cierre' ? 'C' : i}</span><span class="${e === actual ? '' : 'sr-only sm:not-sr-only'}">${t}</span></a></li>`).join('')}</ol>
+          <ol class="flex flex-wrap gap-1.5 pb-4">${Es.map(([e, t], i) => `<li><a href="${enlace(e)}" title="${t}" ${e === actual ? 'aria-current="step"' : ''}
+            class="flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13.5px] ${e === actual ? 'border-acento bg-acento font-medium text-sobre' : hecha(L, e) ? 'border-ok text-ok hover:bg-white' : 'border-linea text-tenue hover:border-navy hover:text-navy'}">
+            <span aria-hidden="true">${hecha(L, e) ? '✓' : e === actual ? '' : i === 0 ? '·' : e === 'taller' ? 'T' : e === 'cierre' ? 'C' : i}</span><span class="${e === actual ? '' : 'sr-only sm:not-sr-only'}">${t}</span></a></li>`).join('')}</ol>
         </nav>
         <div id="etapa">${etapaHtml(L, actual, false)}</div>
         <footer class="mt-14 space-y-6 border-t border-linea pt-8">

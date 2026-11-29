@@ -106,7 +106,7 @@ window.VistaModulo = (function () {
       ${cabecera(mid, `Módulo ${mid} · Cierre`, 'Lo que te llevas del módulo', M.titulo)}
       <div class="max-w-3xl space-y-14">
         <section class="space-y-4">${sub('Las ideas del módulo')}
-          <div class="print-color rounded-xl bg-navy p-6 text-white"><ol class="space-y-3 text-[16px] leading-relaxed">${S.ideas.map((r, i) => `<li class="flex gap-4"><span class="cifra text-xl text-white/50">${i + 1}</span><span>${r}</span></li>`).join('')}</ol></div>
+          <div class="banda print-color rounded-3xl bg-navy p-6 text-white"><ol class="space-y-3 text-[16px] leading-relaxed">${S.ideas.map((r, i) => `<li class="flex gap-4"><span class="cifra text-xl text-white/50">${i + 1}</span><span>${r}</span></li>`).join('')}</ol></div>
         </section>
         <section class="space-y-4">${sub(S.decision.titulo)}${tabla(S.decision.cab, S.decision.filas)}</section>
         <section class="space-y-4">${sub('Lección a lección')}

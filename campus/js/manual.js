@@ -19,7 +19,7 @@ window.VistaManual = (function () {
 
     <article class="mx-auto max-w-4xl">
       <!-- Portada -->
-      <section class="print-color flex min-h-[85vh] flex-col justify-between rounded-lg bg-navy p-10 text-white sm:p-14">
+      <section class="banda curva print-color relative flex min-h-[85vh] flex-col justify-between overflow-hidden rounded-3xl bg-navy p-10 text-white sm:p-14">
         <p class="text-sm font-semibold tracking-wide text-white/70">ACADEMIA DE IA · MÁSTER EN ARQUITECTURA DE IA</p>
         <div>
           <p class="font-serif text-7xl font-semibold text-white/25">${mid}</p>
