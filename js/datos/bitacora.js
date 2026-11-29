@@ -893,4 +893,15 @@ const BITACORA = [
     porque: 'Leer y reconocer no es lo mismo que producir: al escribir un prompt hay que recuperar lo aprendido sin ayuda, y eso solo se entrena practicándolo (práctica de recuperación) y con una ayuda a mano en el momento de uso.',
     concepto: 'Práctica de recuperación y ayudas en el momento de uso', pilar: null,
   },
+  {
+    fecha: '2026-11-29', titulo: 'Una academia para cualquier puesto: limpieza previa',
+    hicimos: [
+      'El nombre del sistema interno de RR. HH. se sustituye por «el sistema de RR. HH.» en todo el campus (98 menciones en 41 archivos) y la regla de CLAUDE.md pasa a pedir la forma general de una exportación, sin nombres reales de personas, empresas ni sistemas.',
+      'Los roles muestran a cualquier persona un «qué falta» general; la versión personal del alumno, su fecha objetivo y la guía de CV se mueven al contenido protegido y solo se ven en la cuenta del propietario.',
+      'En las 20 lecciones de la ruta crítica, 33 frases de explicación que citaban el caso de RR. HH. quedan en términos generales; el caso sigue en el encargo, los ejemplos y los ejercicios, que son lo que cambiará por familia de puesto.',
+      'Un nombre de persona de aspecto real en un ejercicio se sustituye por un hueco ficticio.',
+    ],
+    porque: 'Antes de crear casos por familia (Finanzas, Datos, Automatización…), la explicación tiene que valer para todos y no puede llevar datos personales ni nombres internos.',
+    concepto: 'Separar método y caso; minimización de datos personales', pilar: null,
+  },
 ];

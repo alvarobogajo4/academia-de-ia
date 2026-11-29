@@ -18,7 +18,7 @@ window.LECCIONES_V5['01-00'] = {
   apertura: {
     encargo: [
       'Lunes, 9:00. Tu responsable te deja tres peticiones antes de entrar a una reunión:',
-      '<strong>1.</strong> Un texto para el boletín interno sobre el nuevo plan de formación. <strong>2.</strong> Unir en un Excel los doce CSV mensuales de altas exportados de People Connect, con una pestaña por mes y el total por departamento. <strong>3.</strong> Que, a partir de ahora, cada solicitud de certificado de empresa que llegue al buzón de RR. HH. se clasifique sola y vaya a la persona que la tramita.',
+      '<strong>1.</strong> Un texto para el boletín interno sobre el nuevo plan de formación. <strong>2.</strong> Unir en un Excel los doce CSV mensuales de altas exportados del sistema de RR. HH., con una pestaña por mes y el total por departamento. <strong>3.</strong> Que, a partir de ahora, cada solicitud de certificado de empresa que llegue al buzón de RR. HH. se clasifique sola y vaya a la persona que la tramita.',
       'Las tres se pueden hacer con Claude. Pero no en el mismo sitio, ni pidiéndolas igual. Esta lección es la brújula de todo el máster: antes de escribir un prompt, saber dónde estás y en qué momento.',
     ],
     preguntas: [
@@ -129,7 +129,7 @@ window.LECCIONES_V5['01-00'] = {
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['A Cowork: «Mira la carpeta de altas y a ver qué puedes hacer».',
-         'En la carpeta «Altas 2026» hay un CSV por mes exportado de People Connect.\nCrea un único Excel con una pestaña por mes y otra con el total por departamento.\nTerminado cuando: el total de altas coincide con la suma de los 12 archivos.\nNo modifiques ni borres los originales.\nAntes de empezar, dime tu plan en tres pasos.\nAl acabar, dime el total y si algún mes tenía columnas distintas.',
+         'En la carpeta «Altas 2026» hay un CSV por mes exportado del sistema de RR. HH.\nCrea un único Excel con una pestaña por mes y otra con el total por departamento.\nTerminado cuando: el total de altas coincide con la suma de los 12 archivos.\nNo modifiques ni borres los originales.\nAntes de empezar, dime tu plan en tres pasos.\nAl acabar, dime el total y si algún mes tenía columnas distintas.',
          'resultado concreto, criterio de terminado verificable, qué no tocar, plan antes de actuar e informe final con la cifra de control.'],
       ] },
       dilo: {
@@ -142,7 +142,7 @@ window.LECCIONES_V5['01-00'] = {
       comprueba: [
         { tipo: 'detectar', p: 'Este encargo a un agente tiene una línea que hará que no puedas saber si ha terminado bien. ¿Cuál?',
           lineas: [
-            'En la carpeta «Bajas 2026» hay un CSV por mes exportado de People Connect.',
+            'En la carpeta «Bajas 2026» hay un CSV por mes exportado del sistema de RR. HH.',
             'Crea un Excel con el total de bajas por motivo y por mes.',
             'Terminado cuando: lo tengas todo listo.',
             'No modifiques ni borres los originales.',

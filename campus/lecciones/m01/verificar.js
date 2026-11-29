@@ -46,7 +46,7 @@ window.LECCIONES_V5['01-05'] = {
       ] },
       porDentro: [
         'El motivo está en cómo funciona el modelo. Cuando trabaja sobre tu documento, cada afirmación puede apoyarse en un fragmento concreto que está en su contexto. Cuando responde de memoria, recurre a su conocimiento paramétrico: mezclado, sin fuente y con fecha de corte.',
-        'Y el tono no ayuda a distinguirlo: escribe con la misma seguridad cuando acierta y cuando rellena. En RR. HH. esto pesa más que en otros ámbitos, porque un plazo legal o una cifra mal dada afecta a personas.',
+        'Y el tono no ayuda a distinguirlo: escribe con la misma seguridad cuando acierta y cuando rellena. Esto pesa más cuando el resultado afecta a personas o a dinero: un plazo legal o una cifra mal dada tiene consecuencias.',
       ],
       dilo: {
         termino: 'Calibración de la confianza', en: 'trust calibration',
@@ -96,7 +96,7 @@ window.LECCIONES_V5['01-05'] = {
         define: 'Exigir que cada afirmación del modelo vaya acompañada del fragmento literal de la fuente que la respalda, y retirar las que no lo tengan.',
         equipo: 'Cada dato que sale de un documento, con la frase exacta y el artículo de donde sale.',
         tecnico: 'Separamos extracción de citas y generación, restringimos al material aportado y descartamos las afirmaciones sin respaldo textual.',
-        direccion: 'Cada respuesta que damos a la plantilla sobre el convenio se puede rastrear hasta el artículo que la respalda.',
+        direccion: 'Cada respuesta que damos sobre una norma se puede rastrear hasta el artículo que la respalda.',
       },
       comprueba: [
         { tipo: 'detectar', p: 'Esta petición para las preguntas frecuentes deja una puerta abierta a la invención. ¿Qué línea?',
@@ -118,7 +118,7 @@ window.LECCIONES_V5['01-05'] = {
       pregunta: '¿Cómo compruebo sin rehacer todo el trabajo?',
       problema: 'El documento tiene doce preguntas y el boletín, una cifra. Releerlo todo con lupa lleva una tarde. No comprobar nada es un riesgo inaceptable.',
       idea: [
-        'Verificar bien no es releerlo todo, sino <strong>comprobar a fondo lo que sería grave si estuviera mal</strong>. Primero, marca lo crítico: cifras, plazos, nombres y normativa. Después, compruébalo contra la fuente: cada plazo contra el artículo citado y la cifra de absentismo contra la exportación.',
+        'Verificar bien no es releerlo todo, sino <strong>comprobar a fondo lo que sería grave si estuviera mal</strong>. Primero, marca lo crítico: cifras, plazos, nombres y normativa. Después, compruébalo contra la fuente: cada plazo contra el artículo citado y cada cifra contra los datos de origen.',
         'Para las cifras hay dos reglas. Que se calculen <strong>con código</strong> (Claude ejecuta el cálculo y puedes ver la fórmula), no «de cabeza». Y <strong>cuadrar</strong> al menos un total contra la fuente: si el total de días de ausencia coincide con la exportación, el cálculo descansa sobre los datos correctos.',
       ],
       porDentro: [
@@ -130,7 +130,7 @@ window.LECCIONES_V5['01-05'] = {
         define: 'Concentrar la comprobación en las partes de un resultado cuyo error tendría consecuencias (cifras, plazos, normativa, nombres), contrastándolas con la fuente original.',
         equipo: 'No lo releemos todo: comprobamos a fondo las cifras y los plazos contra su fuente.',
         tecnico: 'Priorizamos la verificación por impacto: cálculos ejecutados y cuadrados contra el origen, normativa contra la fuente oficial y revisión ligera del resto.',
-        direccion: 'Ninguna cifra ni plazo sale a la plantilla o a dirección sin comprobar contra su fuente.',
+        direccion: 'Ninguna cifra ni plazo sale del equipo sin comprobar contra su fuente.',
       },
       comprueba: [
         { tipo: 'ordenar', p: 'Ordena la revisión del documento y del boletín antes de enviarlos.',

@@ -1,5 +1,5 @@
 // Lección 06.5 · Skills para agentes — formato v7 (docs/plan-v7.md, 2026-11-27).
-// Encargo que recorre la lección: el procedimiento de limpieza de las exportaciones de People Connect, copiado en cuatro CLAUDE.md.
+// Encargo que recorre la lección: el procedimiento de limpieza de las exportaciones del sistema de RR. HH., copiado en cuatro CLAUDE.md.
 // Fuentes verificadas el 2026-11-27: Claude Code · Skills (carpeta con SKILL.md; el cuerpo se carga solo al usarse; .claude/skills,
 // ~/.claude/skills y plugins; disable-model-invocation, user-invocable, context: fork, allowed-tools, paths, $ARGUMENTS; SKILL.md
 // de menos de 500 líneas; estándar abierto Agent Skills; .claude/commands sigue funcionando) y Subagents (el campo skills inyecta
@@ -17,7 +17,7 @@ window.LECCIONES_V5['06-05'] = {
 
   apertura: {
     encargo: [
-      'Cada exportación de People Connect necesita la misma <strong>limpieza</strong> antes de analizarla: fechas que vienen como texto, códigos de centro que hay que traducir, altas duplicadas por cambios de sociedad, columnas que sobran. Son <strong>doce pasos</strong>.',
+      'Cada exportación del sistema de RR. HH. necesita la misma <strong>limpieza</strong> antes de analizarla: fechas que vienen como texto, códigos de centro que hay que traducir, altas duplicadas por cambios de sociedad, columnas que sobran. Son <strong>doce pasos</strong>.',
       'Los has escrito en el CLAUDE.md de cuatro proyectos distintos (rotación, absentismo, clima y formación). Hoy descubres que ya no coinciden: en dos de ellos actualizaste la tabla de centros y en los otros no. Y tu subagente revisor de cifras (lección 06.4) no conoce ninguno.',
     ],
     preguntas: [
@@ -80,7 +80,7 @@ window.LECCIONES_V5['06-05'] = {
       ],
       porDentro: [
         'Una skill puede recibir argumentos: lo que escribes después de /nombre llega a la skill como <strong>$ARGUMENTS</strong>. Con «/limpieza-exportacion datos/originales/2026-10.csv», la skill sabe qué archivo limpiar sin que lo expliques cada vez.',
-        'La descripción decide si la skill se activa sola. «Limpieza de datos» es ambigua; «Limpia una exportación de People Connect antes de analizarla: fechas, centros, duplicados. Úsala cuando haya una exportación nueva» le dice a Claude exactamente cuándo.',
+        'La descripción decide si la skill se activa sola. «Limpieza de datos» es ambigua; «Limpia una exportación del sistema de RR. HH. antes de analizarla: fechas, centros, duplicados. Úsala cuando haya una exportación nueva» le dice a Claude exactamente cuándo.',
       ],
       dilo: {
         termino: 'Procedimiento empaquetado', en: 'packaged procedure',
@@ -99,7 +99,7 @@ window.LECCIONES_V5['06-05'] = {
           ],
           fallo: 1,
           porque: 'La descripción es lo único que Claude ve hasta cargarla, y no dice qué exportación ni cuándo usarla.',
-          arreglo: '«Limpia una exportación de People Connect antes de analizarla (fechas, centros, duplicados). Úsala cuando haya una exportación nueva.»' },
+          arreglo: '«Limpia una exportación del sistema de RR. HH. antes de analizarla (fechas, centros, duplicados). Úsala cuando haya una exportación nueva.»' },
       ],
       llevate: 'SKILL.md con nombre y descripción que diga cuándo usarla; lo largo, en archivos de apoyo; menos de 500 líneas; $ARGUMENTS para la entrada.',
     },
@@ -145,7 +145,7 @@ window.LECCIONES_V5['06-05'] = {
     comprueba: [
       { tipo: 'mejorar', p: 'Reescribe este SKILL.md.',
         original: '---\nname: informe\ndescription: Informes.\n---\nHaz el informe de rotación como siempre, con las definiciones de siempre. [pegadas aquí 400 líneas de definiciones y ejemplos]',
-        modelo: '---\nname: informe-rotacion\ndescription: Genera el informe mensual de rotación a partir de la exportación de People Connect. Úsala cuando pidan el informe de rotación de un mes.\n---\n# Informe de rotación\nMes: $ARGUMENTS (formato AAAA-MM).\n1. Limpia la exportación con la skill limpieza-exportacion.\n2. Calcula la rotación con las definiciones de definiciones.md.\n3. Ejecuta python pruebas/cuadrar.py y enseña la salida.\n4. Redacta el resumen con plantilla-informe.md.\nNunca incluyas nombres ni IDs de empleados.',
+        modelo: '---\nname: informe-rotacion\ndescription: Genera el informe mensual de rotación a partir de la exportación del sistema de RR. HH. Úsala cuando pidan el informe de rotación de un mes.\n---\n# Informe de rotación\nMes: $ARGUMENTS (formato AAAA-MM).\n1. Limpia la exportación con la skill limpieza-exportacion.\n2. Calcula la rotación con las definiciones de definiciones.md.\n3. Ejecuta python pruebas/cuadrar.py y enseña la salida.\n4. Redacta el resumen con plantilla-informe.md.\nNunca incluyas nombres ni IDs de empleados.',
         mira: [
           'Nombre y descripción que dicen qué hace y cuándo.',
           '«Como siempre» se convierte en pasos numerados.',
@@ -199,7 +199,7 @@ window.LECCIONES_V5['06-05'] = {
     ] },
     plantillas: [
       { tipo: 'Plantilla', nombre: 'SKILL.md de un informe recurrente', uso: '.claude/skills/informe-rotacion/SKILL.md',
-        texto: '---\nname: informe-rotacion\ndescription: Genera el informe mensual de rotación a partir de la exportación de People Connect. Úsala cuando pidan el informe de rotación de un mes.\n---\n# Informe de rotación\nMes: $ARGUMENTS (formato AAAA-MM).\n\n1. Copia la exportación del mes de datos/originales/ a datos/trabajo/.\n2. Calcula la rotación con las definiciones de definiciones.md.\n3. Ejecuta python pruebas/cuadrar.py y enseña la salida.\n4. Redacta el resumen con la plantilla de plantilla-informe.md.\nNunca incluyas nombres ni IDs de empleados.' },
+        texto: '---\nname: informe-rotacion\ndescription: Genera el informe mensual de rotación a partir de la exportación del sistema de RR. HH. Úsala cuando pidan el informe de rotación de un mes.\n---\n# Informe de rotación\nMes: $ARGUMENTS (formato AAAA-MM).\n\n1. Copia la exportación del mes de datos/originales/ a datos/trabajo/.\n2. Calcula la rotación con las definiciones de definiciones.md.\n3. Ejecuta python pruebas/cuadrar.py y enseña la salida.\n4. Redacta el resumen con la plantilla de plantilla-informe.md.\nNunca incluyas nombres ni IDs de empleados.' },
       { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Pedir a Claude que cree una skill', uso: 'Para empaquetar un procedimiento que ya has hecho con él.',
         texto: 'Convierte lo que acabamos de hacer en una skill en .claude/skills/[nombre]/.\nSKILL.md con: descripción (qué hace y cuándo usarla), pasos numerados y comprobaciones.\nLo largo (definiciones, ejemplos) en archivos aparte citados desde SKILL.md.\nNo incluyas datos reales en los ejemplos.' },
     ],

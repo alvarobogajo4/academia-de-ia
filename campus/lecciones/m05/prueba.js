@@ -2,7 +2,7 @@
 window.PRUEBAS_V5['05'] = {
   aprobado: 70,
   preguntas: [
-    { d: '05.1 · D2', p: 'Arrancas un proyecto con exportaciones de People Connect. ¿Dónde van los archivos originales?',
+    { d: '05.1 · D2', p: 'Arrancas un proyecto con exportaciones del sistema de RR. HH. ¿Dónde van los archivos originales?',
       o: ['Junto a los informes que genera Claude', 'En datos/originales, en solo lectura y fuera de git; Claude trabaja con copias en datos/trabajo', 'En el repositorio, para no perderlos', 'Dentro de CLAUDE.md'], c: 1,
       e: 'Separar originales (solo lectura, sin subirlos) de copias de trabajo evita modificarlos por error y que datos personales lleguen al repositorio.' },
     { d: '05.A1 · D5', p: 'En el caso de esta academia, ¿cómo se comprobó que un alumno no puede leer el progreso de otro?',

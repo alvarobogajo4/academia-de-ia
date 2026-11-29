@@ -1,6 +1,35 @@
 // Guía de CV y LinkedIn por familia de rol (contenido protegido: viaja con el módulo 08, solo con sesión).
 // Parte del perfil real del alumno (LinkedIn, 2026-11-26). Los [huecos] son resultados que aún hay que medir; nunca datos de la empresa.
 window.CV_ROLES = {
+  // Qué te falta fuera de la academia, en tu caso (antes en js/datos/competencias.js, que es público; movido el 2026-11-29)
+  faltaPersonal: {
+    'people-analytics': 'Casos de análisis con IA y cifras verificadas en tu portafolio.',
+    'hr-data-reporting': 'Reporting automatizado y calidad del dato maestro.',
+    'workforce-planning': 'Escenarios de plantilla: tu experiencia los respalda; la academia aporta la automatización.',
+    'hris-analyst': 'Conocimiento funcional del sistema de RR. HH.: se aprende en el puesto.',
+    'hr-automation': 'Lo que mejor cubre la academia: falta el portafolio con dos procesos automatizados y medidos.',
+    'hr-digital': 'Experiencia con proveedores y proyectos de adopción.',
+    'total-rewards': 'Registro retributivo, brecha salarial y transparencia retributiva (RDL 39/2026, pendiente de verificar en el BOE).',
+    'talent-intelligence': 'La IA en selección es de alto riesgo según el AI Act: gobierno muy sólido.',
+    'hr-fpa': 'Tu experiencia lo sostiene; la academia aporta la automatización y la IA.',
+    'fpa': 'Contabilidad de gestión: viene de tu grado y tu experiencia, no de la academia.',
+    'financial-data': 'Tu experiencia en banca y tu plataforma de análisis de empresas como portafolio.',
+    'bi-analyst': 'Power BI lo cubre tu máster; la academia aporta la IA aplicada.',
+    'business-data': 'Casos de negocio con datos fuera de RR. HH.',
+    'data-governance': 'Marcos de gobierno del dato (fuera del objetivo principal de la academia).',
+    'analytics-engineer': 'Exige SQL y modelado avanzados: fuera del objetivo «sin programar».',
+    'power-platform': 'Una certificación oficial de Power Platform (comprobar cuál sigue vigente).',
+    'ai-business-analyst': 'Dos casos especificados, construidos y evaluados.',
+    'ai-product': 'Historias de usuario y priorización; tus tres proyectos ayudan.',
+    'ai-adoption': 'Un programa de formación medido en tu equipo.',
+    'ai-governance': 'ISO/IEC 42001 y el marco de riesgos de IA del NIST (fase 3 del plan).',
+    'process-analyst': 'BPMN, SIPOC y process mining (fase 3 del plan).',
+    'consultor-data-ai': 'Contar tus casos como propuestas para un cliente; tu experiencia comercial en banca suma.',
+    'consultor-hr-transformation': 'Procesos de RR. HH. de extremo a extremo y gestión del cambio.',
+    'consultor-power-platform': 'Certificación de Power Platform.',
+    'ai-trainer': 'Esta academia como prueba de diseño formativo.',
+  },
+  objetivo: 'marzo de 2027',
   aviso: 'Rellena los [huecos] solo con cifras que hayas medido y puedas explicar en una entrevista. Nada de datos de [empresa]: si un logro necesita datos internos para entenderse, cuéntalo con porcentajes o en una entrevista, no en el CV. Los proyectos del portafolio se presentan como lo que son: proyectos con datos ficticios.',
   formacion: 'Grado en Economía (Universidad de Salamanca) · Máster en Data Analytics & BI (Universidad Camilo José Cela) · The Future Leaders MBA (thePower) · Claude Code 101 (Claude Academy)',
   familias: {

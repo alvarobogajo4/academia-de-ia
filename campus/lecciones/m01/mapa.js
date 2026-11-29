@@ -192,7 +192,7 @@ window.LECCIONES_V5['01-06'] = {
     ] },
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Mapa de tareas y superficies', uso: 'Para ordenar tu forma de trabajar con Claude.',
-        texto: 'Tarea | Frecuencia | Dónde están los datos | Superficie | ¿Aprobada en mi empresa?\n[informe mensual] | mensual | exportación People Connect | Claude Code | [sí/no]\n[comunicado] | semanal | mis notas | Chat | sí\n[...] | | | |' },
+        texto: 'Tarea | Frecuencia | Dónde están los datos | Superficie | ¿Aprobada en mi empresa?\n[informe mensual] | mensual | exportación del sistema de RR. HH. | Claude Code | [sí/no]\n[comunicado] | semanal | mis notas | Chat | sí\n[...] | | | |' },
     ],
   },
   repaso: [

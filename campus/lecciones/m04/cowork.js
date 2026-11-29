@@ -17,7 +17,7 @@ window.LECCIONES_V5['04-04'] = {
 
   apertura: {
     encargo: [
-      'El comité de empresa pide un <strong>dossier de horas extra</strong> de los dos últimos años: evolución mensual por área, las diez secciones con más horas y una presentación para la reunión. Tienes <strong>24 exportaciones mensuales</strong> de People Connect, cada una con un formato ligeramente distinto.',
+      'El comité de empresa pide un <strong>dossier de horas extra</strong> de los dos últimos años: evolución mensual por área, las diez secciones con más horas y una presentación para la reunión. Tienes <strong>24 exportaciones mensuales</strong> del sistema de RR. HH., cada una con un formato ligeramente distinto.',
       'Hacerlo a mano te llevaría dos días. Con Cowork, describes el resultado y Claude planifica y ejecuta los pasos: unir las exportaciones, limpiarlas, calcular y preparar el Excel y la presentación. Tu carpeta Documentos tiene, además, las nóminas de tu área y las evaluaciones del desempeño.',
     ],
     preguntas: [

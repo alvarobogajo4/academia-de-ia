@@ -34,7 +34,10 @@ window.VistaRoles = (function () {
   }
 
   const barra = (pct) => `<div class="h-2 overflow-hidden rounded-full bg-suave"><div class="h-full rounded-full ${pct >= 80 ? 'bg-ok' : 'bg-navy'}" style="width:${pct}%"></div></div>`;
-  const etiquetaPrioridad = (p) => ['', 'Objetivo · marzo de 2027', 'Con algo más de experiencia', 'Opcional o más adelante'][p];
+  // Lo personal (CV, fecha objetivo y qué te falta en tu caso) solo en la cuenta del propietario del campus (admin)
+  const propio = () => !!(window.Acceso?.usuario?.admin && window.CV_ROLES);
+  const prioridad1 = () => (propio() && window.CV_ROLES.objetivo ? `Objetivo · ${window.CV_ROLES.objetivo}` : 'Encaje directo');
+  const etiquetaPrioridad = (p) => ['', prioridad1(), 'Con algo más de experiencia', 'Opcional o más adelante'][p];
 
   // Guía de CV y LinkedIn de la familia del rol (window.CV_ROLES, contenido protegido del módulo 08)
   function guiaCV(r) {
@@ -67,8 +70,8 @@ window.VistaRoles = (function () {
       <ul class="space-y-3">${r.clave.map((c) => linea(c, 'clave')).join('')}${r.importante.map((c) => linea(c, 'importante')).join('')}</ul>
       ${sp ? `<a href="#/leccion/${sp.siguiente.id}" class="flex items-center justify-between gap-3 rounded-md bg-suave px-4 py-3 hover:bg-linea/60">
         <span class="min-w-0 text-[15px]"><span class="block text-xs text-tenue">Siguiente paso · refuerza ${sp.c} ${esc(comp(sp.c).titulo)}</span><span class="font-medium text-navy">${window.C.etiqueta(sp.siguiente)} · ${esc(sp.siguiente.titulo)}</span></span><span class="text-accion">→</span></a>` : ''}
-      <p class="text-[15px]"><span class="font-semibold text-navy">Fuera de la academia:</span> ${esc(r.falta)}</p>
-      ${guiaCV(r)}
+      <p class="text-[15px]"><span class="font-semibold text-navy">Fuera de la academia:</span> ${esc((propio() && window.CV_ROLES.faltaPersonal?.[r.id]) || r.falta)}</p>
+      ${propio() ? guiaCV(r) : ''}
       <button data-rol="${r.id}" class="text-sm text-tenue underline hover:text-navy">Quitar de mis roles</button>
     </article>`;
   }
@@ -86,7 +89,7 @@ window.VistaRoles = (function () {
       <div class="space-y-12">
         <section class="space-y-4"><h2 class="font-serif text-2xl font-semibold text-navy">Mis roles</h2>
           ${mios.length ? `<div class="grid gap-6 xl:grid-cols-2">${mios.map(tarjetaRol).join('')}</div>`
-            : `<p class="rounded-lg bg-suave p-5 text-[15px]">Aún no has elegido ningún rol. Empieza por los marcados como <strong>Objetivo · marzo de 2027</strong> en el catálogo de abajo.</p>`}
+            : `<p class="rounded-lg bg-suave p-5 text-[15px]">Aún no has elegido ningún rol. Empieza por los marcados como <strong>${prioridad1()}</strong> en el catálogo de abajo.</p>`}
         </section>
         <section class="space-y-4"><div><h2 class="font-serif text-2xl font-semibold text-navy">Mapa de competencias</h2>
           <p class="mt-1 text-[15px] text-tenue">Las 12 competencias que piden estos puestos. Cada lección indica cuáles trabaja; las opcionales no cuentan.</p></div>

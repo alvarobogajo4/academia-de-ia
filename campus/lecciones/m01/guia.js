@@ -9,7 +9,7 @@ window.GUIAS_MODULO['01'] = {
   requisitos: [
     'Ninguno técnico: el módulo empieza desde cero.',
     'Tener acceso a Claude (claude.ai o la versión de tu empresa) para hacer los ejercicios.',
-    'Tener a mano una exportación de People Connect para crear una copia ficticia con la misma forma.',
+    'Tener a mano una exportación del sistema de RR. HH. para crear una copia ficticia con la misma forma.',
   ],
   diagnostico: [
     { l: '01-00', p: 'Necesitas unir doce CSV mensuales de altas en un Excel con totales. ¿Dónde lo haces?',
@@ -49,7 +49,7 @@ window.GUIAS_MODULO['01'] = {
   },
   proyecto: {
     titulo: 'El informe de viabilidad de un caso de IA en tu departamento',
-    enunciado: 'Elige un caso real de tu departamento en el que la IA podría ayudar (el buzón de RR. HH., el informe mensual de plantilla, un asistente de políticas) y escribe su informe de viabilidad, como lo haría un arquitecto antes de pedir presupuesto. Con datos ficticios que imiten tu exportación de People Connect. Es la suma de los entregables del módulo, aplicada a un solo caso.',
+    enunciado: 'Elige un caso real de tu departamento en el que la IA podría ayudar (el buzón de RR. HH., el informe mensual de plantilla, un asistente de políticas) y escribe su informe de viabilidad, como lo haría un arquitecto antes de pedir presupuesto. Con datos ficticios que imiten tu exportación del sistema de RR. HH. Es la suma de los entregables del módulo, aplicada a un solo caso.',
     entrega: [
       'Dónde va el caso (chat, agente o sistema) y qué superficie aprobada usaría (01.0, 01.6).',
       'Qué datos necesita, de dónde salen y cómo se evita que invente (01.1, 01.5).',

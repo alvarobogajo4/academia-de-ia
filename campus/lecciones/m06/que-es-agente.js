@@ -84,7 +84,7 @@ window.LECCIONES_V5['06-01'] = {
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['«Montemos un agente que haga el informe mensual de absentismo».',
-         'El informe tiene siempre los mismos pasos: leer la exportación de People Connect, calcular la tasa por área, comparar con el mes anterior y redactar. Flujo de trabajo con una comprobación en código entre pasos: más barato, más rápido y da lo mismo cada mes.',
+         'El informe tiene siempre los mismos pasos: leer la exportación del sistema de RR. HH., calcular la tasa por área, comparar con el mes anterior y redactar. Flujo de trabajo con una comprobación en código entre pasos: más barato, más rápido y da lo mismo cada mes.',
          'pasos previsibles llevan a un flujo, no a un agente; la autonomía se reserva para lo que no se puede prever.'],
       ] },
       dilo: {

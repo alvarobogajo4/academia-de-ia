@@ -41,12 +41,12 @@ window.LECCIONES_V5['03-01'] = {
       visual: { tipo: 'tarjetas', numeros: false, titulo: 'Cada información en su sitio', items: [
         ['Perfil', 'Todas tus conversaciones.', '«Respuestas en español; conclusión primero»'],
         ['Proyecto', 'Las conversaciones de un tema, con sus documentos.', '«Rotación = bajas voluntarias / plantilla media»'],
-        ['Memoria', 'Lo que Claude aprende de vuestras conversaciones.', 'Que trabajas con People Connect'],
+        ['Memoria', 'Lo que Claude aprende de vuestras conversaciones.', 'Que trabajas con el sistema de RR. HH.'],
         ['Skill', 'Una tarea concreta, cuando se pide.', 'El procedimiento del informe mensual'],
         ['Mensaje', 'Solo esta petición.', '«Este mes, excluye los traslados»'],
       ] },
       porDentro: [
-        'Todo lo que está en el perfil se envía al modelo en cada conversación: ocupa contexto y compite por su atención aunque no tenga nada que ver con la tarea (lección 01.3). Por eso la definición de rotación «contamina» el correo de felicitación: Claude intenta aplicar todas sus instrucciones.',
+        'Todo lo que está en el perfil se envía al modelo en cada conversación: ocupa contexto y compite por su atención aunque no tenga nada que ver con la tarea (lección 01.3). Por eso la definición de un indicador «contamina» un correo que no tiene nada que ver: Claude intenta aplicar todas sus instrucciones.',
         'Los sitios más estrechos resuelven ese problema. Un proyecto solo carga sus instrucciones dentro del proyecto. Y una skill ni siquiera ocupa contexto hasta que se usa: Claude ve un nombre y una descripción breves y carga el procedimiento completo solo cuando la tarea lo pide.',
       ],
       dilo: {
@@ -64,7 +64,7 @@ window.LECCIONES_V5['03-01'] = {
             ['«Rotación = bajas voluntarias / plantilla media; periodos en año natural.»', 1, 'Regla de un tema: People Analytics.'],
             ['«Para el informe mensual: 1) carga la exportación, 2) calcula por área, 3) compara con el mes anterior…»', 2, 'Procedimiento de una tarea concreta.'],
             ['«Este trimestre, excluye las bajas por jubilación.»', 3, 'Solo vale para esta vez.'],
-            ['«Usa el diccionario de campos de la exportación de People Connect.»', 1, 'Documento de referencia del proyecto (conocimiento).'],
+            ['«Usa el diccionario de campos de la exportación del sistema de RR. HH.»', 1, 'Documento de referencia del proyecto (conocimiento).'],
           ] },
       ],
       llevate: 'Perfil para todo, proyecto para un tema, skill para una tarea, mensaje para hoy. La memoria la construye Claude contigo.',

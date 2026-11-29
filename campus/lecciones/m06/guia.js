@@ -8,7 +8,7 @@ window.GUIAS_MODULO['06'] = {
   requisitos: [
     'Haber hecho el módulo 05 (proyectos grandes): CLAUDE.md, fases y git.',
     'Tener Claude Code instalado y un proyecto de prueba con al menos un commit.',
-    'Datos ficticios con la forma de las exportaciones de People Connect para practicar.',
+    'Datos ficticios con la forma de las exportaciones del sistema de RR. HH. para practicar.',
   ],
   diagnostico: [
     { l: '06-01', p: 'El informe mensual de absentismo tiene siempre los mismos pasos. ¿Qué montas?',

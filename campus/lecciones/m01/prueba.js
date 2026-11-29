@@ -3,7 +3,7 @@ window.PRUEBAS_V5['01'] = {
   aprobado: 70,
   preguntas: [
     { d: '01.1 · D5', p: 'Preguntas a Claude la rotación de Logística sin darle datos y responde con una cifra. ¿Qué ha pasado?',
-      o: ['Ha consultado People Connect', 'No conoce tus datos: probablemente ha rellenado con algo plausible', 'La sabe por su entrenamiento', 'Es la media del sector'], c: 1,
+      o: ['Ha consultado el sistema de RR. HH.', 'No conoce tus datos: probablemente ha rellenado con algo plausible', 'La sabe por su entrenamiento', 'Es la media del sector'], c: 1,
       e: 'Lo de tu empresa solo lo sabe si se lo das; sin datos, puede inventar.' },
     { d: '01.1 · D3', p: '¿Qué instrucción reduce más las invenciones al preguntar por datos?',
       o: ['«Sé muy preciso»', '«Si un dato no está en lo que te doy, dime cuál falta; no lo supongas»', '«Piensa mucho»', '«Responde rápido»'], c: 1,

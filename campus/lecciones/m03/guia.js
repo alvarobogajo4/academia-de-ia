@@ -43,7 +43,7 @@ window.GUIAS_MODULO['03'] = {
   },
   proyecto: {
     titulo: 'El espacio de trabajo con IA de un proceso de tu equipo',
-    enunciado: 'Elige un proceso de tu equipo que produzca un documento recurrente (el informe mensual de plantilla, las respuestas a consultas, el plan de formación) y monta su espacio de trabajo completo en Claude, con datos ficticios que imiten tu exportación de People Connect. Es la suma de los entregables del módulo, aplicada a un solo proceso.',
+    enunciado: 'Elige un proceso de tu equipo que produzca un documento recurrente (el informe mensual de plantilla, las respuestas a consultas, el plan de formación) y monta su espacio de trabajo completo en Claude, con datos ficticios que imiten tu exportación del sistema de RR. HH. Es la suma de los entregables del módulo, aplicada a un solo proceso.',
     entrega: [
       'El reparto de la información: qué va en el perfil, en el proyecto, en skills y en el mensaje (03.1).',
       'La política de memoria del proceso: qué se recuerda y qué va por escrito (03.2).',

@@ -72,12 +72,12 @@ window.LECCIONES_V5['03-03'] = {
       pregunta: '¿Qué decido al montar el proyecto?',
       problema: 'Tienes que decidir qué entra y qué no, qué dicen las instrucciones y qué no debe hacer nunca Claude dentro del proyecto. Cada decisión tiene consecuencias para diez personas.',
       idea: [
-        'Tres reglas. <strong>Un proyecto por tema estable</strong>: vacaciones y permisos juntos, porque comparten documentos y reglas; la nómina o la movilidad, aparte. <strong>Instrucciones cortas</strong> con lo que aplica a cada respuesta: fuentes, formato y límites. Y en el conocimiento, <strong>solo lo vigente y de uso constante</strong>, con nombres que digan qué es.',
+        'Tres reglas. <strong>Un proyecto por tema estable</strong>: juntos los temas que comparten documentos y reglas; aparte, los que no. <strong>Instrucciones cortas</strong> con lo que aplica a cada respuesta: fuentes, formato y límites. Y en el conocimiento, <strong>solo lo vigente y de uso constante</strong>, con nombres que digan qué es.',
         'Lo más importante de las instrucciones no es lo que Claude debe hacer, sino <strong>lo que no debe hacer</strong>: resolver excepciones que decide una persona, responder sobre temas que no son del proyecto o incluir datos de personas concretas.',
       ],
       porDentro: [
-        'Un proyecto compartido es, en pequeño, un <strong>sistema</strong>: lo van a usar personas que no lo han montado y que no conocen sus límites. Por eso se diseña pensando en los fallos: qué pasa si alguien pregunta por un centro con otro calendario, si pide una excepción o si pregunta por la nómina.',
-        'Lo que dejas fuera del conocimiento es tan importante como lo que entra. Una versión antigua de la política puede citarse por error con total seguridad. Una exportación con saldos de vacaciones expondría datos de toda la plantilla a todo el equipo.',
+        'Un proyecto compartido es, en pequeño, un <strong>sistema</strong>: lo van a usar personas que no lo han montado y que no conocen sus límites. Por eso se diseña pensando en los fallos: qué pasa si alguien pregunta por un caso con otras reglas, si pide una excepción o si pregunta por otro tema.',
+        'Lo que dejas fuera del conocimiento es tan importante como lo que entra. Una versión antigua de la política puede citarse por error con total seguridad. Un archivo con datos de personas expondría esos datos a todo el que use el proyecto.',
       ],
       ejemplo: { tipo: 'resuelto',
         titulo: 'El proyecto de consultas de vacaciones y permisos',
@@ -130,7 +130,7 @@ window.LECCIONES_V5['03-03'] = {
         define: 'Comprobar, antes de poner algo en uso, que cumple los criterios acordados con casos de resultado conocido, incluidos los casos límite que deben rechazarse.',
         equipo: 'Antes de abrirlo, le hacemos diez preguntas que sabemos responder, con tres trampa.',
         tecnico: 'Validamos el proyecto con un conjunto de preguntas con respuesta conocida, incluidos casos fuera de alcance, y lo repetimos tras cada cambio del conocimiento.',
-        direccion: 'Ninguna herramienta llega a la plantilla sin haber pasado una prueba con casos reales y trampa.',
+        direccion: 'Ninguna herramienta llega al equipo sin haber pasado una prueba con casos reales y trampa.',
       },
       comprueba: [
         { tipo: 'ordenar', p: 'Ordena los pasos para poner el proyecto en manos del equipo.',
@@ -150,7 +150,7 @@ window.LECCIONES_V5['03-03'] = {
     comprueba: [
       { tipo: 'mejorar', p: 'Reescribe estas instrucciones para un proyecto de informes mensuales de People Analytics.',
         original: 'Eres un experto en People Analytics. Ayúdame con los informes.',
-        modelo: 'Este proyecto es para los informes mensuales del equipo de People Analytics.\nDatos: exportaciones de People Connect; el diccionario de campos está en el conocimiento.\nDefiniciones:\n- Rotación = bajas voluntarias / plantilla media del periodo.\nFormato: conclusión primero; tabla con cifra, periodo, perímetro y fuente.\nReglas: nunca nombres ni IDs de empleados; si falta un dato, pregúntalo; si la petición no es de informes, dilo.',
+        modelo: 'Este proyecto es para los informes mensuales del equipo de People Analytics.\nDatos: exportaciones del sistema de RR. HH.; el diccionario de campos está en el conocimiento.\nDefiniciones:\n- Rotación = bajas voluntarias / plantilla media del periodo.\nFormato: conclusión primero; tabla con cifra, periodo, perímetro y fuente.\nReglas: nunca nombres ni IDs de empleados; si falta un dato, pregúntalo; si la petición no es de informes, dilo.',
         mira: [
           'Dice para qué es el proyecto y para quién.',
           'Remite al conocimiento en lugar de repetirlo.',
@@ -207,7 +207,7 @@ window.LECCIONES_V5['03-03'] = {
       { tipo: 'Plantilla', donde: 'sistema', nombre: 'Instrucciones de un proyecto compartido', uso: 'Instrucciones de un proyecto que usará el equipo.',
         texto: 'Este proyecto ayuda a [equipo] a [tarea].\nConocimiento (versión vigente): [documentos].\nAl responder:\n- Cita el documento y el apartado de cada afirmación.\n- Si la respuesta depende de [dato] y no lo sabes, pregúntalo.\n- Si la pregunta pide una excepción o depende de una persona concreta, no la resuelvas: indica que la decide [responsable].\n- Si la pregunta es de otro tema, di que no está en este proyecto.\n- Nunca incluyas datos de personas concretas.\nFormato: [extensión, tono]; debajo, las fuentes.' },
       { tipo: 'Plantilla', secundaria: true, nombre: 'Instrucciones de un proyecto de People Analytics', uso: 'Instrucciones del proyecto de informes.',
-        texto: 'Este proyecto es para [tema] del equipo de People Analytics.\nDatos: exportaciones de People Connect; el diccionario de campos está en el conocimiento.\nDefiniciones:\n- Rotación = bajas voluntarias / plantilla media del periodo.\n- [otro indicador] = [fórmula].\nFormato: conclusión primero; tabla con cifra, periodo y fuente.\nReglas: nunca nombres ni IDs de empleados; si falta un dato, pregúntalo.' },
+        texto: 'Este proyecto es para [tema] del equipo de People Analytics.\nDatos: exportaciones del sistema de RR. HH.; el diccionario de campos está en el conocimiento.\nDefiniciones:\n- Rotación = bajas voluntarias / plantilla media del periodo.\n- [otro indicador] = [fórmula].\nFormato: conclusión primero; tabla con cifra, periodo y fuente.\nReglas: nunca nombres ni IDs de empleados; si falta un dato, pregúntalo.' },
       { tipo: 'Esquema de prompt', donde: 'chat', secundaria: true, nombre: 'Primera conversación del proyecto', uso: 'Para comprobar que el proyecto está bien montado.',
         texto: 'Antes de empezar: resume en 5 líneas qué sabes de este proyecto (definiciones, datos, formato y reglas) y qué te falta para trabajar bien.' },
     ],

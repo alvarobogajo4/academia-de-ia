@@ -63,7 +63,7 @@ window.LECCIONES_V5['03-04'] = {
             ['El procedimiento de doce pasos del informe trimestral, con plantilla y comprobaciones.', 0, 'Procedimiento largo y repetido: skill.'],
             ['La definición de rotación que vale para todo el proyecto de People Analytics.', 1, 'Regla breve y estable del tema.'],
             ['Crear un Excel con una tabla dinámica de bajas por área.', 2, 'Claude usa sola la skill de Excel de Anthropic.'],
-            ['Normalizar siempre igual las fechas de las exportaciones de People Connect.', 0, 'Un script dentro de una skill lo hace igual cada vez.'],
+            ['Normalizar siempre igual las fechas de las exportaciones del sistema de RR. HH.', 0, 'Un script dentro de una skill lo hace igual cada vez.'],
           ] },
       ],
       llevate: 'Una skill es una carpeta con un procedimiento (y scripts) que Claude carga solo cuando la tarea lo pide.',
@@ -75,7 +75,7 @@ window.LECCIONES_V5['03-04'] = {
       problema: 'Escribes la skill del informe trimestral y la subes. Pero cuando alguien pide «prepárame el informe del trimestre», Claude no la usa: hace el informe a su manera.',
       idea: [
         'Una skill es una carpeta con un archivo <strong>SKILL.md</strong>. Al principio lleva un nombre y una <strong>descripción</strong> (de hasta 200 caracteres), y debajo, el procedimiento. Si hace falta, la carpeta incluye recursos: plantillas, definiciones o scripts. Se comprime con la carpeta como raíz del zip y se sube en <strong>Personalizar › Skills › Crear skill</strong>.',
-        'La pieza decisiva es la descripción, porque es lo único que Claude ve hasta que decide cargarla. Tiene que decir <strong>qué hace y cuándo usarla</strong>, con las palabras que usará la gente: «Úsala al preparar el informe trimestral de RR. HH. o cualquier resumen trimestral de indicadores de plantilla».',
+        'La pieza decisiva es la descripción, porque es lo único que Claude ve hasta que decide cargarla. Tiene que decir <strong>qué hace y cuándo usarla</strong>, con las palabras que usará la gente: «Úsala al preparar el informe trimestral del área o cualquier resumen trimestral de indicadores».',
       ],
       visual: { tipo: 'flujo', items: [
         ['Escribir', 'SKILL.md: nombre, descripción y procedimiento.'],

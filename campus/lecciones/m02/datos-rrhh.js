@@ -16,7 +16,7 @@ window.LECCIONES_V5['02-07'] = {
 
   apertura: {
     encargo: [
-      'El comité de dirección del trimestre quiere saber <strong>dónde se concentra la rotación</strong> y si hay algún departamento en alarma. Tienes la exportación de People Connect con altas, bajas y motivos de 2026, y dos días.',
+      'El comité de dirección del trimestre quiere saber <strong>dónde se concentra la rotación</strong> y si hay algún departamento en alarma. Tienes la exportación del sistema de RR. HH. con altas, bajas y motivos de 2026, y dos días.',
       'La exportación trae de todo: nombres, DNI, fecha de nacimiento, salario, motivo de baja y, en algunas filas, observaciones de la entrevista de salida. Y en Calidad solo hay tres personas.',
     ],
     preguntas: [
@@ -36,8 +36,8 @@ window.LECCIONES_V5['02-07'] = {
       pregunta: '¿Qué datos subo y cómo los preparo?',
       problema: 'Para saber dónde se concentra la rotación, ¿hace falta el nombre? ¿El salario? ¿La fecha de nacimiento? ¿Las observaciones de la entrevista de salida?',
       idea: [
-        'La pregunta decide los datos, no al revés. Para la rotación por departamento basta con un identificador, el departamento, la fecha de alta, la fecha de baja y el motivo. Todo lo demás sobra. Es el principio de <strong>minimización</strong> del RGPD: tratar solo los datos adecuados, pertinentes y limitados a lo necesario para la finalidad.',
-        'Tres operaciones, sobre una <strong>copia</strong>, nunca sobre el original: <strong>quitar</strong> lo que la pregunta no usa, <strong>seudonimizar</strong> (cambiar el nombre por un ID) y <strong>agregar</strong> los grupos pequeños (Calidad, con tres personas, se une a otro departamento o pasa a «otros»), porque con tres personas una cifra señala a alguien.',
+        'La pregunta decide los datos, no al revés. Para una cifra por departamento basta con un identificador, el departamento y las fechas o importes que usa la pregunta. Todo lo demás sobra. Es el principio de <strong>minimización</strong> del RGPD: tratar solo los datos adecuados, pertinentes y limitados a lo necesario para la finalidad.',
+        'Tres operaciones, sobre una <strong>copia</strong>, nunca sobre el original: <strong>quitar</strong> lo que la pregunta no usa, <strong>seudonimizar</strong> (cambiar el nombre por un ID) y <strong>agregar</strong> los grupos pequeños (un departamento de tres personas se une a otro o pasa a «otros»), porque con tres personas una cifra señala a alguien.',
       ],
       visual: { tipo: 'tarjetas', numeros: false, titulo: 'Tres operaciones antes de subir', items: [
         ['Quitar', 'Lo que la pregunta no usa: salud, salario, contacto, observaciones libres.', 'Minimización'],
@@ -53,10 +53,10 @@ window.LECCIONES_V5['02-07'] = {
         define: 'Principio del RGPD (art. 5.1.c): los datos personales deben ser adecuados, pertinentes y limitados a lo necesario para la finalidad para la que se tratan.',
         equipo: 'Antes de subir una exportación, quitamos todo lo que la pregunta no necesita y cambiamos los nombres por un ID.',
         tecnico: 'Aplicamos minimización por finalidad, seudonimización con la tabla de correspondencia fuera del entorno y agregación con un umbral mínimo de grupo.',
-        direccion: 'Usamos la IA con los datos de plantilla sin exponer a nadie: solo lo necesario y sin poder identificar a las personas en los resultados.',
+        direccion: 'Usamos la IA con datos de personas sin exponer a nadie: solo lo necesario y sin poder identificar a las personas en los resultados.',
       },
       comprueba: [
-        { tipo: 'clasificar', p: 'Columnas de la exportación de People Connect. ¿Qué haces con cada una para analizar la rotación por departamento?',
+        { tipo: 'clasificar', p: 'Columnas de la exportación del sistema de RR. HH. ¿Qué haces con cada una para analizar la rotación por departamento?',
           cajas: ['Se queda', 'Se quita', 'Se transforma'],
           items: [
             ['Nombre y apellidos', 2, 'Se sustituye por un identificador (seudonimización).'],
@@ -74,7 +74,7 @@ window.LECCIONES_V5['02-07'] = {
       pregunta: '¿Cómo pido una cifra que pueda defender ante el comité?',
       problema: 'Claude te dice que la rotación de Logística es del 18 %. En el informe del año pasado salía el 11 %. ¿Ha subido o se ha calculado distinto?',
       idea: [
-        'Rotación, absentismo o antigüedad tienen <strong>varias definiciones</strong> válidas: bajas totales o solo voluntarias, sobre la plantilla media o sobre la de inicio, con o sin temporales. Si no se fija cuál, dos cifras correctas no se pueden comparar. Por eso, antes de calcular, describe el <strong>periodo</strong> y el <strong>perímetro</strong> (quién entra: país, sede, colectivo) y pide que Claude <strong>proponga la fórmula y espere tu confirmación</strong>.',
+        'Muchos indicadores tienen <strong>varias definiciones</strong> válidas: la rotación, con todas las bajas o solo las voluntarias; un margen, bruto o neto; un plazo, en días naturales o hábiles. Si no se fija cuál, dos cifras correctas no se pueden comparar. Por eso, antes de calcular, describe el <strong>periodo</strong> y el <strong>perímetro</strong> (quién entra: país, sede, colectivo) y pide que Claude <strong>proponga la fórmula y espere tu confirmación</strong>.',
         'Y que calcule con <strong>código</strong>. Claude no consulta una base de datos: genera texto. Con la herramienta de análisis activa, el cálculo lo hace un programa y puedes ver la tabla de cálculo. Hecho «de cabeza» sobre cientos de filas, el resultado puede parecer correcto sin serlo.',
       ],
       porDentro: [
@@ -83,7 +83,7 @@ window.LECCIONES_V5['02-07'] = {
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['Aquí tienes el Excel de la plantilla. ¿Cuál es la rotación?',
-         'Adjunto una exportación de People Connect seudonimizada (id_empleado, departamento, fecha_alta, fecha_baja, motivo_baja).\nPeriodo: 1 de enero a 31 de diciembre de 2026. Perímetro: España, plantilla propia.\n1. Dime cuántas filas lees y si hay fechas incoherentes o duplicados.\n2. Propón la fórmula de rotación y espera mi confirmación.\n3. Calcula con código por departamento y muéstrame la tabla de cálculo.\n4. No muestres grupos de menos de 5 personas.',
+         'Adjunto una exportación del sistema de RR. HH. seudonimizada (id_empleado, departamento, fecha_alta, fecha_baja, motivo_baja).\nPeriodo: 1 de enero a 31 de diciembre de 2026. Perímetro: España, plantilla propia.\n1. Dime cuántas filas lees y si hay fechas incoherentes o duplicados.\n2. Propón la fórmula de rotación y espera mi confirmación.\n3. Calcula con código por departamento y muéstrame la tabla de cálculo.\n4. No muestres grupos de menos de 5 personas.',
          'perímetro y periodo explícitos, recuento antes de calcular, fórmula acordada, cálculo con código visible y umbral de grupo.'],
       ] },
       dilo: {
@@ -125,7 +125,7 @@ window.LECCIONES_V5['02-07'] = {
         define: 'En el AI Act, uso de un sistema de IA que puede afectar de forma significativa a los derechos de las personas, como las decisiones de empleo; exige supervisión humana, documentación y otras obligaciones.',
         equipo: 'Para ver tendencias por departamento, adelante. Para decidir sobre una persona concreta, Claude prepara y decide alguien del equipo.',
         tecnico: 'Distinguimos el análisis agregado del uso que afecta a personas concretas: en el segundo hay supervisión humana documentada, y la inferencia de emociones en el trabajo queda fuera.',
-        direccion: 'Usamos la IA para entender tendencias de plantilla, no para juzgar a personas: así cumplimos el AI Act y protegemos la confianza del equipo.',
+        direccion: 'Usamos la IA para entender tendencias, no para juzgar a personas: así cumplimos el AI Act y protegemos la confianza del equipo.',
       },
       comprueba: [
         { tipo: 'elegir', p: 'Un miembro del comité propone usar Claude para detectar qué empleados están desmotivados a partir del tono de sus correos. ¿Qué respondes?',
@@ -143,7 +143,7 @@ window.LECCIONES_V5['02-07'] = {
     intro: 'Primero, una petición para arreglar. Después, tus datos reales (siempre con una copia preparada).',
     comprueba: [
       { tipo: 'mejorar', p: 'Reescribe esta petición para que no exponga a nadie y dé cifras que puedas defender.',
-        original: 'Analiza el absentismo de María López y de su equipo con el Excel adjunto.',
+        original: 'Analiza el absentismo de [nombre y apellidos de una empleada] y de su equipo con el Excel adjunto.',
         modelo: 'Adjunto una exportación seudonimizada de ausencias de 2026 (id_empleado, departamento, tipo_ausencia, días), sin diagnósticos.\nPerímetro: Logística, España, plantilla propia.\n1. Dime cuántas filas lees y si ves datos incoherentes.\n2. Propón la fórmula de la tasa de absentismo y espera mi confirmación.\n3. Calcula con código por departamento y tipo de ausencia.\nNo muestres grupos de menos de 5 personas: agrúpalos en «otros».',
         mira: [
           'No nombra a nadie ni analiza a una persona concreta.',
@@ -161,7 +161,7 @@ window.LECCIONES_V5['02-07'] = {
   ],
   entregable: {
     titulo: 'Un indicador de plantilla, de la exportación a la ficha',
-    enunciado: 'Elige un indicador que presentes a menudo (rotación, absentismo, antigüedad media) y llévalo de principio a fin con datos ficticios que imiten tu exportación de People Connect: preparación, petición, verificación y ficha de la cifra.',
+    enunciado: 'Elige un indicador que presentes a menudo (rotación, absentismo, antigüedad media) y llévalo de principio a fin con datos ficticios que imiten tu exportación del sistema de RR. HH.: preparación, petición, verificación y ficha de la cifra.',
     entrega: [
       'La lista de columnas: cuáles quedan, cuáles se quitan y cuáles se transforman, con su porqué.',
       'La petición con perímetro, fórmula acordada y cálculo con código.',
@@ -191,7 +191,7 @@ window.LECCIONES_V5['02-07'] = {
     ],
     tabla: { titulo: 'Ficha de una cifra', cab: ['Campo', 'Ejemplo'], filas: [
       ['Cifra', 'Rotación de Logística 2026: 17,2 %'], ['Definición', 'Bajas voluntarias sobre plantilla media'], ['Fórmula', 'bajas voluntarias / plantilla media × 100'],
-      ['Periodo', '1 ene – 31 dic 2026'], ['Perímetro', 'España, plantilla propia'], ['Fuente', 'Exportación de People Connect del 05-01-2027'],
+      ['Periodo', '1 ene – 31 dic 2026'], ['Perímetro', 'España, plantilla propia'], ['Fuente', 'Exportación del sistema de RR. HH. del 05-01-2027'],
     ] },
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Análisis con cifras trazables', uso: 'Cualquier indicador calculado a partir de una exportación.',

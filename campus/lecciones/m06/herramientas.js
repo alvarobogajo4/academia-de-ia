@@ -1,5 +1,5 @@
 // Lección 06.6 · Diseñar herramientas — formato v7 (docs/plan-v7.md, 2026-11-27).
-// Encargo que recorre la lección: las herramientas de un agente de consultas de plantilla sobre People Connect que construirá TI.
+// Encargo que recorre la lección: las herramientas de un agente de consultas de plantilla sobre el sistema de RR. HH. que construirá TI.
 // Fuentes verificadas el 2026-11-27: Anthropic · Writing effective tools for agents (pocas herramientas para flujos de alto impacto,
 // consolidar; prefijos; nombres en vez de identificadores; response_format conciso o detallado; paginación, filtros y truncado;
 // Claude Code limita las respuestas de herramientas a 25.000 tokens por defecto; errores concretos y accionables; describir como
@@ -18,7 +18,7 @@ window.LECCIONES_V5['06-06'] = {
 
   apertura: {
     encargo: [
-      'TI va a construir un <strong>agente de consultas de plantilla</strong> para los responsables de equipo: «¿cuánta rotación tuvo mi área el último trimestre?», «¿quién del equipo tiene formación obligatoria pendiente?». Te piden que especifiques sus herramientas, porque tú conoces los datos de People Connect.',
+      'TI va a construir un <strong>agente de consultas de plantilla</strong> para los responsables de equipo: «¿cuánta rotación tuvo mi área el último trimestre?», «¿quién del equipo tiene formación obligatoria pendiente?». Te piden que especifiques sus herramientas, porque tú conoces los datos del sistema de RR. HH.',
       'El prototipo de TI tiene cuatro herramientas: <strong>listar_empleados</strong> (devuelve las 4.000 filas con todas las columnas, DNI incluido), listar_bajas, listar_plantilla y calcular_division. En las pruebas, el agente mezcla periodos y una respuesta incluyó el DNI de una persona.',
     ],
     preguntas: [
@@ -145,7 +145,7 @@ window.LECCIONES_V5['06-06'] = {
   },
 
   practica: [
-    ['Rediseña una herramienta', 'Imagina «listar_empleados» sobre una exportación de People Connect. Rediséñala con la plantilla: nombre, parámetros con formato, filtros y respuesta mínima.', 10],
+    ['Rediseña una herramienta', 'Imagina «listar_empleados» sobre una exportación del sistema de RR. HH. Rediséñala con la plantilla: nombre, parámetros con formato, filtros y respuesta mínima.', 10],
     ['Escribe la descripción', 'Redacta su descripción como para un compañero nuevo, con cuándo no usarla y un ejemplo.', 10],
     ['Diseña el error', 'Escribe tres mensajes de error que digan cómo corregir la llamada.', 5],
   ],

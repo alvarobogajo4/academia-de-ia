@@ -6,7 +6,7 @@ window.PRUEBAS_V5['12'] = {
       o: ['El sistema construido', 'Situación de partida medida y SPEC.md con criterios comprobables', 'La publicación de LinkedIn', 'Nada'], c: 1,
       e: 'En la fase 1 no se construye: se mide y se especifica.' },
     { d: '12.1 · D5', p: '¿Con qué datos construyes el proyecto de portafolio?',
-      o: ['Con una muestra real anonimizada', 'Con datos ficticios con la forma de la exportación de People Connect', 'Con datos de un compañero', 'Sin datos'], c: 1,
+      o: ['Con una muestra real anonimizada', 'Con datos ficticios con la forma de la exportación del sistema de RR. HH.', 'Con datos de un compañero', 'Sin datos'], c: 1,
       e: 'Nada de la empresa en el portafolio.' },
     { d: '12.2 · D5', p: 'En el diseño aparece «enviar la respuesta automáticamente al empleado». ¿Qué haces?',
       o: ['Lo dejas', 'Añades aprobación humana antes de enviar', 'Quitas la IA', 'Lo envías a todos'], c: 1,

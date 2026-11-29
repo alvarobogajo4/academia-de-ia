@@ -75,7 +75,7 @@ window.LECCIONES_V5['02-04'] = {
       problema: 'Necesitas que la experiencia sea siempre un número, que la titulación salga de una lista concreta y que la disponibilidad para turnos sea solo «sí» o «no». ¿Y qué pasa con los CV que no dicen nada de turnos?',
       idea: [
         'Cuando una máquina va a leer el resultado, defínelo como un <strong>contrato de datos</strong>. Para cada campo, cuatro cosas: el <strong>nombre</strong> exacto, el <strong>tipo</strong> (número entero, fecha AAAA-MM-DD, texto), los <strong>valores permitidos</strong> si es una categoría (una lista cerrada, con «otro») y la <strong>regla para los datos que faltan</strong>.',
-        'La última es la más importante y la que más se olvida. Si no dices qué hacer cuando un CV no menciona los turnos, Claude tenderá a completarlo con lo más plausible. Y ese error no se ve, porque está perfectamente formateado. La regla es siempre la misma: vacío o «no consta», nunca deducido.',
+        'La última es la más importante y la que más se olvida. Si no dices qué hacer cuando un documento no trae un dato que pides, Claude tenderá a completarlo con lo más plausible. Y ese error no se ve, porque está perfectamente formateado. La regla es siempre la misma: vacío o «no consta», nunca deducido.',
       ],
       porDentro: [
         'Un dato inventado y bien formateado es el peor error posible en un análisis: pasa todas las comprobaciones de forma y llega al panel como si fuera cierto. Por eso el contrato no solo dice qué forma tiene un dato correcto, sino también cómo se representa la ausencia de dato. En analítica, distinguir «no» de «no consta» cambia los resultados.',
@@ -114,7 +114,7 @@ window.LECCIONES_V5['02-04'] = {
       problema: 'El CSV parece perfecto. Pero ¿hay 180 filas o 176? ¿Se ha colado algún «quizá» en la columna de turnos? Y hay algo más importante: con ese panel se va a decidir a quién se llama.',
       idea: [
         'Antes de usar una salida estructurada, valídala con tres comprobaciones: el <strong>recuento</strong> (¿tantas filas como documentos?), los <strong>valores</strong> (¿todos dentro de las listas?) y los <strong>datos deducidos</strong> (¿alguno no estaba escrito?). Puedes pedírselo a Claude, pero el recuento compruébalo tú o con código: es la cifra que más a menudo falla sin que se note.',
-        'Y un límite que no es técnico. Extraer datos de candidaturas para decidir a quién se llama es un uso de <strong>alto riesgo</strong> según el AI Act. Claude prepara la información; la valoración y la decisión son de una persona, y conviene que quede documentado.',
+        'Y un límite que no es técnico. Si la tabla sirve para decidir sobre personas (por ejemplo, a quién se llama en un proceso de selección), es un uso de <strong>alto riesgo</strong> según el AI Act. Claude prepara la información; la valoración y la decisión son de una persona, y conviene que quede documentado.',
       ],
       porDentro: [
         'El AI Act clasifica como de alto riesgo los sistemas de IA destinados a la contratación o la selección de personas, en particular para filtrar candidaturas y evaluar candidatos (anexo III, punto 4). Usar Claude para preparar una tabla no convierte tu proceso en un sistema de alto riesgo por sí solo, pero si la tabla filtra o puntúa a personas, la supervisión humana deja de ser opcional. Lo verás a fondo en el módulo 08.',
@@ -123,9 +123,9 @@ window.LECCIONES_V5['02-04'] = {
       dilo: {
         termino: 'Supervisión humana', en: 'human oversight',
         define: 'Que una persona con criterio y autoridad revise y decida sobre lo que propone un sistema de IA, sobre todo cuando afecta a personas. En los usos de alto riesgo, el AI Act la exige.',
-        equipo: 'Claude prepara la tabla de candidaturas; a quién llamar lo decidimos nosotros, y lo dejamos anotado.',
-        tecnico: 'Validamos el esquema y los recuentos, y mantenemos a una persona en el circuito de decisión: es un caso de selección de personas, de alto riesgo según el AI Act.',
-        direccion: 'La IA acelera la preparación de los procesos de selección, pero las decisiones sobre personas las toma una persona, como exige la normativa.',
+        equipo: 'Claude prepara la tabla; lo que se decide sobre personas lo decidimos nosotros, y lo dejamos anotado.',
+        tecnico: 'Validamos el esquema y los recuentos, y mantenemos a una persona en el circuito de decisión: si afecta a decisiones sobre personas, como la selección, es de alto riesgo según el AI Act.',
+        direccion: 'La IA acelera la preparación del trabajo, pero las decisiones sobre personas las toma una persona, como exige la normativa.',
       },
       comprueba: [
         { tipo: 'ordenar', p: 'Ordena los pasos desde los CV hasta la lista de candidaturas a las que se llama.',

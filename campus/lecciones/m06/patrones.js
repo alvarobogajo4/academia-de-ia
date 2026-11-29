@@ -37,7 +37,7 @@ window.LECCIONES_V5['06-02'] = {
       problema: 'La revisión de una oferta tiene pasos que van en orden: redactar desde la ficha, comprobar, revisar el lenguaje y publicar. Y el buzón de Selección, además, recibe consultas de tipos muy distintos.',
       idea: [
         '<strong>Encadenar</strong> (prompt chaining): cada paso usa la salida del anterior. Su ventaja es que entre pasos puedes poner una <strong>puerta</strong>, una comprobación en código: «¿la oferta tiene todos los campos? ¿la retribución coincide con la ficha?». Si falla, no sigue. No hace falta un modelo para comparar dos cifras.',
-        '<strong>Enrutar</strong> (routing): una primera llamada clasifica la entrada y la manda a un tratamiento especializado. Las consultas del buzón (nómina, vacaciones, formación) no se tratan con el mismo prompt genérico: cada tipo va a su especialista, con sus instrucciones y su documentación.',
+        '<strong>Enrutar</strong> (routing): una primera llamada clasifica la entrada y la manda a un tratamiento especializado. Las consultas de un buzón compartido no se tratan con el mismo prompt genérico: cada tipo va a su especialista, con sus instrucciones y su documentación.',
       ],
       porDentro: [
         'La guía de Anthropic describe cinco patrones que aparecen una y otra vez en sistemas que funcionan. Todos usan el mismo ladrillo (un modelo con herramientas) y se diferencian en <strong>quién decide el orden</strong> y <strong>cómo se reparte el trabajo</strong>.',

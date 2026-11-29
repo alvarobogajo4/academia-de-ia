@@ -111,7 +111,7 @@ window.LECCIONES_V5['01-02'] = {
         ['Claude Haiku 5.5', 'desde 0,10 $', 'desde 0,50 $'],
       ] },
       porDentro: [
-        'Con Sonnet 5.5: 0,8 millones × 2 $ + 0,12 millones × 10 $ = 1,60 $ + 1,20 $ = <strong>2,80 $</strong> por encuesta. Con Haiku 5.5, desde unos 0,14 $. La primera lección económica es que muchas tareas de RR. HH. cuestan muy poco en tokens. El coste real suele estar en el tiempo de diseñarlas y revisarlas.',
+        'Con Sonnet 5.5: 0,8 millones × 2 $ + 0,12 millones × 10 $ = 1,60 $ + 1,20 $ = <strong>2,80 $</strong> por tanda. Con Haiku 5.5, desde unos 0,14 $. La primera lección económica es que muchas tareas de oficina cuestan muy poco en tokens. El coste real suele estar en el tiempo de diseñarlas y revisarlas.',
         'La segunda lección: la <strong>salida es la palanca</strong>. Pedir «tema, tono» en lugar de «una explicación de por qué» reduce los tokens de salida, que son los caros. Y en tareas que no corren prisa, la API ofrece procesamiento por lotes con descuento (lección 07.A2). En claude.ai no pagas por token, sino una suscripción con límites de uso; pero las conversaciones largas consumen más de esos límites y rinden peor.',
       ],
       dilo: {
@@ -119,7 +119,7 @@ window.LECCIONES_V5['01-02'] = {
         define: 'Coste de una ejecución de la tarea (tokens de entrada y de salida por su precio), que multiplicado por el volumen da el coste mensual o anual.',
         equipo: 'Antes de automatizar, calculamos cuánto cuesta cada vez y cuántas veces al mes se hará.',
         tecnico: 'Modelamos el coste por ejecución con entrada, salida y precio por millón, y optimizamos primero la salida, que cuesta cinco veces más.',
-        direccion: 'Clasificar los 2.000 comentarios de la encuesta cuesta menos de 3 $ por oleada; el coste relevante es el tiempo de diseño y de revisión.',
+        direccion: 'Clasificar 2.000 textos cortos cuesta menos de 3 $ por tanda; el coste relevante es el tiempo de diseño y de revisión.',
       },
       comprueba: [
         { tipo: 'elegir', p: 'Un informe usa 50.000 tokens de entrada y 3.000 de salida. ¿Cuánto cuesta cada ejecución con Sonnet 5.5?',
@@ -137,7 +137,7 @@ window.LECCIONES_V5['01-02'] = {
     intro: 'Primero, recorta una petición que gasta de más. Después, tus números.',
     comprueba: [
       { tipo: 'mejorar', p: 'Reescribe esta petición para que ocupe menos contexto y su respuesta sea más corta, sin perder lo que necesitas.',
-        original: 'Te pego la exportación completa de People Connect (60 columnas, 4.000 filas). Explícame todo lo que veas sobre la rotación.',
+        original: 'Te pego la exportación completa del sistema de RR. HH. (60 columnas, 4.000 filas). Explícame todo lo que veas sobre la rotación.',
         modelo: 'Te adjunto una exportación seudonimizada con 5 columnas (id_empleado, área, fecha_alta, fecha_baja, tipo_baja), filtrada al área de Logística.\nCalcula la rotación voluntaria de 2026 por trimestre.\nResponde con una tabla de cuatro filas y tres conclusiones de una frase, cada una con su cifra.\nSin introducción.',
         mira: [
           'Envía solo las columnas y filas que necesita la pregunta.',

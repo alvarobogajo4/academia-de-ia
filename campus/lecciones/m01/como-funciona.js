@@ -67,7 +67,7 @@ window.LECCIONES_V5['01-01'] = {
       problema: 'Claude sabe qué es la rotación de personal, cómo se suele calcular y qué factores la explican. Pero no sabe cuántas bajas hubo en Logística en octubre ni cómo define la rotación tu comité.',
       idea: [
         'Lo que Claude puede usar para responder sale de tres fuentes. Del <strong>entrenamiento</strong>: lenguaje, conocimiento general y capacidad de razonar, aprendidos hasta una <strong>fecha de corte</strong>. De la <strong>conversación</strong>: lo que le escribes o adjuntas. Y de sus <strong>herramientas</strong>, si están activadas: búsqueda web, lectura de archivos, cálculos con código o conectores con otros servicios.',
-        'Tu empresa casi nunca está en la primera fuente. La definición de rotación de tu comité, la exportación de People Connect o la política de teletrabajo vigente solo existen para Claude si las pones en la conversación o si una herramienta se las trae.',
+        'Tu empresa casi nunca está en la primera fuente. La definición de rotación de tu comité, la exportación del sistema de RR. HH. o la política de teletrabajo vigente solo existen para Claude si las pones en la conversación o si una herramienta se las trae.',
       ],
       visual: { tipo: 'tabla', titulo: 'De dónde sale cada respuesta', ancho: 600, cab: ['Fuente', 'Qué aporta', 'Límite'], filas: [
         ['Entrenamiento', 'Lenguaje, conocimiento general, razonamiento', 'Hasta su fecha de corte; no conoce tu empresa'],
@@ -112,7 +112,7 @@ window.LECCIONES_V5['01-01'] = {
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['¿Cuál es la rotación de Logística este año?',
-         'Con esta exportación de People Connect (adjunta) y la definición rotación = bajas voluntarias / plantilla media, calcula la rotación de Logística de enero a octubre.\nSi falta algún dato, dime cuál; no lo supongas.',
+         'Con esta exportación del sistema de RR. HH. (adjunta) y la definición rotación = bajas voluntarias / plantilla media, calcula la rotación de Logística de enero a octubre.\nSi falta algún dato, dime cuál; no lo supongas.',
          'le das los datos y la definición (contexto), y le permites decir qué falta en lugar de rellenar.'],
       ] },
       dilo: {
@@ -143,7 +143,7 @@ window.LECCIONES_V5['01-01'] = {
     comprueba: [
       { tipo: 'mejorar', p: 'Reescribe esta pregunta para que la respuesta se apoye en tus datos y no invente.',
         original: '¿Cuántos días de absentismo tuvimos en Producción el trimestre pasado?',
-        modelo: 'Te adjunto la exportación de ausencias de People Connect del tercer trimestre de 2026, seudonimizada (id_empleado, departamento, tipo_ausencia, días).\nCalcula el total de días de ausencia de Producción, sin contar vacaciones ni permisos retribuidos.\nDime cuántas filas has leído y cuántas son de Producción.\nSi falta algún dato para responder, dime cuál; no lo supongas.',
+        modelo: 'Te adjunto la exportación de ausencias del sistema de RR. HH. del tercer trimestre de 2026, seudonimizada (id_empleado, departamento, tipo_ausencia, días).\nCalcula el total de días de ausencia de Producción, sin contar vacaciones ni permisos retribuidos.\nDime cuántas filas has leído y cuántas son de Producción.\nSi falta algún dato para responder, dime cuál; no lo supongas.',
         mira: [
           'Le da los datos (contexto), no le pregunta por algo que no tiene.',
           'Define qué cuenta y qué no.',

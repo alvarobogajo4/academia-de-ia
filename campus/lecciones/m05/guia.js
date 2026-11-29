@@ -4,14 +4,14 @@ window.GUIAS_MODULO['05'] = {
     'En el módulo 03 organizaste tu trabajo diario con Claude. Este módulo trata de lo que pasa cuando el trabajo ya no cabe en una conversación: un proyecto de semanas, con muchas reglas, varias sesiones y un agente como Claude Code que construye por ti.',
     'Es donde la mayoría de los proyectos con IA se tuercen: el agente lo intenta todo a la vez, se da por terminado antes de tiempo u olvida lo que se decidió hace tres sesiones. El método de este módulo (especificar, preparar, repartir las reglas y avanzar por fases) es el que separa una demo de un proyecto que se entrega.',
   ],
-  caso: 'Cinco proyectos de un departamento de RR. HH.: la encuesta de clima con 14 Excel sueltos, la revisión mensual del dato maestro de People Connect, un generador de certificados para empleados, el informe mensual de plantilla con un CLAUDE.md de 230 líneas y el cuadro de mando de formación que cruza dos sistemas. En la ampliación, el caso real de esta academia.',
+  caso: 'Cinco proyectos de un departamento de RR. HH.: la encuesta de clima con 14 Excel sueltos, la revisión mensual del dato maestro del sistema de RR. HH., un generador de certificados para empleados, el informe mensual de plantilla con un CLAUDE.md de 230 líneas y el cuadro de mando de formación que cruza dos sistemas. En la ampliación, el caso real de esta academia.',
   requisitos: [
     'Haber hecho los módulos 02 y 03 (pedir bien y organizar el trabajo), o al menos sus diagnósticos.',
     'Tener Claude Code instalado (en el portátil de empresa, si está aprobado) y saber abrir una carpeta con él.',
     'Nociones de git: qué es un commit. Si no, la lección 05.1 te da lo justo.',
   ],
   diagnostico: [
-    { l: '05-01', p: 'Arrancas un proyecto con exportaciones de People Connect. ¿Dónde van los originales?',
+    { l: '05-01', p: 'Arrancas un proyecto con exportaciones del sistema de RR. HH. ¿Dónde van los originales?',
       o: ['Junto a los informes que genera Claude', 'En una carpeta de solo lectura, fuera de git; Claude trabaja con copias', 'Dentro del repositorio, para no perderlos', 'En CLAUDE.md'], c: 1 },
     { l: '05-02', p: '¿Cuál es un requisito de verdad?',
       o: ['«Que detecte bien los errores»', '«Toda baja anterior a su alta aparece en la lista; se comprueba con 2 casos sembrados»', '«Que sea fiable y rápido»', '«Que se integre con todo»'], c: 1 },
@@ -40,7 +40,7 @@ window.GUIAS_MODULO['05'] = {
   },
   proyecto: {
     titulo: 'Un proyecto de semanas, arrancado y en marcha',
-    enunciado: 'Elige un proyecto real de tu trabajo que dure varias semanas (la revisión del dato maestro, el cuadro de mando de formación, el informe de plantilla automatizado) y llévalo con Claude Code hasta cerrar su primera fase, con datos ficticios que imiten tus exportaciones de People Connect. Es la suma de los entregables del módulo, aplicada a un solo proyecto.',
+    enunciado: 'Elige un proyecto real de tu trabajo que dure varias semanas (la revisión del dato maestro, el cuadro de mando de formación, el informe de plantilla automatizado) y llévalo con Claude Code hasta cerrar su primera fase, con datos ficticios que imiten tus exportaciones del sistema de RR. HH. Es la suma de los entregables del módulo, aplicada a un solo proyecto.',
     entrega: [
       'El esqueleto: carpetas, CLAUDE.md recortado, .gitignore y permisos (05.1).',
       'La SPEC.md con requisitos comprobables y casos sembrados (05.2).',

@@ -74,7 +74,7 @@ window.LECCIONES_V5['04-03'] = {
       problema: 'Ahora sí, con el complemento abierto en el Excel de plantilla. Vas a pedir que añada noviembre. ¿Qué le dices para que no toque lo que no debe?',
       idea: [
         'Antes de pedir nada: <strong>guarda una copia</strong>. Después, el encargo dice tres cosas. Qué cambiar, sobre qué hoja. Qué <strong>no puede tocar</strong>: nombres de hojas, encabezados, rangos con nombre y fórmulas de otras hojas. Y qué <strong>patrón seguir</strong>: «las mismas fórmulas que octubre».',
-        'Al final, pide que te diga qué celdas ha cambiado y que compruebe una cifra de control: por ejemplo, que el total de plantilla de noviembre coincide con el de la exportación de People Connect.',
+        'Al final, pide que te diga qué celdas ha cambiado y que compruebe una cifra de control: por ejemplo, que el total del mes coincide con el de los datos de origen.',
       ],
       porDentro: [
         'Un <strong>rango con nombre</strong> es un conjunto de celdas con una etiqueta («Plantilla_Total») que otras fórmulas y otros programas usan para encontrarlas. Si alguien inserta una columna o renombra la hoja, el rango puede dejar de apuntar a donde debe sin dar ningún error visible.',

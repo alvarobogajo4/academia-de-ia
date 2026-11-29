@@ -16,7 +16,7 @@ window.LECCIONES_V5['04-05'] = {
 
   apertura: {
     encargo: [
-      'TI ha creado una <strong>réplica de la base de datos de RR. HH.</strong> (una copia de lo que hay en People Connect, actualizada cada noche) para los análisis. Un compañero propone conectarla a Claude Code para preguntar en lenguaje natural: «¿cuál fue la rotación por área el último trimestre?».',
+      'TI ha creado una <strong>réplica de la base de datos de RR. HH.</strong> (una copia de lo que hay en el sistema de RR. HH., actualizada cada noche) para los análisis. Un compañero propone conectarla a Claude Code para preguntar en lenguaje natural: «¿cuál fue la rotación por área el último trimestre?».',
       'Ha encontrado en internet un <strong>servidor MCP</strong> para bases de datos con muchas estrellas en GitHub. Las instrucciones dicen: «instálalo y dale la cadena de conexión con tu usuario». Tu usuario de base de datos puede leer y escribir en todas las tablas.',
     ],
     preguntas: [

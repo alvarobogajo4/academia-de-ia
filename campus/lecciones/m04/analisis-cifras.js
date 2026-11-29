@@ -16,7 +16,7 @@ window.LECCIONES_V5['04-07'] = {
 
   apertura: {
     encargo: [
-      'Dirección pregunta qué porcentaje de las personas que entraron en 2025 se fue <strong>voluntariamente antes de cumplir un año</strong>, porque sospecha que el onboarding falla. Tienes la exportación de altas y bajas de People Connect (para practicar, una ficticia con la misma forma).',
+      'Dirección pregunta qué porcentaje de las personas que entraron en 2025 se fue <strong>voluntariamente antes de cumplir un año</strong>, porque sospecha que el onboarding falla. Tienes la exportación de altas y bajas del sistema de RR. HH. (para practicar, una ficticia con la misma forma).',
       'Le pides a Claude el cálculo y en un minuto tienes la respuesta: <strong>31 bajas de 240 altas, 12,9 %</strong>. La reunión es mañana.',
     ],
     preguntas: [
@@ -83,11 +83,11 @@ window.LECCIONES_V5['04-07'] = {
           ['¿Me fío del 12,9 %?', 'Todavía no: el perfil muestra 6 códigos de empleado repetidos (recontrataciones y cambios de sociedad que figuran como alta dos veces).'],
           ['¿Qué dice la definición?', 'La escribo antes de recalcular: numerador = bajas voluntarias antes de 12 meses de antigüedad; denominador = personas distintas dadas de alta en 2025; fuera = traslados entre sociedades del grupo, que no son bajas. Con ella, 3 de las 31 «bajas» son traslados.'],
           ['¿Cómo calculo?', 'Con código que cuenta personas distintas, no filas, y aplica la definición tal cual. Resultado: 28 bajas de 234 personas = 12,0 %.'],
-          ['¿Cómo lo cuadro?', '240 filas de altas − 6 duplicados = 234 personas: cuadra con la exportación. Compruebo a mano 5 de las 28 bajas en People Connect: las 5 son voluntarias y antes de 12 meses.'],
+          ['¿Cómo lo cuadro?', '240 filas de altas − 6 duplicados = 234 personas: cuadra con la exportación. Compruebo a mano 5 de las 28 bajas en el sistema de RR. HH.: las 5 son voluntarias y antes de 12 meses.'],
           ['¿Qué presento?', 'El 12,0 %, con la definición, el periodo, el perímetro, la fuente y la diferencia con el cálculo rápido explicada.'],
         ],
         resultado: { nombre: 'Ficha de la cifra · abandono voluntario en el primer año (cifras ficticias)',
-          texto: 'Cifra: 12,0 % de las personas dadas de alta en 2025 causó baja voluntaria antes de cumplir 12 meses\nCálculo: 28 bajas voluntarias / 234 personas dadas de alta\nDefinición: numerador = bajas voluntarias con antigüedad < 12 meses · denominador = personas distintas con alta en 2025\nPerímetro: todas las sociedades del grupo en España; excluidos los traslados entre sociedades (3), que no son bajas\nFuente: exportación de altas y bajas de People Connect a 15/01/2026\nComprobación: 240 filas − 6 altas duplicadas = 234 personas (cuadra) · 5 bajas revisadas a mano en People Connect (correctas)\nDiferencia con el cálculo rápido (12,9 %): duplicados en el denominador y traslados contados como bajas\nNo comprobado: el motivo de baja declarado, que depende de cómo se registró' },
+          texto: 'Cifra: 12,0 % de las personas dadas de alta en 2025 causó baja voluntaria antes de cumplir 12 meses\nCálculo: 28 bajas voluntarias / 234 personas dadas de alta\nDefinición: numerador = bajas voluntarias con antigüedad < 12 meses · denominador = personas distintas con alta en 2025\nPerímetro: todas las sociedades del grupo en España; excluidos los traslados entre sociedades (3), que no son bajas\nFuente: exportación de altas y bajas del sistema de RR. HH. a 15/01/2026\nComprobación: 240 filas − 6 altas duplicadas = 234 personas (cuadra) · 5 bajas revisadas a mano en el sistema de RR. HH. (correctas)\nDiferencia con el cálculo rápido (12,9 %): duplicados en el denominador y traslados contados como bajas\nNo comprobado: el motivo de baja declarado, que depende de cómo se registró' },
         clave: 'la cifra cambió de 12,9 % a 12,0 % sin cambiar los datos: solo aplicando el método. Y la ficha deja escrito por qué, para que nadie tenga que fiarse.',
       },
       dilo: {
@@ -163,7 +163,7 @@ window.LECCIONES_V5['04-07'] = {
   ],
   entregable: {
     titulo: 'La ficha de una cifra tuya',
-    enunciado: 'Elige un indicador que reportes a menudo y calcúlalo con el método completo sobre una exportación ficticia con la forma de las de People Connect.',
+    enunciado: 'Elige un indicador que reportes a menudo y calcúlalo con el método completo sobre una exportación ficticia con la forma de las del sistema de RR. HH.',
     entrega: [
       'El perfil de la exportación y qué encontraste.',
       'La definición operativa del indicador.',

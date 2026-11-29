@@ -16,7 +16,7 @@ window.LECCIONES_V5['05-01'] = {
   apertura: {
     encargo: [
       'Dirección quiere el informe de la <strong>encuesta de clima</strong> por áreas y centros, con comparación frente al año pasado y los comentarios abiertos resumidos. Vas a trabajarlo con <strong>Claude Code</strong> durante unas seis semanas.',
-      'Abres la carpeta Escritorio/encuesta-clima y encuentras <strong>14 Excel sueltos</strong> (resultados_v2.xlsx, resultados_final_BUENO.xlsx…), la exportación de plantilla de People Connect, un script de Python que dejó una compañera y un archivo de texto con la contraseña de la herramienta de encuestas. Tienes ganas de escribir «analiza esto» y empezar.',
+      'Abres la carpeta Escritorio/encuesta-clima y encuentras <strong>14 Excel sueltos</strong> (resultados_v2.xlsx, resultados_final_BUENO.xlsx…), la exportación de plantilla del sistema de RR. HH., un script de Python que dejó una compañera y un archivo de texto con la contraseña de la herramienta de encuestas. Tienes ganas de escribir «analiza esto» y empezar.',
     ],
     preguntas: [
       { tipo: 'elegir', diferida: true, p: 'Antes de pedir el primer análisis, ¿qué es lo más urgente?',
@@ -39,7 +39,7 @@ window.LECCIONES_V5['05-01'] = {
         'El orden mínimo tiene cuatro zonas: <strong>originales</strong> (los datos tal como llegaron, en solo lectura), <strong>trabajo</strong> (copias con las que opera Claude), <strong>salidas</strong> (lo que se genera) y <strong>pruebas</strong> (lo que comprueba que las cifras cuadran). A esta estructura inicial se le llama el <strong>esqueleto</strong> del proyecto.',
       ],
       visual: { tipo: 'tarjetas', numeros: false, titulo: 'Las cuatro zonas del esqueleto', items: [
-        ['datos/originales', 'Tal como llegaron. Nadie los modifica.', 'La exportación de la encuesta y la de People Connect'],
+        ['datos/originales', 'Tal como llegaron. Nadie los modifica.', 'La exportación de la encuesta y la del sistema de RR. HH.'],
         ['datos/trabajo', 'Copias limpias con las que opera Claude.', 'Resultados unidos a plantilla, sin nombres'],
         ['salidas', 'Lo que se genera y se puede volver a generar.', 'El informe y los gráficos'],
         ['pruebas', 'Lo que demuestra que las cifras cuadran.', 'Total de respuestas = total de la exportación'],
@@ -63,7 +63,7 @@ window.LECCIONES_V5['05-01'] = {
             ['resultados_unidos.csv: respuestas unidas a área y centro, sin nombres', 1, 'Copia preparada con la que trabaja Claude.'],
             ['informe_clima_2026.pptx', 2, 'Se genera: si se borra, se vuelve a crear.'],
             ['cuadrar.py: comprueba que las respuestas suman lo que dice la exportación', 3, 'Demuestra que las cifras son correctas.'],
-            ['La exportación de plantilla de People Connect', 0, 'También es una fuente original.'],
+            ['La exportación de plantilla del sistema de RR. HH.', 0, 'También es una fuente original.'],
           ] },
       ],
       llevate: 'Originales en solo lectura, trabajo con copias, salidas que se regeneran y pruebas que demuestran. Así el análisis es reproducible.',
@@ -161,7 +161,7 @@ window.LECCIONES_V5['05-01'] = {
   ],
   entregable: {
     titulo: 'El esqueleto de tu proyecto',
-    enunciado: 'Elige un análisis que vayas a trabajar durante semanas (la encuesta de clima, el informe de plantilla, el plan de formación) y arráncalo bien en Claude Code, con datos ficticios que imiten tus exportaciones de People Connect.',
+    enunciado: 'Elige un análisis que vayas a trabajar durante semanas (la encuesta de clima, el informe de plantilla, el plan de formación) y arráncalo bien en Claude Code, con datos ficticios que imiten tus exportaciones del sistema de RR. HH.',
     entrega: [
       'El árbol de carpetas, con originales, trabajo, salidas y pruebas.',
       'Tu CLAUDE.md recortado y cuántas líneas tenía antes de recortarlo.',

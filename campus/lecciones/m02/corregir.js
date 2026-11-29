@@ -47,7 +47,7 @@ window.LECCIONES_V5['02-05'] = {
         ['Tamaño', 'La tarea era demasiado grande para un solo paso.', 'Divide: primero el índice, luego cada parte'],
       ] },
       porDentro: [
-        'Si falta información, Claude no se queda en blanco: elige la opción más probable para un encargo de ese tipo. Para «un comunicado de cambio de turnos», lo más probable es un texto institucional, completo y formal. El resultado no está mal hecho; está bien hecho para otro encargo.',
+        'Si falta información, Claude no se queda en blanco: elige la opción más probable para un encargo de ese tipo. Para «un comunicado de un cambio interno», lo más probable es un texto institucional, completo y formal. El resultado no está mal hecho; está bien hecho para otro encargo.',
         'Por eso el diagnóstico importa. Si el fallo es de contexto y respondes con una regla de formato («máximo 6 líneas»), arreglas este borrador, pero el siguiente volverá a salir institucional.',
       ],
       dilo: {

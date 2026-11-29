@@ -40,13 +40,13 @@ window.LECCIONES_V5['02-01'] = {
         'Anthropic lo resume en su guía con una regla práctica: enseña tu petición a un compañero con poco contexto. Si se confundiría, Claude también. Es la <strong>prueba del compañero recién llegado</strong>, y se pasa <em>antes</em> de enviar, no después de ver el resultado.',
       ],
       porDentro: [
-        'Un modelo de lenguaje genera la continuación más probable dado todo lo que tiene delante. Si el contexto no fija el propósito, el resultado converge hacia lo que sería un buen resumen <em>en general</em>: ordenado, equilibrado y neutro. Eso es precisamente lo que no necesita el comité.',
+        'Un modelo de lenguaje genera la continuación más probable dado todo lo que tiene delante. Si el contexto no fija el propósito, el resultado converge hacia lo que sería un buen resumen <em>en general</em>: ordenado, equilibrado y neutro. Eso es precisamente lo que no necesita quien va a usarlo.',
         'Además, la guía de Anthropic advierte de que los modelos recientes siguen las instrucciones con mucha precisión: hacen lo que pides, no lo que tenías en mente. Si quieres más (preguntas, opciones, un enfoque concreto), hay que pedirlo de forma explícita.',
       ],
       dilo: {
         termino: 'Especificación de la tarea', en: 'task specification',
         define: 'Describir el encargo con la información suficiente para que quien lo ejecuta no tenga que suponer: propósito, entregable, formato, material y límites.',
-        equipo: 'Claude no conoce nuestra planta: si no le contamos para qué es, hará algo correcto pero genérico.',
+        equipo: 'Claude no conoce nuestro trabajo: si no le contamos para qué es, hará algo correcto pero genérico.',
         tecnico: 'El modelo completa la información que falta con la distribución más probable; una especificación incompleta da resultados plausibles pero mal enfocados.',
         direccion: 'La calidad de lo que devuelve la IA depende de cómo se encarga. Unos minutos de especificación ahorran rehacer el trabajo.',
       },
@@ -148,7 +148,7 @@ window.LECCIONES_V5['02-01'] = {
     comprueba: [
       { tipo: 'mejorar', p: 'Reescribe esta petición con las cinco piezas. Inventa los datos que necesites, siempre ficticios.',
         original: 'Analiza estos datos.',
-        modelo: 'Te adjunto la exportación de People Connect de altas y bajas de 2026, seudonimizada (departamento, fecha de alta, fecha de baja, motivo).\nLa usaré para explicar a la dirección dónde se concentra la rotación.\nCalcula la rotación por departamento y trimestre y explica la fórmula que usas.\nEntrega una tabla y tres conclusiones, cada una con su cifra.\nAntes de calcular, avísame si ves fechas incoherentes.',
+        modelo: 'Te adjunto la exportación del sistema de RR. HH. de altas y bajas de 2026, seudonimizada (departamento, fecha de alta, fecha de baja, motivo).\nLa usaré para explicar a la dirección dónde se concentra la rotación.\nCalcula la rotación por departamento y trimestre y explica la fórmula que usas.\nEntrega una tabla y tres conclusiones, cada una con su cifra.\nAntes de calcular, avísame si ves fechas incoherentes.',
         mira: [
           'Dice qué material es y qué contiene (material).',
           'Dice para qué es y para quién (contexto).',

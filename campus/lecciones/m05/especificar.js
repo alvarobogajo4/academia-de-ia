@@ -1,5 +1,5 @@
 // Lección 05.2 · Especificar antes de construir — formato v7 (docs/plan-v7.md, 2026-11-27).
-// Encargo que recorre la lección: «algo con IA que detecte los errores del dato maestro» de People Connect (datos ficticios).
+// Encargo que recorre la lección: «algo con IA que detecte los errores del dato maestro» del sistema de RR. HH. (datos ficticios).
 // Fuentes verificadas el 2026-11-27: Anthropic · Effective harnesses for long-running agents (dos fallos típicos,
 // lista de requisitos en JSON con «passes», JSON frente a Markdown) y Claude Code · Best practices (entrevista, SPEC.md, sesión nueva).
 window.LECCIONES_V5['05-02'] = {
@@ -15,7 +15,7 @@ window.LECCIONES_V5['05-02'] = {
 
   apertura: {
     encargo: [
-      'Cada mes, una persona de administración de personal revisa a mano la exportación de <strong>People Connect</strong> buscando errores: fechas de baja anteriores al alta, empleados activos sin área, jornadas que no cuadran. Tarda unas <strong>6 horas</strong>.',
+      'Cada mes, una persona de administración de personal revisa a mano la exportación del <strong>sistema de RR. HH.</strong> buscando errores: fechas de baja anteriores al alta, empleados activos sin área, jornadas que no cuadran. Tarda unas <strong>6 horas</strong>.',
       'Tu responsable te dice: «Hazme algo con IA que detecte los errores del dato maestro». Abres Claude Code y estás a punto de escribir exactamente esa frase.',
     ],
     preguntas: [
@@ -40,7 +40,7 @@ window.LECCIONES_V5['05-02'] = {
       ],
       visual: { tipo: 'tarjetas', numeros: false, titulo: 'Las partes de una especificación', items: [
         ['Objetivo y público', 'Para qué y para quién.', 'Lista de incidencias revisable en 30 min, para administración de personal'],
-        ['Alcance', 'Qué entra y qué no.', 'Entra: detectar y listar. No entra: corregir en People Connect'],
+        ['Alcance', 'Qué entra y qué no.', 'Entra: detectar y listar. No entra: corregir en el sistema de RR. HH.'],
         ['Requisitos comprobables', 'Qué debe pasar y cómo se comprueba.', 'Toda baja anterior a su alta aparece en la lista'],
         ['Restricciones y decisiones abiertas', 'Límites y lo que falta decidir.', 'Sin nombres; ¿quién recibe la lista?'],
       ] },
@@ -71,12 +71,12 @@ window.LECCIONES_V5['05-02'] = {
       pregunta: '¿Cómo escribo un requisito que no sea una opinión?',
       problema: 'Tu primer borrador dice: «Que detecte bien los errores. Que sea fiable. Que no tarde mucho». Son tres deseos razonables, pero nadie puede decir si se cumplen.',
       idea: [
-        'Un <strong>requisito comprobable</strong> dice qué debe ocurrir y cómo se verifica, con el resultado esperado. «Que sea fiable» no se puede comprobar; «toda baja con fecha anterior a su alta aparece en la lista» sí.',
-        'En datos hay una técnica muy útil: los <strong>casos sembrados</strong>. Preparas una exportación ficticia con errores puestos a propósito (dos bajas imposibles, un activo sin área) y el requisito se comprueba viendo si aparecen todos. Si no puedes decir cómo se comprueba algo, todavía no es un requisito: es un deseo, y va a «decisiones abiertas» hasta que lo sea.',
+        'Un <strong>requisito comprobable</strong> dice qué debe ocurrir y cómo se verifica, con el resultado esperado. «Que sea fiable» no se puede comprobar; «todo registro con una fecha imposible aparece en la lista» sí.',
+        'En datos hay una técnica muy útil: los <strong>casos sembrados</strong>. Preparas una exportación ficticia con errores puestos a propósito (dos fechas imposibles, un registro sin área) y el requisito se comprueba viendo si aparecen todos. Si no puedes decir cómo se comprueba algo, todavía no es un requisito: es un deseo, y va a «decisiones abiertas» hasta que lo sea.',
       ],
       porDentro: [
         'Los casos sembrados son una forma de lo que en calidad del dato se llama <strong>prueba con valores conocidos</strong>: como sabes la respuesta, puedes medir el sistema. Y sirven para siempre: cada vez que cambies algo, vuelves a pasar la misma exportación y ves si sigue encontrando los cinco errores.',
-        'La especificación también protege de lo contrario: requisitos que nadie pidió. La sección «no entra» («no corrige datos en People Connect») evita que un agente bienintencionado amplíe el alcance hacia lo más arriesgado.',
+        'La especificación también protege de lo contrario: requisitos que nadie pidió. La sección «no entra» («no corrige datos en el sistema de RR. HH.») evita que un agente bienintencionado amplíe el alcance hacia lo más arriesgado.',
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['Que detecte bien los errores y sea fiable.',
@@ -121,12 +121,12 @@ window.LECCIONES_V5['05-02'] = {
         situacion: 'Has hecho la entrevista con Claude. Ahora escribes la SPEC.md tomando cuatro decisiones.',
         decisiones: [
           ['¿Para qué y para quién?', 'Para el equipo de administración de personal, que hoy tarda unas 6 horas al mes. Objetivo: una lista de incidencias revisable en 30 minutos.'],
-          ['¿Qué NO entra?', 'Corregir datos en People Connect: el sistema solo detecta y lista; corrige una persona en el sistema oficial. Es la frase que más discusiones ahorra.'],
+          ['¿Qué NO entra?', 'Corregir datos en el sistema de RR. HH.: el sistema solo detecta y lista; corrige una persona en el sistema oficial. Es la frase que más discusiones ahorra.'],
           ['¿Cómo convierto «que detecte errores» en requisitos?', 'Una regla por tipo de error y, para cada una, cómo se comprueba: una exportación ficticia con cinco errores sembrados que deben aparecer todos.'],
           ['¿Hace falta IA?', 'Para las reglas fijas (fechas, campos vacíos), no: son fórmulas. La IA solo redacta el resumen para el responsable. Lo dejo escrito como restricción.'],
         ],
         resultado: { donde: 'agente', nombre: 'SPEC.md · revisión mensual del dato maestro (extracto)',
-          texto: '# Revisión mensual del dato maestro\n\n## Objetivo\nLista de incidencias de la exportación mensual, revisable en 30 min (hoy: 6 h a mano).\n\n## Alcance\n- Entra: detectar y listar incidencias; resumen para el responsable.\n- No entra: corregir datos en People Connect (lo hace una persona).\n\n## Requisitos\n- R1. Toda baja con fecha anterior a su alta aparece en la lista.\n  Comprobación: exportación ficticia con 2 casos sembrados → los 2 en la lista.\n- R2. Todo empleado activo sin área aparece en la lista.\n  Comprobación: 1 caso sembrado → aparece.\n- R3. El total de empleados de la lista de control coincide con la exportación.\n  Comprobación: comparar recuentos.\n\n## Restricciones\n- Reglas con fórmulas, sin IA; la IA solo redacta el resumen.\n- Datos ficticios para construir; solo id_empleado, sin nombres.\n\n## Decisiones abiertas\n- ¿Quién recibe la lista y en qué día del mes?' },
+          texto: '# Revisión mensual del dato maestro\n\n## Objetivo\nLista de incidencias de la exportación mensual, revisable en 30 min (hoy: 6 h a mano).\n\n## Alcance\n- Entra: detectar y listar incidencias; resumen para el responsable.\n- No entra: corregir datos en el sistema de RR. HH. (lo hace una persona).\n\n## Requisitos\n- R1. Toda baja con fecha anterior a su alta aparece en la lista.\n  Comprobación: exportación ficticia con 2 casos sembrados → los 2 en la lista.\n- R2. Todo empleado activo sin área aparece en la lista.\n  Comprobación: 1 caso sembrado → aparece.\n- R3. El total de empleados de la lista de control coincide con la exportación.\n  Comprobación: comparar recuentos.\n\n## Restricciones\n- Reglas con fórmulas, sin IA; la IA solo redacta el resumen.\n- Datos ficticios para construir; solo id_empleado, sin nombres.\n\n## Decisiones abiertas\n- ¿Quién recibe la lista y en qué día del mes?' },
         clave: 'cada requisito dice cómo se comprueba, y el «no entra» deja claro que el sistema avisa pero no toca el dato oficial.',
       },
       dilo: {
@@ -154,7 +154,7 @@ window.LECCIONES_V5['05-02'] = {
     comprueba: [
       { tipo: 'mejorar', p: 'Convierte este borrador en una especificación comprobable para el aviso de documentación pendiente del onboarding.',
         original: 'Queremos un sistema que avise de la documentación pendiente de los nuevos empleados. Tiene que ser rápido, fiable y fácil. Que mande avisos a quien toque. Que se integre con todo.',
-        modelo: '## Objetivo\nQue ningún nuevo empleado empiece sin su documentación: hoy se detecta el 30 % de los casos tarde.\n## Alcance\n- Entra: detectar documentos pendientes a 5 días del alta y listar a quién avisar.\n- No entra: enviar correos automáticos (fase 2) ni modificar People Connect.\n## Requisitos\n- R1. Toda alta con algún documento obligatorio pendiente a 5 días aparece en la lista.\n  Comprobación: exportación ficticia con 3 casos sembrados → los 3.\n- R2. Cada caso indica el responsable de su centro.\n  Comprobación: los 3 casos con responsable correcto.\n## Restricciones\n- Solo id_empleado; datos ficticios para construir.\n## Decisiones abiertas\n- ¿Qué documentos son obligatorios en cada país?',
+        modelo: '## Objetivo\nQue ningún nuevo empleado empiece sin su documentación: hoy se detecta el 30 % de los casos tarde.\n## Alcance\n- Entra: detectar documentos pendientes a 5 días del alta y listar a quién avisar.\n- No entra: enviar correos automáticos (fase 2) ni modificar el sistema de RR. HH.\n## Requisitos\n- R1. Toda alta con algún documento obligatorio pendiente a 5 días aparece en la lista.\n  Comprobación: exportación ficticia con 3 casos sembrados → los 3.\n- R2. Cada caso indica el responsable de su centro.\n  Comprobación: los 3 casos con responsable correcto.\n## Restricciones\n- Solo id_empleado; datos ficticios para construir.\n## Decisiones abiertas\n- ¿Qué documentos son obligatorios en cada país?',
         mira: [
           '«Rápido, fiable y fácil» desaparecen: se convierten en requisitos con comprobación o salen.',
           '«Que se integre con todo» se concreta en alcance: qué entra y qué no.',

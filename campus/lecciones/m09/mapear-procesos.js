@@ -17,7 +17,7 @@ window.LECCIONES_V5['09-01'] = {
       'Después, cada paso se clasifica. Los pasos con <strong>reglas fijas</strong> (copiar datos, mover archivos, enviar un aviso) se automatizan con un flujo normal, sin IA. Los pasos que exigen <strong>entender texto</strong> (leer un correo, clasificar una consulta, extraer datos de un documento, redactar una respuesta) son donde entra la IA. Y los pasos que <strong>deciden sobre personas</strong> se quedan con una persona, ayudada por la IA.',
     ],
     visual: { tipo: 'tabla', titulo: 'Proceso actual: onboarding de una nueva incorporación (ejemplo ficticio)', ancho: 700, cab: ['Paso', 'Quién / sistema', 'Tiempo', 'Tipo'], filas: [
-      ['Detectar el alta nueva en People Connect', 'Técnico · People Connect', '5 min', 'Flujo sin IA'],
+      ['Detectar el alta nueva en el sistema de RR. HH.', 'Técnico · sistema de RR. HH.', '5 min', 'Flujo sin IA'],
       ['Pedir equipo, accesos y puesto a TI e instalaciones', 'Técnico · correo', '15 min', 'Flujo sin IA'],
       ['Redactar la bienvenida con la agenda de la primera semana', 'Técnico · Outlook', '20 min', 'IA: borrador; persona aprueba'],
       ['Resolver dudas de la primera semana', 'Técnico · Teams', '30 min', 'IA con la política; persona en lo sensible'],

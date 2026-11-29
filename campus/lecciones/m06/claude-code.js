@@ -1,5 +1,5 @@
 // Lección 06.3 · Claude Code — formato v7 (docs/plan-v7.md, 2026-11-27).
-// Encargo que recorre la lección: el script del informe de rotación da en marzo una cifra que no cuadra con People Connect.
+// Encargo que recorre la lección: el script del informe de rotación da en marzo una cifra que no cuadra con el sistema de RR. HH.
 // Fuentes verificadas el 2026-11-27: Claude Code · Overview (terminal, VS Code, JetBrains, app de escritorio y web; en Windows
 // nativo se recomienda Git for Windows para usar Bash, si no usa PowerShell), Permissions (modos default/manual, acceptEdits,
 // plan, auto, dontAsk y bypassPermissions; bypassPermissions no pregunta ni siquiera al escribir en .git o .claude) y Best practices.
@@ -16,7 +16,7 @@ window.LECCIONES_V5['06-03'] = {
 
   apertura: {
     encargo: [
-      'El script de Python que genera el informe mensual de rotación da para marzo un <strong>3,1 %</strong>, y People Connect dice <strong>2,7 %</strong>. Dirección ya ha visto las dos cifras. El script lo escribió una compañera que ya no está en el equipo.',
+      'El script de Python que genera el informe mensual de rotación da para marzo un <strong>3,1 %</strong>, y el sistema de RR. HH. dice <strong>2,7 %</strong>. Dirección ya ha visto las dos cifras. El script lo escribió una compañera que ya no está en el equipo.',
       'Abres Claude Code en la carpeta del proyecto y tu primer impulso es escribir «arregla el script del informe de rotación» y aceptar lo que proponga.',
     ],
     preguntas: [
@@ -102,18 +102,18 @@ window.LECCIONES_V5['06-03'] = {
       id: 's3', corto: 'El ciclo', minutos: 9,
       titulo: 'Plan, fase, evidencia y commit',
       pregunta: '¿Cómo trabajo con Claude Code sin perder el control?',
-      problema: 'En modo plan, Claude encuentra la causa: el script cuenta como baja voluntaria las jubilaciones, que en People Connect tienen otro código desde enero. Ahora toca arreglarlo.',
+      problema: 'En modo plan, Claude encuentra la causa: el script cuenta como baja voluntaria las jubilaciones, que en el sistema de RR. HH. tienen otro código desde enero. Ahora toca arreglarlo.',
       idea: [
         'El ciclo es el del módulo 05, aplicado a cada tarea. <strong>Plan</strong>: que investigue y proponga sin tocar. <strong>Fase</strong>: una cada vez, en el modo que toque. <strong>Evidencia</strong>: que ejecute la comprobación y te enseñe la salida (aquí, que marzo da 2,7 % y los demás meses no cambian). <strong>Commit</strong>: el punto de vuelta.',
         'Y entre tareas, <strong>/clear</strong>: una conversación limpia por tarea. Si algo se tuerce a mitad, <strong>Esc</strong> detiene a Claude conservando lo hecho y <strong>/rewind</strong> vuelve atrás en el código o en la conversación (lección 05.5).',
       ],
       porDentro: [
-        'Pedir evidencia es especialmente importante aquí: arreglar marzo es fácil; lo difícil es no romper los otros once meses. Una prueba que recalcula todos los meses contra People Connect convierte «creo que funciona» en «funciona».',
+        'Pedir evidencia es especialmente importante aquí: arreglar marzo es fácil; lo difícil es no romper los otros once meses. Una prueba que recalcula todos los meses contra el sistema de RR. HH. convierte «creo que funciona» en «funciona».',
         'Si corriges dos veces lo mismo, no es un error puntual: es una regla que falta en CLAUDE.md («las jubilaciones no son bajas voluntarias; código JUB desde 2026») o, si es inaceptable, un candado (lección 05.4).',
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['«Arregla el script del informe de rotación» y aceptar todo lo que propone.',
-         'Modo plan: «Lee src/informe.py y pruebas/; explica por qué la rotación de marzo da 3,1 % y People Connect 2,7 %, y propón un arreglo. No cambies nada aún». Revisas el plan, apruebas y pides que ejecute pruebas/cuadrar.py para los doce meses.',
+         'Modo plan: «Lee src/informe.py y pruebas/; explica por qué la rotación de marzo da 3,1 % y el sistema de RR. HH. 2,7 %, y propón un arreglo. No cambies nada aún». Revisas el plan, apruebas y pides que ejecute pruebas/cuadrar.py para los doce meses.',
          'entender antes de tocar, y exigir que la comprobación cubra todos los meses, no solo el que fallaba.'],
       ] },
       dilo: {

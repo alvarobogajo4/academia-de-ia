@@ -26,7 +26,7 @@ window.LECCIONES_V5['08-06'] = {
   },
   pasos: [
     ['Sitúa a tu empresa', 'Plantilla, qué obligaciones le tocan y cuándo, confirmado con Legal.'],
-    ['Prepara los datos', 'Exportación de retribución de People Connect seudonimizada, con solo las columnas necesarias.'],
+    ['Prepara los datos', 'Exportación de retribución del sistema de RR. HH. seudonimizada, con solo las columnas necesarias.'],
     ['Calcula con definiciones escritas', 'Qué conceptos entran y cómo se agrupa, según la norma y lo que diga Legal; con código y cuadre (lección 04.A1).'],
     ['Señala, no justifiques', 'La IA marca las diferencias que superan el umbral; la justificación la escriben las personas que conocen las causas.'],
     ['Revisa lo que sale', 'Grupos mínimos, cifras cuadradas y aprobación antes de enviar o publicar.'],
@@ -34,7 +34,7 @@ window.LECCIONES_V5['08-06'] = {
   regla: 'la IA <strong>prepara y comprueba las cifras</strong>; las justificaciones, las respuestas a cada persona y lo que se envía <strong>los deciden personas</strong>, con Legal y la representación legal.',
   resuelto: {
     titulo: 'Preparar la primera información sobre la brecha de una empresa de 600 personas',
-    situacion: 'Tu empresa (ficticia) tiene 600 personas en España. Dirección pregunta qué hay que hacer y cuándo, y te encarga preparar las cifras con IA. Tienes la exportación de retribución de People Connect del año anterior (para practicar, una ficticia con la misma forma) y Claude Code aprobado para trabajar con datos seudonimizados.',
+    situacion: 'Tu empresa (ficticia) tiene 600 personas en España. Dirección pregunta qué hay que hacer y cuándo, y te encarga preparar las cifras con IA. Tienes la exportación de retribución del sistema de RR. HH. del año anterior (para practicar, una ficticia con la misma forma) y Claude Code aprobado para trabajar con datos seudonimizados.',
     decisiones: [
       ['¿Qué nos toca y cuándo?', 'Con 600 personas: la primera información sobre la brecha, antes del 8 de junio de 2027 (empresas de 150 o más); después, cada año, sobre el año natural anterior (250 o más). Se facilita a la Comisión para el seguimiento de la transparencia retributiva, previa consulta a la representación legal. Lo confirmo con Legal antes de planificar: la norma es nueva.'],
       ['¿Qué datos le doy a la IA?', 'Código seudonimizado, sexo, grupo profesional, jornada y conceptos retributivos. Ni nombres ni DNI. Y el hook de grupos mínimos (lección 06.7): ninguna tabla con menos de 5 personas, porque con 3 se puede deducir el salario de alguien.'],

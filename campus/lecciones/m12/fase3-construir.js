@@ -6,18 +6,18 @@ window.LECCIONES_V5['12-03'] = {
   subtitulo: 'Datos ficticios, esqueleto, P1 y P2: cada fase con su evidencia y su commit',
   minutos: 15, minPractica: 240, dominios: ['D2', 'D5'],
   aprender: [
-    ['Preparar datos ficticios realistas', 'Una exportación con la forma de People Connect, sin nadie real.'],
+    ['Preparar datos ficticios realistas', 'Una exportación con la forma del sistema de RR. HH., sin nadie real.'],
     ['Construir dirigiendo', 'Ciclo pedir → plan → actuar → comprobar → guardar.'],
     ['Dejar rastro', 'Bitácora, progreso y commits que cuentan la historia.'],
   ],
   idea: {
     texto: [
-      'Construyes como has aprendido: <strong>un proyecto con su esqueleto</strong> (CLAUDE.md, permisos, hook que protege los originales, git), <strong>datos ficticios</strong> generados con la forma de la exportación de People Connect y <strong>fases cortas</strong>, cada una con su evidencia y su commit. Primero P1 (el informe), después P2 (el buzón).',
+      'Construyes como has aprendido: <strong>un proyecto con su esqueleto</strong> (CLAUDE.md, permisos, hook que protege los originales, git), <strong>datos ficticios</strong> generados con la forma de la exportación del sistema de RR. HH. y <strong>fases cortas</strong>, cada una con su evidencia y su commit. Primero P1 (el informe), después P2 (el buzón).',
       'Tu papel no es escribir código: es <strong>dirigir y revisar</strong>. Plan antes de actuar, Esc si se desvía, evidencia antes de guardar, las cuatro preguntas de revisión y /clear tras dos correcciones fallidas. La bitácora de cada fase será la materia prima de tu caso de estudio.',
     ],
     visual: { tipo: 'tabla', titulo: 'Fases de construcción', ancho: 680, cab: ['Fase', 'Resultado', 'Evidencia'], filas: [
       ['0 · Esqueleto', 'Carpetas, CLAUDE.md, permisos, hook, git', 'Intento de editar originales bloqueado'],
-      ['1 · Datos ficticios', 'Exportación de 300 empleados ficticios', 'Columnas y fechas como People Connect; ningún nombre real'],
+      ['1 · Datos ficticios', 'Exportación de 300 empleados ficticios', 'Columnas y fechas como el sistema de RR. HH.; ningún nombre real'],
       ['2 · Cálculo (P1)', 'Rotación y absentismo por área con fórmulas', 'Prueba de cuadre que pasa'],
       ['3 · Informe (P1)', 'Informe con comentario revisado', 'Informe generado y revisado'],
       ['4 · Flujo (P2)', 'Buzón: prompt JSON, validación, aprobación, registro', 'Tres casos normales y tres raros con su resultado'],
@@ -55,7 +55,7 @@ window.LECCIONES_V5['12-03'] = {
   ],
   esencial: {
     resumen: [
-      'Esqueleto con permisos y hook; datos ficticios con forma de People Connect.',
+      'Esqueleto con permisos y hook; datos ficticios con forma del sistema de RR. HH.',
       'P1 y después P2, en fases cortas con evidencia y commit.',
       'Dirigir y revisar: plan, Esc, evidencia, cuatro preguntas, /clear.',
       'Bitácora en cada fase.',

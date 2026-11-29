@@ -16,7 +16,7 @@ window.LECCIONES_V5['05-03'] = {
 
   apertura: {
     encargo: [
-      'Administración de personal recibe cada mes unas <strong>300 peticiones de certificados</strong>: de empresa, de retenciones, de vacaciones disfrutadas. Vas a construir con Claude Code un generador que los prepara a partir de la exportación de People Connect, para que una persona solo los revise y firme. Calculas <strong>cuatro o cinco semanas</strong> de sesiones.',
+      'Administración de personal recibe cada mes unas <strong>300 peticiones de certificados</strong>: de empresa, de retenciones, de vacaciones disfrutadas. Vas a construir con Claude Code un generador que los prepara a partir de la exportación del sistema de RR. HH., para que una persona solo los revise y firme. Calculas <strong>cuatro o cinco semanas</strong> de sesiones.',
       'Ya tienes la SPEC.md (lección 05.2). Y tienes un documento de cuatro páginas con todo lo que sabes: los tipos de certificado, las reglas de cada uno, el estilo de la carta, la tecnología, los datos que no pueden salir… Tu idea es pegarlo entero en el primer mensaje y terminar con «empieza».',
     ],
     preguntas: [

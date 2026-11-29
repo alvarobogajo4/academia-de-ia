@@ -17,7 +17,7 @@ window.LECCIONES_V5['06-07'] = {
 
   apertura: {
     encargo: [
-      'Montas en Claude Code el proyecto del <strong>informe anual de brecha salarial</strong>, que con la transparencia retributiva tendrá que poder explicarse. Trabajas con una exportación de retribución de People Connect (ficticia para practicar).',
+      'Montas en Claude Code el proyecto del <strong>informe anual de brecha salarial</strong>, que con la transparencia retributiva tendrá que poder explicarse. Trabajas con una exportación de retribución del sistema de RR. HH. (ficticia para practicar).',
       'Tienes siete reglas en mente. Dos no pueden fallar ni una vez: <strong>los originales no se tocan</strong> y <strong>ningún grupo del informe tiene menos de 5 personas</strong>, porque con menos se podría deducir el salario de alguien. Ya las has escrito en CLAUDE.md, en mayúsculas.',
     ],
     preguntas: [

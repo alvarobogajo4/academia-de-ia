@@ -8,7 +8,7 @@ window.GUIAS_MODULO['04'] = {
   requisitos: [
     'Haber hecho los módulos 02 y 03, o al menos sus diagnósticos.',
     'Saber qué conectores, complementos de Office y Cowork tiene aprobados tu empresa (o a quién preguntarlo).',
-    'Para practicar: exportaciones ficticias con la forma de las de People Connect, nunca datos reales.',
+    'Para practicar: exportaciones ficticias con la forma de las del sistema de RR. HH., nunca datos reales.',
   ],
   diagnostico: [
     { l: '04-01', p: 'Conectas el correo a Claude. ¿Qué ajuste das a «enviar correo»?',

@@ -9,7 +9,7 @@ window.GUIAS_MODULO['02'] = {
   requisitos: [
     'Haber usado Claude en el chat, aunque sea de forma básica.',
     'Saber distinguir chat, agente y sistema (lección 01.0, La brújula).',
-    'Tener a mano una exportación de People Connect para crear una copia ficticia con la misma forma.',
+    'Tener a mano una exportación del sistema de RR. HH. para crear una copia ficticia con la misma forma.',
   ],
   diagnostico: [
     { l: '02-01', p: 'Pides «Resume este informe» y el resumen es correcto pero no sirve para la reunión del comité. ¿Qué faltaba sobre todo?',
@@ -44,7 +44,7 @@ window.GUIAS_MODULO['02'] = {
   },
   proyecto: {
     titulo: 'El kit de peticiones de un proceso de tu equipo',
-    enunciado: 'Elige un proceso que tu equipo repite cada mes y en el que la IA pueda ayudar (el informe mensual de rotación, el resumen de la encuesta de onboarding, la clasificación del buzón de RR. HH.). Diseña el kit completo para que cualquier compañero obtenga el mismo resultado, con datos ficticios que imiten tu exportación de People Connect. Es la suma de los entregables del módulo, aplicada a un solo proceso.',
+    enunciado: 'Elige un proceso que tu equipo repite cada mes y en el que la IA pueda ayudar (el informe mensual de rotación, el resumen de la encuesta de onboarding, la clasificación del buzón de RR. HH.). Diseña el kit completo para que cualquier compañero obtenga el mismo resultado, con datos ficticios que imiten tu exportación del sistema de RR. HH. Es la suma de los entregables del módulo, aplicada a un solo proceso.',
     entrega: [
       'La ficha del proceso: qué produce, para quién, con qué frecuencia y qué decisión apoya.',
       'La preparación de los datos: columnas que se quedan, se quitan o se transforman, y el umbral de agregación (02.6).',

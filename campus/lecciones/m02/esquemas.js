@@ -20,7 +20,7 @@ window.LECCIONES_V5['02-02'] = {
   apertura: {
     encargo: [
       'Lunes, 9:10. La responsable de Talento te escribe: <strong>«Para el comité del jueves necesito un análisis de la calibración del desempeño, con conclusiones y recomendaciones»</strong>.',
-      'Tienes la exportación de evaluaciones de People Connect (aquí, una ficticia con la misma forma: <em>evaluaciones_2026_ficticio.xlsx</em>, 412 personas en 9 áreas y 3 países) y tres días. En esta lección vas a convertir ese encargo en peticiones que Claude pueda resolver bien y que tú puedas comprobar.',
+      'Tienes la exportación de evaluaciones del sistema de RR. HH. (aquí, una ficticia con la misma forma: <em>evaluaciones_2026_ficticio.xlsx</em>, 412 personas en 9 áreas y 3 países) y tres días. En esta lección vas a convertir ese encargo en peticiones que Claude pueda resolver bien y que tú puedas comprobar.',
     ],
     preguntas: [
       { tipo: 'elegir', p: '¿Cómo se lo pedirías a Claude?',
@@ -39,7 +39,7 @@ window.LECCIONES_V5['02-02'] = {
       pregunta: '¿Qué estructura le doy a lo que pido?',
       problema: 'Tu primer impulso: adjuntar la exportación y pegar el mensaje de la responsable de Talento. Claude devuelve un informe correcto en apariencia, pero mezcla tus instrucciones con el texto del correo, asume una escala de 1 a 5 que no es la vuestra y no sabes en qué se ha basado.',
       idea: [
-        'Toda petición tiene tres capas, las escribas o no: la <strong>instrucción</strong> (qué quieres que haga), el <strong>material</strong> (sobre qué trabaja: la exportación, la política, el correo) y el <strong>contrato de salida</strong> (qué forma tiene un buen resultado y cómo lo vas a comprobar). Cuando las tres van mezcladas en un párrafo, Claude tiene que adivinar dónde acaba una y empieza otra.',
+        'Toda petición tiene tres capas, las escribas o no: la <strong>instrucción</strong> (qué quieres que haga), el <strong>material</strong> (sobre qué trabaja: unos datos, un documento, un correo) y el <strong>contrato de salida</strong> (qué forma tiene un buen resultado y cómo lo vas a comprobar). Cuando las tres van mezcladas en un párrafo, Claude tiene que adivinar dónde acaba una y empieza otra.',
         'Un <strong>esquema de prompt</strong> es la estructura que hace visibles esas capas. No hay un esquema bueno para todo: el criterio profesional es <strong>el más corto que no deje huecos</strong>. Un esquema largo para una consulta sencilla también es un error, porque añade ruido y te hace perder tiempo.',
       ],
       visual: { tipo: 'tarjetas', numeros: false, titulo: 'Cuatro esquemas para cuatro tipos de encargo', items: [
@@ -136,8 +136,8 @@ window.LECCIONES_V5['02-02'] = {
         ['Ejecutar', 'El análisis, con un criterio de terminado verificable.'],
       ] },
       porDentro: [
-        'El orden no es arbitrario. <strong>Explorar primero</strong> evita que todo lo demás se apoye en una suposición. Si Claude da por hecho que «3» es la nota media en todos los países, cada cifra posterior arrastra ese error. La guía de buenas prácticas de Claude Code va en la misma dirección: antes de construir, dejar por escrito una definición de terminado y empezar la construcción con el contexto limpio.',
-        '<strong>Planificar con opciones</strong> te deja la decisión a ti, que es donde debe estar: Claude conoce los datos, pero no sabe cuánto tiempo tienes ni qué le importa al comité. <strong>Validar</strong> es un ejercicio de <em>premortem</em>: imaginar el fallo antes de que ocurra (áreas con menos de cinco personas, escalas distintas, datos que identifican a alguien). Y <strong>ejecutar con criterio de aceptación</strong> convierte «¿está bien?» en una comprobación: los totales por área cuadran con la exportación.',
+        'El orden no es arbitrario. <strong>Explorar primero</strong> evita que todo lo demás se apoye en una suposición. Si Claude da por hecho qué significa una columna o una escala, cada cifra posterior arrastra ese error. La guía de buenas prácticas de Claude Code va en la misma dirección: antes de construir, dejar por escrito una definición de terminado y empezar la construcción con el contexto limpio.',
+        '<strong>Planificar con opciones</strong> te deja la decisión a ti, que es donde debe estar: Claude conoce los datos, pero no sabe cuánto tiempo tienes ni qué le importa al comité. <strong>Validar</strong> es un ejercicio de <em>premortem</em>: imaginar el fallo antes de que ocurra (grupos demasiado pequeños, escalas o unidades distintas, datos sensibles). Y <strong>ejecutar con criterio de aceptación</strong> convierte «¿está bien?» en una comprobación: los totales cuadran con los datos de origen.',
       ],
       ejemplo: { tipo: 'resuelto',
         titulo: 'La cadena del encargo de calibración',
@@ -148,7 +148,7 @@ window.LECCIONES_V5['02-02'] = {
           ['¿Cuándo paso al siguiente?', 'Cuando el paso deja algo que reviso en minutos: la lista de columnas, tres opciones con su esfuerzo, los riesgos y unos totales que cuadran con la exportación.'],
         ],
         resultado: { donde: 'ambos', nombre: 'Cadena de cuatro prompts · calibración del desempeño',
-          texto: '— 1 · EXPLORAR\nTe adjunto evaluaciones_2026_ficticio.xlsx (exportación de evaluaciones del desempeño de People Connect).\nDime qué columnas tiene, qué escala usa cada valoración y si cambia por país, cuántas personas hay por área y qué datos faltan o parecen raros.\nNo calcules nada todavía.\n\n— 2 · PLANIFICAR\nCon lo que has visto, propón tres análisis de la calibración para el comité: básico, intermedio y completo.\nPara cada uno: qué pregunta responde, qué cálculos necesita y cuánto esfuerzo supone.\nNo ejecutes nada.\n\n— 3 · VALIDAR\nMe quedo con el intermedio. ¿Qué podría salir mal? Piensa en áreas con menos de cinco personas, escalas distintas entre países y datos que permitan identificar a alguien.\nDime cómo lo evitarías.\n\n— 4 · EJECUTAR\nHaz el análisis intermedio aplicando lo acordado en el paso 3.\nTerminado cuando: el número de evaluaciones por área coincide con la exportación y ningún grupo mostrado tiene menos de cinco personas.\nAl terminar: tabla de resultados, tres conclusiones con su cifra y lo que no has podido comprobar.' },
+          texto: '— 1 · EXPLORAR\nTe adjunto evaluaciones_2026_ficticio.xlsx (exportación de evaluaciones del desempeño del sistema de RR. HH.).\nDime qué columnas tiene, qué escala usa cada valoración y si cambia por país, cuántas personas hay por área y qué datos faltan o parecen raros.\nNo calcules nada todavía.\n\n— 2 · PLANIFICAR\nCon lo que has visto, propón tres análisis de la calibración para el comité: básico, intermedio y completo.\nPara cada uno: qué pregunta responde, qué cálculos necesita y cuánto esfuerzo supone.\nNo ejecutes nada.\n\n— 3 · VALIDAR\nMe quedo con el intermedio. ¿Qué podría salir mal? Piensa en áreas con menos de cinco personas, escalas distintas entre países y datos que permitan identificar a alguien.\nDime cómo lo evitarías.\n\n— 4 · EJECUTAR\nHaz el análisis intermedio aplicando lo acordado en el paso 3.\nTerminado cuando: el número de evaluaciones por área coincide con la exportación y ningún grupo mostrado tiene menos de cinco personas.\nAl terminar: tabla de resultados, tres conclusiones con su cifra y lo que no has podido comprobar.' },
         clave: 'cada prompt es corto y termina en algo que revisas en minutos. Si el paso 2 sale mal, repites el paso 2, no todo.',
       },
       dilo: {
@@ -186,7 +186,7 @@ window.LECCIONES_V5['02-02'] = {
     comprueba: [
       { tipo: 'mejorar', p: 'Reescribe este encargo a un agente para que puedas aceptarlo sin revisar línea a línea.',
         original: 'Arregla el checklist de onboarding.',
-        modelo: 'OBJETIVO\nQue el checklist de onboarding de enero incluya todas las altas del mes.\n\nTERMINADO CUANDO\nCada alta de la exportación de People Connect tiene su fila en el checklist y el total coincide.\n\nNO HAGAS\nNo toques datos/originales/ ni cambies las tareas del checklist, porque las define el equipo de Onboarding.\n\nAL TERMINAR\nDime cuántas altas faltaban, cuáles eran y cómo lo has comprobado.',
+        modelo: 'OBJETIVO\nQue el checklist de onboarding de enero incluya todas las altas del mes.\n\nTERMINADO CUANDO\nCada alta de la exportación del sistema de RR. HH. tiene su fila en el checklist y el total coincide.\n\nNO HAGAS\nNo toques datos/originales/ ni cambies las tareas del checklist, porque las define el equipo de Onboarding.\n\nAL TERMINAR\nDime cuántas altas faltaban, cuáles eran y cómo lo has comprobado.',
         mira: [
           'Dice el objetivo en una frase, con alcance (qué mes, qué documento).',
           'Tiene un criterio de terminado verificable (un total que coincide, no «que esté bien»).',
@@ -230,7 +230,7 @@ window.LECCIONES_V5['02-02'] = {
   memoria: {
     retos: [
       { ambito: 'Recursos humanos',
-        encargo: 'Te piden: «Analiza las bajas voluntarias del último año y propón tres acciones para el comité de dirección». Tienes la exportación de bajas de People Connect (ficticia). Escribe la cadena de prompts que usarías.',
+        encargo: 'Te piden: «Analiza las bajas voluntarias del último año y propón tres acciones para el comité de dirección». Tienes la exportación de bajas del sistema de RR. HH. (ficticia). Escribe la cadena de prompts que usarías.',
         mira: [
           'Un primer paso que explora el material sin calcular nada.',
           'Un paso que pide opciones y te deja la decisión a ti.',
@@ -238,7 +238,7 @@ window.LECCIONES_V5['02-02'] = {
           'Un último paso con un criterio de terminado que puedes comprobar (un total que cuadra con la exportación), no «que esté bien».',
           'Al final pide lo que Claude no ha podido comprobar.',
         ],
-        modelo: '— 1 · EXPLORAR\nTe adjunto bajas_2026_ficticio.xlsx (exportación de bajas de People Connect).\nDime qué columnas tiene, qué motivos de baja aparecen, cuántas bajas hay por área y qué datos faltan o parecen raros.\nNo calcules nada todavía.\n\n— 2 · PLANIFICAR\nPropón tres análisis de las bajas voluntarias para el comité, de menos a más completo, con lo que necesita cada uno y su esfuerzo.\nNo ejecutes nada.\n\n— 3 · VALIDAR\nMe quedo con el segundo. ¿Qué podría salir mal? Piensa en áreas con menos de cinco bajas y en datos que permitan identificar a alguien.\n\n— 4 · EJECUTAR\nHaz el análisis aplicando lo acordado en el paso 3.\nTerminado cuando: el total de bajas por área coincide con la exportación y ningún grupo mostrado tiene menos de cinco personas.\nAl terminar: tabla, tres acciones con la cifra que las apoya y lo que no has podido comprobar.' },
+        modelo: '— 1 · EXPLORAR\nTe adjunto bajas_2026_ficticio.xlsx (exportación de bajas del sistema de RR. HH.).\nDime qué columnas tiene, qué motivos de baja aparecen, cuántas bajas hay por área y qué datos faltan o parecen raros.\nNo calcules nada todavía.\n\n— 2 · PLANIFICAR\nPropón tres análisis de las bajas voluntarias para el comité, de menos a más completo, con lo que necesita cada uno y su esfuerzo.\nNo ejecutes nada.\n\n— 3 · VALIDAR\nMe quedo con el segundo. ¿Qué podría salir mal? Piensa en áreas con menos de cinco bajas y en datos que permitan identificar a alguien.\n\n— 4 · EJECUTAR\nHaz el análisis aplicando lo acordado en el paso 3.\nTerminado cuando: el total de bajas por área coincide con la exportación y ningún grupo mostrado tiene menos de cinco personas.\nAl terminar: tabla, tres acciones con la cifra que las apoya y lo que no has podido comprobar.' },
       { ambito: 'Proyecto personal · vivienda',
         encargo: 'Tienes las fichas de dos ofertas de hipoteca (la FEIN de cada banco) y quieres que Claude las compare. Escribe el prompt.',
         mira: [

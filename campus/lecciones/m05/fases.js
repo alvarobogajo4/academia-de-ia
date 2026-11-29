@@ -1,5 +1,5 @@
 // Lección 05.5 · Trabajar por fases — formato v7 (docs/plan-v7.md, 2026-11-27).
-// Encargo que recorre la lección: el cuadro de mando de formación (exportaciones de People Connect y de la plataforma de formación, datos ficticios).
+// Encargo que recorre la lección: el cuadro de mando de formación (exportaciones del sistema de RR. HH. y de la plataforma de formación, datos ficticios).
 // Fuentes verificadas el 2026-11-27: Anthropic · Effective harnesses for long-running agents (una funcionalidad cada vez,
 // «estado limpio», probar de principio a fin como un usuario) y Claude Code · Best practices (tras dos correcciones fallidas,
 // /clear y una petición mejor; Esc conserva lo hecho; /rewind vuelve atrás en código o conversación).
@@ -16,7 +16,7 @@ window.LECCIONES_V5['05-05'] = {
 
   apertura: {
     encargo: [
-      'Dirección de personas quiere un <strong>cuadro de mando de formación</strong>: horas por empleado y área, coste por curso, formación obligatoria pendiente y satisfacción. Los datos vienen de dos sitios: la exportación de plantilla de <strong>People Connect</strong> y la de la plataforma de formación, que usa otro identificador de empleado.',
+      'Dirección de personas quiere un <strong>cuadro de mando de formación</strong>: horas por empleado y área, coste por curso, formación obligatoria pendiente y satisfacción. Los datos vienen de dos sitios: la exportación de plantilla del <strong>sistema de RR. HH.</strong> y la de la plataforma de formación, que usa otro identificador de empleado.',
       'Tienes la SPEC y el andamiaje (lecciones 05.2 y 05.3). Tu primer impulso es pedir en Claude Code: «Hazme el cuadro completo: carga, limpieza, cruce, indicadores y el modelo para Power BI».',
     ],
     preguntas: [
@@ -47,7 +47,7 @@ window.LECCIONES_V5['05-05'] = {
       ] },
       porDentro: [
         'Las fases por capas («todo el diseño, luego todo el código») esconden los errores hasta el final: cada capa parece terminada, pero nadie ha comprobado que juntas funcionan. Las verticales los sacan a la luz en cada fase, cuando todavía son pequeños y baratos de arreglar.',
-        'Poner lo incierto primero es una forma de <strong>reducir el riesgo</strong>: el cruce entre People Connect y la plataforma de formación puede obligarte a pedir una tabla de equivalencias a sistemas. Si lo descubres en la fase 1, cambias el plan; si lo descubres en la 4, has trabajado tres semanas sobre un supuesto falso.',
+        'Poner lo incierto primero es una forma de <strong>reducir el riesgo</strong>: el cruce entre el sistema de RR. HH. y la plataforma de formación puede obligarte a pedir una tabla de equivalencias a sistemas. Si lo descubres en la fase 1, cambias el plan; si lo descubres en la 4, has trabajado tres semanas sobre un supuesto falso.',
       ],
       dilo: {
         termino: 'Corte vertical', en: 'vertical slice',

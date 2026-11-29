@@ -1,5 +1,5 @@
 // Proyecto final · Fase 1 · Elegir el caso y especificarlo (formato v5: solo datos)
-// Integra 05.2, 08.1, 08.2, 09.1, 09.6, 10.5 y 11.5. Sin datos reales: todo con datos ficticios con forma de People Connect.
+// Integra 05.2, 08.1, 08.2, 09.1, 09.6, 10.5 y 11.5. Sin datos reales: todo con datos ficticios con forma del sistema de RR. HH.
 window.LECCIONES_V5['12-01'] = {
   id: '12-01', modulo: '12', orden: 1,
   titulo: 'Fase 1 · Elegir el caso y especificarlo',
@@ -20,7 +20,7 @@ window.LECCIONES_V5['12-01'] = {
       ['Medible', 'Horas por informe, minutos por consulta, errores'],
       ['IA donde aporta', 'Entender consultas y redactar; cálculos con fórmulas'],
       ['Riesgo controlable', 'Semáforo verde: administrativo, con aprobación humana'],
-      ['Demostrable sin datos reales', 'Exportación ficticia con forma de People Connect'],
+      ['Demostrable sin datos reales', 'Exportación ficticia con forma del sistema de RR. HH.'],
     ] },
   },
   pasos: [
@@ -33,7 +33,7 @@ window.LECCIONES_V5['12-01'] = {
   regla: 'no se construye nada hasta tener <strong>situación de partida medida y especificación con criterios comprobables</strong>.',
   antesDespues: [
     ['«Mi proyecto final es usar IA en RR. HH.».',
-     '«Asistente de RR. HH.: informe de rotación de 16 h a menos de 3 h al mes con cifras cuadradas, y buzón de consultas de 14 a menos de 6 min por consulta con aprobación humana. Datos ficticios con forma de People Connect».',
+     '«Asistente de RR. HH.: informe de rotación de 16 h a menos de 3 h al mes con cifras cuadradas, y buzón de consultas de 14 a menos de 6 min por consulta con aprobación humana. Datos ficticios con forma del sistema de RR. HH.».',
      'Un caso con cifras de partida'],
   ],
   decision: { cab: ['Si…', 'Haz esto'], filas: [
@@ -65,7 +65,7 @@ window.LECCIONES_V5['12-01'] = {
     ] },
     plantillas: [
       { tipo: 'Plantilla', nombre: 'SPEC.md del proyecto final', uso: 'Documento base del proyecto.',
-        texto: '# [Nombre del proyecto]\n## Problema y situación de partida\n- [proceso]: [tiempo/volumen/errores hoy] (medido / estimado)\n## Usuarios\n- [perfil]: [qué hará]\n## Requisitos\nR1. [requisito] — Aceptación: [evidencia comprobable]\nR2. [...]\n## Datos\n- Solo datos ficticios con forma de exportación de People Connect: [columnas]\n## Legal y riesgos\n- Semáforo: [verde/ámbar] porque [...]; DPD / comité: [no aplica / previsto]\n## Dependencia de IA\n- IA dentro en: [pasos]; plan B: [...]; coste estimado: [...]\n## Fuera de alcance\n- [...]' },
+        texto: '# [Nombre del proyecto]\n## Problema y situación de partida\n- [proceso]: [tiempo/volumen/errores hoy] (medido / estimado)\n## Usuarios\n- [perfil]: [qué hará]\n## Requisitos\nR1. [requisito] — Aceptación: [evidencia comprobable]\nR2. [...]\n## Datos\n- Solo datos ficticios con forma de exportación del sistema de RR. HH.: [columnas]\n## Legal y riesgos\n- Semáforo: [verde/ámbar] porque [...]; DPD / comité: [no aplica / previsto]\n## Dependencia de IA\n- IA dentro en: [pasos]; plan B: [...]; coste estimado: [...]\n## Fuera de alcance\n- [...]' },
       { tipo: 'Plantilla', secundaria: true, nombre: 'Situación de partida', uso: 'Para medir antes de construir.',
         texto: 'Proceso | Volumen | Tiempo por unidad | Errores | Fuente (medido/estimado)\nInforme de rotación | 1/mes | [h] | [n/trimestre] | [...]\nBuzón de consultas | [n]/semana | [min] | [...] | [...]' },
     ],
