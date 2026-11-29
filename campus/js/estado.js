@@ -7,7 +7,7 @@ window.Estado = (function () {
   const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const nuevoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const vacio = () => ({ v: 2, completadas: {}, practica: {}, pruebas: {}, actividad: [], objetivos: {}, metas: { leccionesSemana: 3, minutosSemana: 180, t: 0 },
-    plan: { objetivo: '2027-03-31', horas: 9, t: 0 }, repaso: {}, hitos: {}, roles: { ids: [], t: 0 }, familia: { f: null, t: 0 }, entregables: {}, sesiones: {} });
+    plan: { objetivo: '2027-03-31', horas: 9, t: 0 }, repaso: {}, hitos: {}, roles: { ids: [], t: 0 }, familia: { f: null, t: 0 }, diagnostico: { r: null, t: 0 }, entregables: {}, sesiones: {} });
   // Niveles de la rúbrica de un entregable: 0 insuficiente · 1 competente · 2 experto
   const NIVELES = ['Insuficiente', 'Competente', 'Experto'];
   // Lecciones fusionadas (2026-11-26): si completaste la antigua, cuenta como completada la que la absorbió
@@ -67,6 +67,7 @@ window.Estado = (function () {
       repaso: masNuevo(a.repaso, b.repaso), hitos: masNuevo(a.hitos, b.hitos),
       roles: (b.roles?.t || 0) > (a.roles?.t || 0) ? b.roles : (a.roles || vacio().roles),
       familia: (b.familia?.t || 0) > (a.familia?.t || 0) ? b.familia : (a.familia || vacio().familia),
+      diagnostico: (b.diagnostico?.t || 0) > (a.diagnostico?.t || 0) ? b.diagnostico : (a.diagnostico || vacio().diagnostico),
       entregables: masNuevo(a.entregables, b.entregables), sesiones: masNuevo(a.sesiones, b.sesiones),
     };
   }
@@ -182,6 +183,9 @@ window.Estado = (function () {
     // Familia de puesto elegida para los casos (A-F de js/datos/competencias.js); null = la del primer rol objetivo
     familia: () => (estado.familia || vacio().familia).f,
     fijarFamilia(f) { estado.familia = { f, t: Date.now() }; persistir(); },
+    // Prueba de diagnóstico: último resultado { f: familia, r: { id: acierto } }
+    diagnostico: () => (estado.diagnostico || vacio().diagnostico),
+    guardarDiagnostico(f, r) { estado.diagnostico = { f, r, t: Date.now() }; persistir(); },
   };
   return api;
 })();

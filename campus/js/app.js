@@ -169,7 +169,8 @@ window.App = (function () {
       </section>
 
       <section class="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        ${[['#/roles', 'Mi rol objetivo', 'Los puestos a los que apuntas, las competencias que piden y cuánto te falta.'],
+        ${[['#/diagnostico', 'Diagnóstico', '16 preguntas con casos de tu puesto: qué dominas, qué reforzar y por dónde empezar.'],
+           ['#/roles', 'Mi rol objetivo', 'Los puestos a los que apuntas, las competencias que piden y cuánto te falta.'],
            ['#/plan', 'Mi plan', 'Qué toca esta semana, diagnóstico, repaso e hitos hasta tu fecha objetivo.'],
            ['#/selector', 'Selector de prompts', '¿Chat, agente o sistema? ¿Empiezas, continúas o corriges? Tu plantilla exacta.'],
            ['#/entrevista', 'Modo entrevista', 'Preguntas de entrevista y de repaso al azar, con respuesta modelo.'],
@@ -316,6 +317,7 @@ window.App = (function () {
       else if (vista === 'progreso') { window.VistaProgreso.render(raiz); miga = 'Mi progreso'; }
       else if (vista === 'plan') { window.VistaPlan.render(raiz); miga = 'Mi plan'; }
       else if (vista === 'roles') { window.VistaRoles.render(raiz); miga = 'Mi rol objetivo'; }
+      else if (vista === 'diagnostico') { window.VistaDiagnostico.render(raiz); miga = 'Diagnóstico'; }
       else if (vista === 'tarjetas') { window.VistaTarjetas.render(raiz); miga = 'Tarjetas de repaso'; }
       else if (vista === 'entrevista') { window.VistaEntrevista.render(raiz); miga = 'Modo entrevista'; }
       else if (vista === 'selector') { window.VistaSelector.render(raiz); miga = 'Selector de prompts'; }

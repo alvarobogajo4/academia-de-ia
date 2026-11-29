@@ -42,7 +42,7 @@ window.Contenido = (function () {
       const r = await fetch(`lecciones/${f}`, { cache: 'no-store' });
       const texto = r.ok ? await r.text() : '';
       // En la web publicada, una ruta inexistente puede devolver una página HTML: se rechaza para no estropear el almacén
-      if (!r.ok || !/window\.(LECCIONES_V5|PRUEBAS_V5|ENTREVISTA|CV_ROLES|GUIAS_MODULO|CASOS)/.test(texto) || /^\s*<(!doctype|html)/i.test(texto))
+      if (!r.ok || !/window\.(LECCIONES_V5|PRUEBAS_V5|ENTREVISTA|CV_ROLES|GUIAS_MODULO|CASOS|DIAGNOSTICO)/.test(texto) || /^\s*<(!doctype|html)/i.test(texto))
         throw new Error(`No encuentro lecciones/${f}. Publica desde tu ordenador (localhost), con el proyecto abierto.`);
       js += `\n// ---- ${f}\n${texto}`;
     }
