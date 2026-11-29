@@ -50,8 +50,8 @@ window.Acceso = (function () {
     }[cual];
     raiz.innerHTML = `
       <div class="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
-        <div class="print-color flex flex-col justify-between bg-navy p-8 text-white sm:p-12">
-          <div class="flex items-center gap-3"><span class="grid h-9 w-9 place-items-center rounded-lg bg-acento text-xl font-black text-white">A</span><span class="text-lg font-extrabold">Academia de IA</span></div>
+        <div class="banda curva print-color relative flex flex-col justify-between overflow-hidden bg-navy p-8 text-white sm:p-12">
+          <div class="flex items-center gap-3"><span aria-hidden="true" class="relative block h-7 w-7 rotate-45 border-[1.5px] border-white/90"><span class="absolute inset-[6px] border-[1.5px] border-white/90"></span></span><span class="text-lg font-medium">Academia de IA</span></div>
           <div class="my-12 lg:my-0">
             <p class="text-[15px] text-white/60">Máster en arquitectura de IA aplicada a la empresa</p>
             <p class="mt-4 max-w-md font-serif text-4xl font-semibold leading-tight sm:text-5xl">De usar Claude a diseñar sistemas con IA.</p>
