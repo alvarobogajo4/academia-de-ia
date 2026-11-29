@@ -54,7 +54,7 @@ window.TEMARIO = [
     ],
     lecciones: ['04-01', '04-02', '04-03', '04-04', '04-05', '04-06'],
     opcionales: ['04-07', '04-08'],
-    archivos: ['m04/guia.js', 'm04/conectores.js', 'm04/microsoft-365.js', 'm04/office.js', 'm04/cowork.js', 'm04/mcp.js', 'm04/uso-eficiente.js', 'm04/analisis-cifras.js', 'm04/power-bi.js', 'm04/prueba.js'] },
+    archivos: ['m04/guia.js', 'm04/conectores.js', 'm04/microsoft-365.js', 'm04/office.js', 'm04/cowork.js', 'm04/mcp.js', 'm04/uso-eficiente.js', 'm04/analisis-cifras.js', 'm04/power-bi.js', 'm04/prueba.js', 'm04/casos.js'] },
   { id: '05', titulo: 'Proyectos grandes', lema: 'Especificar, dividir y sostener el contexto en trabajos largos',
     objetivos: [
       'Escribir una especificación con requisitos comprobables antes de construir.',
@@ -64,7 +64,7 @@ window.TEMARIO = [
     ],
     lecciones: ['05-01', '05-02', '05-03', '05-04', '05-05'],
     opcionales: ['05-07'],
-    archivos: ['m05/guia.js', 'm05/arrancar.js', 'm05/caso-academia.js', 'm05/especificar.js', 'm05/mensaje-inicial.js', 'm05/reglas.js', 'm05/fases.js', 'm05/prueba.js'] },
+    archivos: ['m05/guia.js', 'm05/arrancar.js', 'm05/caso-academia.js', 'm05/especificar.js', 'm05/mensaje-inicial.js', 'm05/reglas.js', 'm05/fases.js', 'm05/prueba.js', 'm05/casos.js'] },
   { id: '06', titulo: 'Agentes y Claude Code', lema: 'Delegar tareas completas con control',
     objetivos: [
       'Elegir entre una llamada, un flujo de trabajo y un agente según la tarea.',

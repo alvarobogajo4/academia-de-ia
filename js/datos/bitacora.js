@@ -978,5 +978,13 @@ const BITACORA = [
     ],
     porque: 'Con los tres primeros módulos cubiertos, cualquier perfil puede hacer la base del máster con encargos de su propio trabajo.',
     concepto: 'Plantillas de datos: generar variantes sin repetir la estructura', pilar: null,
+  },  {
+    fecha: '2026-11-29', titulo: 'Casos por puesto: módulos 04 y 05 completos',
+    hicimos: [
+      '25 casos más: 04.3 Excel, Word y PowerPoint, 04.6 Uso eficiente, 05.1 Arrancar un proyecto, 05.2 Especificar y 05.5 Trabajar por fases, para las cinco familias. Ya son 85 casos: los módulos 01 a 05 tienen caso por familia en toda su ruta crítica.',
+      'Cada familia tiene su propia regla que Claude no puede deducir (qué es un cliente activo, cómo se reparten los costes, cuándo un curso está finalizado) y su propio cruce difícil entre dos sistemas.',
+    ],
+    porque: 'En los módulos de proyectos el encargo pesa más: arrancar, especificar y planificar se aprenden mejor sobre un proyecto que se parece al tuyo.',
+    concepto: 'Conocimiento del dominio: lo que el modelo no puede deducir', pilar: null,
   },
 ];
