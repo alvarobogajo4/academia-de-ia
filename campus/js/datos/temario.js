@@ -116,7 +116,7 @@ window.TEMARIO = [
       'Encargar y aceptar un proyecto completo con especificación y criterios de aceptación.',
     ],
     lecciones: ['10-01', '10-02', '10-03', '10-04', '10-05', '10-06'],
-    archivos: ['m10/ciclo.js', 'm10/mejorar-existente.js', 'm10/revisar.js', 'm10/sesiones-dia.js', 'm10/encargar-proyecto.js', 'm10/atascos.js', 'm10/prueba.js'] },
+    archivos: ['m10/guia.js', 'm10/ciclo.js', 'm10/mejorar-existente.js', 'm10/revisar.js', 'm10/sesiones-dia.js', 'm10/encargar-proyecto.js', 'm10/atascos.js', 'm10/prueba.js'] },
   { id: '11', titulo: 'Entender la tecnología sin programar', lema: 'Webs, usuarios, pagos, apps de empresa y seguridad: saber decidir, encargar y revisar',
     objetivos: [
       'Nombrar las piezas de una web o app y leer su arquitectura.',

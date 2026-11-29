@@ -1014,5 +1014,14 @@ const BITACORA = [
     ],
     porque: 'Un diagnóstico al empezar evita estudiar lo que ya dominas y señala por dónde empezar con encargos de tu propio puesto.',
     concepto: 'Evaluación diagnóstica y validación de los propios ítems (sesgo de posición)', pilar: null,
+  },  {
+    fecha: '2026-11-29', titulo: 'Módulo 10 en el formato por etapas',
+    hicimos: [
+      'Las seis lecciones de «Dirigir agentes sin programar» pasan al formato por etapas: encargo, tres sesiones con su «Dilo como un experto» y su ejercicio, taller y cierre. Un mismo hilo de RR. HH. (el panel de onboarding y una herramienta de solicitudes de formación, con datos ficticios) y entregable con rúbrica en todas.',
+      'Apertura y cierre del módulo: por qué importa, diagnóstico de 6 preguntas, síntesis, tabla de qué lección aplicar y proyecto final del módulo con rúbrica.',
+      'Fuentes de Claude Code contrastadas de nuevo. Dos correcciones: el rewind sí deshace lo que un comando de terminal cambia en archivos que Claude ya había editado (se le escapan los que solo tocó la terminal y los de subagentes) y puede descartar cambios hechos a mano; /rename existe y las sesiones se retoman por nombre. La pregunta de la prueba sobre el rewind se ajustó.',
+    ],
+    porque: 'Es el siguiente módulo de la ruta y el que convierte al alumno en jefe de proyecto de agentes: pedir, revisar y aceptar sin programar.',
+    concepto: 'Revisar el contenido existente contra la fuente antes de migrarlo', pilar: null,
   },
 ];
