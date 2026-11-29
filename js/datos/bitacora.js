@@ -961,5 +961,13 @@ const BITACORA = [
     ],
     porque: 'Una persona de finanzas o de formación aprende igual de rápido que una de RR. HH. si el encargo se parece a su día a día. Separar el caso de la lección permite añadir familias sin duplicar el método.',
     concepto: 'Separar contenido y variantes (sobrescritura parcial de datos)', pilar: null,
+  },  {
+    fecha: '2026-11-29', titulo: 'Casos por puesto: módulo 02 completo',
+    hicimos: [
+      '20 casos más para las cinco familias en 02.3 Ejemplos, rol y razonamiento, 02.4 Salidas estructuradas, 02.5 Cuando no te gusta el resultado y 02.7 Peticiones sobre datos de personas. Las seis lecciones de la ruta crítica del módulo 02 ya tienen caso por familia (35 casos en total).',
+      'En datos de personas, cada familia tiene su propio dilema de límites: coste de personal, datos de salud de clientes, productividad de técnicos, anonimato en una encuesta de clima y «compromiso» en la formación.',
+    ],
+    porque: 'El módulo 02 es donde se aprende a pedir: si el encargo se parece al trabajo de cada uno, las frases y las estructuras se recuerdan mejor.',
+    concepto: 'Transferencia: el mismo método en contextos distintos', pilar: null,
   },
 ];
