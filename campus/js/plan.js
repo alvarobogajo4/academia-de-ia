@@ -75,9 +75,9 @@ window.VistaPlan = (function () {
 
   function cabecera(c) {
     const estado = c.aTiempo
-      ? `<span class="font-semibold text-[#8AD3EA]">Vas a tiempo.</span> Necesitas ${horas(c.necesario)} h/semana de lecciones y tienes ${horas(c.presupuesto)} h.`
+      ? `<span class="font-semibold text-[#7FD1A6]">Vas a tiempo.</span> Necesitas ${horas(c.necesario)} h/semana de lecciones y tienes ${horas(c.presupuesto)} h.`
       : `<span class="font-semibold text-[#FCA5A5]">No llegas a esta fecha.</span> Necesitas ${horas(c.necesario)} h/semana de lecciones y tienes ${horas(c.presupuesto)} h: sube las horas, aprueba diagnósticos o mueve la fecha.`;
-    return `<header class="banda curva print-color relative mb-10 overflow-hidden rounded-3xl bg-navy p-6 text-white sm:p-8">
+    return `<header class="banda degradado curva print-color relative mb-10 overflow-hidden rounded-3xl bg-navy p-6 text-white sm:p-8">
       <p class="text-sm font-semibold text-white/60">Mi plan · objetivo ${desdeIso(c.plan.objetivo).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
       <h1 class="mt-2 font-serif text-3xl font-semibold sm:text-4xl">Te quedan ${horas(c.restante)} h de lecciones en ${c.semanas} semanas</h1>
       <p class="mt-3 max-w-3xl text-[15px] leading-relaxed text-white/85">${estado} A tu ritmo previsto terminarías hacia el ${c.finEstimado.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}. Además, ${horas(BLOQUE_PROYECTO)} h/semana para el proyecto del portafolio.</p>

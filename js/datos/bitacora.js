@@ -934,4 +934,14 @@ const BITACORA = [
     porque: 'El piloto de la 02.3 funcionó: lo que se usa al escribir son unas pocas frases y decisiones, y se fijan mejor con ejemplos y repaso corto.',
     concepto: 'Ayudas de trabajo y práctica espaciada breve', pilar: null,
   },
+  {
+    fecha: '2026-11-29', titulo: 'Claustro · Medianoche: color y detalles',
+    hicimos: [
+      'El verde de marca pasa a azul medianoche (elegido entre tres paletas prototipadas); lo completado vuelve a ser verde y el violeta sigue reservado a las decisiones de arquitecto.',
+      'Detalles: fondo con resplandor y retícula de puntos, paneles de marca con degradado y sombra, anillos de líneas que se dibujan y texto que entra por capas en la portada (una vez por sesión), barra de avance que se llena, tarjetas que se elevan, progreso de lectura en las lecciones, número de sesión en contorno y palabras clave subrayadas.',
+      'Todo respeta «reducir movimiento» y los PDF siguen saliendo en claro.',
+    ],
+    porque: 'Un azul de tinta transmite rigor ante una empresa y deja destacar el violeta de las decisiones; el movimiento, con mesura, da sensación de producto cuidado sin distraer del estudio.',
+    concepto: 'Movimiento con propósito y accesibilidad (prefers-reduced-motion)', pilar: null,
+  },
 ];

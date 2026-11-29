@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campus · Academia de IA</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231E4A37'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='18' fill='%23F4F3EC' text-anchor='middle'>A</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231B2A4A'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='18' fill='%23F4F3EC' text-anchor='middle'>A</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
-  // Tokens del sistema «Claustro» (dirección D, 2026-11-29; sustituye a «Mezcla»). El color comunica estado, no decora:
-  // navy = tinta fuerte (títulos, estructura) · acento = verde perenne: marca, acción principal y lo actual
-  // accion = enlaces (verde perenne) · decision = violeta, SOLO decisiones de arquitecto · ok = completado (azul petróleo, con ✓)
-  // ojo = aviso · oro = resaltar un dato (fondo verde muy claro). Los nombres navy/accion/oro se mantienen para no tocar cada vista.
+  // Tokens del sistema «Claustro · Medianoche» (2026-11-29; sustituye a «Mezcla»). El color comunica estado, no decora:
+  // navy = tinta fuerte (títulos, estructura) · acento = azul medianoche: marca, acción principal y lo actual · brillo = azul claro de detalle
+  // accion = enlaces (azul) · decision = violeta, SOLO decisiones de arquitecto · ok = completado (verde, con ✓)
+  // ojo = aviso · oro = resaltar un dato (fondo azul muy claro). Los nombres navy/accion/oro se mantienen para no tocar cada vista.
   tailwind.config = { theme: { extend: {
     colors: {
       navy: 'rgb(var(--navy) / <alpha-value>)', navy2: 'rgb(var(--navy2) / <alpha-value>)', tinta: 'rgb(var(--tinta) / <alpha-value>)',
       tenue: 'rgb(var(--tenue) / <alpha-value>)', linea: 'rgb(var(--linea) / <alpha-value>)', suave: 'rgb(var(--suave) / <alpha-value>)',
       accion: 'rgb(var(--accion) / <alpha-value>)', acento: 'rgb(var(--acento) / <alpha-value>)', acento2: 'rgb(var(--acento2) / <alpha-value>)', oro: 'rgb(var(--oro) / <alpha-value>)',
-      decision: 'rgb(var(--decision) / <alpha-value>)', sobre: 'rgb(var(--sobre) / <alpha-value>)',
+      decision: 'rgb(var(--decision) / <alpha-value>)', sobre: 'rgb(var(--sobre) / <alpha-value>)', brillo: 'rgb(var(--brillo) / <alpha-value>)',
       ok: 'rgb(var(--ok) / <alpha-value>)', ojo: 'rgb(var(--ojo) / <alpha-value>)', fondo: 'rgb(var(--fondo) / <alpha-value>)',
       white: 'rgb(var(--white) / <alpha-value>)',
     },
@@ -33,16 +33,16 @@
 <style>
   /* ---------- Tema: tokens en canales RGB (Tailwind les aplica la opacidad) ---------- */
   :root { color-scheme: light;
-    --navy: 23 32 28; --navy2: 38 52 45; --tinta: 23 32 28; --tenue: 83 92 87; --linea: 207 210 203; --suave: 226 227 220; --accion: 30 74 55; --acento: 30 74 55; --acento2: 20 51 38; --oro: 217 232 222; --decision: 106 59 200; --sobre: 244 243 236; --ok: 14 102 128; --ojo: 146 92 14; --fondo: 236 236 231; --white: 247 247 243; }
+    --navy: 20 27 42; --navy2: 34 43 62; --tinta: 20 27 42; --tenue: 83 91 105; --linea: 213 217 224; --suave: 228 231 236; --accion: 44 74 140; --acento: 27 42 74; --acento2: 42 60 99; --oro: 220 228 245; --brillo: 143 166 217; --decision: 106 59 200; --sobre: 243 244 247; --ok: 30 122 76; --ojo: 146 92 14; --fondo: 238 240 242; --white: 250 250 251; }
   /* Oscuro: «white» es la superficie (tarjetas) y «navy» la tinta fuerte, así cada vista se invierte sin tocarla */
   :root[data-tema="oscuro"] { color-scheme: dark;
-    --navy: 232 236 231; --navy2: 205 212 206; --tinta: 224 229 223; --tenue: 162 171 165; --linea: 45 56 50; --suave: 31 41 36; --accion: 127 196 162; --acento: 127 196 162; --acento2: 95 168 132; --oro: 38 66 52; --decision: 183 155 255; --sobre: 13 26 20; --ok: 108 195 224; --ojo: 230 178 84; --fondo: 17 22 19; --white: 24 32 28; }
+    --navy: 231 234 240; --navy2: 205 210 220; --tinta: 224 228 235; --tenue: 160 168 182; --linea: 38 47 64; --suave: 27 35 51; --accion: 157 180 234; --acento: 157 180 234; --acento2: 128 155 220; --oro: 34 50 85; --brillo: 157 180 234; --decision: 183 155 255; --sobre: 13 18 28; --ok: 92 203 143; --ojo: 230 178 84; --fondo: 13 18 28; --white: 20 27 40; }
   @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { color-scheme: dark;
-    --navy: 232 236 231; --navy2: 205 212 206; --tinta: 224 229 223; --tenue: 162 171 165; --linea: 45 56 50; --suave: 31 41 36; --accion: 127 196 162; --acento: 127 196 162; --acento2: 95 168 132; --oro: 38 66 52; --decision: 183 155 255; --sobre: 13 26 20; --ok: 108 195 224; --ojo: 230 178 84; --fondo: 17 22 19; --white: 24 32 28; } }
+    --navy: 231 234 240; --navy2: 205 210 220; --tinta: 224 228 235; --tenue: 160 168 182; --linea: 38 47 64; --suave: 27 35 51; --accion: 157 180 234; --acento: 157 180 234; --acento2: 128 155 220; --oro: 34 50 85; --brillo: 157 180 234; --decision: 183 155 255; --sobre: 13 18 28; --ok: 92 203 143; --ojo: 230 178 84; --fondo: 13 18 28; --white: 20 27 40; } }
   /* Zonas de marca (barra lateral, panel «Hoy toca»): verde perenne con texto claro en los dos temas */
-  .banda { --navy: 30 74 55; --navy2: 40 92 69; --white: 244 243 236; --tinta: 244 243 236; }
-  :root[data-tema="oscuro"] .banda { --navy: 16 42 31; --navy2: 26 58 44; --white: 232 236 231; --tinta: 232 236 231; }
-  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .banda { --navy: 16 42 31; --navy2: 26 58 44; --white: 232 236 231; --tinta: 232 236 231; } }
+  .banda { --navy: 27 42 74; --navy2: 42 60 99; --white: 243 244 247; --tinta: 243 244 247; }
+  :root[data-tema="oscuro"] .banda { --navy: 34 52 92; --navy2: 44 66 114; --white: 243 244 247; --tinta: 243 244 247; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .banda { --navy: 34 52 92; --navy2: 44 66 114; --white: 243 244 247; --tinta: 243 244 247; } }
   /* Sobre el verde de marca, el texto («white» en las vistas) pasa a «sobre» */
   .bg-acento { --white: var(--sobre); }
   /* Los pocos colores fijos (errores, sellos pastel), con su versión oscura */
@@ -71,13 +71,40 @@
   /* Botón principal: verde perenne, en píldora; el texto en «sobre» */
   .btn-pri { background: rgb(var(--acento)); color: rgb(var(--sobre)); border-radius: 999px !important; transition: background-color .12s; }
   .btn-pri:hover { background: rgb(var(--acento2)); }
+  /* Fondo con oficio: resplandor suave de la marca y una retícula de puntos finísima (sin imágenes) */
+  body { background-image: radial-gradient(1200px 600px at 12% -8%, rgb(var(--acento) / .08), transparent 60%), radial-gradient(circle at 1px 1px, rgb(var(--tinta) / .09) 1px, transparent 1.2px); background-size: auto, 22px 22px; background-attachment: fixed; }
+  /* Zonas de marca con degradado y sombra suave */
+  .degradado { background-image: linear-gradient(140deg, rgb(var(--navy)) 0%, rgb(var(--navy2)) 100%); }
+  .sombra-marca { box-shadow: 0 30px 60px -30px rgb(27 42 74 / .55); }
+  /* Anillos de líneas que se dibujan al entrar (portada) */
+  .anillos { position: absolute; right: -140px; top: -160px; width: 720px; height: 720px; pointer-events: none; }
+  .anillos circle { fill: none; stroke: rgb(var(--brillo)); stroke-width: 1; }
+  .anillos circle:nth-child(1) { stroke-opacity: .35; } .anillos circle:nth-child(2) { stroke-opacity: .22; } .anillos circle:nth-child(3) { stroke-opacity: .14; } .anillos circle:nth-child(4) { stroke-opacity: .1; }
+  .anima .anillos circle { stroke-dasharray: 2300; stroke-dashoffset: 2300; animation: dibuja 2.2s cubic-bezier(.6,0,.2,1) forwards; }
+  .anima .anillos circle:nth-child(2) { animation-delay: .15s; } .anima .anillos circle:nth-child(3) { animation-delay: .3s; } .anima .anillos circle:nth-child(4) { animation-delay: .45s; }
+  @keyframes dibuja { to { stroke-dashoffset: 0; } }
+  /* Entrada coordinada: solo la primera vez por sesión (clase .anima en el contenedor) */
+  .anima .entra { opacity: 0; transform: translateY(14px); animation: entra .8s cubic-bezier(.2,.8,.2,1) forwards; }
+  .anima .e2 { animation-delay: .12s; } .anima .e3 { animation-delay: .24s; } .anima .e4 { animation-delay: .36s; } .anima .e5 { animation-delay: .5s; }
+  @keyframes entra { to { opacity: 1; transform: none; } }
+  .llena { animation: llena 1.4s .5s cubic-bezier(.2,.8,.2,1) both; } @keyframes llena { from { width: 0; } }
+  /* Progreso de lectura de la lección: línea fina arriba */
+  #lectura-prog { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60; background: linear-gradient(90deg, rgb(var(--accion)), rgb(var(--brillo))); pointer-events: none; }
+  /* Número de la sesión, grande y en línea, detrás del título */
+  .num-sesion { position: absolute; right: 0; top: -0.45em; font-size: 140px; line-height: 1; font-weight: 500; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px rgb(var(--accion) / .3); pointer-events: none; user-select: none; }
+  @media (max-width: 640px) { .num-sesion { font-size: 92px; top: -0.3em; } }
+  /* Respuesta al ratón: elevar tarjetas y adelantar flechas */
+  .eleva { transition: transform .25s, border-color .25s, box-shadow .25s; } .eleva:hover { transform: translateY(-3px); border-color: rgb(var(--accion)); box-shadow: 0 18px 30px -22px rgb(27 42 74 / .5); }
+  .flecha { display: inline-block; transition: transform .2s; } a:hover > .flecha, button:hover > .flecha { transform: translateX(4px); }
+  /* Palabras clave de la lectura, subrayadas con un rotulador suave */
+  .lectura strong { font-weight: 600; background-image: linear-gradient(transparent 62%, rgb(var(--brillo) / .35) 62%); }
   /* Curva de marca sin imágenes: añadir .curva a un contenedor relative y overflow-hidden */
   .curva::before { content: ''; position: absolute; width: 900px; height: 900px; border-radius: 50%; right: -420px; top: -520px; background: rgb(var(--white) / .08); pointer-events: none; }
   .curva::after { content: ''; position: absolute; width: 620px; height: 620px; border-radius: 50%; right: -260px; bottom: -460px; border: 1px solid rgb(var(--white) / .28); pointer-events: none; }
   .curva > * { position: relative; z-index: 1; }
   /* Mapa de competencias: la única animación al entrar */
   .barra-sube { animation: sube 1s cubic-bezier(.2,.8,.2,1) both; } @keyframes sube { from { height: 0; } }
-  @media (prefers-reduced-motion: reduce) { .barra-sube { animation: none; } .btn-pri { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .barra-sube, .llena, .anima .entra, .anima .anillos circle { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; } .btn-pri, .eleva, .flecha { transition: none; } #lectura-prog { display: none; } }
   :focus-visible { outline: 3px solid rgb(var(--accion)); outline-offset: 2px; }
   /* Barra lateral oculta en el ordenador (botón de la cabecera) */
   @media (min-width: 1024px) { #app.sin-lateral #lateral { display: none; } }
@@ -86,9 +113,9 @@
   @page { size: A4; margin: 16mm 15mm 18mm; }
   @media print {
     /* Los PDF salen siempre en claro, sea cual sea el tema */
-    :root { --navy: 23 32 28 !important; --navy2: 38 52 45 !important; --tinta: 23 32 28 !important; --tenue: 83 92 87 !important; --linea: 207 210 203 !important; --suave: 226 227 220 !important; --accion: 30 74 55 !important; --acento: 30 74 55 !important; --acento2: 20 51 38 !important; --oro: 217 232 222 !important; --decision: 106 59 200 !important; --sobre: 244 243 236 !important; --ok: 14 102 128 !important; --ojo: 146 92 14 !important; --fondo: 236 236 231 !important; --white: 247 247 243 !important; color-scheme: light; }
+    :root { --navy: 20 27 42 !important; --navy2: 34 43 62 !important; --tinta: 20 27 42 !important; --tenue: 83 91 105 !important; --linea: 213 217 224 !important; --suave: 228 231 236 !important; --accion: 44 74 140 !important; --acento: 27 42 74 !important; --acento2: 42 60 99 !important; --oro: 220 228 245 !important; --brillo: 143 166 217 !important; --decision: 106 59 200 !important; --sobre: 243 244 247 !important; --ok: 30 122 76 !important; --ojo: 146 92 14 !important; --fondo: 238 240 242 !important; --white: 250 250 251 !important; color-scheme: light; }
     body { background: #fff !important; font-size: 10.5pt; }
-    .no-imprimir, #lateral, #barra, #velo, #panel, #temario { display: none !important; }
+    .no-imprimir, #lateral, #barra, #velo, #panel, #temario, #lectura-prog { display: none !important; }
     #contenido { padding: 0 !important; max-width: none !important; }
     /* En papel, más denso que en pantalla: misma maqueta al 80 % */
     #contenido article { zoom: 0.8; max-width: none !important; }
@@ -107,7 +134,7 @@
 <div id="acceso"></div>
 
 <div id="app" class="flex min-h-screen hidden">
-  <aside id="lateral" aria-label="Menú del campus" class="banda fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-y-auto bg-navy text-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0">
+  <aside id="lateral" aria-label="Menú del campus" class="banda degradado fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-y-auto bg-navy text-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0">
     <a href="#/" class="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-5">
       <span aria-hidden="true" class="relative block h-6 w-6 rotate-45 border-[1.5px] border-white/90"><span class="absolute inset-[5px] border-[1.5px] border-white/90"></span></span>
       <span class="text-[16px] font-medium leading-tight tracking-tight">Academia de IA</span>
@@ -125,10 +152,11 @@
       <div id="usuario" class="mt-2 flex items-center gap-2 border-t border-white/10 px-2 pt-3 text-xs text-white/70"></div>
     </div>
   </aside>
+  <div id="lectura-prog" aria-hidden="true"></div>
   <div id="velo" class="fixed inset-0 z-30 hidden bg-black/40 lg:hidden"></div>
 
   <div class="min-w-0 flex-1">
-    <header id="barra" class="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-linea bg-fondo/95 px-4 backdrop-blur sm:gap-3 sm:px-8">
+    <header id="barra" class="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-linea/70 bg-fondo/70 px-4 backdrop-blur-md backdrop-saturate-150 sm:gap-3 sm:px-8">
       <!-- En el móvil abre el menú; en el ordenador lo oculta o lo muestra (se recuerda en este navegador) -->
       <button id="abrir" class="shrink-0 rounded-lg p-2 text-navy hover:bg-suave" aria-controls="lateral" aria-expanded="false" aria-label="Mostrar u ocultar el menú lateral" title="Mostrar u ocultar el menú lateral">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M7.5 3.5v13"/></svg>

@@ -50,7 +50,7 @@ window.Acceso = (function () {
     }[cual];
     raiz.innerHTML = `
       <div class="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
-        <div class="banda curva print-color relative flex flex-col justify-between overflow-hidden bg-navy p-8 text-white sm:p-12">
+        <div class="banda degradado curva print-color relative flex flex-col justify-between overflow-hidden bg-navy p-8 text-white sm:p-12">
           <div class="flex items-center gap-3"><span aria-hidden="true" class="relative block h-7 w-7 rotate-45 border-[1.5px] border-white/90"><span class="absolute inset-[6px] border-[1.5px] border-white/90"></span></span><span class="text-lg font-medium">Academia de IA</span></div>
           <div class="my-12 lg:my-0">
             <p class="text-[15px] text-white/60">Máster en arquitectura de IA aplicada a la empresa</p>

@@ -21,7 +21,7 @@ window.VistaLeccionV7 = (function () {
   // Dilo como un experto: el término del oficio y cómo decirlo en tres registros
   function dilo(D) {
     const reg = [['Con tu equipo', D.equipo], ['Con un perfil técnico', D.tecnico], ['Con dirección', D.direccion]];
-    return `<div class="sin-corte print-color overflow-hidden rounded-3xl bg-acento text-white">
+    return `<div class="banda degradado sin-corte print-color relative overflow-hidden rounded-3xl bg-navy text-white">
       <div class="px-6 pb-5 pt-6"><p class="text-[13px] font-medium text-white/80">Dilo como un experto</p>
         <p class="mt-1 font-serif text-[28px] leading-tight">${D.termino}${D.en ? ` <span class="font-sans text-base font-normal text-white/75">(${D.en})</span>` : ''}</p>
         <p class="lectura mt-2 max-w-2xl text-[16.5px] leading-relaxed text-white/90">${D.define}</p></div>
@@ -43,7 +43,8 @@ window.VistaLeccionV7 = (function () {
   function sesion(L, S, n, imprimir) {
     return `<div class="space-y-8">
       ${imprimir ? '' : `<p class="text-sm text-tenue">Sesión ${n} de ${L.sesiones.length} · unos ${S.minutos} minutos</p>`}
-      <h2 class="${imprimir ? 'text-3xl' : '-mt-6 text-4xl sm:text-5xl'} font-serif leading-[1.02] text-navy">${S.titulo}</h2>
+      <div class="relative">${imprimir ? '' : `<span class="num-sesion font-serif" aria-hidden="true">${String(n).padStart(2, '0')}</span>`}
+        <h2 class="relative ${imprimir ? 'text-3xl' : '-mt-6 text-4xl sm:text-5xl'} font-serif leading-[1.02] text-navy">${S.titulo}</h2></div>
       ${problema(S.problema)}
       <div class="space-y-5">${lectura(S.idea)}</div>
       ${S.visual ? V().visual(S.visual) : ''}
@@ -86,7 +87,7 @@ window.VistaLeccionV7 = (function () {
       <section class="space-y-4">${sub('Con tu propio trabajo')}
         <div class="space-y-3">${L.practica.map(([t, d, m], i) => `
           <label class="sin-corte flex cursor-pointer gap-4 rounded-xl border border-linea bg-white p-4 hover:border-navy">
-            ${imprimir ? '<span class="mt-1 h-4 w-4 shrink-0 rounded border-2 border-navy"></span>' : `<input type="checkbox" data-practica="${i}" ${hechos.includes(i) ? 'checked' : ''} class="mt-1 h-5 w-5 shrink-0 accent-[#0E6680]">`}
+            ${imprimir ? '<span class="mt-1 h-4 w-4 shrink-0 rounded border-2 border-navy"></span>' : `<input type="checkbox" data-practica="${i}" ${hechos.includes(i) ? 'checked' : ''} class="mt-1 h-5 w-5 shrink-0 accent-[#1E7A4C]">`}
             <span><span class="font-semibold text-navy">${t}</span> <span class="text-sm text-tenue">· ${m} min</span>
             <span class="mt-1 block text-[15px] leading-relaxed text-tenue">${d}</span></span></label>`).join('')}</div></section>
       ${imprimir ? '' : V().decideTu(L)}
