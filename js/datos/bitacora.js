@@ -1005,5 +1005,14 @@ const BITACORA = [
     ],
     porque: 'Lo pidió el alumno al notar el cambio. Un máster sobre una herramienta que cambia cada pocos meses tiene que revisarse contra la fuente oficial, no contra lo que recordamos.',
     concepto: 'Mantenimiento del contenido: verificar contra fuentes oficiales y fechar cada dato', pilar: null,
+  },  {
+    fecha: '2026-11-29', titulo: 'Diagnóstico por familia de puesto',
+    hicimos: [
+      'Nueva sección Diagnóstico (barra lateral y portada): 16 preguntas de decisión, 8 comunes y 8 con encargos de tu puesto, para las seis familias. Las preguntas viajan protegidas en el paquete del módulo 01.',
+      'El resultado sale de las competencias de cada lección: qué dominas, qué tienes a medias y qué reforzar, y por qué lección empezar (la primera de la ruta entre las falladas que no has hecho). Debajo, cada respuesta con su porqué y el enlace a la lección.',
+      'Las preguntas de la brújula usan ya la nueva forma (qué tipo de trabajo es y cómo se pide, con chat y Cowork unidos). La prueba automática detectó que la respuesta correcta caía demasiado en la opción del medio y se repartió.',
+    ],
+    porque: 'Un diagnóstico al empezar evita estudiar lo que ya dominas y señala por dónde empezar con encargos de tu propio puesto.',
+    concepto: 'Evaluación diagnóstica y validación de los propios ítems (sesgo de posición)', pilar: null,
   },
 ];
