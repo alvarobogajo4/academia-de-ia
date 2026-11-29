@@ -995,5 +995,15 @@ const BITACORA = [
     ],
     porque: 'Con la ruta crítica completa, una persona de cualquier familia puede hacer el núcleo del máster con encargos de su propio trabajo.',
     concepto: 'Cobertura completa antes que profundidad parcial', pilar: null,
+  },  {
+    fecha: '2026-11-29', titulo: 'Chat y Cowork ya son un solo Claude: temario al día',
+    hicimos: [
+      'Comprobado en el centro de ayuda oficial: chat y Cowork son una sola conversación. No se elige modo; si la tarea necesita archivos o código, Claude sigue en un entorno aislado en la nube o, con Claude Desktop abierto, en las carpetas de confianza. Claude Code sigue aparte.',
+      '01.0 La brújula: chat, agente y sistema pasan de «dónde hablas» a «qué tipo de trabajo es»; la pregunta inicial ya no es dónde, sino cómo se pide (pregunta o encargo). Las tareas programadas entran como sistema.',
+      '01.6 El mapa: cuatro superficies (Claude, Claude en Chrome, Claude Code y API). 04.4 pasa a «Claude trabajando con tus archivos», con los permisos Manual y Auto (Auto viene por defecto en Pro, Max, Ultra y Team: para una tarea nueva con datos de personas hay que cambiarlo).',
+      'Corregidas las menciones sueltas en otras lecciones, las pruebas, los sellos de las plantillas y el Selector de prompts.',
+    ],
+    porque: 'Lo pidió el alumno al notar el cambio. Un máster sobre una herramienta que cambia cada pocos meses tiene que revisarse contra la fuente oficial, no contra lo que recordamos.',
+    concepto: 'Mantenimiento del contenido: verificar contra fuentes oficiales y fechar cada dato', pilar: null,
   },
 ];

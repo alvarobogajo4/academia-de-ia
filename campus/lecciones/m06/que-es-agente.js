@@ -115,7 +115,7 @@ window.LECCIONES_V5['06-01'] = {
       ],
       porDentro: [
         'La <strong>condición de parada</strong> es lo que separa un agente útil de uno que da vueltas. Sin ella, el agente decide por su cuenta cuándo ha terminado, que es uno de los fallos típicos que viste en la lección 05.2.',
-        'Dónde los vas a encontrar: Claude Code y Cowork son agentes listos para usar (lecciones 06.3 y 04.4). El Claude Agent SDK ofrece ese mismo bucle de agente como librería para construir los tuyos.',
+        'Dónde los vas a encontrar: Claude Code y la propia app de Claude, cuando trabaja con archivos, son agentes listos para usar (lecciones 06.3 y 04.4). El Claude Agent SDK ofrece ese mismo bucle de agente como librería para construir los tuyos.',
       ],
       dilo: {
         termino: 'Condición de parada', en: 'stopping condition',
@@ -307,7 +307,7 @@ window.LECCIONES_V5['06-01'] = {
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Ficha de diseño de un agente', uso: 'Antes de montar cualquier agente.',
         texto: 'Objetivo: [qué debe conseguir, en una frase]\n¿Por qué no basta un flujo?: [qué pasos no se pueden prever]\nTermina cuando: [resultado + cómo se comprueba]\nLímite de seguridad: [máx. pasos / tiempo / coste]\nHerramientas: [solo las necesarias]\nNo puede tocar: [carpetas, datos, acciones]\nMe pregunta antes de: [borrar, enviar, publicar, cuando se bloquea]\nSe prueba en: [entorno aislado con datos ficticios]' },
-      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Encargo a un agente con límites', uso: 'Para delegar una tarea abierta en Claude Code o Cowork.',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Encargo a un agente con límites', uso: 'Para delegar una tarea abierta en Claude Code o en Claude con archivos.',
         texto: 'Objetivo: [qué quiero saber o conseguir].\nContexto: [de dónde salen los datos, qué significa cada campo].\nTrabaja solo con [carpeta]; no modifiques [originales].\nAntes de empezar, enséñame tu plan en pasos.\nPara y pregúntame si [condición de bloqueo] o antes de [acción irreversible].\nHas terminado cuando [criterio comprobable]; enséñame la evidencia. Máximo [n] pasos.' },
     ],
   },

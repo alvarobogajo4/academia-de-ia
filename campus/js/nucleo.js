@@ -26,13 +26,14 @@ window.C = (function () {
   const tabla = (cab, filas, ancho = 520) => `<div class="overflow-x-auto rounded-lg border border-linea"><table class="w-full text-left text-[15px]" style="min-width:${ancho}px">
     <thead class="print-color bg-navy text-white"><tr>${cab.map((c) => `<th class="px-4 py-3 font-semibold">${c}</th>`).join('')}</tr></thead>
     <tbody>${filas.map((f, i) => `<tr class="print-color ${i % 2 ? 'bg-suave' : 'bg-white'}">${f.map((c, j) => `<td class="px-4 py-3 align-top ${j === 0 ? 'font-medium text-navy' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  // Sello: dónde se usa un prompt. chat = conversación · agente = actúa en tus archivos (Claude Code, Cowork)
+  // Sello: qué tipo de trabajo es un prompt. chat = pregunta en la conversación · agente = encargo que actúa en tus archivos
+  // (Claude con archivos, en la nube o en una carpeta del ordenador, o Claude Code; chat y Cowork son una sola app desde 2026)
   // ambos = sirve en los dos · sistema = vive dentro de un flujo o de la API y se ejecuta sin ti
   const SELLOS = {
-    chat: ['Chat', 'bg-[#E0F2FE] text-[#075985]', 'Conversación en claude.ai o en el chat de tu empresa: te responde, no actúa en tus archivos.'],
-    agente: ['Agente', 'bg-[#EDE9FE] text-[#5B21B6]', 'Claude Code o Cowork: actúa en tus archivos y proyectos en varios pasos.'],
+    chat: ['Chat', 'bg-[#E0F2FE] text-[#075985]', 'Una pregunta en la conversación de Claude: te responde, no actúa en tus archivos.'],
+    agente: ['Agente', 'bg-[#EDE9FE] text-[#5B21B6]', 'Un encargo: Claude actúa en tus archivos y proyectos en varios pasos (en la app de Claude o en Claude Code).'],
     ambos: ['Chat o agente', 'bg-[#E2E8F0] text-[#1E293B]', 'Sirve igual en una conversación y en un agente.'],
-    sistema: ['Sistema', 'bg-[#FEF3C7] text-[#92400E]', 'Vive dentro de un flujo de Power Automate o de la API y se ejecuta sin ti.'],
+    sistema: ['Sistema', 'bg-[#FEF3C7] text-[#92400E]', 'Vive dentro de un flujo de Power Automate, de la API o de una tarea programada y se ejecuta sin ti.'],
   };
   const sello = (d) => SELLOS[d] ? `<span title="${SELLOS[d][2]}" class="print-color inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-semibold ${SELLOS[d][1]}">${SELLOS[d][0]}</span>` : '';
   // Dónde se aplican los prompts de una lección (a partir de sus plantillas)
@@ -45,7 +46,7 @@ window.C = (function () {
       ${opciones.origen ? `<span class="text-xs text-tenue">${opciones.origen}</span>` : ''}
       <span class="no-imprimir ml-auto flex gap-3 text-sm font-medium">
         ${p.donde === 'chat' || p.donde === 'ambos' ? `<button class="practicar text-accion hover:underline" data-texto="${esc(p.texto)}" title="Copia el prompt y abre Claude en otra pestaña: solo tienes que pegarlo y rellenar los huecos">Practicar en Claude ↗</button>` : ''}
-        ${p.donde === 'agente' ? `<span class="text-xs font-normal text-tenue" title="Cópialo y pégalo en Claude Code o Cowork">Para Claude Code o Cowork</span>` : ''}
+        ${p.donde === 'agente' ? `<span class="text-xs font-normal text-tenue" title="Cópialo como encargo en Claude (con archivos) o en Claude Code">Encargo para Claude o Claude Code</span>` : ''}
         <button class="copiar text-accion hover:underline" data-texto="${esc(p.texto)}">Copiar</button>
         <button class="descargar text-accion hover:underline" data-nombre="${esc(p.nombre)}" data-texto="${esc(p.texto)}">.md</button>
       </span></div>

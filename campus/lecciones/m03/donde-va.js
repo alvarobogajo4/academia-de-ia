@@ -320,7 +320,7 @@ window.LECCIONES_V5['03-01'] = {
   ],
   masAlla: [
     ['Las mismas ideas en Claude Code', 'En Claude Code el reparto es equivalente: CLAUDE.md del usuario para todo, CLAUDE.md del proyecto para el proyecto, skills para tareas y el mensaje para hoy (lecciones 05.1 y 06.5).'],
-    ['Instrucciones globales de Cowork', 'Según el centro de ayuda, las instrucciones globales de Cowork forman parte ahora de las instrucciones para Claude del perfil.'],
+    ['Instrucciones globales de Cowork', 'Con chat y Cowork unidos, las antiguas instrucciones globales de Cowork están en Ajustes › Tu Claude › Instrucciones para Claude: un solo sitio para todo.'],
     ['En equipo', 'Si tu equipo comparte un proyecto, sus instrucciones son de todos: acordad quién las mantiene y dónde se anotan los cambios.'],
   ],
   glosario: [

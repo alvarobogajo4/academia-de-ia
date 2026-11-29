@@ -48,7 +48,7 @@ window.TEMARIO = [
     objetivos: [
       'Conectar servicios con permisos mínimos y aprobación para escribir.',
       'Usar Microsoft 365 y los complementos de Office donde están los datos.',
-      'Encargar trabajo de varios pasos a Cowork con acceso mínimo.',
+      'Encargar a Claude trabajo de varios pasos con archivos, con acceso mínimo.',
       'Entender MCP para decidir qué servidores conectar.',
       'Sacar más trabajo de tu plan con hábitos de uso eficiente.',
     ],

@@ -116,16 +116,16 @@ Object.assign(window.CASOS, {
         `<strong>1.</strong> ${d.p1} <strong>2.</strong> ${d.p2} <strong>3.</strong> ${d.p3}`,
         'Las tres se pueden hacer con Claude. Pero no en el mismo sitio, ni pidiéndolas igual. Esta lección es la brújula de todo el máster: antes de escribir un prompt, saber dónde estás y en qué momento.',
       ],
-      preguntas: [{ tipo: 'elegir', p: `¿Dónde harías la petición 2, la de ${d.corto2}?`, o: [
-        ['En el chat: le pego los doce archivos y que me devuelva el Excel', false, 'En el chat Claude responde; con muchos archivos que hay que crear y organizar, el trabajo encaja mejor en un agente que actúa sobre una carpeta.'],
-        ['En un agente (Cowork o Claude Code), sobre una carpeta con copias de los archivos', true, 'Hay que crear un archivo a partir de otros doce, en varios pasos: es trabajo de agente. Lo verás en la sesión 1.'],
+      preguntas: [{ tipo: 'elegir', p: `¿Cómo pedirías la petición 2, la de ${d.corto2}?`, o: [
+        ['Como una pregunta: «únemelos en un Excel», y ya veré qué sale', false, 'Claude lo hará (en la misma conversación pasa a trabajar con archivos), pero sin saber cuándo está terminado ni qué no debe tocar: no podrás comprobar el resultado.'],
+        ['Como un encargo a un agente: Claude trabajando con copias de los archivos, con criterio de terminado y plan antes de actuar', true, 'Hay que crear un archivo a partir de otros doce, en varios pasos: es trabajo de agente, en la conversación de Claude o en Claude Code. Lo verás en las sesiones 1 y 3.'],
         ['En un flujo automático de Power Automate', false, 'Se hace una vez: montar un flujo para algo que no se repite es más caro que hacerlo.'],
       ] }],
     },
     sesiones: {
       s1: { problema: `Las tres peticiones de tu responsable parecen iguales: «hazme esto con Claude». Pero una pide un texto, otra pide crear un archivo a partir de doce y la tercera pide algo que se repita solo, ${d.cadencia}, sin ti.` },
       s2: { problema: `${d.texto} ya está hecho, pero quieres que el segundo párrafo sea más corto. Tu primer impulso es pegar otra vez todo el contexto «para que lo tenga claro». O, al revés, escribir solo «mejóralo».` },
-      s3: { problema: `Abres Cowork y escribes: «Mira la carpeta de ${d.carpeta} y a ver qué puedes hacer». El agente hace algo: crea un Excel, quizá renombra archivos… y no sabes si ${d.cuadra} ni si ha tocado los originales.` },
+      s3: { problema: `Le das a Claude acceso a la carpeta y escribes: «Mira la carpeta de ${d.carpeta} y a ver qué puedes hacer». El agente hace algo: crea un Excel, quizá renombra archivos… y no sabes si ${d.cuadra} ni si ha tocado los originales.` },
     },
     taller: { intro: `Primero, la tercera petición de tu responsable, la de ${d.corto3}, para pensarla sin ayuda. Después, tus casos reales.` },
   });

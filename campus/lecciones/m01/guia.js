@@ -12,8 +12,8 @@ window.GUIAS_MODULO['01'] = {
     'Tener a mano una exportación del sistema de RR. HH. para crear una copia ficticia con la misma forma.',
   ],
   diagnostico: [
-    { l: '01-00', p: 'Necesitas unir doce CSV mensuales de altas en un Excel con totales. ¿Dónde lo haces?',
-      o: ['En el chat, pegando los archivos', 'En un agente (Cowork o Claude Code) sobre una carpeta con copias', 'En un flujo de Power Automate', 'A mano en Excel'], c: 1 },
+    { l: '01-00', p: 'Necesitas unir doce CSV mensuales de altas en un Excel con totales. ¿Cómo se lo pides a Claude?',
+      o: ['Como una pregunta, pegando los archivos y «únemelos»', 'Como encargo a un agente sobre una carpeta con copias (Claude con acceso a la carpeta o Claude Code)', 'En un flujo de Power Automate', 'A mano en Excel'], c: 1 },
     { l: '01-01', p: 'Preguntas a Claude la rotación de tu empresa sin darle datos y responde «en torno al 14 %». ¿Qué ha pasado?',
       o: ['Ha consultado los sistemas de la empresa', 'Ha generado una cifra plausible sin base en tus datos', 'Ha buscado en internet', 'Ha usado datos públicos de tu empresa'], c: 1 },
     { l: '01-02', p: '¿Qué ocupa la ventana de contexto de Claude?',

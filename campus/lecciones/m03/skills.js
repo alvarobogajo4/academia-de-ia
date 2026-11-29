@@ -7,7 +7,7 @@
 window.LECCIONES_V5['03-04'] = {
   id: '03-04', modulo: '03', orden: 4, formato: 7,
   titulo: 'Skills',
-  subtitulo: 'Procedimientos que Claude carga cuando los necesita, en el chat, en Cowork y en Claude Code',
+  subtitulo: 'Procedimientos que Claude carga cuando los necesita, en la app de Claude y en Claude Code',
   minutos: 27, minPractica: 35, dominios: ['D2'],
   aprender: [
     ['Saber qué es una skill', 'Una carpeta con instrucciones, scripts y recursos que Claude carga cuando la tarea lo pide.'],
@@ -38,7 +38,7 @@ window.LECCIONES_V5['03-04'] = {
       problema: 'El procedimiento del informe trimestral tiene doce pasos, una plantilla y unas comprobaciones de cifras. No cabe bien en unas instrucciones de proyecto, y no tiene sentido que esté cargado en todas las conversaciones.',
       idea: [
         'Una <strong>skill</strong> es una carpeta con instrucciones, scripts y recursos que Claude carga <strong>cuando son relevantes</strong> para la tarea. Anthropic trae algunas integradas, como las de Excel, Word, PowerPoint y PDF, que Claude usa solo cuando le pides crear esos archivos. Y puedes crear las tuyas: el procedimiento del informe trimestral, el formato de tus presentaciones o tu lista de comprobación de cifras.',
-        'Para usarlas hay que tener activada la <strong>ejecución de código y creación de archivos</strong>. Funcionan en el chat, en Cowork y en Claude Code, con el mismo formato.',
+        'Para usarlas hay que tener activada la <strong>ejecución de código y creación de archivos</strong>. Funcionan en la app de Claude (con chat y Cowork ya unidos) y en Claude Code, con el mismo formato.',
       ],
       visual: { tipo: 'tabla', titulo: 'Tipos de skills', ancho: 600, cab: ['Tipo', 'Quién la crea', 'Ejemplo'], filas: [
         ['De Anthropic', 'Anthropic', 'Crear un Excel con fórmulas o un Word con formato'],

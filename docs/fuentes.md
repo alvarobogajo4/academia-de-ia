@@ -217,7 +217,7 @@
 
 ## Pilar 00 · Claude a fondo (consultado 2026-11-21)
 - Modelo, esfuerzo y razonamiento: https://support.claude.com/en/articles/10574485 (selector junto al botón de enviar; más esfuerzo = más tokens y antes al límite). Búsqueda web, razonamiento e investigación: /11095361 (investigación: muchas llamadas durante 1-3 minutos, necesita búsqueda web y gasta más). Límites: /11647753 (ventana de sesión que se renueva cada pocas horas y límite semanal en muchos planes).
-- Chat y Cowork unificados: /16761823.
+- Chat y Cowork unificados: /16761823. Aplicado al campus el 2026-11-29 (lecciones 01.0, 01.6, 04.4 y menciones sueltas): una sola conversación; trabaja con archivos en un entorno aislado en la nube o, con Claude Desktop abierto, en las carpetas de confianza; permisos Auto (por defecto en Pro, Max, Ultra y Team), Manual (por defecto en Enterprise) y saltar aprobaciones. Team: activo por defecto el 1 de diciembre de 2026; la versión separada se retira el 1 de febrero de 2027 (/18342806).
 - Conectores: /11176164 y /11175166 (personalizados con MCP remoto; en Enterprise los añaden propietarios o roles con permiso; advertencia de instrucciones ocultas en servidores maliciosos; solo servidores de confianza); permisos por rol /13930458.
 - Skills: carga por capas (nombre y descripción al inicio, ~100 tokens por skill; instrucciones al activarse; archivos y scripts solo si hacen falta): platform.claude.com/docs/en/agents-and-tools/agent-skills/overview y claude.com/resources/articles/skills-explained. Skills integradas para crear archivos: /12111783.
 - Archivos y artifacts: /12111783 (Excel, Word, PowerPoint, PDF con ejecución de código: "Create and edit files"), /17153992 (artifacts; plantillas Docs, Slides y Design).

@@ -5,9 +5,9 @@ window.VistaSelector = (function () {
   let eleccion = { donde: null, momento: null, tamano: null };
 
   const DONDE = [
-    ['chat', 'Chat', 'claude.ai o el chat de tu empresa: quiero una respuesta, un texto o un análisis.'],
-    ['agente', 'Agente', 'Claude Code o Cowork: quiero que cree o cambie archivos, una web o un proyecto.'],
-    ['sistema', 'Sistema', 'Un paso de Power Automate o la API: se ejecutará solo, muchas veces.'],
+    ['chat', 'Chat', 'Una pregunta en la conversación de Claude: quiero una respuesta, un texto o un análisis.'],
+    ['agente', 'Agente', 'Un encargo a Claude (con archivos) o a Claude Code: quiero que cree o cambie archivos, una web o un proyecto.'],
+    ['sistema', 'Sistema', 'Un paso de Power Automate, la API o una tarea programada: se ejecutará solo, muchas veces.'],
     ['nose', 'No lo sé', 'Ayúdame a decidirlo.'],
   ];
   const MOMENTO = [

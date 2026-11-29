@@ -199,7 +199,7 @@ window.LECCIONES_V5['03-02'] = {
     ['¿Quién más controla la memoria en una cuenta de empresa?', 'La organización: sus propietarios pueden activarla o desactivarla para todos.'],
   ],
   masAlla: [
-    ['Memoria en Cowork', 'Las sesiones de Cowork en la nube comparten memoria con el chat; las sesiones locales no.'],
+    ['Memoria al trabajar con archivos', 'Claude usa lo que recuerda de tus conversaciones en las tareas que hace; la memoria de las tareas que se ejecutaron solo en tu ordenador se queda en esas tareas. Para una tarea sin memoria, desactívala en el menú «+» antes del primer mensaje.'],
     ['La memoria no caduca sola', 'Un dato que fue cierto hace seis meses se sigue aplicando hoy si nadie lo corrige. Revisarla es parte del mantenimiento, como revisar las fórmulas de un cuadro de mando.'],
     ['Memoria y confianza del equipo', 'Si compartes proyectos, explica a tu equipo qué se recuerda y qué no. La confianza en la herramienta depende de saber qué guarda.'],
   ],

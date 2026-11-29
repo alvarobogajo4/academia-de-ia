@@ -1,7 +1,8 @@
 // Lección 01.0 · La brújula: chat, agente o sistema — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: tres peticiones de la misma mañana, una para cada sitio (chat, agente, sistema).
 // Fuentes: Anthropic «Building effective agents» (flujos frente a agentes; condiciones de parada, entornos aislados y
-// puntos de revisión humana), Claude Code · Best practices y Claude Help Center · Cowork (verificadas el 2026-11-25).
+// puntos de revisión humana), Claude Code · Best practices (verificadas el 2026-11-25) y Claude Help Center · «Claude Cowork and chat
+// are one Claude» (verificada el 2026-11-29: chat y Cowork son una sola conversación; ya no se elige modo).
 // Es la lección de referencia del sello de cada prompt (Chat · Agente · Chat o agente · Sistema) y del selector de prompts.
 // Incluye la antigua lección 02.1 (Chat, Cowork o agente), fusionada el 2026-11-26.
 window.LECCIONES_V5['01-00'] = {
@@ -22,11 +23,11 @@ window.LECCIONES_V5['01-00'] = {
       'Las tres se pueden hacer con Claude. Pero no en el mismo sitio, ni pidiéndolas igual. Esta lección es la brújula de todo el máster: antes de escribir un prompt, saber dónde estás y en qué momento.',
     ],
     preguntas: [
-      { tipo: 'elegir', p: '¿Dónde harías la petición 2, la de unir los doce CSV?',
+      { tipo: 'elegir', p: '¿Cómo pedirías la petición 2, la de unir los doce CSV?',
         o: [
-          ['En el chat: le pego los doce archivos y que me devuelva el Excel', false, 'En el chat Claude responde; con muchos archivos que hay que crear y organizar, el trabajo encaja mejor en un agente que actúa sobre una carpeta.'],
-          ['En un agente (Cowork o Claude Code), sobre una carpeta con copias de los archivos', true, 'Hay que crear un archivo a partir de otros doce, en varios pasos: es trabajo de agente. Lo verás en la sesión 1.'],
-          ['En un flujo automático de Power Automate', false, 'Se hace una vez: montar un flujo para algo que no se repite es más caro que hacerlo.'],
+          ['Como una pregunta: «únemelos en un Excel», y ya veré qué sale', false, 'Claude lo hará (en la misma conversación pasa a trabajar con archivos), pero sin saber cuándo está terminado ni qué no debe tocar: no podrás comprobar el total.'],
+          ['Como un encargo a un agente: Claude trabajando con copias de los archivos, con criterio de terminado y plan antes de actuar', true, 'Hay que crear un archivo a partir de otros doce, en varios pasos: es trabajo de agente, en la conversación de Claude o en Claude Code. Lo verás en las sesiones 1 y 3.'],
+          ['Con un flujo automático de Power Automate', false, 'Se hace una vez: montar un flujo para algo que no se repite es más caro que hacerlo.'],
         ] },
     ],
   },
@@ -34,21 +35,22 @@ window.LECCIONES_V5['01-00'] = {
   sesiones: [
     {
       id: 's1', corto: 'Dónde', minutos: 12,
-      titulo: 'Chat, agente o sistema: dónde estás hablando',
-      pregunta: '¿Qué sitio elijo para cada trabajo?',
+      titulo: 'Chat, agente o sistema: qué tipo de trabajo es',
+      pregunta: '¿Cómo reconozco qué tipo de trabajo es cada petición?',
       problema: 'Las tres peticiones de tu responsable parecen iguales: «hazme esto con Claude». Pero una pide un texto, otra pide crear un archivo a partir de doce y la tercera pide algo que se repita solo, cada día, sin ti.',
       idea: [
-        'Claude está en tres sitios muy distintos. En un <strong>chat</strong> (claude.ai o el chat de tu empresa) conversas: Claude responde, redacta o analiza lo que le das, y <strong>tú</strong> decides qué haces con ello. En un <strong>agente</strong> (Claude Code, Cowork) le encargas un trabajo: Claude <strong>actúa</strong> en tus archivos o tu proyecto, en varios pasos, y tú revisas el resultado. En un <strong>sistema</strong> (un paso de Power Automate o una llamada a la API) el prompt queda escrito dentro de un proceso y <strong>se ejecuta solo</strong>, cada vez que llega un caso.',
+        'Claude trabaja de tres formas muy distintas. Como <strong>chat</strong>, conversas: Claude responde, redacta o analiza lo que le das, y <strong>tú</strong> decides qué haces con ello. Como <strong>agente</strong>, le encargas un trabajo: Claude <strong>actúa</strong> sobre tus archivos o tu proyecto, en varios pasos, y tú revisas el resultado. Como <strong>sistema</strong> (un paso de Power Automate, una llamada a la API o una tarea programada de Claude), el prompt queda escrito dentro de un proceso y <strong>se ejecuta solo</strong>, cada vez que toca.',
+        'Las dos primeras formas comparten sitio: en la app de Claude (web, escritorio y móvil), el chat y Cowork son desde 2026 <strong>una sola conversación</strong>. No eliges modo: cuando una tarea necesita archivos o código, Claude la continúa en un entorno en la nube o, con Claude Desktop, en una carpeta de tu ordenador. Para proyectos, webs y código está además <strong>Claude Code</strong>. Por eso lo que decide ya no es dónde escribes, sino <strong>cómo lo pides</strong>: una pregunta o un encargo.',
         'La pregunta que decide es qué necesitas al final. Si es una respuesta o un texto, chat. Si son archivos creados o cambiados, agente. Si es algo que se repite igual muchas veces, sistema. El texto va al chat, los doce archivos van a un agente y el buzón que se clasifica solo va a un sistema.',
       ],
-      visual: { tipo: 'tabla', titulo: 'Los tres sitios donde hablas con Claude', ancho: 640, cab: ['', 'Chat', 'Agente', 'Sistema'], filas: [
+      visual: { tipo: 'tabla', titulo: 'Las tres formas de trabajar con Claude', ancho: 640, cab: ['', 'Chat', 'Agente', 'Sistema'], filas: [
         ['Quién actúa', 'Tú, con lo que te responde', 'Claude, en tus archivos', 'El proceso, sin ti'],
-        ['Ejemplos', 'claude.ai, chat de la empresa', 'Claude Code, Cowork', 'Power Automate, API'],
+        ['Dónde', 'La conversación de Claude', 'La misma conversación, con archivos, o Claude Code', 'Power Automate, API, tareas programadas'],
         ['Úsalo para', 'Pensar, redactar, analizar', 'Crear o cambiar archivos en varios pasos', 'Lo que se repite igual'],
         ['Riesgo típico', 'Creer lo que dice sin comprobar', 'Que toque lo que no debe', 'Que falle sin que nadie lo vea'],
       ] },
       porDentro: [
-        'La diferencia de fondo es <strong>quién decide los pasos</strong>. En el chat, cada paso lo das tú. En «Building effective agents», Anthropic distingue entre <strong>flujos de trabajo</strong>, en los que los pasos están fijados de antemano, y <strong>agentes</strong>, en los que el modelo dirige su propio proceso y decide qué herramientas usar. Un sistema de Power Automate es un flujo: el camino está escrito. Cowork y Claude Code son agentes: Claude decide qué archivo abrir, qué cambiar y cuándo comprobar.',
+        'La diferencia de fondo es <strong>quién decide los pasos</strong>. En el chat, cada paso lo das tú. En «Building effective agents», Anthropic distingue entre <strong>flujos de trabajo</strong>, en los que los pasos están fijados de antemano, y <strong>agentes</strong>, en los que el modelo dirige su propio proceso y decide qué herramientas usar. Un sistema de Power Automate es un flujo: el camino está escrito. Claude trabajando con tus archivos y Claude Code son agentes: Claude decide qué archivo abrir, qué cambiar y cuándo comprobar.',
         'Por eso el riesgo cambia de sitio. En el chat, el riesgo es creerte una respuesta sin comprobarla. En un agente, que actúe donde no debe. En un sistema, que falle cien veces sin que nadie lo mire. Anthropic recomienda además empezar por lo más simple que funcione: muchas tareas no necesitan un agente.',
       ],
       dilo: {
@@ -118,7 +120,7 @@ window.LECCIONES_V5['01-00'] = {
       id: 's3', corto: 'Delegar', minutos: 10,
       titulo: 'Delegar: el encargo con criterio de terminado',
       pregunta: '¿Qué tiene que llevar una petición cuando Claude va a actuar sin mí?',
-      problema: 'Abres Cowork y escribes: «Mira la carpeta de altas y a ver qué puedes hacer». El agente hace algo: crea un Excel, quizá renombra archivos… y no sabes si el total cuadra ni si ha tocado los originales.',
+      problema: 'Le das a Claude acceso a la carpeta y escribes: «Mira la carpeta de altas y a ver qué puedes hacer». El agente hace algo: crea un Excel, quizá renombra archivos… y no sabes si el total cuadra ni si ha tocado los originales.',
       idea: [
         'Hay una regla que resume la lección: <strong>cuanto menos vas a estar en el bucle, más tiene que llevar la petición</strong>. En el chat corriges en cada respuesta. En un agente, Claude da varios pasos seguidos y tú solo revisas al principio (el plan) y al final (el resultado).',
         'Por eso un encargo a un agente lleva cuatro piezas que una pregunta de chat no necesita. <strong>Terminado cuando</strong>: una comprobación verificable («el total coincide con la suma de los doce archivos»). <strong>Qué no tocar</strong>, con su porqué. <strong>Plan antes de actuar</strong>. E <strong>informe final</strong>: qué ha hecho, cómo lo ha comprobado y qué queda.',
@@ -128,7 +130,7 @@ window.LECCIONES_V5['01-00'] = {
         'El informe final cierra el círculo: un agente tiende a contar poco de lo que ha hecho si no se le pide. Pedir qué comprobó y qué no ha podido comprobar convierte «confía en mí» en evidencia revisable.',
       ],
       ejemplo: { tipo: 'antesDespues', items: [
-        ['A Cowork: «Mira la carpeta de altas y a ver qué puedes hacer».',
+        ['A Claude, con acceso a la carpeta: «Mira la carpeta de altas y a ver qué puedes hacer».',
          'En la carpeta «Altas 2026» hay un CSV por mes exportado del sistema de RR. HH.\nCrea un único Excel con una pestaña por mes y otra con el total por departamento.\nTerminado cuando: el total de altas coincide con la suma de los 12 archivos.\nNo modifiques ni borres los originales.\nAntes de empezar, dime tu plan en tres pasos.\nAl acabar, dime el total y si algún mes tenía columnas distintas.',
          'resultado concreto, criterio de terminado verificable, qué no tocar, plan antes de actuar e informe final con la cifra de control.'],
       ] },
@@ -323,7 +325,7 @@ window.LECCIONES_V5['01-00'] = {
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Petición de mejora sobre algo que ya existe', uso: 'Cuando el proyecto, la web o el informe ya funcionan y quieres mejorar una parte.',
         texto: 'En [parte concreta: página, archivo, informe], ahora [qué pasa hoy / qué no me gusta, con un ejemplo].\nQuiero que [resultado concreto].\nLo reconoceré porque [cómo se comprueba: captura, cifra, prueba].\nNo cambies [lo que debe seguir igual].\nAntes de tocar nada, dime qué archivos vas a cambiar y tu plan en 3 pasos.' },
-      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Encargo para una tarea con archivos (Cowork)', uso: 'Varios archivos de una carpeta y un resultado claro.',
+      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Encargo para una tarea con archivos', uso: 'Varios archivos de una carpeta y un resultado claro.',
         texto: 'En la carpeta «[carpeta]» hay [qué archivos].\n[Tarea: qué crear o cambiar].\nTerminado cuando: [comprobación verificable].\nNo modifiques ni borres [originales / carpeta].\nAntes de empezar, dime tu plan en tres pasos.\nGuarda el resultado en [dónde] con el nombre [nombre].\nAl acabar, dime [cifra de control] y cualquier archivo que no encajara.' },
       { tipo: 'Esquema de prompt', donde: 'ambos', secundaria: true, nombre: 'Siguiente paso en la misma conversación', uso: 'Para seguir sin repetir el contexto.',
         texto: 'Bien. Ahora [siguiente paso concreto].\nMantén [lo que ya está bien].\nCambia solo [qué].' },
@@ -334,7 +336,7 @@ window.LECCIONES_V5['01-00'] = {
     ],
   },
   repaso: [
-    ['¿Qué diferencia hay entre hablar con el chat y con un agente?', 'En el chat Claude responde y tú actúas; en un agente Claude actúa en tus archivos o proyecto en varios pasos.'],
+    ['¿Qué diferencia hay entre pedir algo como chat y como agente?', 'Como pregunta (chat), Claude responde y tú actúas; como encargo (agente), Claude actúa en tus archivos o proyecto en varios pasos, en la misma conversación o en Claude Code.'],
     ['¿Qué es un prompt de «sistema» en este máster?', 'Uno que vive dentro de un flujo o de la API y se ejecuta solo, sin ti, cada vez que llega un caso.'],
     ['¿Qué tres cosas lleva una petición de mejora?', 'Qué cambia, cómo lo reconocerás y qué no se debe tocar.'],
     ['¿Qué cuatro piezas lleva un encargo a un agente?', 'Terminado cuando (verificable), qué no tocar, plan antes de actuar e informe final.'],
@@ -342,7 +344,7 @@ window.LECCIONES_V5['01-00'] = {
   masAlla: [
     ['El agente sugiere en vez de hacer, o hace de más', 'Los agentes siguen las instrucciones al pie de la letra. Si responde con sugerencias, usa un verbo de acción («cambia», «crea», «corrige»). Si hace de más, pide la solución mínima y di qué queda fuera.'],
     ['Flujos fijos o agentes', 'Anthropic distingue entre flujos de trabajo (los pasos los fija el código o tú) y agentes (el modelo decide los pasos), y recomienda empezar por lo más simple que funcione. Lo verás a fondo en el módulo 06.'],
-    ['Cowork y Claude Code', 'Los dos son agentes. Cowork no requiere terminal y es ideal para trabajo con documentos; Claude Code es más potente para proyectos, webs y código. El sello «Agente» vale para ambos.'],
+    ['Claude con archivos y Claude Code', 'Los dos actúan como agentes. En la app de Claude no hace falta terminal y es ideal para trabajo con documentos; Claude Code es más potente para proyectos, webs y código. El sello «Agente» vale para ambos. La unión de chat y Cowork llega por planes en fechas distintas (en Team se activa por defecto el 1 de diciembre de 2026; la versión separada se retira el 1 de febrero de 2027): si aún ves «Chat» y «Cowork» por separado, Cowork es el agente.'],
     ['Aprobar sin leer', 'Cuando un agente pide permiso para una acción, lee qué va a hacer antes de aceptarlo. Es tu punto de revisión: si apruebas sin leer, desaparece.'],
   ],
   glosario: [
@@ -358,6 +360,7 @@ window.LECCIONES_V5['01-00'] = {
     ['Anthropic · Building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents'],
     ['Claude Code · Best practices', 'https://code.claude.com/docs/en/best-practices'],
     ['Anthropic · Prompting best practices', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices'],
-    ['Claude Help Center · Get started with Claude Cowork', 'https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork'],
+    ['Claude Help Center · Claude Cowork and chat are one Claude', 'https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude'],
+    ['Claude · Set up the unified Claude experience for your Team organization', 'https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization'],
   ],
 };

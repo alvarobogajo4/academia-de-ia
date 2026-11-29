@@ -27,7 +27,7 @@ Los dominios están tomados de guías de preparación de terceros. Hay que contr
 3. Más contexto no es mejor: degradación del contexto e introducción a la ingeniería de contexto. (nuevo) [D5]
 4. Modelos y esfuerzo: elegir el modelo justo. (✓ datos de modelos)
 5. Qué hace bien, dónde falla y cómo verificar. (nuevo)
-6. El mapa de Claude: chat, Cowork, Office, Claude Code, API y agentes. (nuevo)
+6. El mapa de Claude: Claude (chat y Cowork, unidos desde 2026), Office, Claude Code, API y agentes. (nuevo)
 
 ## 02 · Cómo hablarle a Claude
 1. Las piezas de una buena petición. (✓ prompt) [D3]
@@ -50,7 +50,7 @@ Los dominios están tomados de guías de preparación de terceros. Hay que contr
 1. Conectores y sus permisos. (✓ conectores) [D4]
 2. Microsoft 365 en la práctica. (✓ kit de formación)
 3. Claude en Excel, Word y PowerPoint. (nuevo)
-4. Cowork: Claude trabajando en una carpeta. (nuevo)
+4. Claude trabajando con tus archivos (antes, Cowork): en la nube o en una carpeta. (nuevo; actualizada el 2026-11-29)
 5. MCP por dentro: servidores, herramientas y recursos. (✓ pilar 04) [D4]
 6. Uso eficiente: tokens, PDF o texto, hábitos. (✓ pilar 02) [D5]
 

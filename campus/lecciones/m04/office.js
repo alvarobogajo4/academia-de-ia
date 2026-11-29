@@ -9,7 +9,7 @@ window.LECCIONES_V5['04-03'] = {
   subtitulo: 'Dos caminos: que Claude cree los archivos o que trabaje dentro de ellos con los complementos',
   minutos: 25, minPractica: 25, dominios: ['D3', 'D4'],
   aprender: [
-    ['Distinguir los dos caminos', 'Crear archivos desde el chat o trabajar dentro de Office con los complementos de Claude.'],
+    ['Distinguir los dos caminos', 'Pedirle a Claude que cree el archivo o trabajar dentro de Office con los complementos de Claude.'],
     ['Elegir según la tarea', 'Archivo nuevo frente a modificar uno que ya usa tu equipo.'],
     ['Mantener el formato', 'Skills de marca y de formato también dentro de los complementos.'],
   ],
@@ -36,11 +36,11 @@ window.LECCIONES_V5['04-03'] = {
       pregunta: '¿De qué formas puede trabajar Claude con Office?',
       problema: 'Tienes tres tareas este mes: el Excel de plantilla que ya existe, un informe nuevo de absentismo en Word y la presentación trimestral, que se monta sobre la del trimestre anterior.',
       idea: [
-        'Hay dos caminos. El primero ya lo conoces (lección 03.6): <strong>pedir el archivo</strong> desde el chat o desde Cowork, y Claude lo crea de cero. El segundo son los <strong>complementos de Claude</strong> para Excel, PowerPoint, Word y Outlook: Claude trabaja <strong>dentro</strong> del archivo que tienes abierto.',
+        'Hay dos caminos. El primero ya lo conoces (lección 03.6): <strong>pedir el archivo</strong> en la conversación de Claude, y lo crea de cero. El segundo son los <strong>complementos de Claude</strong> para Excel, PowerPoint, Word y Outlook: Claude trabaja <strong>dentro</strong> del archivo que tienes abierto.',
         'La regla para elegir es sencilla: si el archivo no existe, se pide; si ya existe y otros dependen de él, se trabaja dentro, respetando su estructura. La disponibilidad de los complementos depende de tu plan y de lo que haya aprobado tu empresa: compruébalo con TI.',
       ],
       visual: { tipo: 'tarjetas', numeros: false, titulo: 'Qué camino elegir', items: [
-        ['Crear el archivo', 'Desde el chat o Cowork, cuando no existe.', 'El informe nuevo de absentismo'],
+        ['Crear el archivo', 'Pídeselo a Claude en la conversación, cuando no existe.', 'El informe nuevo de absentismo'],
         ['Complemento de Excel', 'Dentro de una hoja que ya usa el equipo.', 'Añadir noviembre al Excel de plantilla'],
         ['Complemento de PowerPoint', 'Dentro de una presentación ya hecha.', 'Actualizar la presentación trimestral'],
       ] },
@@ -113,7 +113,7 @@ window.LECCIONES_V5['04-03'] = {
       problema: 'Cada trimestre copias a mano veinte cifras del Excel a la presentación. El trimestre pasado, una se quedó con el valor del anterior y nadie lo vio hasta la reunión.',
       idea: [
         'Dos ayudas. Según el centro de ayuda, <strong>las skills también se aplican en los complementos</strong> de Excel, PowerPoint, Word y Outlook: tu skill de marca (lección 03.5) funciona dentro de PowerPoint. Y los complementos de <strong>Excel y PowerPoint pueden pasarse contexto</strong> entre sí, así que las cifras pueden ir del libro a las diapositivas sin copiarlas a mano.',
-        'Otra opción es que <strong>Cowork</strong> prepare el análisis y la presentación (lección 04.4) y después los ajustes con los complementos. En los dos casos, la revisión final se hace en el propio archivo: cifras, fórmulas y estilo.',
+        'Otra opción es que <strong>Claude, trabajando con tus archivos,</strong> prepare el análisis y la presentación (lección 04.4) y después los ajustes con los complementos. En los dos casos, la revisión final se hace en el propio archivo: cifras, fórmulas y estilo.',
       ],
       porDentro: [
         'Copiar a mano no es solo lento: es la forma más común de que una presentación diga una cifra distinta a la del informe. Cada copia manual es un punto donde puede entrar un error que nadie va a buscar.',
@@ -185,7 +185,7 @@ window.LECCIONES_V5['04-03'] = {
     "frases": [
       {
         "cuando": "El archivo no existe",
-        "frase": "Pídelo desde el chat o Cowork.",
+        "frase": "Pídeselo a Claude en la conversación.",
         "evita": "Montarlo a mano."
       },
       {
@@ -227,7 +227,7 @@ window.LECCIONES_V5['04-03'] = {
         "p": "Un Excel que usa todo el equipo necesita una columna nueva. ¿Cómo?",
         "o": [
           [
-            "Pedir uno nuevo desde el chat",
+            "Pedirle a Claude uno nuevo",
             false,
             "Romperías lo que otros usan."
           ],
@@ -290,17 +290,17 @@ window.LECCIONES_V5['04-03'] = {
   },
   esencial: {
     resumen: [
-      'Dos caminos: crear archivos (chat o Cowork) o trabajar dentro (complementos de Excel, Word, PowerPoint y Outlook).',
+      'Dos caminos: crear archivos (pidiéndoselo a Claude) o trabajar dentro (complementos de Excel, Word, PowerPoint y Outlook).',
       'Archivo que otros usan: copia, qué no tocar, qué patrón seguir y una cifra de control.',
       'Las skills (por ejemplo, la de marca) también se aplican en los complementos.',
       'Excel y PowerPoint se pasan contexto: cifras sin copiar a mano, con su celda de origen.',
     ],
     tabla: { titulo: 'Con Office, si…', cab: ['Si…', 'Haz esto'], filas: [
-      ['El archivo no existe', 'Pídelo desde el chat o Cowork.'],
+      ['El archivo no existe', 'Pídeselo a Claude en la conversación.'],
       ['El archivo existe y otros dependen de él', 'Complemento, sin cambiar su estructura.'],
       ['Necesitas la marca', 'Skill de marca (funciona en los complementos).'],
       ['Las cifras van del Excel a la presentación', 'Complementos de Excel y PowerPoint, con la celda de origen.'],
-      ['No tienes los complementos aprobados', 'Crea el archivo desde el chat y ajústalo tú.'],
+      ['No tienes los complementos aprobados', 'Pídele a Claude el archivo y ajústalo tú.'],
       ['Son datos de personas', 'Agregados y seudonimizados, en ambos caminos.'],
     ] },
     plantillas: [
@@ -315,7 +315,7 @@ window.LECCIONES_V5['04-03'] = {
     ['¿Por qué no copiar cifras a mano a la presentación?', 'Porque cada copia manual es un punto donde puede entrar un error; mejor que pasen del libro con su celda de origen.'],
   ],
   masAlla: [
-    ['Cowork y los complementos', 'Las hojas y presentaciones que genera Cowork se pueden editar después con los complementos. Es una buena combinación para el trabajo trimestral: Cowork prepara, tú ajustas dentro.'],
+    ['Claude con archivos y los complementos', 'Las hojas y presentaciones que genera Claude se pueden editar después con los complementos. Es una buena combinación para el trabajo trimestral: Claude prepara, tú ajustas dentro.'],
     ['Si no tienes los complementos', 'Sube el archivo al chat y usa el mismo encargo («no cambies nombres de hojas ni rangos»). Claude devolverá una versión modificada que debes revisar antes de sustituir la original.'],
   ],
   glosario: [

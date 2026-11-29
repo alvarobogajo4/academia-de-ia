@@ -103,7 +103,7 @@ window.LECCIONES_V5['04-06'] = {
       problema: 'Te quedan tres días de cierre y el informe más importante. Necesitas que el uso te alcance sin trabajar peor.',
       idea: [
         'Los hábitos que recomienda el centro de ayuda son los mismos que dan mejores resultados. <strong>Agrupar</strong> peticiones relacionadas en un mensaje. Ser <strong>concreto</strong> y pedir completo a la primera (módulo 02). Usar <strong>proyectos</strong> para el material de referencia, porque las partes en caché cuentan menos.',
-        'Y además: una <strong>conversación nueva</strong> para cada trabajo distinto; <strong>apagar</strong> conectores y búsqueda que no uses; <strong>bajar el esfuerzo</strong> o quitar el razonamiento cuando basta; y <strong>acortar las instrucciones</strong> del proyecto y quitar archivos que sobran. En Cowork, agrupa el trabajo relacionado en una sola tarea.',
+        'Y además: una <strong>conversación nueva</strong> para cada trabajo distinto; <strong>apagar</strong> los conectores que no uses; <strong>bajar el esfuerzo</strong> o quitar el razonamiento cuando basta; y <strong>acortar las instrucciones</strong> del proyecto y quitar archivos que sobran. Cuando Claude trabaja con archivos, agrupa el trabajo relacionado en una sola tarea.',
       ],
       porDentro: [
         'La <strong>caché</strong> es contenido que el sistema ya ha procesado y puede reutilizar. Los documentos de un proyecto se repiten igual en cada conversación, así que se aprovechan de ella; si los pegas cada vez en el chat, se procesan de nuevo.',
@@ -297,7 +297,7 @@ window.LECCIONES_V5['04-06'] = {
       ['Repites el mismo material', 'Proyecto: las partes en caché cuentan menos.'],
       ['La conversación es muy larga', 'Resumen y conversación nueva.'],
       ['La tarea es sencilla', 'Modelo ligero y menos esfuerzo.'],
-      ['Usas Cowork', 'Agrupa el trabajo relacionado en una tarea.'],
+      ['Claude trabaja con tus archivos', 'Agrupa el trabajo relacionado en una tarea.'],
     ] },
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Lista de uso eficiente', uso: 'Antes de una sesión larga de trabajo.',
