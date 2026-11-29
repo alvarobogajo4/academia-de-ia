@@ -187,6 +187,114 @@ window.LECCIONES_V5['02-01'] = {
     ['Describir un documento en lugar de adjuntarlo.', 'Adjunta el material; describe solo lo que no está en él.'],
     ['Alargar la petición porque el encargo es importante.', 'La extensión la decide la complejidad, no la importancia.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Al empezar cualquier petición",
+        "frase": "«Es para [quién] y servirá para [decisión o uso].»",
+        "evita": "Un resultado correcto pero genérico."
+      },
+      {
+        "cuando": "Defines la tarea",
+        "frase": "Un verbo y un entregable: «Compara en una tabla…», «Resume en cinco puntos…».",
+        "evita": "Verbos vagos como «mira» o «haz algo con»."
+      },
+      {
+        "cuando": "Das una regla",
+        "frase": "«[Regla], porque [motivo].»",
+        "evita": "Que solo se cumpla en los casos que previste quien la escribió."
+      },
+      {
+        "cuando": "Tienes un documento",
+        "frase": "Adjúntalo y describe solo lo que no está en él.",
+        "evita": "Que trabaje sobre tu resumen y no sobre el original."
+      },
+      {
+        "cuando": "Puede faltar información",
+        "frase": "«Si algo no consta, dilo; no lo deduzcas.»",
+        "evita": "Suposiciones que no ves."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Hazme un resumen del informe.",
+        "Resume el informe adjunto en cinco puntos para el comité de dirección, que decide si amplía el turno de noche. Cada punto con su cifra y su página. Si algo no consta, dilo.",
+        "contexto (para quién y para qué), tarea, formato, material y límites."
+      ],
+      [
+        "Esto es muy importante para mañana: hazlo perfecto, con todo detalle, revisa todo…",
+        "Reescribe este aviso en tono cercano, en menos de 80 palabras, para todo el equipo.",
+        "lo urgente se pide en dos frases: la extensión la decide la complejidad, no la importancia."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "«Resume el informe adjunto en cinco puntos, cada uno con su cifra.» ¿Qué pieza falta?",
+        "o": [
+          [
+            "La tarea",
+            false,
+            "«Resume en cinco puntos» ya es la tarea."
+          ],
+          [
+            "El contexto: para quién es y para qué",
+            true,
+            "Sin el para qué hará un buen resumen en general, no el que necesitas."
+          ],
+          [
+            "El formato",
+            false,
+            "«Cinco puntos con su cifra» ya es el formato."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Un encargo urgente y sencillo. ¿Qué extensión le das?",
+        "o": [
+          [
+            "Una página, porque es importante",
+            false,
+            "La importancia no añade información que Claude necesite."
+          ],
+          [
+            "Dos o tres frases con las piezas que hacen falta",
+            true,
+            "La extensión la deciden las reglas, el material y los pasos."
+          ],
+          [
+            "Una palabra clave",
+            false,
+            "Le faltarían el contexto y la tarea."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea es demasiado vaga. ¿Cuál?",
+        "lineas": [
+          "Es para el comité de dirección del jueves.",
+          "Mira lo de las ventas y haz algo.",
+          "Usa el Excel adjunto.",
+          "Si falta algún dato, dilo."
+        ],
+        "fallo": 1,
+        "porque": "«Mira» y «haz algo» no dicen qué entregar.",
+        "arreglo": "«Compara las ventas por región en una tabla, con la variación frente al año anterior.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Las cinco piezas",
+    "puntos": [
+      "Contexto, tarea, formato, material y límites. La que más rinde: el para qué.",
+      "Pasa la prueba del compañero recién llegado: ¿lo entendería sin preguntarte?",
+      "La extensión la decide la complejidad, no la importancia."
+    ],
+    "plantilla": "Petición de cinco piezas"
+  },
   esencial: {
     resumen: [
       'Claude no conoce tu contexto: lo que no le das, lo supone.',

@@ -186,6 +186,114 @@ window.LECCIONES_V5['02-03'] = {
     ['Pedir la conclusión sin los hechos.', 'Hechos con referencia, interpretación marcada y recomendación al final.'],
     ['Usar las tres palancas para todo.', 'Diagnostica qué falla (forma, enfoque o lógica) y usa la que toca.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Quieres un tono o una estructura concretos",
+        "frase": "«Te paso tres ejemplos en &lt;ejemplos&gt;. Imita el tono y la estructura, no el contenido.»",
+        "evita": "Que copie los ejemplos o ignore el estilo."
+      },
+      {
+        "cuando": "La respuesta sale genérica",
+        "frase": "«Eres [puesto], escribes para [público] y priorizas [criterio].»",
+        "evita": "Roles de adorno como «el mejor experto del mundo»."
+      },
+      {
+        "cuando": "Pides un análisis o una decisión",
+        "frase": "«Primero los hechos con su fuente, después tu interpretación y al final la recomendación.»",
+        "evita": "Conclusiones sin justificar."
+      },
+      {
+        "cuando": "Das ejemplos",
+        "frase": "De tres a cinco, distintos entre sí.",
+        "evita": "Que tome un solo ejemplo como plantilla."
+      },
+      {
+        "cuando": "No sabes qué palanca usar",
+        "frase": "Forma: ejemplos. Enfoque: rol. Lógica: razonamiento.",
+        "evita": "Usar las tres para todo."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Eres el mejor experto del mundo en comunicación. Escribe el anuncio.",
+        "Eres responsable de comunicación interna y escribes para mandos intermedios con poco tiempo: prioriza qué cambia para ellos y qué tienen que hacer.",
+        "puesto, público y criterio en una frase."
+      ],
+      [
+        "¿Deberíamos abrir una segunda oficina?",
+        "Con los datos adjuntos: 1) los hechos con su fuente; 2) tu interpretación, marcada como tal; 3) una recomendación y qué la haría cambiar.",
+        "los hechos van antes que las conclusiones."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "El contenido es bueno, pero el tono no es el vuestro. ¿Qué palanca usas?",
+        "o": [
+          [
+            "Un rol",
+            false,
+            "El rol cambia el enfoque más que la forma."
+          ],
+          [
+            "Ejemplos variados y qué imitar",
+            true,
+            "La forma se enseña con ejemplos."
+          ],
+          [
+            "Más razonamiento",
+            false,
+            "El razonamiento ordena la lógica, no el tono."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Claude copia casi literalmente tus ejemplos. ¿Qué haces?",
+        "o": [
+          [
+            "Quitar los ejemplos",
+            false,
+            "Perderías la forma que buscabas."
+          ],
+          [
+            "Ejemplos más variados y «el tono, no el contenido»",
+            true,
+            "Variedad y decir qué imitar."
+          ],
+          [
+            "Dejar un solo ejemplo",
+            false,
+            "Con uno solo lo copiará todavía más."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea no aporta nada al resultado. ¿Cuál?",
+        "lineas": [
+          "Eres el mejor analista del mundo.",
+          "Escribes para el comité de dirección.",
+          "Prioriza el impacto en costes.",
+          "Primero los hechos, después la recomendación."
+        ],
+        "fallo": 0,
+        "porque": "El superlativo no le dice qué hacer ni para quién.",
+        "arreglo": "«Eres analista financiero y escribes para el comité de dirección.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Ejemplos, rol y razonamiento",
+    "puntos": [
+      "Ejemplos para la forma, rol para el enfoque, razonamiento para la lógica.",
+      "De tres a cinco ejemplos variados, entre etiquetas, diciendo qué imitar.",
+      "En análisis: hechos, interpretación y recomendación, por ese orden."
+    ],
+    "plantilla": "Petición con ejemplos"
+  },
   esencial: {
     resumen: [
       'Ejemplos para la forma, rol para el enfoque, razonamiento para la lógica.',

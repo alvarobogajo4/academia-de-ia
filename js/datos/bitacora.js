@@ -925,4 +925,13 @@ const BITACORA = [
     porque: 'Un máster de referencia necesita una identidad propia que transmita rigor y calidez, sea cómoda para estudiar y convenza a una empresa; y cumplir AA no es opcional.',
     concepto: 'Sistemas de diseño con tokens semánticos y contraste WCAG', pilar: null,
   },
+  {
+    fecha: '2026-11-29', titulo: '«Lo clave en 2 minutos» en la ruta crítica de los módulos 01 y 02',
+    hicimos: [
+      'Ocho lecciones más con frases que no pueden faltar, ejemplos «así no / así sí» y tres ejercicios de 30 segundos: la brújula, tokens y coste, verificar, las cinco piezas, corregir, ejemplos y rol, salidas estructuradas y datos de personas.',
+      'El botón «Antes de un prompt» muestra primero, y abierta, la lección en la que estás; las demás, plegadas.',
+    ],
+    porque: 'El piloto de la 02.3 funcionó: lo que se usa al escribir son unas pocas frases y decisiones, y se fijan mejor con ejemplos y repaso corto.',
+    concepto: 'Ayudas de trabajo y práctica espaciada breve', pilar: null,
+  },
 ];

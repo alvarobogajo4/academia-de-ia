@@ -105,7 +105,7 @@ window.VistaLeccionV7 = (function () {
           <p class="text-[14px] leading-snug text-tenue">${F.cuando}</p>
           <div><p class="font-mono text-[14px] font-semibold leading-relaxed text-navy">${F.frase}</p><p class="mt-1 text-[14px] text-tinta"><span class="text-tenue">Evita:</span> ${F.evita}</p></div></li>`).join('')}</ul></div>` : ''}
       ${K.ejemplos?.length ? `<div class="space-y-3"><h4 class="font-semibold text-navy">Ejemplos clave: así no, así sí</h4>${ejemplo({ tipo: 'antesDespues', items: K.ejemplos })}</div>` : ''}
-      ${K.rapidos?.length ? `<div class="space-y-3"><h4 class="font-semibold text-navy">Tres ejercicios de 30 segundos</h4>
+      ${K.rapidos?.length ? `<div class="space-y-3"><h4 class="font-semibold text-navy">${K.rapidos.length === 3 ? 'Tres' : K.rapidos.length} ejercicios de 30 segundos</h4>
         ${K.rapidos.map((P, i) => I().pintar(P, `${L.id}:clave:${i}`, imprimir)).join('')}</div>` : ''}
     </section>`;
   }

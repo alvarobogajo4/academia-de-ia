@@ -189,6 +189,114 @@ window.LECCIONES_V5['02-05'] = {
     ['Pedir en negativo o con mayúsculas.', 'En positivo, con un modelo y con el motivo.'],
     ['Corregir siempre lo mismo en cada conversación.', 'Lleva la corrección a la petición inicial, al proyecto o a una skill.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "No te gusta el resultado",
+        "frase": "«Cambia [qué] en [dónde]; mantén [lo que estaba bien]; porque [motivo].»",
+        "evita": "«Mejóralo», que no dice nada."
+      },
+      {
+        "cuando": "Ha cambiado cosas que no pediste",
+        "frase": "«Solo el apartado [n]; el resto, idéntico.»",
+        "evita": "Que rehaga lo que ya estaba bien."
+      },
+      {
+        "cuando": "No sabes qué falla",
+        "frase": "«Revisa tu respuesta con estos criterios: [criterios]. Dime qué falla antes de cambiar nada.»",
+        "evita": "Corregir a ciegas."
+      },
+      {
+        "cuando": "El mismo error vuelve",
+        "frase": "«Resume lo que hemos acordado» y empieza una conversación nueva con ese resumen.",
+        "evita": "Arrastrar el error en una conversación cargada."
+      },
+      {
+        "cuando": "Un agente sugiere en vez de hacer",
+        "frase": "Verbo de acción: «cambia», «crea», «corrige».",
+        "evita": "Recibir consejos cuando querías el cambio hecho."
+      }
+    ],
+    "ejemplos": [
+      [
+        "No me convence, mejóralo.",
+        "Cambia la conclusión para que empiece por la cifra principal; mantén las tres secciones y el tono; porque dirección solo lee el primer párrafo.",
+        "qué cambia, dónde, qué se queda y por qué."
+      ],
+      [
+        "¡¡NO USES TECNICISMOS!!",
+        "Escribe para personas sin formación técnica: cambia cada término técnico por una explicación de una frase.",
+        "en positivo y con el motivo, sin mayúsculas."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "El resumen es demasiado largo. ¿Qué pides?",
+        "o": [
+          [
+            "«Hazlo más corto»",
+            false,
+            "No dice cuánto ni qué sobra."
+          ],
+          [
+            "«Máximo 150 palabras; quita los antecedentes y deja las cifras»",
+            true,
+            "Un límite concreto y qué sobra."
+          ],
+          [
+            "«Esfuérzate más»",
+            false,
+            "No le da información nueva."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Corriges lo mismo en cada conversación nueva. ¿Qué haces?",
+        "o": [
+          [
+            "Seguir corrigiéndolo",
+            false,
+            "Volverá a pasar."
+          ],
+          [
+            "Llevar la corrección a la petición inicial, al proyecto o a una skill",
+            true,
+            "Si se repite siempre, se corrige el origen."
+          ],
+          [
+            "Cambiar de modelo",
+            false,
+            "El problema es información que falta, no el modelo."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea puede estropear lo que ya estaba bien. ¿Cuál?",
+        "lineas": [
+          "Cambia el título para que diga la cifra principal.",
+          "Reescribe todo el informe con un tono más directo.",
+          "Mantén las tablas como están.",
+          "Porque dirección solo lee el título."
+        ],
+        "fallo": 1,
+        "porque": "«Reescribe todo» contradice el cambio puntual y pone en riesgo lo que estaba bien.",
+        "arreglo": "«Solo el título; el resto, idéntico.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Corregir con precisión",
+    "puntos": [
+      "Diagnostica antes de corregir: ¿falta contexto, criterio, ejemplo, formato o tamaño?",
+      "Cambia [qué] en [dónde]; mantén [lo que estaba bien]; porque [motivo].",
+      "Autocrítica si no sabes qué falla; conversación nueva si vuelve; corrige el origen si se repite siempre."
+    ],
+    "plantilla": "Corrección precisa"
+  },
   esencial: {
     resumen: [
       'Un mal resultado casi siempre es información que faltaba: contexto, criterio, ejemplo, formato o tamaño.',

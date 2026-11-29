@@ -198,6 +198,114 @@ window.LECCIONES_V5['01-00'] = {
     ['Delegar sin criterio de terminado.', 'Una comprobación verificable, no «cuando esté listo».'],
     ['Copiar un prompt de agente dentro de un flujo.', 'Prompt de sistema con salida exacta; mira el sello de cada plantilla.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Pides un cambio sobre algo que ya existe",
+        "frase": "«Cambia [qué]; lo reconoceré porque [señal]; no toques [lo que está bien].»",
+        "evita": "Repetir todo el contexto o que cambie lo que no pediste."
+      },
+      {
+        "cuando": "Delegas en un agente",
+        "frase": "«Terminado cuando: [comprobación que puedas hacer tú].»",
+        "evita": "Que te diga «listo» sin que puedas comprobarlo."
+      },
+      {
+        "cuando": "El agente trabaja cerca de archivos importantes",
+        "frase": "«No toques [carpeta o archivo], porque [motivo].»",
+        "evita": "Cambios en lo que no debía tocar."
+      },
+      {
+        "cuando": "Antes de que un agente actúe",
+        "frase": "«Propón un plan antes de cambiar nada y espera mi visto bueno.»",
+        "evita": "Que actúe sobre una idea equivocada."
+      },
+      {
+        "cuando": "Al cerrar un encargo",
+        "frase": "«Resume qué has hecho, cómo lo has comprobado y qué queda pendiente.»",
+        "evita": "No saber qué ha pasado mientras no mirabas."
+      }
+    ],
+    "ejemplos": [
+      [
+        "(En el chat) Revisa las 40 hojas de la carpeta y corrige los formatos de fecha.",
+        "OBJETIVO\nQue las 40 hojas de /informes usen fechas AAAA-MM-DD.\nTERMINADO CUANDO\nNinguna hoja tiene otro formato de fecha.\nNO HAGAS\nNo cambies /originales.\nAL TERMINAR\nLista de hojas cambiadas y cómo lo has comprobado.",
+        "cambiar muchos archivos es trabajo de agente: con criterio de terminado, qué no tocar e informe final."
+      ],
+      [
+        "No, así no. Vuelve a hacerlo mejor, más claro, con todo lo que te dije al principio…",
+        "Cambia la conclusión para que empiece por la cifra principal; mantén las tres secciones; el resto, igual.",
+        "una corrección dice qué cambia y qué se queda, sin repetir todo el contexto."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Cada mañana llegan correos de clientes y quieres que cada uno se clasifique solo, sin que intervengas. ¿Dónde va el prompt?",
+        "o": [
+          [
+            "En el chat",
+            false,
+            "En el chat decides tú cada vez; aquí no habrá nadie delante."
+          ],
+          [
+            "En un agente",
+            false,
+            "Un agente hace un encargo sobre archivos; esto se repite igual con cada correo."
+          ],
+          [
+            "En un sistema (un flujo o la API)",
+            true,
+            "Se repite igual cada vez: es un prompt de sistema dentro de un proceso, con salida exacta."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Quieres que Claude cree una web de varias páginas a partir de tu borrador. ¿Dónde?",
+        "o": [
+          [
+            "En el chat",
+            false,
+            "Te daría el texto, pero no crearía ni cambiaría los archivos."
+          ],
+          [
+            "En un agente",
+            true,
+            "Crear y cambiar archivos es trabajo de agente."
+          ],
+          [
+            "En un sistema",
+            false,
+            "No se repite: es un encargo puntual."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Encargo a un agente. ¿Qué línea impide comprobar que ha terminado?",
+        "lineas": [
+          "Ordena las facturas de /entrada por proveedor.",
+          "No toques /originales.",
+          "Avísame cuando esté listo.",
+          "Al terminar, dime cuántas has movido."
+        ],
+        "fallo": 2,
+        "porque": "«Cuando esté listo» no se puede comprobar: es su opinión.",
+        "arreglo": "«Terminado cuando: cada factura está en la carpeta de su proveedor y el total coincide con /entrada.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Chat, agente o sistema",
+    "puntos": [
+      "Una respuesta o un texto: chat. Crear o cambiar archivos: agente. Algo que se repite solo: sistema.",
+      "Solo el primer mensaje lleva todo el contexto; después, pide cambios concretos.",
+      "Cuanto menos vas a estar delante, más lleva la petición: terminado cuando, qué no tocar, plan e informe final."
+    ],
+    "plantilla": "Petición de mejora sobre algo que ya existe"
+  },
   esencial: {
     resumen: [
       'Chat: conversas y decides tú. Agente: Claude actúa en tus archivos. Sistema: el prompt se ejecuta solo dentro de un proceso.',

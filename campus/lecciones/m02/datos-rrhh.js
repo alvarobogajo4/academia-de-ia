@@ -182,6 +182,114 @@ window.LECCIONES_V5['02-07'] = {
     ['Cálculos «de cabeza» sobre muchas filas.', 'Que calcule con código y te enseñe la tabla.'],
     ['Usar el análisis para decidir sobre una persona sin revisión.', 'Alto riesgo: propone Claude, decide una persona, y queda documentado.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Vas a subir datos de personas",
+        "frase": "Antes, sobre una copia: quita lo que la pregunta no usa, cambia nombres por un identificador y agrupa los grupos pequeños.",
+        "evita": "Exponer a personas concretas."
+      },
+      {
+        "cuando": "Pides un indicador",
+        "frase": "«Propón la fórmula y espera mi confirmación antes de calcular.»",
+        "evita": "Dos cifras correctas que no se pueden comparar."
+      },
+      {
+        "cuando": "Delimitas el análisis",
+        "frase": "«Periodo: [fechas]. Perímetro: [quién entra].»",
+        "evita": "Cifras sin contexto."
+      },
+      {
+        "cuando": "Hay muchas filas",
+        "frase": "«Calcula con código y enséñame la tabla.»",
+        "evita": "Cálculos de cabeza."
+      },
+      {
+        "cuando": "Presentas la cifra",
+        "frase": "Cada cifra con su ficha: definición, fórmula, periodo, perímetro y fuente.",
+        "evita": "Cifras que nadie puede comprobar."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Te paso la exportación completa, con nombres. ¿Qué departamento tiene más bajas?",
+        "Te paso una copia con id, departamento, fecha de alta, fecha de baja y motivo: sin nombres, y los departamentos de menos de 5 personas en «otros». Propón la fórmula de la tasa de bajas por departamento y espera mi confirmación.",
+        "solo lo que la pregunta necesita, seudonimizado y agregado; la fórmula, antes de calcular."
+      ],
+      [
+        "Rotación: 17 %.",
+        "Rotación de Logística 2026: 17,2 %. Bajas voluntarias / plantilla media × 100. Periodo: enero a diciembre de 2026. Perímetro: España, plantilla propia. Fuente: exportación del 05-01-2027.",
+        "con su ficha, la cifra se puede comprobar y comparar."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Cambias los nombres por un identificador. ¿Ya son datos anónimos?",
+        "o": [
+          [
+            "Sí",
+            false,
+            "Seudonimizar no es anonimizar."
+          ],
+          [
+            "No: siguen siendo datos personales",
+            true,
+            "Con otros datos se puede volver a identificar a la persona."
+          ],
+          [
+            "Solo si borras también las fechas",
+            false,
+            "Ayuda, pero no los convierte en anónimos por sí solo."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Quieres usar el análisis para decidir sobre una persona concreta. ¿Cómo?",
+        "o": [
+          [
+            "Que lo decida Claude con los datos",
+            false,
+            "Es un uso de alto riesgo."
+          ],
+          [
+            "Propone Claude, decide una persona y queda documentado",
+            true,
+            "Sobre personas concretas, decide una persona."
+          ],
+          [
+            "Decides tú, sin dejar constancia",
+            false,
+            "La supervisión humana debe quedar registrada."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea puede señalar a alguien. ¿Cuál?",
+        "lineas": [
+          "Usa la copia seudonimizada.",
+          "Muestra la tasa por departamento.",
+          "Incluye el departamento de Calidad aunque solo tenga 3 personas.",
+          "Calcula con código."
+        ],
+        "fallo": 2,
+        "porque": "Con tres personas, una cifra señala a alguien.",
+        "arreglo": "«Agrupa los departamentos de menos de 5 personas en «otros».»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Datos de personas",
+    "puntos": [
+      "La pregunta decide los datos: quitar, seudonimizar y agregar, sobre una copia.",
+      "Periodo y perímetro escritos; fórmula acordada antes de calcular; cálculo con código.",
+      "Cada cifra con su ficha. Sobre personas concretas, decide una persona."
+    ],
+    "plantilla": "Análisis con cifras trazables"
+  },
   esencial: {
     resumen: [
       'La pregunta decide los datos: quitar, seudonimizar y agregar, sobre una copia. Seudonimizar no es anonimizar.',

@@ -275,7 +275,7 @@ window.LECCIONES_V5['02-02'] = {
   },
   // Chuleta del botón «Antes de un prompt»: la estructura en pocas líneas; las frases salen de clave.frases.
   chuleta: {
-    titulo: 'Dar forma a una petición (02.3)',
+    titulo: 'Dar forma a una petición',
     puntos: [
       'Tres capas: qué hacer (instrucción), con qué (material) y cómo es un buen resultado (contrato de salida).',
       'El esquema más corto que no deje huecos: corto, por secciones, con etiquetas o encargo a un agente.',

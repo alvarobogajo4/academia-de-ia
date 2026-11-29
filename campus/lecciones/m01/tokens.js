@@ -175,6 +175,114 @@ window.LECCIONES_V5['01-02'] = {
     ['Calcular el coste solo con la entrada.', 'Sumar la salida, que es cinco veces más cara.'],
     ['Confundir «cabe» con «funciona bien».', 'Por lotes cuando la precisión importa (lección 01.3).'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Vas a enviar un archivo grande",
+        "frase": "«Te adjunto solo las columnas [lista] del periodo [fechas].»",
+        "evita": "Pagar y llenar el contexto con datos que la tarea no usa."
+      },
+      {
+        "cuando": "Solo necesitas un dato",
+        "frase": "«Dame solo la cifra y cómo la has calculado, en tres líneas.»",
+        "evita": "Respuestas largas: la salida es la parte cara."
+      },
+      {
+        "cuando": "La conversación se ha hecho muy larga",
+        "frase": "«Resume lo acordado en diez líneas para empezar una conversación nueva.»",
+        "evita": "Peores respuestas por exceso de contexto."
+      },
+      {
+        "cuando": "Vas a repetir una tarea muchas veces en la API",
+        "frase": "Coste = entrada × su precio + salida × su precio, por ejecución y por volumen.",
+        "evita": "Sorpresas en la factura."
+      },
+      {
+        "cuando": "Quieres estimar el tamaño de un texto",
+        "frase": "Palabras ÷ 0,55 ≈ tokens; para presupuestar, el contador de tokens.",
+        "evita": "Calcular a ojo."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Te paso el archivo completo de ventas (60 columnas, 40.000 filas). ¿Cuánto se vendió en marzo?",
+        "Te paso solo las columnas fecha e importe de 2026. Dime el total de marzo y cómo lo calculas, en tres líneas.",
+        "menos entrada y una salida corta: más barato y con menos ruido."
+      ],
+      [
+        "Coste = 1.000 llamadas × tokens de entrada × precio de entrada.",
+        "Coste por llamada = entrada × su precio + salida × su precio. Después, × 1.000 llamadas.",
+        "la respuesta también se paga, y es la parte cara."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Calculas el coste de una tarea en la API contando solo los tokens que envías. ¿Qué te falta?",
+        "o": [
+          [
+            "Nada: es lo que se paga",
+            false,
+            "También se paga la respuesta."
+          ],
+          [
+            "Los tokens de la respuesta, que cuestan más",
+            true,
+            "En los modelos actuales, la salida cuesta cinco veces la entrada."
+          ],
+          [
+            "El número de palabras",
+            false,
+            "Las palabras solo sirven para estimar los tokens."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "El archivo cabe en la ventana de contexto. ¿Lo analizará bien?",
+        "o": [
+          [
+            "Sí: si cabe, funciona",
+            false,
+            "Caber no es lo mismo que funcionar bien."
+          ],
+          [
+            "No necesariamente: mejor filtrar o ir por lotes",
+            true,
+            "Cuando la precisión importa, menos material y por lotes."
+          ],
+          [
+            "Solo si es un PDF",
+            false,
+            "El formato no cambia el problema."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea gasta más de lo necesario. ¿Cuál?",
+        "lineas": [
+          "Te adjunto las columnas fecha e importe de 2026.",
+          "Dime el total de ventas de marzo.",
+          "Explícalo con todo detalle en un informe de varias páginas.",
+          "Indica cómo lo has calculado."
+        ],
+        "fallo": 2,
+        "porque": "Para una cifra, un informe largo multiplica la salida, que es la parte cara.",
+        "arreglo": "«Respóndeme en tres líneas: la cifra y su cálculo.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Tokens y coste",
+    "puntos": [
+      "Envía solo lo que la tarea usa: filtra filas y columnas antes.",
+      "La respuesta también ocupa y se paga, y es la parte cara: pide el tamaño justo.",
+      "Coste = entrada × su precio + salida × su precio, por ejecución y por volumen."
+    ],
+    "plantilla": "Cálculo de coste de una tarea en la API"
+  },
   esencial: {
     resumen: [
       'Token = trozo de texto; 1 millón de tokens ≈ 555.000 palabras (palabras ÷ 0,55 ≈ tokens).',

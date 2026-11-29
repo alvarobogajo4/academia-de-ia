@@ -183,6 +183,114 @@ window.LECCIONES_V5['02-04'] = {
     ['Fiarse del recuento que da Claude.', 'Cuenta tú las filas o hazlo con código.'],
     ['Usar la tabla para descartar candidaturas sin revisión.', 'Selección de personas: alto riesgo. Prepara Claude, decide una persona.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "El resultado va a Excel, Power BI o un programa",
+        "frase": "«Devuelve solo el CSV, sin introducción ni comentarios.»",
+        "evita": "Texto extra que rompe la importación."
+      },
+      {
+        "cuando": "Defines las columnas",
+        "frase": "Para cada campo: nombre, tipo, valores permitidos y qué hacer si falta.",
+        "evita": "Columnas que cambian de una vez a otra."
+      },
+      {
+        "cuando": "Puede faltar un dato",
+        "frase": "«Si no consta, deja el campo vacío; nunca lo deduzcas.»",
+        "evita": "Datos inventados con un formato perfecto."
+      },
+      {
+        "cuando": "Hay categorías",
+        "frase": "«Usa solo estas categorías: [lista] u «otro».»",
+        "evita": "Categorías nuevas que no esperabas."
+      },
+      {
+        "cuando": "Antes de usar la salida",
+        "frase": "Comprueba el recuento de filas y los valores fuera de la lista.",
+        "evita": "Fiarte del recuento que da Claude."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Pásalo a una tabla.",
+        "Devuelve solo un CSV con la cabecera id;fecha;importe;categoria. fecha en AAAA-MM-DD; importe con punto decimal; categoria solo «material», «servicios» u «otro». Si un dato no consta, vacío.",
+        "cabecera exacta, tipos, valores permitidos y regla para lo que falta."
+      ],
+      [
+        "¿Cuántas filas hay? (y te fías de la respuesta)",
+        "Cuenta las filas con código y compáralas con las del archivo original.",
+        "el recuento se comprueba, no se cree."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "La salida irá a Power BI. ¿Qué formato pides?",
+        "o": [
+          [
+            "Una tabla en el chat",
+            false,
+            "Para leer está bien; para importar, no."
+          ],
+          [
+            "Un CSV con cabecera exacta y sin texto adicional",
+            true,
+            "Si lo lee una máquina, siempre la misma forma."
+          ],
+          [
+            "Un resumen en párrafos",
+            false,
+            "Una máquina no puede leerlo de forma fiable."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Un documento no menciona un dato que pides en una columna. ¿Qué regla pones?",
+        "o": [
+          [
+            "Que lo deduzca del contexto",
+            false,
+            "Quedará bien formateado y quizá sea falso."
+          ],
+          [
+            "Vacío o «no consta»",
+            true,
+            "Nunca deducido."
+          ],
+          [
+            "Que ponga un cero",
+            false,
+            "Un cero es un dato, y sería falso."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea del contrato de datos dará problemas. ¿Cuál?",
+        "lineas": [
+          "Cabecera: id;fecha;importe;categoria",
+          "fecha en formato AAAA-MM-DD",
+          "categoria: la que mejor encaje",
+          "Si un dato no consta, deja el campo vacío"
+        ],
+        "fallo": 2,
+        "porque": "Sin una lista cerrada, inventará categorías.",
+        "arreglo": "«categoria: solo material, servicios u otro»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Salidas estructuradas",
+    "puntos": [
+      "El destino elige el formato: tabla para leer, CSV para Excel o Power BI, JSON para código.",
+      "Contrato de datos: nombre, tipo, valores permitidos y qué hacer si falta (vacío, nunca deducido).",
+      "Valida antes de usar: recuento, valores y datos deducidos. Si afecta a personas, decide una persona."
+    ],
+    "plantilla": "Contrato de datos (CSV)"
+  },
   esencial: {
     resumen: [
       'El destino elige el formato: tabla para leer, CSV para Excel o Power BI, JSON para código, etiquetas para otro prompt.',

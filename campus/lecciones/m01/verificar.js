@@ -187,6 +187,114 @@ window.LECCIONES_V5['01-05'] = {
     ['Calcular «de cabeza» en el chat.', 'Cálculo con código ejecutado y cuadrado.'],
     ['Creer que las técnicas eliminan los errores.', 'Reducen; lo crítico se comprueba igual.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Necesitas normativa, cifras o datos externos",
+        "frase": "«Usa solo el documento adjunto y cita la frase exacta de la que sale cada dato.»",
+        "evita": "Datos de memoria que suenan bien y son falsos."
+      },
+      {
+        "cuando": "Puede que la información no esté",
+        "frase": "«Si no lo sabes o no aparece en el documento, dilo.»",
+        "evita": "Que rellene el hueco con algo plausible."
+      },
+      {
+        "cuando": "El resultado tiene cifras que vas a presentar",
+        "frase": "«Calcula con código y enséñame la tabla y el total.»",
+        "evita": "Cálculos de cabeza sobre muchas filas."
+      },
+      {
+        "cuando": "Quieres que se revise a sí mismo",
+        "frase": "«Comprueba que cada afirmación tiene su cita; retira las que no la tengan.»",
+        "evita": "Afirmaciones sin respaldo."
+      },
+      {
+        "cuando": "Vas a revisar el resultado",
+        "frase": "Primero marca lo crítico (cifras, plazos, nombres, normativa) y compruébalo contra la fuente.",
+        "evita": "Releerlo todo sin método."
+      }
+    ],
+    "ejemplos": [
+      [
+        "¿Qué comisión cobra el contrato por cancelación anticipada?",
+        "<contrato>\n[texto del contrato]\n</contrato>\nSegún este contrato, ¿qué comisión hay por cancelación anticipada? Cita la cláusula exacta. Si no aparece, dilo.",
+        "la respuesta sale de tu fuente, con cita y permiso para decir «no consta»."
+      ],
+      [
+        "Suma los importes de esta tabla de 3.000 filas y dame el total.",
+        "Calcula el total con código, enséñame el código y comprueba que has leído 3.000 filas.",
+        "las cifras se calculan con código y se cuadran, no de cabeza."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Claude resume un informe que le has adjuntado. ¿Qué compruebas?",
+        "o": [
+          [
+            "Todo, línea a línea",
+            false,
+            "Sin método cuesta mucho y no es mejor."
+          ],
+          [
+            "Dos o tres citas al azar contra el documento",
+            true,
+            "Sobre tu material es fuerte: basta con muestrear sus citas."
+          ],
+          [
+            "Nada: lo ha leído",
+            false,
+            "Fuerte no es infalible."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Claude cita de memoria el artículo de una ley. ¿Qué haces?",
+        "o": [
+          [
+            "Fiarte: suena preciso",
+            false,
+            "El tono es igual de seguro cuando acierta y cuando rellena."
+          ],
+          [
+            "Comprobarlo contra la fuente oficial",
+            true,
+            "Lo que aporta de memoria se verifica siempre, y más si es normativa."
+          ],
+          [
+            "Pedirle que lo confirme",
+            false,
+            "Lo confirmará con la misma seguridad."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea hace que la respuesta no sea fiable. ¿Cuál?",
+        "lineas": [
+          "Usa solo el contrato adjunto.",
+          "Cita la cláusula de la que sale cada dato.",
+          "Si algo no aparece, complétalo con lo habitual en el sector.",
+          "Al final, lista lo que no has encontrado."
+        ],
+        "fallo": 2,
+        "porque": "Le pides que rellene con conocimiento general: justo lo que hay que evitar.",
+        "arreglo": "«Si algo no aparece, escribe «no consta».»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Verificar con método",
+    "puntos": [
+      "Fíate de lo que hace sobre tu material; verifica siempre lo que aporta de memoria.",
+      "Permite el «no lo sé», pide citas literales y limita la respuesta a tus documentos.",
+      "Verifica según el riesgo: lo crítico, a fondo y contra la fuente; las cifras, con código."
+    ],
+    "plantilla": "Respuesta anclada a documentos"
+  },
   esencial: {
     resumen: [
       'Fuerte trabajando sobre lo que le das; débil aportando cifras, nombres o normativa de memoria.',
