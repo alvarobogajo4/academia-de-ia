@@ -969,5 +969,14 @@ const BITACORA = [
     ],
     porque: 'El módulo 02 es donde se aprende a pedir: si el encargo se parece al trabajo de cada uno, las frases y las estructuras se recuerdan mejor.',
     concepto: 'Transferencia: el mismo método en contextos distintos', pilar: null,
+  },  {
+    fecha: '2026-11-29', titulo: 'Casos por puesto: módulos 01 y 03 completos',
+    hicimos: [
+      '25 casos más: 01.0 La brújula, 01.2 Tokens y coste, 03.1 Dónde va cada cosa, 03.3 Proyectos y 03.4 Skills, para las cinco familias. Los módulos 01, 02 y 03 ya tienen caso por familia en toda su ruta crítica (60 casos).',
+      'En tokens, cada familia clasifica 2.000 textos cortos, el mismo volumen que el caso base: así la estimación de coste verificada de la lección sigue valiendo.',
+      'Una frase de la brújula que nombraba el caso de RR. HH. queda en términos generales.',
+    ],
+    porque: 'Con los tres primeros módulos cubiertos, cualquier perfil puede hacer la base del máster con encargos de su propio trabajo.',
+    concepto: 'Plantillas de datos: generar variantes sin repetir la estructura', pilar: null,
   },
 ];

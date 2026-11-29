@@ -39,7 +39,7 @@ window.LECCIONES_V5['01-00'] = {
       problema: 'Las tres peticiones de tu responsable parecen iguales: «hazme esto con Claude». Pero una pide un texto, otra pide crear un archivo a partir de doce y la tercera pide algo que se repita solo, cada día, sin ti.',
       idea: [
         'Claude está en tres sitios muy distintos. En un <strong>chat</strong> (claude.ai o el chat de tu empresa) conversas: Claude responde, redacta o analiza lo que le das, y <strong>tú</strong> decides qué haces con ello. En un <strong>agente</strong> (Claude Code, Cowork) le encargas un trabajo: Claude <strong>actúa</strong> en tus archivos o tu proyecto, en varios pasos, y tú revisas el resultado. En un <strong>sistema</strong> (un paso de Power Automate o una llamada a la API) el prompt queda escrito dentro de un proceso y <strong>se ejecuta solo</strong>, cada vez que llega un caso.',
-        'La pregunta que decide es qué necesitas al final. Si es una respuesta o un texto, chat. Si son archivos creados o cambiados, agente. Si es algo que se repite igual muchas veces, sistema. El boletín va al chat, los doce CSV van a un agente y el buzón de certificados va a un sistema.',
+        'La pregunta que decide es qué necesitas al final. Si es una respuesta o un texto, chat. Si son archivos creados o cambiados, agente. Si es algo que se repite igual muchas veces, sistema. El texto va al chat, los doce archivos van a un agente y el buzón que se clasifica solo va a un sistema.',
       ],
       visual: { tipo: 'tabla', titulo: 'Los tres sitios donde hablas con Claude', ancho: 640, cab: ['', 'Chat', 'Agente', 'Sistema'], filas: [
         ['Quién actúa', 'Tú, con lo que te responde', 'Claude, en tus archivos', 'El proceso, sin ti'],

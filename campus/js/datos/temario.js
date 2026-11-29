@@ -43,7 +43,7 @@ window.TEMARIO = [
       'Pedir archivos de Office que calculen y se puedan revisar.',
     ],
     lecciones: ['03-01', '03-02', '03-03', '03-04', '03-05', '03-06'],
-    archivos: ['m03/guia.js', 'm03/donde-va.js', 'm03/memoria.js', 'm03/proyectos.js', 'm03/skills.js', 'm03/marca.js', 'm03/documentos.js', 'm03/prueba.js'] },
+    archivos: ['m03/guia.js', 'm03/donde-va.js', 'm03/memoria.js', 'm03/proyectos.js', 'm03/skills.js', 'm03/marca.js', 'm03/documentos.js', 'm03/prueba.js', 'm03/casos.js'] },
   { id: '04', titulo: 'Conecta y trabaja con archivos', lema: 'Que Claude trabaje donde están tus datos',
     objetivos: [
       'Conectar servicios con permisos mínimos y aprobación para escribir.',

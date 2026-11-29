@@ -104,3 +104,113 @@ Object.assign(window.CASOS, {
     entregable: { enunciado: 'Elige un documento que prepares con Claude y que vaya a los participantes o a dirección (una guía de curso, un informe de evaluación, un comunicado con cifras). Diseña su verificación: qué es crítico, cómo se comprueba cada cosa y la petición que lo hace verificable. Datos ficticios.' },
   },
 });
+
+// ---------- 01-00 · La brújula y 01-02 · Tokens (añadidos el 2026-11-29) ----------
+(function () {
+  const c = (f, o) => ({ familia: f, revision: 'pendiente', ...o });
+  // 01-00: tres peticiones (un texto, unir doce archivos, algo que se repita solo). La pregunta es siempre la de la petición 2.
+  const brujula = (f, d) => c(f, {
+    apertura: {
+      encargo: [
+        'Lunes, 9:00. Tu responsable te deja tres peticiones antes de entrar a una reunión:',
+        `<strong>1.</strong> ${d.p1} <strong>2.</strong> ${d.p2} <strong>3.</strong> ${d.p3}`,
+        'Las tres se pueden hacer con Claude. Pero no en el mismo sitio, ni pidiéndolas igual. Esta lección es la brújula de todo el máster: antes de escribir un prompt, saber dónde estás y en qué momento.',
+      ],
+      preguntas: [{ tipo: 'elegir', p: `¿Dónde harías la petición 2, la de ${d.corto2}?`, o: [
+        ['En el chat: le pego los doce archivos y que me devuelva el Excel', false, 'En el chat Claude responde; con muchos archivos que hay que crear y organizar, el trabajo encaja mejor en un agente que actúa sobre una carpeta.'],
+        ['En un agente (Cowork o Claude Code), sobre una carpeta con copias de los archivos', true, 'Hay que crear un archivo a partir de otros doce, en varios pasos: es trabajo de agente. Lo verás en la sesión 1.'],
+        ['En un flujo automático de Power Automate', false, 'Se hace una vez: montar un flujo para algo que no se repite es más caro que hacerlo.'],
+      ] }],
+    },
+    sesiones: {
+      s1: { problema: `Las tres peticiones de tu responsable parecen iguales: «hazme esto con Claude». Pero una pide un texto, otra pide crear un archivo a partir de doce y la tercera pide algo que se repita solo, ${d.cadencia}, sin ti.` },
+      s2: { problema: `${d.texto} ya está hecho, pero quieres que el segundo párrafo sea más corto. Tu primer impulso es pegar otra vez todo el contexto «para que lo tenga claro». O, al revés, escribir solo «mejóralo».` },
+      s3: { problema: `Abres Cowork y escribes: «Mira la carpeta de ${d.carpeta} y a ver qué puedes hacer». El agente hace algo: crea un Excel, quizá renombra archivos… y no sabes si ${d.cuadra} ni si ha tocado los originales.` },
+    },
+    taller: { intro: `Primero, la tercera petición de tu responsable, la de ${d.corto3}, para pensarla sin ayuda. Después, tus casos reales.` },
+  });
+  // 01-02: 2.000 textos cortos para clasificar por la API (mismo volumen que el caso base: el cálculo de la lección sigue valiendo)
+  const tokens = (f, d) => c(f, {
+    apertura: {
+      encargo: [
+        `${d.que} Quieres clasificarlos ${d.como} con Claude, a través de la API, para ${d.destino}. Antes de dar el visto bueno, Informática te pregunta dos cosas: <strong>¿cabe?</strong> y <strong>¿cuánto va a costar?</strong>`,
+        'Para responder con criterio necesitas tres conceptos: el token, la ventana de contexto y el precio por token. Al final de la lección harás el cálculo tú.',
+      ],
+      preguntas: [{ tipo: 'elegir', p: `A ojo, ¿cuánto crees que costaría clasificar los 2.000 ${d.items} con un modelo intermedio?`, o: [
+        ['Unos pocos dólares', true, `Con ${d.items} cortos y respuestas cortas, son en torno a un millón de tokens: con Sonnet 5.5, menos de 3 $. Lo calcularás en la sesión 3.`],
+        ['Unos cientos de dólares', false, 'Es un error de intuición habitual: se piensa en «documentos» y no en tokens. Lo comprobarás con el cálculo.'],
+        ['Miles de dólares', false, 'Muy por encima: el volumen de tokens de esta tarea es pequeño.'],
+      ] }],
+    },
+    sesiones: {
+      s1: { problema: `Para saber si los 2.000 ${d.items} caben y cuánto cuestan, no sirve contar páginas ni archivos. Hay que contar en la unidad con la que Claude trabaja.` },
+      s2: { problema: `Tu idea inicial era pegar los 2.000 ${d.items} en una sola conversación y pedir la clasificación de todos de golpe. ¿Cabe? ¿Y conviene?` },
+      s3: { problema: `Informática necesita una cifra: ¿cuánto cuesta clasificar los 2.000 ${d.items}? ¿Y si se repite ${d.repite}?` },
+    },
+    entregable: { enunciado: `Elige una tarea de tu área que se repite y que podría hacerse con la API (${d.ejemplos}). Haz su ficha de coste con datos ficticios realistas y la recomendación de modelo.` },
+  });
+
+  Object.assign(window.CASOS, {
+    'B:01-00': brujula('B', {
+      p1: 'Un texto para el boletín interno sobre la nueva política de gastos de viaje.',
+      p2: 'Unir en un Excel los doce extractos mensuales de gastos exportados del sistema contable, con una pestaña por mes y el total por centro de coste.',
+      p3: 'Que, a partir de ahora, cada factura de proveedor que llegue al buzón de cuentas a pagar se clasifique sola y vaya a la persona que la aprueba.',
+      corto2: 'unir los doce extractos', corto3: 'las facturas del buzón', cadencia: 'con cada factura que llegue', texto: 'El texto del boletín',
+      carpeta: 'extractos', cuadra: 'el total cuadra con la contabilidad',
+    }),
+    'C:01-00': brujula('C', {
+      p1: 'Un texto para la intranet que explique los indicadores nuevos del cuadro de mando comercial.',
+      p2: 'Unir en un Excel los doce archivos mensuales de ventas exportados del sistema de clientes, con una pestaña por mes y el total por región.',
+      p3: 'Que, a partir de ahora, cada petición de datos que llegue al buzón del equipo se clasifique sola y vaya a la persona que la atiende.',
+      corto2: 'unir los doce archivos de ventas', corto3: 'las peticiones de datos', cadencia: 'cada día', texto: 'El texto de la intranet',
+      carpeta: 'ventas', cuadra: 'el total cuadra con el cuadro de mando',
+    }),
+    'D:01-00': brujula('D', {
+      p1: 'Un texto para el canal del equipo que anuncie la nueva solicitud de compras por formulario.',
+      p2: 'Unir en un Excel los doce registros mensuales de solicitudes de compra exportados del sistema, con una pestaña por mes y el tiempo medio de aprobación por sede.',
+      p3: 'Que, a partir de ahora, cada solicitud que llegue al buzón de compras se clasifique sola y vaya a la persona que la aprueba.',
+      corto2: 'unir los doce registros', corto3: 'las solicitudes del buzón', cadencia: 'con cada solicitud que llegue', texto: 'El anuncio',
+      carpeta: 'solicitudes', cuadra: 'los tiempos están bien calculados',
+    }),
+    'E:01-00': brujula('E', {
+      p1: 'Un texto para la propuesta de un cliente que presente vuestra forma de trabajar.',
+      p2: 'Unir en un Excel las doce hojas de horas mensuales del proyecto, con una pestaña por mes y el total por consultor y fase.',
+      p3: 'Que, a partir de ahora, cada petición que el cliente envíe al buzón del proyecto se clasifique sola y vaya a la persona responsable.',
+      corto2: 'unir las doce hojas de horas', corto3: 'el buzón del proyecto', cadencia: 'con cada petición que llegue', texto: 'El texto de la propuesta',
+      carpeta: 'horas', cuadra: 'el total cuadra con lo facturado',
+    }),
+    'F:01-00': brujula('F', {
+      p1: 'Un texto para el boletín interno sobre el nuevo plan de formación.',
+      p2: 'Unir en un Excel los doce informes mensuales de asistencia exportados de la plataforma de formación, con una pestaña por mes y el total de horas por departamento.',
+      p3: 'Que, a partir de ahora, cada inscripción o duda que llegue al buzón de formación se clasifique sola y vaya a la persona que la gestiona.',
+      corto2: 'unir los doce informes de asistencia', corto3: 'el buzón de formación', cadencia: 'cada día', texto: 'El texto del boletín',
+      carpeta: 'asistencia', cuadra: 'el total de horas cuadra',
+    }),
+
+    'B:01-02': tokens('B', {
+      que: 'El trimestre ha dejado <strong>2.000 notas de gasto</strong> con su concepto escrito a mano por cada persona («cena cliente», «taxi aeropuerto»…).',
+      como: 'por tipo de gasto y si cumplen la política', destino: 'cargarlas en tu hoja de control', items: 'conceptos',
+      repite: 'cada trimestre', ejemplos: 'clasificar facturas, revisar notas de gasto, resumir contratos de proveedores',
+    }),
+    'C:01-02': tokens('C', {
+      que: 'La encuesta de satisfacción de clientes ha recogido <strong>2.000 comentarios abiertos</strong>.',
+      como: 'por tema y tono', destino: 'cargarlos en tu herramienta de BI', items: 'comentarios',
+      repite: 'cada mes', ejemplos: 'clasificar comentarios, etiquetar productos, normalizar descripciones',
+    }),
+    'D:01-02': tokens('D', {
+      que: 'El buzón de soporte interno ha recibido <strong>2.000 solicitudes</strong> este trimestre.',
+      como: 'por tipo y urgencia', destino: 'que un flujo las envíe a la persona adecuada', items: 'solicitudes',
+      repite: 'cada semana, de forma automática', ejemplos: 'clasificar solicitudes, extraer datos de formularios, resumir tiques',
+    }),
+    'E:01-02': tokens('E', {
+      que: 'El cliente te ha pasado <strong>2.000 respuestas abiertas</strong> de su encuesta a empleados.',
+      como: 'por tema y tono', destino: 'presentarlas en el diagnóstico', items: 'respuestas',
+      repite: 'en cada cliente con un diagnóstico parecido', ejemplos: 'clasificar respuestas de encuestas, resumir entrevistas, etiquetar documentos de un cliente',
+    }),
+    'F:01-02': tokens('F', {
+      que: 'Las encuestas de los cursos del año han recogido <strong>2.000 comentarios abiertos</strong>.',
+      como: 'por tema y tono', destino: 'cargarlos en el informe anual de formación', items: 'comentarios',
+      repite: 'después de cada edición', ejemplos: 'clasificar comentarios de cursos, resumir evaluaciones, etiquetar fichas de cursos',
+    }),
+  });
+})();
