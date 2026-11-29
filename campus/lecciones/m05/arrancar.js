@@ -181,6 +181,114 @@ window.LECCIONES_V5['05-01'] = {
     ['Un CLAUDE.md generado y sin recortar.', 'Comandos, convenciones y trampas; menos de 200 líneas.'],
     ['Claves en el código o en CLAUDE.md.', 'En .env, fuera de git y con lectura prohibida.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Antes de la primera tarea",
+        "frase": "Quince minutos de esqueleto: datos/originales, datos/trabajo, salidas y pruebas.",
+        "evita": "Un proyecto en el que nada se puede reproducir."
+      },
+      {
+        "cuando": "Tus datos de origen",
+        "frase": "En datos/originales, en solo lectura; Claude trabaja con copias.",
+        "evita": "Perder o estropear el original."
+      },
+      {
+        "cuando": "Escribes el CLAUDE.md",
+        "frase": "Solo lo que Claude no puede deducir: comandos, convenciones con su porqué y trampas. Menos de 200 líneas.",
+        "evita": "Un archivo largo que nadie lee."
+      },
+      {
+        "cuando": "Tienes claves o contraseñas",
+        "frase": "En .env, fuera de git y con lectura prohibida.",
+        "evita": "Secretos en el código o en el repositorio."
+      },
+      {
+        "cuando": "Empiezas el trabajo",
+        "frase": "Primer commit antes de la primera tarea.",
+        "evita": "No tener un punto al que volver."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Todo en una carpeta: los originales, los cálculos y los informes mezclados.",
+        "datos/originales (solo lectura) · datos/trabajo (copias) · salidas (se regeneran) · pruebas (demuestran que las cifras cuadran).",
+        "cada archivo con su papel: el análisis se puede repetir."
+      ],
+      [
+        "CLAUDE.md generado con /init y sin tocar (400 líneas).",
+        "CLAUDE.md recortado: cómo se ejecuta, convenciones con su porqué y trampas del proyecto. Menos de 200 líneas.",
+        "solo lo que Claude no puede deducir por sí mismo."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "¿Dónde van las claves de acceso a un servicio?",
+        "o": [
+          [
+            "En el CLAUDE.md, para que las tenga a mano",
+            false,
+            "Quedarían en el repositorio."
+          ],
+          [
+            "En .env, fuera de git y con lectura prohibida",
+            true,
+            "Varias capas: fuera del repositorio y bloqueadas."
+          ],
+          [
+            "En el código",
+            false,
+            "Es el sitio más peligroso."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "¿Qué va en el CLAUDE.md?",
+        "o": [
+          [
+            "Todo lo que sabes del proyecto",
+            false,
+            "Se vuelve largo y nadie lo lee."
+          ],
+          [
+            "Lo que Claude no puede deducir: comandos, convenciones y trampas",
+            true,
+            "Corto y útil."
+          ],
+          [
+            "Tus preferencias personales",
+            false,
+            "Esas van en CLAUDE.local.md."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea del plan de arranque es un error. ¿Cuál?",
+        "lineas": [
+          "Crear datos/originales en solo lectura.",
+          "Hacer el primer commit antes de la primera tarea.",
+          "Pedir a Claude que limpie directamente los archivos originales.",
+          "Poner .env en el .gitignore."
+        ],
+        "fallo": 2,
+        "porque": "Los originales no se tocan: si algo sale mal, no hay vuelta atrás.",
+        "arreglo": "«Trabaja con copias en datos/trabajo.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Arrancar un proyecto",
+    "puntos": [
+      "Originales en solo lectura, trabajo con copias, salidas que se regeneran y pruebas que demuestran.",
+      "CLAUDE.md corto: comandos, convenciones con su porqué y trampas.",
+      "Primer commit antes de empezar; secretos en .env fuera de git; permisos que bloquean lo peligroso."
+    ],
+    "plantilla": "Crear el esqueleto de un proyecto"
+  },
   esencial: {
     resumen: [
       'Cuatro piezas de arranque: carpetas con papel claro, CLAUDE.md corto, git y permisos.',

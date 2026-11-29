@@ -185,6 +185,114 @@ window.LECCIONES_V5['06-02'] = {
     ['Evaluador sin criterios escritos.', 'Lista de comprobación concreta antes de iterar.'],
     ['Bucle de mejora sin límite.', 'Máximo de vueltas (por ejemplo, 3).'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "La tarea tiene pasos fijos en orden",
+        "frase": "Encadena: un paso por llamada, con una puerta en código entre pasos.",
+        "evita": "Un prompt gigante sin puntos de control."
+      },
+      {
+        "cuando": "Llegan entradas de tipos distintos",
+        "frase": "Enruta: primero clasificar, después cada tipo a su especialista.",
+        "evita": "Un prompt genérico que lo trata todo igual."
+      },
+      {
+        "cuando": "Hay partes independientes",
+        "frase": "Paraleliza por secciones.",
+        "evita": "Esperar a que termine una para empezar otra."
+      },
+      {
+        "cuando": "Es una decisión delicada",
+        "frase": "Votación: varias revisiones y, si una marca algo, a una persona.",
+        "evita": "Fiarlo todo a una sola respuesta."
+      },
+      {
+        "cuando": "Quieres iterar hasta que esté bien",
+        "frase": "Evaluador con criterios escritos y un máximo de vueltas (por ejemplo, 3).",
+        "evita": "Un bucle sin fin o sin criterio."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Un solo prompt: lee, calcula, compara, redacta y revisa.",
+        "Cadena: 1) leer y validar (puerta: el recuento cuadra) → 2) calcular → 3) redactar → 4) revisar con criterios.",
+        "un paso por llamada y comprobaciones entre medias."
+      ],
+      [
+        "Mejóralo hasta que esté perfecto.",
+        "Evalúa el texto con esta lista: [criterios]. Si falla alguno, corrige solo eso. Máximo 3 vueltas.",
+        "criterios escritos y un límite."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Consultas de tres tipos (nómina, vacaciones, formación). ¿Qué patrón?",
+        "o": [
+          [
+            "Encadenar",
+            false,
+            "Encadenar sirve para pasos en fila, no para tipos de entrada."
+          ],
+          [
+            "Enrutar a especialistas",
+            true,
+            "Cada tipo, con sus instrucciones y su documentación."
+          ],
+          [
+            "Orquestador",
+            false,
+            "Las subtareas ya se conocen."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "No se sabe de antemano qué subtareas tendrá el trabajo. ¿Qué patrón?",
+        "o": [
+          [
+            "Paralelizar por secciones",
+            false,
+            "Ahí las partes se conocen antes de empezar."
+          ],
+          [
+            "Orquestador y trabajadores",
+            true,
+            "El modelo decide las partes mientras trabaja."
+          ],
+          [
+            "Una cadena fija",
+            false,
+            "Necesita conocer los pasos."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea del evaluador dará problemas. ¿Cuál?",
+        "lineas": [
+          "Criterios: cifras con fuente, menos de 200 palabras, tono neutro.",
+          "Si falla un criterio, corrige solo eso.",
+          "Repite hasta que esté perfecto.",
+          "Devuelve qué criterios pasan."
+        ],
+        "fallo": 2,
+        "porque": "Sin un máximo de vueltas, el bucle puede no terminar.",
+        "arreglo": "«Máximo 3 vueltas; después, a revisión humana.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Patrones de agentes",
+    "puntos": [
+      "Pasos en fila: encadenar, con puertas en código. Tipos de entrada distintos: enrutar.",
+      "Partes conocidas: paralelizar. Decisión delicada: votación. Subtareas desconocidas: orquestador.",
+      "Evaluador con criterios escritos y límite de vueltas; cada pieza, para un fallo concreto."
+    ],
+    "plantilla": "Paso de una cadena"
+  },
   esencial: {
     resumen: [
       'Cinco patrones: encadenar, enrutar, paralelizar (secciones o votación), orquestador-trabajadores y evaluador-optimizador.',

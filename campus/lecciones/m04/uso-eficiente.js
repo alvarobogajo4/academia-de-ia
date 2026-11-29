@@ -177,6 +177,114 @@ window.LECCIONES_V5['04-06'] = {
     ['Todo activado siempre.', 'Conectores y búsqueda solo cuando hacen falta.'],
     ['Modelo y esfuerzo máximos para todo.', 'Ajustar por tarea.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Vas a corregir varias cosas",
+        "frase": "Todas en un solo mensaje completo.",
+        "evita": "Muchos mensajes cortos que cargan la conversación entera cada vez."
+      },
+      {
+        "cuando": "La conversación se ha hecho larga",
+        "frase": "«Resume lo acordado» y sigue en una conversación nueva.",
+        "evita": "Gastar más y obtener peores respuestas."
+      },
+      {
+        "cuando": "Tienes conectores y búsqueda activos",
+        "frase": "Actívalos solo cuando la tarea los necesita.",
+        "evita": "Que pesen en cada mensaje."
+      },
+      {
+        "cuando": "Usas siempre el mismo material",
+        "frase": "Ponlo en un proyecto.",
+        "evita": "Volver a subirlo cada vez."
+      },
+      {
+        "cuando": "La tarea es sencilla",
+        "frase": "Modelo ligero y menos esfuerzo.",
+        "evita": "Gastar de más donde no aporta."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Cambia el título. / Ahora el color. / Y quita la última fila. / Y…",
+        "Haz estos tres cambios: título con la cifra principal; tabla sin la última fila; el resto, igual.",
+        "un mensaje completo en lugar de cinco correcciones."
+      ],
+      [
+        "Llevo tres días en la misma conversación.",
+        "Resume en diez líneas lo acordado y empiezo una conversación nueva con ese resumen.",
+        "cada mensaje carga la conversación entera: conviene empezar limpio."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Llegas al límite de uso a menudo. ¿Qué revisas primero?",
+        "o": [
+          [
+            "Cambiar de cuenta",
+            false,
+            "No arregla lo que gasta."
+          ],
+          [
+            "Conversaciones largas, adjuntos y herramientas activas",
+            true,
+            "Es lo que más pesa en cada mensaje."
+          ],
+          [
+            "Escribir más rápido",
+            false,
+            "No cambia el consumo."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "El límite de una conversación y el límite de uso, ¿son lo mismo?",
+        "o": [
+          [
+            "Sí",
+            false,
+            "Son límites distintos."
+          ],
+          [
+            "No: uno es de cada conversación; el otro, de la sesión y la semana",
+            true,
+            "Y los de uso se comparten entre claude.ai, Claude Code y la aplicación de escritorio."
+          ],
+          [
+            "Solo en el plan gratuito",
+            false,
+            "La diferencia existe en todos los planes."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Un hábito gasta más de lo necesario. ¿Cuál?",
+        "lineas": [
+          "Una conversación por tarea.",
+          "El material fijo en un proyecto.",
+          "Todos los conectores activos siempre, por si acaso.",
+          "Modelo ligero para tareas sencillas."
+        ],
+        "fallo": 2,
+        "porque": "Las herramientas activas pesan en cada mensaje aunque no se usen.",
+        "arreglo": "«Conectores y búsqueda, solo cuando hacen falta.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Uso eficiente",
+    "puntos": [
+      "Pesan las conversaciones largas, las herramientas activas y el modelo y el esfuerzo altos.",
+      "Planifica, agrupa y limpia: un mensaje completo, una conversación por tarea, material fijo en proyectos.",
+      "Modelo y esfuerzo a la medida de la tarea."
+    ],
+    "plantilla": "Lista de uso eficiente"
+  },
   esencial: {
     resumen: [
       'Límite de sesión que se renueva cada 5 horas + límites semanales; se ven en Ajustes › Uso y los comparten claude.ai, Claude Code y escritorio.',

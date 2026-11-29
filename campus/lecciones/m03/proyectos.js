@@ -189,6 +189,114 @@ window.LECCIONES_V5['03-03'] = {
     ['Exportaciones con datos personales en el conocimiento.', 'Diccionarios, plantillas y datos ficticios o agregados.'],
     ['Compartirlo sin probar.', 'Diez preguntas con respuesta conocida, tres trampa.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Repites contexto sobre un mismo tema",
+        "frase": "Crea un proyecto para ese tema.",
+        "evita": "Explicarlo todo en cada conversación."
+      },
+      {
+        "cuando": "Escribes las instrucciones del proyecto",
+        "frase": "Cortas, y sobre todo lo que no debe hacer: «No resuelvas excepciones; deriva a [persona].»",
+        "evita": "Que se salga del tema o decida lo que no le toca."
+      },
+      {
+        "cuando": "Subes documentos al conocimiento",
+        "frase": "Solo lo vigente que se usa siempre, sin datos personales.",
+        "evita": "Que cite una versión antigua con total seguridad."
+      },
+      {
+        "cuando": "Un documento se usa una sola vez",
+        "frase": "Adjúntalo en la conversación, no al proyecto.",
+        "evita": "Llenar el conocimiento de ruido."
+      },
+      {
+        "cuando": "Antes de compartirlo con el equipo",
+        "frase": "Diez preguntas de respuesta conocida, tres de ellas trampa.",
+        "evita": "Que el equipo descubra los fallos por ti."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Un proyecto «Recursos humanos» con todo dentro, versiones antiguas incluidas.",
+        "Un proyecto «Vacaciones y permisos»: la política vigente, el calendario y el procedimiento; instrucciones con lo que no debe hacer.",
+        "un tema estable, solo lo vigente y límites claros."
+      ],
+      [
+        "Lo comparto con el equipo y ya veremos.",
+        "Antes: diez preguntas cuya respuesta conozco, con tres trampa (otro tema, una excepción y una a la que le falta un dato).",
+        "se prueba antes de abrirlo, y se repite tras cada cambio."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Un documento que usas en todas las conversaciones de un tema. ¿Dónde va?",
+        "o": [
+          [
+            "En el conocimiento del proyecto",
+            true,
+            "Lo que se usa siempre vive en el proyecto."
+          ],
+          [
+            "Adjunto cada vez",
+            false,
+            "Lo repetirías en cada conversación."
+          ],
+          [
+            "En el perfil",
+            false,
+            "El perfil es para lo que vale en todo."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "¿Qué es lo más importante de las instrucciones de un proyecto compartido?",
+        "o": [
+          [
+            "Que sean largas y detalladas",
+            false,
+            "Cortas, con lo que aplica a cada respuesta."
+          ],
+          [
+            "Lo que no debe hacer",
+            true,
+            "Excepciones, otros temas y datos de personas: sus límites."
+          ],
+          [
+            "Un rol de experto",
+            false,
+            "Ayuda poco si no marca los límites."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea del conocimiento del proyecto es un riesgo. ¿Cuál?",
+        "lineas": [
+          "Política vigente (versión 2026).",
+          "Calendario por centro.",
+          "Exportación con saldos de vacaciones de toda la plantilla.",
+          "Procedimiento de solicitud."
+        ],
+        "fallo": 2,
+        "porque": "Expondría datos de personas a todo el que use el proyecto.",
+        "arreglo": "Datos ficticios o agregados, o adjuntarlo solo cuando haga falta."
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Proyectos bien montados",
+    "puntos": [
+      "Un proyecto por tema estable: conversaciones, instrucciones y conocimiento propios.",
+      "Instrucciones cortas con sus límites; en el conocimiento, solo lo vigente y sin datos personales.",
+      "Antes de compartir: diez preguntas de respuesta conocida, tres trampa."
+    ],
+    "plantilla": "Instrucciones de un proyecto compartido"
+  },
   esencial: {
     resumen: [
       'Proyecto = conversaciones + instrucciones + conocimiento + memoria propios: todos parten del mismo contexto.',

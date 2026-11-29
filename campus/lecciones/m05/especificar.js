@@ -193,6 +193,114 @@ window.LECCIONES_V5['05-02'] = {
     ['Olvidar lo que no entra.', 'Sección de alcance con «no entra».'],
     ['Dejar que el agente edite o borre requisitos.', 'Solo puede cambiar su estado (pasa / no pasa).'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Un encargo durará varias sesiones",
+        "frase": "Escríbelo en un SPEC.md de una o dos páginas.",
+        "evita": "Que el agente lo intente todo a la vez o termine antes de tiempo."
+      },
+      {
+        "cuando": "Escribes un requisito",
+        "frase": "Qué debe pasar + cómo se comprueba + resultado esperado.",
+        "evita": "Deseos como «rápido» o «fiable»."
+      },
+      {
+        "cuando": "Aún no sabes todo lo que quieres",
+        "frase": "«Hazme preguntas, una a una, antes de escribir nada.»",
+        "evita": "Una especificación con huecos."
+      },
+      {
+        "cuando": "Delimitas el trabajo",
+        "frase": "Una sección «No entra».",
+        "evita": "Que crezca sin control."
+      },
+      {
+        "cuando": "Un agente trabajará sin ti",
+        "frase": "Lista de requisitos con estado (pasa: sí / no) que solo puede marcar.",
+        "evita": "Que edite o borre requisitos."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Que el informe sea fiable.",
+        "Todo registro con una fecha imposible aparece en la lista. Se comprueba con un archivo de prueba con dos errores puestos a propósito: deben salir los dos.",
+        "de deseo a requisito comprobable, con casos sembrados."
+      ],
+      [
+        "(En la misma conversación en la que lo pensaste) Ahora constrúyelo.",
+        "Entrevista primero, SPEC.md después y la construcción en una sesión nueva que lee el SPEC.md.",
+        "construir con el contexto limpio y lo acordado por escrito."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "«La aplicación debe ser rápida.» ¿Qué es?",
+        "o": [
+          [
+            "Un requisito",
+            false,
+            "No dice cómo se comprueba."
+          ],
+          [
+            "Un deseo: falta cómo se comprueba y qué resultado se espera",
+            true,
+            "Hasta que lo tenga, va a «decisiones abiertas»."
+          ],
+          [
+            "Una restricción",
+            false,
+            "Tampoco sería comprobable."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "La tarea cabe en una sola sesión. ¿Necesitas SPEC.md?",
+        "o": [
+          [
+            "Sí, siempre",
+            false,
+            "Sería trabajo de más."
+          ],
+          [
+            "No: basta una petición con criterio de terminado",
+            true,
+            "El SPEC.md es para encargos de varias sesiones o personas."
+          ],
+          [
+            "Solo si es para dirección",
+            false,
+            "Lo decide el tamaño, no el destinatario."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea del SPEC.md no se puede comprobar. ¿Cuál?",
+        "lineas": [
+          "Toda fila sin área aparece en la lista de errores.",
+          "El informe se genera con un solo comando.",
+          "El resultado debe ser de calidad.",
+          "No entra: corregir los datos en el sistema de origen."
+        ],
+        "fallo": 2,
+        "porque": "«De calidad» no dice qué debe pasar ni cómo se comprueba.",
+        "arreglo": "«Los totales por área coinciden con los del archivo de origen.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Especificar antes de construir",
+    "puntos": [
+      "Requisito = qué debe pasar + cómo se comprueba + resultado esperado; si no, es un deseo.",
+      "SPEC.md de una o dos páginas, con «no entra» y decisiones abiertas.",
+      "Entrevista primero, SPEC.md después, construcción en una sesión nueva."
+    ],
+    "plantilla": "Especificación de una página (SPEC.md)"
+  },
   esencial: {
     resumen: [
       'Proyecto grande sin especificación: o lo intenta todo a la vez o se da por terminado antes de tiempo.',

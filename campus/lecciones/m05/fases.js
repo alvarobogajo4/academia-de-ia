@@ -180,6 +180,114 @@ window.LECCIONES_V5['05-05'] = {
     ['Cerrar sin commit.', 'Sin commit no hay punto al que volver.'],
     ['Una tercera corrección en la misma conversación.', '/clear y una petición mejor con lo aprendido.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Planificas un trabajo grande",
+        "frase": "Fases verticales: cada una entrega algo que se usa de principio a fin.",
+        "evita": "Fases por capas que no se pueden probar hasta el final."
+      },
+      {
+        "cuando": "Ordenas las fases",
+        "frase": "Primero lo que otras necesitan y lo más incierto.",
+        "evita": "Descubrir el problema al final."
+      },
+      {
+        "cuando": "Una fase dice estar terminada",
+        "frase": "«Enséñame el comando y su salida, o la cifra de control que cuadra.»",
+        "evita": "Aceptar «funciona» sin evidencia."
+      },
+      {
+        "cuando": "Cierras una fase",
+        "frase": "Comprobada, guardada (commit) y anotada.",
+        "evita": "No tener un punto al que volver."
+      },
+      {
+        "cuando": "Dos correcciones no han funcionado",
+        "frase": "/clear y una petición mejor con lo aprendido.",
+        "evita": "Una tercera corrección en una conversación ya torcida."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Fase 1: todo el diseño. Fase 2: todo el código. Fase 3: probarlo.",
+        "Fase 1: un indicador de principio a fin, comprobado contra un total. Fase 2: el siguiente, sobre lo ya probado.",
+        "cada fase se usa y se comprueba en cuanto termina."
+      ],
+      [
+        "«Ya está, no da errores.»",
+        "«Terminado: el total por área coincide con el archivo de origen (salida del comando adjunta). Commit hecho y anotado.»",
+        "«no da errores» no es «es correcto»."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Hay una parte del proyecto muy incierta. ¿Dónde va en el plan?",
+        "o": [
+          [
+            "Al final, cuando todo lo demás funcione",
+            false,
+            "Descubrirías el problema demasiado tarde."
+          ],
+          [
+            "Al principio",
+            true,
+            "Lo incierto primero."
+          ],
+          [
+            "En una fase aparte sin fecha",
+            false,
+            "Se quedaría sin resolver."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Algo de una fase anterior se ha roto. ¿Qué haces?",
+        "o": [
+          [
+            "Seguir y arreglarlo al final",
+            false,
+            "Todo lo que construyas encima arrastrará el fallo."
+          ],
+          [
+            "Arreglarlo antes de seguir",
+            true,
+            "Se construye sobre lo que funciona."
+          ],
+          [
+            "Ignorarlo si no afecta a esta fase",
+            false,
+            "Afectará más adelante."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea del cierre de fase falta o falla. ¿Cuál?",
+        "lineas": [
+          "Total por área comprobado contra el origen.",
+          "Notas de la fase actualizadas.",
+          "Sin commit: lo haré al final del proyecto.",
+          "Siguiente fase definida."
+        ],
+        "fallo": 2,
+        "porque": "Sin commit no hay punto al que volver si algo se rompe.",
+        "arreglo": "«Commit de la fase con un mensaje que explique qué entrega.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Trabajar por fases",
+    "puntos": [
+      "Fases verticales que se usan de principio a fin; lo incierto, primero.",
+      "Fase terminada = comprobada con evidencia, guardada (commit) y anotada.",
+      "Dos correcciones fallidas: /clear y una petición mejor. Esc para parar, /rewind para volver."
+    ],
+    "plantilla": "Pedir un plan por fases"
+  },
   esencial: {
     resumen: [
       'Una funcionalidad cada vez, en fases verticales: cada una se usa y se prueba de principio a fin.',

@@ -944,4 +944,12 @@ const BITACORA = [
     porque: 'Un azul de tinta transmite rigor ante una empresa y deja destacar el violeta de las decisiones; el movimiento, con mesura, da sensación de producto cuidado sin distraer del estudio.',
     concepto: 'Movimiento con propósito y accesibilidad (prefers-reduced-motion)', pilar: null,
   },
+  {
+    fecha: '2026-11-29', titulo: '«Lo clave en 2 minutos» en toda la ruta crítica',
+    hicimos: [
+      'Once lecciones más (módulos 03 a 06): dónde va cada cosa, proyectos, skills, Office, uso eficiente, arrancar un proyecto, especificar, fases, qué es un agente, patrones y permisos. Ya son las 20 lecciones de la ruta crítica.',
+    ],
+    porque: 'La ruta crítica es lo que sostiene el resto del máster: con sus frases clave y ejercicios rápidos, el alumno tiene a mano lo esencial de cada decisión.',
+    concepto: 'Ayudas de trabajo y práctica espaciada breve', pilar: null,
+  },
 ];

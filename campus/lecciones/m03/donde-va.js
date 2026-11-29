@@ -182,6 +182,114 @@ window.LECCIONES_V5['03-01'] = {
     ['Procedimientos largos en instrucciones.', 'Skills, que se cargan solo al usarse.'],
     ['Datos personales en sitios permanentes.', 'Solo en la petición y seudonimizados.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Una regla vale para todo lo que haces",
+        "frase": "Va a las instrucciones del perfil, en pocas líneas.",
+        "evita": "Repetirla en cada conversación."
+      },
+      {
+        "cuando": "Una regla vale para un tema o un cliente",
+        "frase": "Va a las instrucciones del proyecto de ese tema.",
+        "evita": "Que contamine conversaciones que no tienen nada que ver."
+      },
+      {
+        "cuando": "Es un procedimiento largo para una tarea",
+        "frase": "Va a una skill, que se carga solo cuando hace falta.",
+        "evita": "Ocupar contexto en cada conversación."
+      },
+      {
+        "cuando": "Algo solo vale para hoy",
+        "frase": "Va en el mensaje.",
+        "evita": "Dejar reglas viejas guardadas para siempre."
+      },
+      {
+        "cuando": "Quieres que recuerde un dato sobre ti",
+        "frase": "«Recuerda esto: [dato].»",
+        "evita": "Explicarlo una y otra vez."
+      }
+    ],
+    "ejemplos": [
+      [
+        "(En el perfil) Respuestas en español. Rotación = bajas voluntarias / plantilla media. Formato de informe trimestral: … (40 líneas)",
+        "Perfil: «Respuestas en español; conclusión primero.»\nProyecto del tema: la definición del indicador.\nSkill: el formato del informe trimestral.",
+        "cada regla en el sitio más estrecho que no te obligue a repetirla."
+      ],
+      [
+        "La misma regla de formato copiada en el perfil, en dos proyectos y en una skill.",
+        "La regla, solo en la skill de formato; los proyectos la usan cuando hace falta.",
+        "un solo sitio por regla: si cambia, se cambia una vez."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Un procedimiento de 3 páginas que usas en varios proyectos. ¿Dónde va?",
+        "o": [
+          [
+            "En las instrucciones del perfil",
+            false,
+            "Ocuparía contexto en todas tus conversaciones."
+          ],
+          [
+            "En una skill",
+            true,
+            "Se carga solo cuando la tarea lo pide y se puede compartir."
+          ],
+          [
+            "En cada proyecto",
+            false,
+            "Tendrías la misma regla en varios sitios."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Una indicación que solo vale para la tarea de hoy. ¿Dónde?",
+        "o": [
+          [
+            "En el mensaje",
+            true,
+            "Lo que solo vale para hoy va en la petición."
+          ],
+          [
+            "En el perfil",
+            false,
+            "Se aplicaría a todo, también mañana."
+          ],
+          [
+            "En la memoria",
+            false,
+            "La memoria es para lo que se usa a menudo."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea no debería estar en las instrucciones del perfil. ¿Cuál?",
+        "lineas": [
+          "Responde en español.",
+          "Empieza por la conclusión.",
+          "La empleada E-01423 está de baja hasta marzo.",
+          "Usa tablas cuando compares."
+        ],
+        "fallo": 2,
+        "porque": "Un dato personal no va en un sitio permanente.",
+        "arreglo": "Ese dato, si hace falta, solo en la petición y seudonimizado."
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Dónde va cada cosa",
+    "puntos": [
+      "Perfil para todo, proyecto para un tema, skill para una tarea, mensaje para hoy.",
+      "El sitio más estrecho que no te obligue a repetir; cada regla en un solo sitio.",
+      "Nunca datos personales en sitios permanentes; revisa cada mes."
+    ],
+    "plantilla": "Instrucciones para Claude (perfil) en 5 líneas"
+  },
   esencial: {
     resumen: [
       'Perfil: todo. Proyecto: un tema. Skill: una tarea. Mensaje: hoy. Memoria: lo que Claude aprende de ti.',

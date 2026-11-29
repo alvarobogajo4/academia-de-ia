@@ -180,6 +180,114 @@ window.LECCIONES_V5['04-03'] = {
     ['Copiar cifras a mano entre Excel y PowerPoint.', 'Que pasen de una aplicación a otra, con su celda de origen.'],
     ['Dar por hecho que tienes los complementos.', 'Comprobar plan y aprobación de la empresa.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "El archivo no existe",
+        "frase": "Pídelo desde el chat o Cowork.",
+        "evita": "Montarlo a mano."
+      },
+      {
+        "cuando": "El archivo ya lo usa tu equipo",
+        "frase": "Trabaja dentro con el complemento: «Respeta la estructura; no cambies [hojas o fórmulas].»",
+        "evita": "Romper lo que otros usan."
+      },
+      {
+        "cuando": "Antes de cambiar un archivo compartido",
+        "frase": "Haz una copia.",
+        "evita": "No poder volver atrás."
+      },
+      {
+        "cuando": "Al terminar un cambio",
+        "frase": "«Dime qué celdas has cambiado y comprueba que [cifra de control] coincide.»",
+        "evita": "Errores que nadie ve."
+      },
+      {
+        "cuando": "Las cifras van del Excel a la presentación",
+        "frase": "«Indica de qué celda sale cada cifra.»",
+        "evita": "Copiar a mano y equivocarte."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Rehazme el Excel de seguimiento mensual con los datos de noviembre.",
+        "En este Excel, añade la hoja de noviembre siguiendo el patrón de octubre. No toques las fórmulas del resumen. Al final, dime qué celdas has cambiado y comprueba que el total del mes coincide con el de los datos de origen.",
+        "se trabaja dentro, con un patrón, lo que no se toca y una cifra de control."
+      ],
+      [
+        "Copio las cifras del Excel a las diapositivas a mano.",
+        "En PowerPoint, actualiza las cifras desde el Excel e indica la celda de origen de cada una.",
+        "las cifras pasan solas y se pueden rastrear."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Un Excel que usa todo el equipo necesita una columna nueva. ¿Cómo?",
+        "o": [
+          [
+            "Pedir uno nuevo desde el chat",
+            false,
+            "Romperías lo que otros usan."
+          ],
+          [
+            "Con el complemento, dentro del archivo, tras hacer una copia",
+            true,
+            "Respetando su estructura."
+          ],
+          [
+            "Copiarlo todo a mano en otro archivo",
+            false,
+            "Más trabajo y más errores."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "¿Qué pides al final de un cambio en un archivo compartido?",
+        "o": [
+          [
+            "Nada, si no da error",
+            false,
+            "«No da error» no es «es correcto»."
+          ],
+          [
+            "Las celdas cambiadas y una cifra de control",
+            true,
+            "Así compruebas en un minuto."
+          ],
+          [
+            "Que lo rehaga por si acaso",
+            false,
+            "No aporta ninguna comprobación."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea pone en riesgo el archivo. ¿Cuál?",
+        "lineas": [
+          "Añade la hoja de diciembre siguiendo el patrón de noviembre.",
+          "Reorganiza las hojas como te parezca mejor.",
+          "No cambies las fórmulas del resumen.",
+          "Comprueba que el total coincide."
+        ],
+        "fallo": 1,
+        "porque": "Cambiar la estructura de un archivo compartido rompe lo que depende de él.",
+        "arreglo": "«Respeta el orden y los nombres de las hojas.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Claude en Excel, Word y PowerPoint",
+    "puntos": [
+      "Archivo nuevo: pídelo. Archivo que ya usa tu equipo: trabaja dentro con el complemento.",
+      "Copia antes; di qué no puede tocar, qué patrón seguir y con qué cifra comprobarlo.",
+      "Las cifras, de una aplicación a otra con su celda de origen, no copiadas a mano."
+    ],
+    "plantilla": "Cambio dentro de un Excel existente"
+  },
   esencial: {
     resumen: [
       'Dos caminos: crear archivos (chat o Cowork) o trabajar dentro (complementos de Excel, Word, PowerPoint y Outlook).',

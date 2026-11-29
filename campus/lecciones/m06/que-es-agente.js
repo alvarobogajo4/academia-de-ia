@@ -182,6 +182,114 @@ window.LECCIONES_V5['06-01'] = {
     ['Darle todas las herramientas «por si acaso».', 'Solo las que la tarea necesita.'],
     ['Probarlo directamente con datos reales.', 'Entorno aislado y datos ficticios primero.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Te piden «un agente»",
+        "frase": "¿Puedo escribir los pasos antes de empezar? Si sí, es un flujo de trabajo.",
+        "evita": "Un agente caro e impredecible donde bastaba un flujo."
+      },
+      {
+        "cuando": "Eliges la solución",
+        "frase": "El nivel más bajo que resuelva la tarea: llamada, flujo o agente.",
+        "evita": "Complicar lo sencillo."
+      },
+      {
+        "cuando": "Diseñas un agente",
+        "frase": "«Terminado cuando [comprobación]; máximo [n] pasos.»",
+        "evita": "Un agente que no sabe cuándo parar."
+      },
+      {
+        "cuando": "Le das herramientas",
+        "frase": "Solo las que la tarea necesita.",
+        "evita": "Darle todo «por si acaso»."
+      },
+      {
+        "cuando": "Antes de usarlo con datos reales",
+        "frase": "Entorno aislado y datos ficticios primero.",
+        "evita": "Errores con consecuencias reales."
+      }
+    ],
+    "ejemplos": [
+      [
+        "Monta un agente que prepare el informe mensual (siempre los mismos pasos).",
+        "Flujo de trabajo: leer el archivo, calcular, comparar con el mes anterior y redactar, con una comprobación entre pasos.",
+        "pasos fijos: flujo, más barato, rápido y predecible."
+      ],
+      [
+        "Agente: averigua lo que pasa con los datos y arréglalo.",
+        "Agente: investiga por qué sube [indicador] en [área]. Herramientas: solo lectura de los datos. Terminado cuando presentes tres causas con su evidencia; máximo 20 pasos; pregunta antes de cambiar nada.",
+        "condición de parada, límites y herramientas mínimas."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "El informe mensual tiene siempre los mismos pasos. ¿Qué montas?",
+        "o": [
+          [
+            "Un agente autónomo",
+            false,
+            "Sería más caro y menos predecible."
+          ],
+          [
+            "Un flujo de trabajo con comprobaciones entre pasos",
+            true,
+            "Los pasos se conocen de antemano."
+          ],
+          [
+            "Una sola llamada",
+            false,
+            "Son varios pasos que conviene comprobar."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "¿Cuándo se gana un agente su sitio?",
+        "o": [
+          [
+            "Cuando la tarea es importante",
+            false,
+            "La importancia no cambia el tipo de tarea."
+          ],
+          [
+            "Cuando los pasos dependen de lo que se encuentre",
+            true,
+            "Si no se pueden prever, puede ser un agente."
+          ],
+          [
+            "Siempre que haya datos",
+            false,
+            "Muchas tareas con datos son flujos."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea del diseño del agente es peligrosa. ¿Cuál?",
+        "lineas": [
+          "Terminado cuando presente tres causas con evidencia.",
+          "Máximo 20 pasos.",
+          "Acceso a todas las herramientas disponibles.",
+          "Pregunta antes de cambiar nada."
+        ],
+        "fallo": 2,
+        "porque": "Cuantas más herramientas, más puede equivocarse y con más alcance.",
+        "arreglo": "«Herramientas: solo lectura de los datos del proyecto.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Qué es un agente",
+    "puntos": [
+      "Si puedes escribir los pasos antes de empezar, es un flujo; si dependen de lo que se encuentre, puede ser un agente.",
+      "El nivel más bajo que resuelva la tarea.",
+      "Antes de montarlo: cuándo termina, límite de pasos, herramientas mínimas, cuándo pregunta; primero en un entorno aislado."
+    ],
+    "plantilla": "Ficha de diseño de un agente"
+  },
   esencial: {
     resumen: [
       'Sistema agéntico = modelo + herramientas. Flujo: el código decide los pasos. Agente: los decide el modelo.',

@@ -185,6 +185,114 @@ window.LECCIONES_V5['03-04'] = {
     ['Probarla solo nombrándola.', 'Pedir la tarea como lo haría un compañero.'],
     ['Instalar skills ajenas sin leerlas.', 'Revisar instrucciones y scripts antes.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Escribes la descripción de una skill",
+        "frase": "«Úsala cuando [situación], para [resultado].» Qué hace y cuándo usarla.",
+        "evita": "Que Claude no la cargue cuando toca."
+      },
+      {
+        "cuando": "Repites un procedimiento propio",
+        "frase": "Conviértelo en una skill personal.",
+        "evita": "Explicar el mismo procedimiento cada vez."
+      },
+      {
+        "cuando": "Todo el equipo debe hacerlo igual",
+        "frase": "Skill de organización, repartida por los propietarios.",
+        "evita": "Que cada persona lo haga a su manera."
+      },
+      {
+        "cuando": "Pruebas tu skill",
+        "frase": "Pide la tarea como lo haría un compañero, sin nombrarla.",
+        "evita": "Creer que funciona solo porque responde a su nombre."
+      },
+      {
+        "cuando": "Te pasan una skill de fuera",
+        "frase": "Léela entera, scripts incluidos, antes de instalarla.",
+        "evita": "Instalar instrucciones o código que no conoces."
+      }
+    ],
+    "ejemplos": [
+      [
+        "description: Ayuda con informes.",
+        "description: Úsala al preparar un informe trimestral o cualquier resumen de indicadores: aplica la estructura, el tono y la tabla de cifras de la empresa.",
+        "qué hace y cuándo usarla, con las palabras que usará la gente."
+      ],
+      [
+        "Prueba: «Usa la skill de formato para este informe».",
+        "Prueba: «Prepárame el resumen trimestral de indicadores con estos datos».",
+        "se prueba pidiendo la tarea, no nombrando la skill."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Una regla breve que vale para todo, como «responde en español». ¿Es una skill?",
+        "o": [
+          [
+            "Sí",
+            false,
+            "Una regla general no es un procedimiento."
+          ],
+          [
+            "No: va en las instrucciones del perfil o del proyecto",
+            true,
+            "Las skills son para procedimientos de una tarea."
+          ],
+          [
+            "Solo si la usa el equipo",
+            false,
+            "Sigue siendo una regla, no un procedimiento."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Quieres crear un Excel o una presentación. ¿Qué haces?",
+        "o": [
+          [
+            "Crear antes una skill propia",
+            false,
+            "No hace falta para eso."
+          ],
+          [
+            "Pedirlo: Claude usa sola la skill de Anthropic",
+            true,
+            "Esas skills ya vienen incluidas."
+          ],
+          [
+            "Instalar una skill de un foro",
+            false,
+            "Y además habría que leerla entera antes."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea de esta descripción hará que no se active. ¿Cuál?",
+        "lineas": [
+          "name: informe-trimestral",
+          "description: Informe Q3 de Logística.",
+          "Incluye la plantilla de la tabla de cifras.",
+          "Usa el tono de la empresa."
+        ],
+        "fallo": 1,
+        "porque": "Es tan estrecha que no se activará el resto de trimestres ni en otras áreas.",
+        "arreglo": "«Úsala al preparar cualquier informe trimestral de indicadores.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Skills",
+    "puntos": [
+      "Una skill es una carpeta con un procedimiento (y scripts) que Claude carga cuando la tarea lo pide.",
+      "La descripción decide: qué hace y cuándo usarla. Se prueba sin nombrarla.",
+      "Skill de organización para que el equipo trabaje igual; las ajenas, leídas enteras antes de instalarlas."
+    ],
+    "plantilla": "Skill de formato de informes (SKILL.md)"
+  },
   esencial: {
     resumen: [
       'Skill = carpeta con instrucciones, scripts y recursos que se carga solo cuando la tarea lo pide.',

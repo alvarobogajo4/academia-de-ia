@@ -172,6 +172,114 @@ window.LECCIONES_V5['06-08'] = {
     ['Tomar las reglas de Bash como seguridad total.', 'No son una frontera: combinar con sandbox, hooks y copias.'],
     ['Suponer que hay sandbox en Windows.', 'Solo con WSL2.'],
   ],
+  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
+  clave: {
+    "frases": [
+      {
+        "cuando": "Algo no debe hacerse nunca",
+        "frase": "Regla deny: deny gana siempre sobre ask y allow.",
+        "evita": "Creer que un allow abre una excepción dentro de un deny."
+      },
+      {
+        "cuando": "Que nunca lea secretos",
+        "frase": "deny Read(./.env) y Read(./.env.*).",
+        "evita": "Claves expuestas."
+      },
+      {
+        "cuando": "Que pregunte antes de publicar",
+        "frase": "ask Bash(git push *).",
+        "evita": "Publicaciones sin tu visto bueno."
+      },
+      {
+        "cuando": "Cada cierto tiempo",
+        "frase": "Revisa /permissions.",
+        "evita": "Acumular «no volver a preguntar» sin darte cuenta."
+      },
+      {
+        "cuando": "Quieres limitar de verdad los comandos",
+        "frase": "Sandbox (macOS, Linux o WSL2), además de los permisos.",
+        "evita": "Tomar las reglas de Bash como frontera de seguridad."
+      }
+    ],
+    "ejemplos": [
+      [
+        "deny Read(./datos/**)\nallow Read(./datos/trabajo/**)   ← para abrir una excepción",
+        "deny Read(./datos/originales/**)\n(y datos/trabajo queda permitido porque no está en el deny)",
+        "deny gana siempre: la excepción se hace reescribiendo el deny."
+      ],
+      [
+        "Las reglas en mi settings.local.json para que valgan para todo el equipo.",
+        "Las reglas del proyecto en .claude/settings.json (compartido); las tuyas en settings.local.json; las de empresa, en los ajustes gestionados.",
+        "el archivo correcto para cada regla."
+      ]
+    ],
+    "rapidos": [
+      {
+        "tipo": "elegir",
+        "p": "Tienes deny Read(./datos/**) y allow Read(./datos/trabajo/**). ¿Puede leer datos/trabajo/?",
+        "o": [
+          [
+            "Sí, el allow es más concreto",
+            false,
+            "No funciona así."
+          ],
+          [
+            "No: el deny gana siempre",
+            true,
+            "deny → ask → allow."
+          ],
+          [
+            "Depende del modo",
+            false,
+            "El deny se aplica en todos los modos."
+          ]
+        ]
+      },
+      {
+        "tipo": "elegir",
+        "p": "Trabajas en Windows sin WSL2. ¿Tienes sandbox?",
+        "o": [
+          [
+            "Sí",
+            false,
+            "El sandbox funciona en macOS, Linux y WSL2."
+          ],
+          [
+            "No: solo con WSL2",
+            true,
+            "En Windows nativo no está disponible."
+          ],
+          [
+            "Solo con permisos deny",
+            false,
+            "Los permisos no son el sandbox."
+          ]
+        ]
+      },
+      {
+        "tipo": "detectar",
+        "p": "Una línea de esta política no es buena idea. ¿Cuál?",
+        "lineas": [
+          "deny Read(./.env)",
+          "ask Bash(git push *)",
+          "allow Bash(*) para no tener interrupciones",
+          "allow Bash(npm test)"
+        ],
+        "fallo": 2,
+        "porque": "Permite cualquier comando sin preguntar.",
+        "arreglo": "«allow solo del comando concreto de pruebas.»"
+      }
+    ]
+  },
+  chuleta: {
+    "titulo": "Permisos y sandbox",
+    "puntos": [
+      "deny → ask → allow, y deny gana siempre: un allow no abre excepciones dentro de un deny.",
+      "Cada regla en su archivo: proyecto (compartido), personal (local) o empresa (gestionados). Revisa /permissions.",
+      "Las reglas de Bash no son una frontera: suma sandbox, hooks y copias."
+    ],
+    "plantilla": "Política de permisos para un proyecto de RR. HH."
+  },
   esencial: {
     resumen: [
       'allow, ask, deny con la sintaxis Herramienta(especificador). Orden: deny → ask → allow; la primera coincidencia decide.',
