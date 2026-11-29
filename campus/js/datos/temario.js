@@ -22,7 +22,7 @@ window.TEMARIO = [
     ],
     lecciones: ['01-00', '01-01', '01-02', '01-03', '01-04', '01-05', '01-06', '01-09'],
     opcionales: ['01-07', '01-08'],
-    archivos: ['m01/guia.js', 'm01/brujula.js', 'm01/como-funciona.js', 'm01/tokens.js', 'm01/mas-contexto.js', 'm01/modelos.js', 'm01/verificar.js', 'm01/mapa.js', 'm01/transformer.js', 'm01/entrenamiento.js', 'm01/rag.js', 'm01/prueba.js'] },
+    archivos: ['m01/guia.js', 'm01/brujula.js', 'm01/como-funciona.js', 'm01/tokens.js', 'm01/mas-contexto.js', 'm01/modelos.js', 'm01/verificar.js', 'm01/mapa.js', 'm01/transformer.js', 'm01/entrenamiento.js', 'm01/rag.js', 'm01/prueba.js', 'm01/casos.js'] },
   { id: '02', titulo: 'Cómo hablarle a Claude', lema: 'Pedir bien a la primera y corregir con precisión',
     objetivos: [
       'Escribir peticiones completas con las cinco piezas y elegir su extensión.',
@@ -33,7 +33,7 @@ window.TEMARIO = [
     ],
     lecciones: ['02-01', '02-05', '02-02', '02-03', '02-04', '02-07'],   // orden de estudio (los id no cambian para conservar el progreso)
     // Archivos que se empaquetan en m02.js y se publican en el almacén privado (no se sirven en abierto)
-    archivos: ['m02/guia.js', 'm02/piezas.js', 'm02/esquemas.js', 'm02/ejemplos.js', 'm02/estructuradas.js', 'm02/corregir.js', 'm02/datos-rrhh.js', 'm02/prueba.js'] },
+    archivos: ['m02/guia.js', 'm02/piezas.js', 'm02/esquemas.js', 'm02/ejemplos.js', 'm02/estructuradas.js', 'm02/corregir.js', 'm02/datos-rrhh.js', 'm02/prueba.js', 'm02/casos.js'] },
   { id: '03', titulo: 'Organiza tu trabajo', lema: 'Instrucciones, memoria, proyectos y skills: cada cosa en su sitio',
     objetivos: [
       'Colocar cada información en su sitio: perfil, proyecto, memoria, skill o mensaje.',

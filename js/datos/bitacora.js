@@ -952,4 +952,14 @@ const BITACORA = [
     porque: 'La ruta crítica es lo que sostiene el resto del máster: con sus frases clave y ejercicios rápidos, el alumno tiene a mano lo esencial de cada decisión.',
     concepto: 'Ayudas de trabajo y práctica espaciada breve', pilar: null,
   },
+  {
+    fecha: '2026-11-29', titulo: 'Casos por puesto: cinco familias en las lecciones piloto',
+    hicimos: [
+      'Nuevo js/casos.js: cada lección puede tener un caso por familia de puesto (Finanzas y control, Datos y BI, Automatización e IA, Consultoría y Formación). El caso cambia solo el encargo, sus preguntas, el problema de cada sesión y el enunciado del entregable; la explicación, las plantillas y la rúbrica son las mismas.',
+      'Selector «Caso de…» en la cabecera de la lección, con el aviso «Pendiente de revisión por una persona del ámbito». Se recuerda la familia elegida; si no se elige, se toma la del primer rol objetivo.',
+      '15 casos en las tres lecciones piloto (01.5, 02.1 y 02.3). contenido.js acepta ahora archivos con CASOS (aprobado por el alumno), que viajan dentro del paquete protegido de su módulo.',
+    ],
+    porque: 'Una persona de finanzas o de formación aprende igual de rápido que una de RR. HH. si el encargo se parece a su día a día. Separar el caso de la lección permite añadir familias sin duplicar el método.',
+    concepto: 'Separar contenido y variantes (sobrescritura parcial de datos)', pilar: null,
+  },
 ];

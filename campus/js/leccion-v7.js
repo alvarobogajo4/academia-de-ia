@@ -157,6 +157,7 @@ window.VistaLeccionV7 = (function () {
 
   // ---------- Pantalla ----------
   function render(L, raiz, etapa) {
+    L = window.Casos ? window.Casos.aplicar(L) : L;   // caso de la familia del alumno (js/casos.js)
     const Es = etapas(L); const ids = Es.map(([e]) => e);
     const actual = ids.includes(etapa) ? etapa : 'apertura';
     const pos = ids.indexOf(actual); const sig = Es[pos + 1]; const ant = Es[pos - 1];
@@ -176,6 +177,7 @@ window.VistaLeccionV7 = (function () {
             <p class="lectura mt-4 text-xl leading-relaxed text-tinta/80">${L.subtitulo}</p>
             <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-tenue"><span>${L.sesiones.length} sesiones de unos 10 minutos</span><span>${L.minPractica} min de taller</span>${L.entregable ? '<span>Entregable con rúbrica</span>' : ''}${(L.dominios || []).map((d) => `<span title="${window.DOMINIOS[d]}">Certificación ${d}</span>`).join('')}</p>`
           : `<p class="mt-1 font-semibold text-navy">${L.titulo}</p>`}
+          ${window.Casos ? window.Casos.cabecera(L) : ''}
         </header>
         <nav aria-label="Etapas de la lección" class="no-imprimir mb-10 border-b border-linea">
           <ol class="flex flex-wrap gap-1.5 pb-4">${Es.map(([e, t], i) => `<li><a href="${enlace(e)}" title="${t}" ${e === actual ? 'aria-current="step"' : ''}
@@ -209,6 +211,7 @@ window.VistaLeccionV7 = (function () {
     // Interacción
     I().activar(raiz);
     V().activarCasos(raiz);
+    if (window.Casos) window.Casos.activar(raiz, () => render(L, raiz, actual));
     const sb = raiz.querySelector('#siguiente');
     if (sb) sb.onclick = () => { window.Estado.marcarSesion(L.id, actual, 0); location.hash = enlace(sig[0]); };
     const cb = raiz.querySelector('#completar');
