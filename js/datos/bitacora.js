@@ -1023,5 +1023,14 @@ const BITACORA = [
     ],
     porque: 'Es el siguiente módulo de la ruta y el que convierte al alumno en jefe de proyecto de agentes: pedir, revisar y aceptar sin programar.',
     concepto: 'Revisar el contenido existente contra la fuente antes de migrarlo', pilar: null,
+  },  {
+    fecha: '2026-11-29', titulo: 'Módulo 11 en el formato por etapas',
+    hicimos: [
+      'Las seis lecciones de «Entender la tecnología sin programar» pasan al formato por etapas, con un hilo común: una app de vacaciones y permisos para 40 personas (datos ficticios), de las piezas a la auditoría final, y un proyecto personal para la lección de pagos (vender un pack de plantillas, en modo de prueba). Entregable con rúbrica en todas.',
+      'Apertura y cierre del módulo con diagnóstico, síntesis, tabla de qué lección aplicar y proyecto: la ficha técnica de una herramienta para el equipo.',
+      'Fuentes contrastadas de nuevo y precisadas: Supabase retira sus claves antiguas a principios de 2027 y las tablas nuevas pueden dar permisos por defecto a los visitantes; la API de Claude no conserva por defecto, con excepciones concretas; artefactos con almacenamiento solo en planes de pago y enlace externo solo si el propietario lo activa; en Stripe, solo lo que dice su guía sobre las obligaciones de tarjetas.',
+    ],
+    porque: 'Es el siguiente módulo de la ruta: el vocabulario para encargar, decidir y aceptar herramientas con datos de personas sin programar.',
+    concepto: 'Precisión en las afirmaciones: decir solo lo que dice la fuente', pilar: null,
   },
 ];

@@ -126,7 +126,7 @@ window.TEMARIO = [
       'Decidir cuándo poner IA dentro de un producto y auditar seguridad y costes con evidencia.',
     ],
     lecciones: ['11-01', '11-02', '11-03', '11-04', '11-05', '11-06'],
-    archivos: ['m11/web.js', 'm11/usuarios.js', 'm11/pagos.js', 'm11/apps-empresa.js', 'm11/depende-ia.js', 'm11/seguridad-costes.js', 'm11/prueba.js'] },
+    archivos: ['m11/guia.js', 'm11/web.js', 'm11/usuarios.js', 'm11/pagos.js', 'm11/apps-empresa.js', 'm11/depende-ia.js', 'm11/seguridad-costes.js', 'm11/prueba.js'] },
   { id: '12', titulo: 'Proyecto final', lema: 'Tu caso insignia: un asistente de RR. HH. de extremo a extremo, seguro, medido y presentado',
     objetivos: [
       'Elegir un caso con criterio, medir la situación de partida y especificarlo.',
