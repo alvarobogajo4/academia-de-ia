@@ -914,4 +914,15 @@ const BITACORA = [
     porque: 'Lo que se usa al escribir un prompt son unas pocas decisiones de estructura y frases concretas; se aprenden mejor con ejemplos y repaso corto que con ejercicios largos.',
     concepto: 'Ayudas de trabajo (job aids) y práctica espaciada breve', pilar: null,
   },
+  {
+    fecha: '2026-11-29', titulo: 'Rediseño del campus: sistema «Claustro»',
+    hicimos: [
+      'Cuatro direcciones visuales prototipadas (portada y lección, escritorio, móvil y oscuro) a partir de referencias: Claude Academy, el catálogo antiguo de Anthropic, Brilliant y Evergreen Nexus University. El alumno eligió la D, «Claustro».',
+      'Sistema nuevo en la carcasa del campus: piedra, tinta, verde perenne para la marca y la acción, violeta solo para decisiones de arquitecto y azul petróleo con ✓ para lo completado. Familjen Grotesk en peso medio y Newsreader para leer.',
+      'Aplicado por pantallas: portada (panel verde con curva, cifras en marco de líneas, temario como facultades), lección (etapas en píldora, el caso entre líneas, «Dilo como un experto» en verde), Mi progreso, Mi plan, Biblioteca, manual en PDF y acceso.',
+      'Arreglos: el botón principal pasa de 3,2:1 a 9:1 de contraste y lo completado de 4,3:1 a 6,1:1; la Biblioteca ya no se sale de ancho en el móvil; el módulo actual de la barra lateral vuelve a leerse.',
+    ],
+    porque: 'Un máster de referencia necesita una identidad propia que transmita rigor y calidez, sea cómoda para estudiar y convenza a una empresa; y cumplir AA no es opcional.',
+    concepto: 'Sistemas de diseño con tokens semánticos y contraste WCAG', pilar: null,
+  },
 ];

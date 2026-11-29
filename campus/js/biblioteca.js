@@ -52,7 +52,7 @@ window.VistaBiblioteca = (function () {
         ${modulos.map((m) => `<button data-pack="${m}" class="ml-auto font-medium text-accion hover:underline">Descargar pack del módulo ${m} (.md)</button>
           <a href="#/manual/${m}" class="font-medium text-accion hover:underline">Manual del módulo ${m} (PDF)</a>`).join('')}
       </div>
-      <div class="grid gap-4 xl:grid-cols-2">${visibles.map((p) => p.tabla
+      <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">${visibles.map((p) => p.tabla
         ? `<div class="space-y-2"><p class="text-sm"><span class="font-semibold text-navy">${p.nombre}</span> <a href="#/leccion/${p.L.id}" class="text-tenue hover:text-accion">· ${p.L.modulo}.${p.L.orden} ${p.L.titulo}</a></p>${tabla(p.tabla.cab, p.tabla.filas, 0)}</div>`
         : plantilla(p, { origen: `<a href="#/leccion/${p.L.id}" class="hover:text-accion">${p.tipo} · ${p.L.modulo}.${p.L.orden} ${esc(p.L.titulo)}</a>` })).join('') || '<p class="text-tenue">Nada coincide con la búsqueda.</p>'}</div>`;
 

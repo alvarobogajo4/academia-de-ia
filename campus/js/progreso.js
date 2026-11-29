@@ -116,7 +116,7 @@ window.VistaProgreso = (function () {
   }
 
   const objetivo = (o) => `<li class="flex items-center gap-3 rounded-md px-2 py-1.5 hover:bg-suave">
-    <input type="checkbox" data-obj="${o.id}" ${o.hecho ? 'checked' : ''} class="h-4 w-4 shrink-0 accent-[#1F7A4D]">
+    <input type="checkbox" data-obj="${o.id}" ${o.hecho ? 'checked' : ''} class="h-4 w-4 shrink-0 accent-[#0E6680]">
     <span class="flex-1 text-[15px] ${o.hecho ? 'text-tenue line-through' : ''}">${esc(o.texto)}</span>
     <button data-borrar="${o.id}" class="text-xs text-tenue hover:text-[#B91C1C]" aria-label="Borrar objetivo">Borrar</button></li>`;
 
@@ -142,7 +142,7 @@ window.VistaProgreso = (function () {
         <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">Tu camino a arquitecto de IA</h1>
       </header>
 
-      <section class="print-color grid gap-6 rounded-lg bg-navy p-6 text-white sm:p-8 lg:grid-cols-[1fr_1.3fr]">
+      <section class="banda curva print-color relative grid gap-6 overflow-hidden rounded-3xl bg-navy p-6 text-white sm:p-8 lg:grid-cols-[1fr_1.3fr]">
         <div>
           <p class="text-sm font-semibold text-white/60">Nivel actual</p>
           <p class="mt-1 font-serif text-3xl font-semibold">${nivel[1]}</p>
@@ -151,7 +151,7 @@ window.VistaProgreso = (function () {
         </div>
         <div class="space-y-3">
           <div class="flex items-baseline justify-between"><p class="text-sm font-semibold text-white/60">Máster completado</p><p class="font-serif text-4xl font-semibold">${c.pct} %</p></div>
-          <div class="relative h-3 overflow-hidden rounded-full bg-white/15"><div class="h-full rounded-full bg-[#7FD1A6]" style="width:${c.pct}%"></div>
+          <div class="relative h-3 overflow-hidden rounded-full bg-white/15"><div class="h-full rounded-full bg-[#8AD3EA]" style="width:${c.pct}%"></div>
             ${NIVELES.slice(1).map((n) => `<span class="absolute top-0 h-full w-px bg-white/50" style="left:${n[0]}%"></span>`).join('')}</div>
           <div class="flex justify-between text-xs text-white/60">${NIVELES.map((n) => `<span>${n[1]}</span>`).join('')}</div>
           <p class="text-sm text-white/75">${c.hechas} de ${c.total} lecciones · ${(Math.round(c.minTotal / 6) / 10).toLocaleString('es-ES')} h registradas</p>
