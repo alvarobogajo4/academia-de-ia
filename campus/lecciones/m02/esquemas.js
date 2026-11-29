@@ -225,40 +225,61 @@ window.LECCIONES_V5['02-02'] = {
     ['Mezclar instrucciones y documentos sin separarlos.', 'Etiquetas como &lt;documento&gt; e &lt;instrucciones&gt;, y la pregunta al final.'],
     ['Aceptar «terminado» porque Claude lo dice.', 'Pedir la evidencia: la cifra que cuadra, la lista, la captura.'],
   ],
-  // Piloto «recordar al hacer» (2026-11-28): retos de escribir de memoria en el cierre y en Tarjetas de repaso,
-  // y chuleta para el botón «Antes de un prompt». Un reto de RR. HH. y otro de un ámbito personal.
-  memoria: {
-    retos: [
-      { ambito: 'Recursos humanos',
-        encargo: 'Te piden: «Analiza las bajas voluntarias del último año y propón tres acciones para el comité de dirección». Tienes la exportación de bajas del sistema de RR. HH. (ficticia). Escribe la cadena de prompts que usarías.',
-        mira: [
-          'Un primer paso que explora el material sin calcular nada.',
-          'Un paso que pide opciones y te deja la decisión a ti.',
-          'Un paso que pregunta qué puede salir mal (grupos de menos de cinco personas, datos que identifican a alguien).',
-          'Un último paso con un criterio de terminado que puedes comprobar (un total que cuadra con la exportación), no «que esté bien».',
-          'Al final pide lo que Claude no ha podido comprobar.',
+  // Piloto «lo clave en 2 minutos» (2026-11-29; sustituye a «Hazlo de memoria», que pedía escribir prompts enteros).
+  // frases: lo que hay que poner sí o sí; ejemplos: así no / así sí; rapidos: ejercicios de 30 segundos para elegir.
+  // Las frases y los ejercicios rápidos son de cualquier ámbito: valen para todas las familias de puesto.
+  clave: {
+    frases: [
+      { cuando: 'Mezclas documentos e instrucciones en el mismo mensaje', frase: 'Cada documento en su etiqueta (&lt;documento&gt;…&lt;/documento&gt;) y la pregunta al final.', evita: 'Que confunda tus instrucciones con el material.' },
+      { cuando: 'Claude va a trabajar con datos que aún no ha visto', frase: '«No calcules nada todavía: dime qué columnas hay y qué datos faltan o parecen raros.»', evita: 'Que todo lo demás se apoye en una suposición sobre los datos.' },
+      { cuando: 'Hay varias formas de hacerlo y la decisión es tuya', frase: '«Propón tres opciones, con su esfuerzo, y espera mi elección.»', evita: 'Que decida por ti.' },
+      { cuando: 'Vas a pedir algo importante', frase: '«¿Qué podría salir mal? Dime cómo lo evitarías.»', evita: 'Errores que solo descubres al final.' },
+      { cuando: 'Necesitas saber cuándo está terminado', frase: '«Terminado cuando: [algo que puedas comprobar, como un total que cuadra].»', evita: 'Aceptar «hecho» sin pruebas.' },
+      { cuando: 'Recibes el resultado', frase: '«Al terminar, dime lo que no has podido comprobar.»', evita: 'Creer que todo está verificado.' },
+    ],
+    ejemplos: [
+      ['Revisa esto con las normas de siempre y dime qué está mal: [norma pegada] [borrador pegado]',
+       '<norma>\n[texto de la norma]\n</norma>\n<borrador>\n[texto del borrador]\n</borrador>\nRevisa el borrador contra la norma. Para cada contradicción, cita la frase y el apartado.\nSi no hay ninguna, dilo.',
+       'cada documento en su etiqueta, la pregunta al final y qué es una buena respuesta.'],
+      ['Analiza los datos del año y dame conclusiones y recomendaciones.',
+       '1 · Explora los datos: columnas, periodos y datos raros. No calcules nada.\n2 · Propón tres análisis, de menos a más completo, y espera.\n3 · ¿Qué podría salir mal con el que elijo?\n4 · Hazlo. Terminado cuando el total coincida con el del archivo.',
+       'una tarea grande se parte en una cadena corta, con una comprobación al final.'],
+      ['Terminado cuando esté completo y bien hecho.',
+       'Terminado cuando la suma por grupo coincide con el total del archivo y ningún grupo mostrado tiene menos de cinco personas.',
+       'un criterio que compruebas tú, no la opinión de Claude sobre su propio trabajo.'],
+    ],
+    rapidos: [
+      { tipo: 'elegir', p: '«Compara el contrato con la propuesta y dime las diferencias.» Los dos textos van pegados uno detrás de otro. ¿Qué le falta?',
+        o: [
+          ['Pedir que sea más detallado', false, 'Más detalle no evita que mezcle los dos textos.'],
+          ['Cada documento en su etiqueta y la pregunta al final', true, 'Así sabe qué es cada texto y qué hacer con ellos.'],
+          ['Darle un rol de experto', false, 'El rol mejora el enfoque, pero no separa los documentos.'],
+        ] },
+      { tipo: 'elegir', p: '«Prepara el informe trimestral para dirección, con análisis, conclusiones y recomendaciones.» ¿Qué pides primero?',
+        o: [
+          ['Todo en un prompt largo por secciones', false, 'Falla el test de tamaño: no cabe en una frase y no sabrías comprobarlo.'],
+          ['Que explore los datos sin calcular nada', true, 'Es el primer paso de la cadena: entender el material antes de sacar cifras.'],
+          ['Las recomendaciones directamente', false, 'Se apoyarían en cifras que nadie ha comprobado.'],
+        ] },
+      { tipo: 'detectar', p: 'Una línea impide aceptar el resultado con garantías. ¿Cuál?',
+        lineas: [
+          'Analiza los gastos del trimestre por departamento.',
+          'Usa solo las columnas departamento, concepto e importe.',
+          'Terminado cuando el informe esté claro y completo.',
+          'Al terminar, dime lo que no has podido comprobar.',
         ],
-        modelo: '— 1 · EXPLORAR\nTe adjunto bajas_2026_ficticio.xlsx (exportación de bajas del sistema de RR. HH.).\nDime qué columnas tiene, qué motivos de baja aparecen, cuántas bajas hay por área y qué datos faltan o parecen raros.\nNo calcules nada todavía.\n\n— 2 · PLANIFICAR\nPropón tres análisis de las bajas voluntarias para el comité, de menos a más completo, con lo que necesita cada uno y su esfuerzo.\nNo ejecutes nada.\n\n— 3 · VALIDAR\nMe quedo con el segundo. ¿Qué podría salir mal? Piensa en áreas con menos de cinco bajas y en datos que permitan identificar a alguien.\n\n— 4 · EJECUTAR\nHaz el análisis aplicando lo acordado en el paso 3.\nTerminado cuando: el total de bajas por área coincide con la exportación y ningún grupo mostrado tiene menos de cinco personas.\nAl terminar: tabla, tres acciones con la cifra que las apoya y lo que no has podido comprobar.' },
-      { ambito: 'Proyecto personal · vivienda',
-        encargo: 'Tienes las fichas de dos ofertas de hipoteca (la FEIN de cada banco) y quieres que Claude las compare. Escribe el prompt.',
-        mira: [
-          'Cada oferta va dentro de su propia etiqueta, para que no se mezclen.',
-          'La instrucción va al final, después de los documentos.',
-          'Dice qué comparar (TAE, tipo fijo o variable, comisiones, productos vinculados).',
-          'Pide citar de qué apartado sale cada cifra.',
-          'Dice qué hacer si un dato no aparece: decirlo, no suponerlo.',
-        ],
-        modelo: '<oferta_banco_a>\n[pega la ficha FEIN del banco A]\n</oferta_banco_a>\n\n<oferta_banco_b>\n[pega la ficha FEIN del banco B]\n</oferta_banco_b>\n\nCompara las dos ofertas en una tabla: TAE, TIN, tipo (fijo, variable o mixto), comisiones, productos vinculados y coste total.\nPara cada cifra, indica el apartado de la ficha de donde sale.\nSi un dato no aparece en alguna ficha, escribe «no consta»: no lo supongas.\nAl final, dime qué diferencia pesa más en el coste total y qué debería preguntar al banco.' },
+        fallo: 2,
+        porque: '«Claro y completo» es una opinión: Claude siempre dirá que sí.',
+        arreglo: '«Terminado cuando la suma por departamento coincide con el total del archivo.»' },
     ],
   },
+  // Chuleta del botón «Antes de un prompt»: la estructura en pocas líneas; las frases salen de clave.frases.
   chuleta: {
     titulo: 'Dar forma a una petición (02.3)',
     puntos: [
-      'Tres capas siempre: qué hacer (instrucción), con qué (material) y cómo es un buen resultado (contrato de salida).',
+      'Tres capas: qué hacer (instrucción), con qué (material) y cómo es un buen resultado (contrato de salida).',
       'El esquema más corto que no deje huecos: corto, por secciones, con etiquetas o encargo a un agente.',
-      'Varios documentos: cada uno en su etiqueta y la pregunta al final.',
-      'Si falla dos señales del test de tamaño (no cabe en una frase, no sabrías comprobarlo, mezcla trabajos, un fallo deshace lo bueno), no lo alargues: haz una cadena.',
-      'Cadena: explorar, planificar, validar y ejecutar; cada paso con un criterio de terminado que compruebas tú.',
+      'Si no cabe en una frase o no sabrías comprobarlo, no lo alargues: haz una cadena (explorar, planificar, validar, ejecutar).',
     ],
     plantilla: 'Cadena: explorar, planificar, validar y ejecutar',
   },

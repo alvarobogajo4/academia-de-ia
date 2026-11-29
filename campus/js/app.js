@@ -76,7 +76,10 @@ window.App = (function () {
     return `<p class="text-[15px] leading-relaxed text-tenue">Repásalo antes de escribir. Si no encuentras la plantilla que necesitas, búscala en el <a href="#/selector" class="font-medium text-accion hover:underline">Selector de prompts</a>.</p>
       ${Ls.length ? Ls.map((L) => `<section class="space-y-3 border-t border-linea pt-5">
         <p class="font-serif text-lg text-navy">${L.chuleta.titulo}</p>
+        <p class="text-sm font-semibold text-tenue">La estructura</p>
         <ul class="space-y-2">${L.chuleta.puntos.map((t) => `<li class="flex gap-3 text-[15px] leading-relaxed text-tinta"><span class="mt-1.5 h-3.5 w-3.5 shrink-0 rounded border-2 border-navy" aria-hidden="true"></span><span>${t}</span></li>`).join('')}</ul>
+        ${L.clave?.frases?.length ? `<p class="text-sm font-semibold text-tenue">Las frases que no pueden faltar</p>
+        <ul class="space-y-2.5">${L.clave.frases.map((F) => `<li class="text-[14.5px] leading-snug"><span class="block text-tenue">${F.cuando}</span><span class="font-mono font-semibold text-navy">${F.frase}</span></li>`).join('')}</ul>` : ''}
         ${pl(L) ? window.C.plantilla(pl(L)) : ''}
         <p class="text-sm text-tenue">De la lección <a href="#/leccion/${L.id}" class="font-medium text-accion hover:underline">${window.C.etiqueta(L)} · ${L.titulo}</a>${progreso.hecha(L.id) ? '' : ' (aún no la has completado)'}.</p>
       </section>`).join('') : '<p class="text-[15px] text-tenue">Todavía no hay lecciones con chuleta.</p>'}`;

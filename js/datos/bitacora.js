@@ -904,4 +904,14 @@ const BITACORA = [
     porque: 'Antes de crear casos por familia (Finanzas, Datos, Automatización…), la explicación tiene que valer para todos y no puede llevar datos personales ni nombres internos.',
     concepto: 'Separar método y caso; minimización de datos personales', pilar: null,
   },
+  {
+    fecha: '2026-11-29', titulo: 'Piloto «Lo clave en 2 minutos» en la 02.3',
+    hicimos: [
+      'Se retira «Hazlo de memoria» (escribir un prompt entero sin mirar): no encaja con el día a día, en el que no hay tiempo para ejercicios largos.',
+      'En su lugar, en el cierre: seis frases que no pueden faltar (cuándo, la frase y qué evita), tres ejemplos «así no / así sí» y tres ejercicios de 30 segundos para elegir o encontrar el fallo.',
+      'Las frases entran en Tarjetas de repaso como «situación → ¿qué frase pones?», y el botón «Antes de un prompt» muestra la estructura, las frases y la plantilla.',
+    ],
+    porque: 'Lo que se usa al escribir un prompt son unas pocas decisiones de estructura y frases concretas; se aprenden mejor con ejemplos y repaso corto que con ejercicios largos.',
+    concepto: 'Ayudas de trabajo (job aids) y práctica espaciada breve', pilar: null,
+  },
 ];
