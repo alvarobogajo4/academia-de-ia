@@ -1032,5 +1032,14 @@ const BITACORA = [
     ],
     porque: 'Es el siguiente módulo de la ruta: el vocabulario para encargar, decidir y aceptar herramientas con datos de personas sin programar.',
     concepto: 'Precisión en las afirmaciones: decir solo lo que dice la fuente', pilar: null,
+  },  {
+    fecha: '2026-11-29', titulo: 'Módulo 09 en el formato por etapas',
+    hicimos: [
+      'Las siete lecciones de «IA y automatización en la empresa» pasan al formato por etapas con un hilo común: los certificados de empresa (cifras ficticias), del mapa y la priorización al gobierno y el caso profesional, y una guía HTML para la intranet en la 09.5. Entregable con rúbrica en todas.',
+      'Apertura y cierre del módulo con diagnóstico de siete preguntas, síntesis, tabla de qué lección aplicar y proyecto: un proceso automatizado con IA, de la ficha al caso (la base del hito P2).',
+      'Fuentes contrastadas de nuevo: Claude en Power Automate (experimental, desactivado por defecto en la UE y Reino Unido, cambios anunciados desde el 9-12-2026), créditos de AI Builder, Copilot Chat y su acceso a datos de trabajo, el conector de aprobaciones, OWASP 2026 en su orden actual, el NIST AI RMF en revisión y la inserción de contenido en SharePoint.',
+    ],
+    porque: 'Es el módulo que convierte lo aprendido en un proceso real automatizado y gobernado: la pieza central del perfil profesional.',
+    concepto: 'Del piloto al sistema gobernado: medir, controlar y documentar', pilar: null,
   },
 ];

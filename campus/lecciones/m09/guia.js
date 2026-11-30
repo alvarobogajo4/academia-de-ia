@@ -1,0 +1,66 @@
+// Guía del módulo 09 (formato v7, 2026-11-29): apertura y cierre del módulo. La pinta campus/js/modulo-v7.js.
+window.GUIAS_MODULO['09'] = {
+  porque: [
+    'En la mayoría de empresas, la IA que de verdad ahorra horas no está en un chat: está dentro de los procesos, en flujos que leen solicitudes, preparan documentos y avisan a quien tiene que decidir. Este módulo te enseña a construir esos procesos con Power Automate e IA, de la elección del proceso al gobierno.',
+    'Y, sobre todo, a hacerlo como lo haría alguien en quien la empresa confía: con las herramientas que TI aprueba, sin vigilar a nadie, con una persona donde se decide sobre personas y con cifras que demuestran el resultado. Ese recorrido completo es el que convierte «sé usar Power Automate» en un caso profesional.',
+  ],
+  caso: 'Un mismo proceso de RR. HH. a lo largo del módulo (cifras ficticias): las solicitudes de certificados de empresa, unas 60 al mes por correo. Se elige frente a otros candidatos, se decide qué herramienta hace cada parte, se construye con validación y aprobación, se protege, se comprueba qué está permitido y se gobierna hasta convertirlo en tu caso profesional. En la lección 09.5, una guía de bienvenida en HTML que hay que publicar en la intranet.',
+  requisitos: [
+    'Haber hecho los módulos 06 (agentes) y 11 (entender la tecnología): permisos, datos mínimos y evidencia.',
+    'Acceso a Power Automate en un entorno de prueba, o al menos a su documentación, para seguir los diseños.',
+    'Saber qué herramientas de IA tiene aprobadas tu empresa (o a quién preguntarlo).',
+  ],
+  diagnostico: [
+    { l: '09-01', p: 'Tres candidatos para automatizar. ¿Cuál va primero?',
+      o: ['El más vistoso', 'El frecuente, medible y de bajo riesgo, con cifras de una semana', 'El que decide sobre personas', 'Los tres a la vez'], c: 1 },
+    { l: '09-02', p: 'Un paso del flujo tiene que leer qué certificado pide un correo. ¿Qué usas?',
+      o: ['Claude en el chat, a mano', 'Un prompt dentro del flujo con salida JSON', 'Copilot Chat', 'Una persona que lo lea'], c: 1 },
+    { l: '09-03', p: 'La IA devuelve un código de empleado que no existe. ¿Qué hace el flujo?',
+      o: ['Rellenar el certificado igualmente', 'Enviar el caso a la bandeja manual', 'Inventar uno', 'Pararse sin avisar'], c: 1 },
+    { l: '09-04', p: 'El conector que necesitas está bloqueado. ¿Qué haces?',
+      o: ['Usar tu OneDrive personal', 'Pedirlo a TI con el caso o rediseñar con lo permitido', 'Buscar otro conector parecido', 'Desactivar la política'], c: 1 },
+    { l: '09-05', p: 'Quieres publicar una guía HTML en la intranet. ¿Qué es lo primero?',
+      o: ['Subir el .html a una biblioteca', 'Pasar la lista de seguridad y pedir a TI alojamiento y dominio permitido', 'Un alojamiento gratuito con enlace', 'Enviarla por correo a todos'], c: 1 },
+    { l: '09-06', p: 'Te piden un flujo que descarte automáticamente candidatos. ¿Qué respondes?',
+      o: ['Se hace mañana', 'Sin descartes automáticos; comité, DPD y AI Act antes', 'Imposible', 'Solo si es con Claude'], c: 1 },
+    { l: '09-07', p: 'Todos tus flujos usan tu cuenta y te vas de vacaciones. ¿Qué falta?',
+      o: ['Nada', 'Responsable y suplente, cuentas de servicio, avisos al equipo y documentación', 'Más flujos', 'Desactivarlos'], c: 1 },
+  ],
+  sintesis: {
+    ideas: [
+      'Se automatiza lo que se ha mapeado y medido: reglas fijas con flujo, texto con IA y decisiones sobre personas con una persona.',
+      'El flujo mueve, la IA entiende con salida JSON validada y la persona aprueba lo que sale; las licencias, en el presupuesto.',
+      'Solo con lo aprobado: las barreras de TI se piden, no se saltan; contenido como dato y permisos mínimos frente a los riesgos de la IA.',
+      'Un HTML publicado es público en lo que contiene; en la empresa, publicar es pedir alojamiento y dominio a TI.',
+      'Tramitar es verde; decidir u observar personas pide consulta previa. Y nada está terminado hasta que funciona sin ti y tiene cifras.',
+    ],
+    decision: { titulo: 'Qué lección aplicar según el problema', cab: ['Si te pasa…', 'Vuelve a'], filas: [
+      ['No sabes qué automatizar primero', '09.1 · Mapear un proceso'],
+      ['No sabes qué herramienta hace cada parte', '09.2 · Power Automate + IA'],
+      ['El flujo falla con los casos raros', '09.3 · De extremo a extremo'],
+      ['TI te bloquea algo o te piden permisos raros', '09.4 · Ciberseguridad'],
+      ['Tienes que compartir una página HTML', '09.5 · Publicar un HTML'],
+      ['La automatización afecta a decisiones sobre personas', '09.6 · Qué está permitido'],
+      ['Todo depende de ti, o quieres contarlo', '09.7 · Gobierno y caso'],
+    ] },
+  },
+  proyecto: {
+    titulo: 'Un proceso automatizado con IA, de la ficha al caso',
+    enunciado: 'Elige un proceso repetitivo de tu trabajo y llévalo por todo el módulo, con datos ficticios: mapa, diseño, flujo, seguridad, legalidad y gobierno. Es la suma de los entregables del módulo, aplicada a un solo proceso, y la base de tu hito P2.',
+    entrega: [
+      'La ficha del proceso con SIPOC, medición y matriz de prioridad (09.1).',
+      'El reparto de herramientas y el flujo con salida JSON, validación, aprobación y registro (09.2, 09.3).',
+      'El mapa de riesgos de seguridad y, si hace falta, la solicitud a TI (09.4).',
+      'Su color en el semáforo y, si no es verde, la ficha de parámetros y las consultas (09.6).',
+      'La ficha de gobierno, la revisión mensual y el caso con su línea de CV (09.7).',
+    ],
+    rubrica: [
+      ['Proceso', 'Elegido por intuición.', 'Mapeado, medido y priorizado.', 'Y con el ahorro calculado para el caso de negocio.'],
+      ['Diseño', 'IA en todo o sin aprobación.', 'Flujo, IA con JSON validado y aprobación humana.', 'Y rama de error con aviso.'],
+      ['Seguridad y legalidad', 'Herramientas no aprobadas o sin revisar.', 'Todo aprobado, riesgos con control y semáforo justificado.', 'Y consultas hechas antes de construir.'],
+      ['Gobierno', 'Depende de ti.', 'Responsable, suplente, cuentas de servicio y documentación.', 'Y revisión mensual con criterio de retirada.'],
+      ['Caso', 'Lista de herramientas.', 'Problema, decisiones, controles y cifras.', 'Y sin datos ni detalles de seguridad de la empresa.'],
+    ],
+    revisar: 'Actúa como responsable de un centro de automatización de una empresa grande que revisa un proceso automatizado con IA en RR. HH. Evalúalo con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<proceso>\n[pega aquí la ficha, el diseño, el flujo, la seguridad, la legalidad, el gobierno y el caso]\n</proceso>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita que lo justifique y una mejora concreta.\nAl final, dime qué le preguntaría un director antes de ampliarlo a otros procesos.',
+  },
+};

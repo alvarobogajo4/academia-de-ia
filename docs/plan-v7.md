@@ -162,6 +162,7 @@ Cada fallo en una pieza va al repaso espaciado (como ya hace «Decide tú»).
 | 4e | **Módulo 06 completo 2026-11-27** (8 lecciones + 06.A1, apertura y cierre; fuentes contrastadas de nuevo) | Playwright sin errores |
 | 4f | **Módulo 10 completo 2026-11-29** (6 lecciones, apertura y cierre; fuentes de Claude Code contrastadas de nuevo: el rewind sí deshace lo que la terminal cambia en archivos que Claude ya editó; /rename y --resume por nombre) | Playwright: 36 pantallas y 30 ejercicios sin errores, móvil y oscuro |
 | 4g | **Módulo 11 completo 2026-11-29** (6 lecciones, apertura y cierre; Supabase, retención de la API, artefactos, Stripe y Power Apps contrastados de nuevo) | Playwright: 36 pantallas y 30 ejercicios sin errores, móvil y oscuro |
+| 4h | **Módulo 09 completo 2026-11-29** (7 lecciones, apertura y cierre; Microsoft, OWASP 2026 y NIST contrastados de nuevo) | Playwright: 42 pantallas y 35 ejercicios sin errores, móvil y oscuro |
 | 4 | Resto de módulos, por orden de la ruta (01, 03, 04, 05, 10, 06…) | Un módulo por bloque de trabajo, y se publica al terminarlo |
 
 Riesgo principal: **84 lecciones** son mucho trabajo. Hay que priorizar los módulos que más se estudian y no migrar las lecciones opcionales hasta el final.

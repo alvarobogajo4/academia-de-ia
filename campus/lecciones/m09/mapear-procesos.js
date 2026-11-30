@@ -1,80 +1,174 @@
-// Lección 09.1 · Mapear un proceso y elegir qué automatizar (formato v6: ejemplo resuelto + entregable con rúbrica, 2026-11-26)
-// Fuentes: Microsoft Learn · Process mining en Power Automate y cloud flows (verificadas el 2026-11-25); OMG · BPMN 2.0.
-// SIPOC es una herramienta clásica de mejora de procesos (Six Sigma); aquí se usa como resumen de una línea antes del mapa.
+// Lección 09.1 · Mapear un proceso y elegir qué automatizar — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
+// Encargo que recorre el módulo: «automatiza algo de RR. HH. con IA este trimestre»; sale el proceso de certificados de empresa
+// (cifras ficticias). Fuentes: Microsoft Learn · Process mining in Power Automate (2026-09-01: minería de procesos y de tareas,
+// incluidas en la licencia Premium de Power Automate) y Overview of cloud flows; OMG · BPMN 2.0. SIPOC es una herramienta
+// clásica de mejora de procesos (Six Sigma).
 window.LECCIONES_V5['09-01'] = {
-  id: '09-01', modulo: '09', orden: 1,
+  id: '09-01', modulo: '09', orden: 1, formato: 7,
   titulo: 'Mapear un proceso y elegir qué automatizar',
   subtitulo: 'Antes de automatizar, entender cómo se hace hoy, dónde se pierde el tiempo y qué no se debe tocar',
-  minutos: 25, minPractica: 60, dominios: ['D1'],
+  minutos: 26, minPractica: 60, dominios: ['D1'],
   aprender: [
     ['Dibujar el proceso actual', 'Primero la SIPOC en cinco líneas; después los pasos, personas, sistemas, tiempos y decisiones.'],
     ['Encontrar dónde ayuda la IA', 'Leer, clasificar, extraer y redactar; las reglas fijas, mejor con un flujo normal.'],
     ['Priorizar', 'Impacto frente a riesgo: empezar por lo frecuente, medible y seguro.'],
   ],
-  idea: {
-    texto: [
-      'Automatizar un proceso mal entendido produce un proceso malo más rápido. El primer trabajo de quien automatiza es <strong>mapear</strong>: escribir paso a paso cómo se hace hoy (quién, con qué sistema, cuánto tarda y dónde se decide algo) y medirlo. Power Automate incluye minería de procesos, que descubre ineficiencias a partir de los registros de los sistemas, pero para empezar basta una tabla bien hecha.',
-      'Después, cada paso se clasifica. Los pasos con <strong>reglas fijas</strong> (copiar datos, mover archivos, enviar un aviso) se automatizan con un flujo normal, sin IA. Los pasos que exigen <strong>entender texto</strong> (leer un correo, clasificar una consulta, extraer datos de un documento, redactar una respuesta) son donde entra la IA. Y los pasos que <strong>deciden sobre personas</strong> se quedan con una persona, ayudada por la IA.',
+
+  apertura: {
+    encargo: [
+      'Tu responsable te pide <strong>«automatizar algo de RR. HH. con IA este trimestre»</strong>. Tienes tres candidatos: el <strong>onboarding</strong> de las nuevas incorporaciones, los <strong>certificados de empresa</strong> que piden los empleados por correo y la <strong>calibración del desempeño</strong>.',
+      'La calibración es la que más llama la atención en dirección. Tu primer impulso es empezar por ahí, «que es donde la IA luce».',
     ],
-    visual: { tipo: 'tabla', titulo: 'Proceso actual: onboarding de una nueva incorporación (ejemplo ficticio)', ancho: 700, cab: ['Paso', 'Quién / sistema', 'Tiempo', 'Tipo'], filas: [
-      ['Detectar el alta nueva en el sistema de RR. HH.', 'Técnico · sistema de RR. HH.', '5 min', 'Flujo sin IA'],
-      ['Pedir equipo, accesos y puesto a TI e instalaciones', 'Técnico · correo', '15 min', 'Flujo sin IA'],
-      ['Redactar la bienvenida con la agenda de la primera semana', 'Técnico · Outlook', '20 min', 'IA: borrador; persona aprueba'],
-      ['Resolver dudas de la primera semana', 'Técnico · Teams', '30 min', 'IA con la política; persona en lo sensible'],
-      ['Asignar la formación obligatoria', 'Técnico · plataforma de formación', '10 min', 'Flujo sin IA'],
-      ['Valorar el periodo de prueba', 'Responsable', '—', 'Persona decide'],
-    ] },
-    nota: ['Antes del mapa, la SIPOC', 'cinco líneas que fijan los límites: Proveedores (quién aporta), Entradas (qué llega), Proceso (5-7 pasos grandes), Salidas (qué sale) y Clientes (quién lo recibe). Si no sabes rellenarla, todavía no conoces el proceso.'],
-  },
-  pasos: [
-    ['Haz la SIPOC', 'Proveedores, entradas, 5-7 pasos grandes, salidas y clientes: los límites del proceso.'],
-    ['Escribe los pasos actuales', 'Con quien hace el trabajo: cada paso, quién, sistema y tiempo.'],
-    ['Mide una semana', 'Volumen, tiempo por caso y errores. Sin esto no habrá caso de negocio.'],
-    ['Clasifica cada paso', 'Regla fija (flujo), entender texto (IA), decisión sobre personas (persona).'],
-    ['Dibuja el proceso futuro', 'Qué hace el flujo, qué hace la IA y dónde aprueba una persona.'],
-    ['Prioriza', 'Frecuente, medible y de bajo riesgo primero (matriz de prioridad).'],
-  ],
-  regla: 'automatiza <strong>lo que entiendes y has medido</strong>: reglas fijas con flujo, texto con IA y decisiones sobre personas con una persona.',
-  resuelto: {
-    titulo: 'Elegir el primer proceso entre tres candidatos',
-    situacion: 'Tu responsable te pide «automatizar algo de RR. HH. con IA este trimestre». Tienes tres candidatos: onboarding, certificados de empresa que piden los empleados y calibración del desempeño. Mides una semana (cifras ficticias) y los puntúas.',
-    decisiones: [
-      ['¿Qué mido de cada uno?', 'Volumen y tiempo por caso: onboarding, 12 altas al mes × 80 min; certificados, 60 al mes × 15 min; calibración, una vez al año × 40 h.'],
-      ['¿Cómo puntúo?', 'Frecuencia y ahorro de 1 a 5, y riesgo de 1 a 5 (5 = afecta a decisiones sobre personas). Prioridad = frecuencia + ahorro − riesgo.'],
-      ['¿Qué sale?', 'Certificados: 5 + 4 − 1 = 8. Onboarding: 3 + 4 − 2 = 5. Calibración: 1 + 3 − 5 = −1: decide sobre personas, así que la IA solo ayudaría a preparar datos.'],
-      ['¿Y la decisión?', 'Empiezo por los certificados: alto volumen, regla casi fija y bajo riesgo; resultado medible en un mes. El onboarding, segundo. La calibración, solo con análisis de apoyo y una persona decidiendo.'],
+    preguntas: [
+      { tipo: 'elegir', diferida: true, p: '¿Por cuál empezarías?',
+        o: [
+          ['Por la calibración: es la que más valor visible tiene', false, 'Ocurre una vez al año y decide sobre personas: mucho riesgo y poco ahorro medible. Sesión 3.'],
+          ['Por el que salga mejor tras medir volumen, ahorro y riesgo de los tres', true, 'La decisión sale de cifras y del riesgo para las personas. Sesiones 1 a 3.'],
+          ['Por los tres a la vez, para aprovechar el trimestre', false, 'Tres procesos a medias no demuestran nada; uno terminado y medido, sí.'],
+        ] },
     ],
-    resultado: { donde: 'chat', nombre: 'Matriz de prioridad · tres candidatos (cifras ficticias)',
-      texto: 'Proceso | Frecuencia | Ahorro | Riesgo | Prioridad\nCertificados de empresa | 5 | 4 | 1 | 8\nOnboarding | 3 | 4 | 2 | 5\nCalibración del desempeño | 1 | 3 | 5 | -1\n\nDecisión: certificados primero (riesgo ≤ 2 y ahorro medible: 60 × 15 min = 15 h/mes).\nPendiente: confirmar con el dueño del proceso y revisar si afecta a datos sensibles.' },
-    clave: 'la decisión sale de cifras medidas y del riesgo para las personas, no de qué proceso parece más vistoso con IA.',
   },
-  antesDespues: [
-    ['«Vamos a automatizar RR. HH. con IA».',
-     '«Onboarding: 12 altas al mes, 80 min de trabajo administrativo por alta. Automatizamos avisos, peticiones a TI y formación obligatoria con un flujo; la IA redacta la bienvenida y una persona la aprueba. Ahorro estimado: 45 min por alta».',
-     'Un proceso concreto y medido'],
-    ['Poner IA para copiar datos de un formulario a un Excel.',
-     'Flujo normal sin IA: es una regla fija, más barata y fiable.',
-     'IA solo donde hace falta entender'],
+
+  sesiones: [
+    {
+      id: 's1', corto: 'Mapear', minutos: 9,
+      titulo: 'Primero, cómo se hace hoy',
+      pregunta: '¿Qué tengo que saber de un proceso antes de automatizarlo?',
+      problema: 'Nadie ha escrito cómo se hacen los certificados: cada persona de Administración de personal lo hace a su manera, y nadie sabe cuántos llegan.',
+      idea: [
+        'Automatizar un proceso mal entendido produce un proceso malo más rápido. El primer trabajo es <strong>mapear</strong>: escribir paso a paso cómo se hace hoy (quién, con qué sistema, cuánto tarda y dónde se decide algo) y <strong>medirlo</strong> una semana: volumen, tiempo por caso y errores.',
+        'Antes del mapa, la <strong>SIPOC</strong>: cinco líneas que fijan los límites. Proveedores (quién aporta), Entradas (qué llega), Proceso (5 a 7 pasos grandes), Salidas (qué sale) y Clientes (quién lo recibe). Si no sabes rellenarla, todavía no conoces el proceso.',
+      ],
+      visual: { tipo: 'tabla', titulo: 'Proceso actual: certificados de empresa (cifras ficticias)', ancho: 660, cab: ['Paso', 'Quién / sistema', 'Tiempo'], filas: [
+        ['Leer la solicitud y ver qué certificado piden', 'Técnico · correo', '3 min'],
+        ['Buscar los datos del empleado', 'Técnico · sistema de RR. HH.', '4 min'],
+        ['Rellenar la plantilla del tipo e idioma', 'Técnico · Word', '6 min'],
+        ['Revisar, firmar y enviar', 'Técnico · correo', '2 min'],
+      ] },
+      porDentro: [
+        'Medir una semana no es burocracia: sin volumen y tiempo por caso no hay caso de negocio (lección 08.3), y sin errores medidos no verás el ahorro oculto, que suele ser el retrabajo.',
+        'Power Automate incluye minería de procesos, que descubre ineficiencias a partir de los registros de los sistemas, y minería de tareas. Para empezar basta la tabla; la minería tiene sentido cuando el proceso es grande y deja rastro en los sistemas.',
+      ],
+      dilo: {
+        termino: 'Mapa de proceso actual', en: 'as-is process map',
+        define: 'Descripción paso a paso de cómo se hace hoy un trabajo, con responsables, sistemas, tiempos y puntos de decisión, como base para mejorarlo.',
+        equipo: 'Antes de automatizar, escribimos cómo lo hacemos hoy y lo medimos una semana.',
+        tecnico: 'SIPOC para el alcance y mapa as-is con volumen, tiempo de ciclo y tasa de error como línea base.',
+        direccion: 'Partimos de cifras medidas del proceso actual: así podremos demostrar la mejora.',
+      },
+      comprueba: [
+        { tipo: 'clasificar', p: 'La SIPOC de los certificados. ¿A qué línea va cada cosa?',
+          cajas: ['Proveedores o entradas', 'Proceso', 'Salidas o clientes'],
+          items: [
+            ['El empleado envía la solicitud por correo', 0, 'Quién aporta y qué llega.'],
+            ['Rellenar la plantilla del tipo e idioma', 1, 'Un paso grande del proceso.'],
+            ['El certificado firmado que recibe el empleado', 2, 'Lo que sale y para quién.'],
+            ['Los datos del sistema de RR. HH.', 0, 'Una entrada del proceso.'],
+          ] },
+      ],
+      llevate: 'SIPOC para los límites; mapa con quién, sistema y tiempo; y una semana de medición. Sin eso, no se automatiza.',
+    },
+    {
+      id: 's2', corto: 'Clasificar', minutos: 8,
+      titulo: 'Flujo, IA o persona en cada paso',
+      pregunta: '¿Qué pasos merecen IA y cuáles no?',
+      problema: 'Con el mapa delante, la tentación es «ponerle IA a todo el proceso».',
+      idea: [
+        'Cada paso se clasifica. Los de <strong>regla fija</strong> (copiar datos, mover archivos, enviar un aviso) se automatizan con un <strong>flujo normal</strong>, sin IA: más barato y fiable. Los que exigen <strong>entender texto</strong> (leer un correo, clasificar una consulta, extraer datos, redactar) son donde entra la <strong>IA</strong>. Y los que <strong>deciden sobre personas</strong> se quedan con una <strong>persona</strong>, ayudada por la IA.',
+        'En los certificados: leer qué certificado piden y en qué idioma es entender texto (IA); buscar datos y rellenar la plantilla, reglas fijas (flujo); y como es un documento oficial, una persona aprueba antes de enviarlo.',
+      ],
+      porDentro: [
+        'Es la misma decisión de la lección 11.5 aplicada paso a paso: si una regla lo resuelve, no pongas IA. La IA en un paso de regla fija añade coste por uso, variabilidad y un proveedor más sin ninguna ventaja.',
+        'Los pasos que deciden sobre personas (contratar, evaluar, sancionar) no se automatizan aunque se pueda: además del riesgo, entran en juego el comité de empresa y el AI Act (lecciones 09.6 y 08.2).',
+      ],
+      ejemplo: { tipo: 'antesDespues', items: [
+        ['IA para leer la solicitud, buscar los datos, rellenar la plantilla y enviarla.',
+         'IA solo para leer la solicitud (tipo, idioma, código de empleado); flujo para buscar datos y rellenar la plantilla; persona que aprueba antes de enviar, porque es un documento oficial.',
+         'cada paso con la pieza que mejor lo hace.'],
+      ] },
+      dilo: {
+        termino: 'Automatización inteligente', en: 'intelligent automation',
+        define: 'Combinación de flujos con reglas, IA para los pasos que requieren entender o redactar y personas para las decisiones con criterio, en un mismo proceso.',
+        equipo: 'El flujo hace lo repetitivo, la IA lee las solicitudes y una persona aprueba lo que sale.',
+        tecnico: 'Orquestación con flujo determinista, extracción con LLM a JSON y human-in-the-loop en la salida.',
+        direccion: 'Automatizamos lo repetitivo y mantenemos a una persona en lo que importa.',
+      },
+      comprueba: [
+        { tipo: 'clasificar', p: 'Los pasos del onboarding. ¿Flujo, IA o persona?',
+          cajas: ['Flujo', 'IA (con aprobación)', 'Persona'],
+          items: [
+            ['Pedir equipo y accesos a TI cuando hay un alta nueva', 0, 'Regla fija.'],
+            ['Redactar la bienvenida con la agenda de la primera semana', 1, 'Redactar: borrador de IA y aprobación.'],
+            ['Asignar la formación obligatoria según el puesto', 0, 'Tabla de puestos y cursos.'],
+            ['Valorar el periodo de prueba', 2, 'Decide sobre una persona.'],
+          ] },
+      ],
+      llevate: 'Regla fija → flujo; entender o redactar → IA con aprobación; decidir sobre personas → persona.',
+    },
+    {
+      id: 's3', corto: 'Priorizar', minutos: 9,
+      titulo: 'Elegir el primero con cifras y riesgo',
+      pregunta: '¿Qué proceso automatizo primero?',
+      problema: 'Has medido los tres candidatos durante una semana. Ahora hay que elegir uno y justificarlo ante tu responsable.',
+      idea: [
+        'La regla: <strong>frecuente, medible y de bajo riesgo primero</strong>. Una <strong>matriz de prioridad</strong> lo hace visible: frecuencia y ahorro de 1 a 5, riesgo de 1 a 5 (5 = afecta a decisiones sobre personas), y prioridad = frecuencia + ahorro − riesgo.',
+        'Con las cifras de la semana: certificados, 60 al mes × 15 min (8 puntos); onboarding, 12 altas × 80 min (5 puntos); calibración, una vez al año × 40 h, pero decide sobre personas (−1). Empiezas por los certificados: alto volumen, regla casi fija, bajo riesgo y resultado medible en un mes.',
+      ],
+      porDentro: [
+        'El primer proyecto no tiene que ser el más vistoso: tiene que salir bien y poder medirse. Un éxito pequeño y demostrado abre la puerta al siguiente; un proyecto grande a medias la cierra.',
+        'Lo que no se elige no se descarta para siempre. La calibración puede usar IA solo para preparar los datos de apoyo, con una persona decidiendo, más adelante y con las garantías de la lección 09.6.',
+      ],
+      ejemplo: { tipo: 'resuelto',
+        titulo: 'Elegir el primer proceso entre tres candidatos',
+        situacion: 'Mides una semana los tres candidatos (cifras ficticias) y los puntúas.',
+        decisiones: [
+          ['¿Qué mido de cada uno?', 'Volumen y tiempo por caso: onboarding, 12 altas al mes × 80 min; certificados, 60 al mes × 15 min; calibración, una vez al año × 40 h.'],
+          ['¿Cómo puntúo?', 'Frecuencia y ahorro de 1 a 5, y riesgo de 1 a 5 (5 = afecta a decisiones sobre personas). Prioridad = frecuencia + ahorro − riesgo.'],
+          ['¿Qué sale?', 'Certificados: 5 + 4 − 1 = 8. Onboarding: 3 + 4 − 2 = 5. Calibración: 1 + 3 − 5 = −1.'],
+          ['¿Y la decisión?', 'Certificados primero; el onboarding, segundo; la calibración, solo con análisis de apoyo y una persona decidiendo.'],
+        ],
+        resultado: { donde: 'chat', nombre: 'Matriz de prioridad · tres candidatos (cifras ficticias)',
+          texto: 'Proceso | Frecuencia | Ahorro | Riesgo | Prioridad\nCertificados de empresa | 5 | 4 | 1 | 8\nOnboarding | 3 | 4 | 2 | 5\nCalibración del desempeño | 1 | 3 | 5 | -1\n\nDecisión: certificados primero (riesgo ≤ 2 y ahorro medible: 60 × 15 min = 15 h/mes).\nPendiente: confirmar con el dueño del proceso y revisar si afecta a datos sensibles.' },
+        clave: 'la decisión sale de cifras medidas y del riesgo para las personas, no de qué proceso parece más vistoso con IA.' },
+      dilo: {
+        termino: 'Matriz de priorización', en: 'prioritization matrix',
+        define: 'Tabla que puntúa las opciones según criterios acordados (frecuencia, ahorro, riesgo) para elegir de forma razonada y explicable.',
+        equipo: 'Elegimos el primer proceso con cifras: frecuente, medible y de bajo riesgo.',
+        tecnico: 'Scoring de candidatos por volumen, ahorro estimado y riesgo; umbral de riesgo ≤ 2 para el piloto.',
+        direccion: 'Empezamos por donde el retorno es claro y el riesgo bajo; lo demás, después.',
+      },
+      comprueba: [
+        { tipo: 'elegir', p: '¿Por qué la calibración sale en negativo?',
+          o: [
+            ['Porque la IA no sabe calibrar', false, 'Podría ayudar a preparar datos; el problema es otro.'],
+            ['Porque ocurre una vez al año y decide sobre personas: poco ahorro y mucho riesgo', true, 'Frecuencia baja y riesgo máximo.'],
+            ['Porque es el proceso más largo', false, 'Que dure mucho no es el motivo; lo es la frecuencia y el riesgo.'],
+          ] },
+      ],
+      llevate: 'Frecuente, medible y de bajo riesgo primero, con una matriz que lo justifique. Lo que decide sobre personas, al final y con garantías.',
+    },
   ],
-  decision: { cab: ['Si el paso…', 'Automatízalo con'], filas: [
-    ['Sigue una regla fija', 'Flujo normal (Power Automate).'],
-    ['Requiere leer o entender texto', 'Flujo + IA (prompt o modelo).'],
-    ['Requiere redactar', 'IA que prepara un borrador; una persona lo aprueba.'],
-    ['Decide sobre una persona (contratar, sancionar, evaluar)', 'Persona, con la IA como apoyo.'],
-    ['Ocurre pocas veces al año', 'Probablemente no compensa automatizarlo.'],
-  ] },
-  alarma: 'los procesos de RR. HH. tocan datos de personas y, a veces, decisiones sobre ellas. Si la automatización influye en condiciones de trabajo, acceso al empleo o evaluación, entra en juego la información al comité de empresa (lección 09.6) y el AI Act (lección 08.2).',
-  errores: [
-    ['Automatizar sin medir el proceso actual.', 'Una semana de medición antes.'],
-    ['IA para reglas fijas.', 'Flujo normal.'],
-    ['Automatizar decisiones sobre personas.', 'Persona decide, IA ayuda.'],
-    ['Empezar por el proceso más complejo.', 'Frecuente, medible y de bajo riesgo.'],
-  ],
+
+  taller: {
+    intro: 'Primero, un encargo vago para convertir en una ficha de proceso. Después, tu propio proceso.',
+    comprueba: [
+      { tipo: 'mejorar', p: 'Reescribe esta propuesta para tu responsable.',
+        original: 'Propongo automatizar RR. HH. con IA para ahorrar tiempo.',
+        modelo: 'Proceso: certificados de empresa · Dueño: Administración de personal\nVolumen medido: 60 solicitudes al mes × 15 min = 15 h/mes.\nDiseño: la IA lee la solicitud (tipo, idioma, código de empleado); el flujo busca los datos y rellena la plantilla; una persona aprueba antes de enviar.\nPor qué este primero: prioridad 8 frente a 5 (onboarding) y −1 (calibración): alto volumen y bajo riesgo.\nResultado medible en un mes: horas ahorradas y errores detectados en la aprobación.',
+        mira: [
+          'Un proceso concreto, con dueño.',
+          'Volumen y tiempo medidos.',
+          'Qué hace el flujo, la IA y la persona.',
+          'Por qué este primero y cómo se medirá.',
+        ] },
+    ],
+  },
+
   practica: [
     ['Haz la SIPOC de un proceso tuyo', 'Elige un proceso repetitivo de tu trabajo y escribe sus cinco líneas.', 5],
     ['Mapea ese proceso', 'Rellena la tabla de pasos con quién, sistema y tiempo.', 15],
     ['Clasifica los pasos', 'Marca cada paso como flujo, IA o persona.', 5],
-    ['Prioriza tres procesos', 'Puntúa tres procesos en impacto y riesgo con la plantilla y elige el primero.', 10],
+    ['Prioriza tres procesos', 'Puntúa tres procesos con la matriz y elige el primero.', 10],
   ],
   entregable: {
     titulo: 'Ficha de proceso lista para automatizar',
@@ -94,15 +188,26 @@ window.LECCIONES_V5['09-01'] = {
     ],
     revisar: 'Actúa como responsable de un centro de automatización. Evalúa mi ficha de proceso con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<ficha>\n[pega aquí la SIPOC, el mapa, la clasificación, el proceso futuro y la matriz]\n</ficha>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita que lo justifique y una mejora concreta.\nAl final, dime qué pregunta me haría un director antes de aprobarlo.',
   },
+
+  errores: [
+    ['Automatizar sin medir el proceso actual.', 'Una semana de medición antes.'],
+    ['IA para reglas fijas.', 'Flujo normal.'],
+    ['Automatizar decisiones sobre personas.', 'Persona decide, IA ayuda.'],
+    ['Empezar por el proceso más vistoso.', 'Frecuente, medible y de bajo riesgo.'],
+  ],
   esencial: {
     resumen: [
-      'Primero la SIPOC; después mapear y medir antes de automatizar.',
+      'Primero la SIPOC; después mapear y medir una semana antes de automatizar.',
       'Reglas fijas → flujo; entender o redactar texto → IA; decidir sobre personas → persona.',
-      'Priorizar por impacto y riesgo: frecuente, medible y seguro primero.',
+      'Priorizar con una matriz: frecuente, medible y de bajo riesgo primero.',
       'Lo que afecte a condiciones de trabajo, con comité y AI Act en mente.',
     ],
-    tabla: { titulo: 'Qué automatiza cada pieza', cab: ['Tipo de paso', 'Pieza'], filas: [
-      ['Regla fija', 'Flujo'], ['Entender texto', 'Flujo + IA'], ['Redactar', 'IA + aprobación'], ['Decidir sobre personas', 'Persona'],
+    tabla: { titulo: 'Si el paso…', cab: ['Si el paso…', 'Automatízalo con'], filas: [
+      ['Sigue una regla fija', 'Flujo normal (Power Automate).'],
+      ['Requiere leer o entender texto', 'Flujo + IA (prompt o modelo).'],
+      ['Requiere redactar', 'IA que prepara un borrador; una persona lo aprueba.'],
+      ['Decide sobre una persona (contratar, sancionar, evaluar)', 'Persona, con la IA como apoyo.'],
+      ['Ocurre pocas veces al año', 'Probablemente no compensa automatizarlo.'],
     ] },
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Mapa de proceso', uso: 'Primer documento de cualquier automatización.',
@@ -115,17 +220,18 @@ window.LECCIONES_V5['09-01'] = {
     ['¿Qué pasos merecen IA?', 'Los que requieren entender o redactar texto; las reglas fijas van con un flujo normal.'],
     ['¿Por qué medir antes de automatizar?', 'Para saber si compensa y poder demostrar el ahorro en el caso de negocio.'],
     ['¿Quién decide en los pasos que afectan a personas?', 'Una persona, con la IA como apoyo.'],
+    ['¿Cómo se calcula la prioridad en la matriz?', 'Frecuencia + ahorro − riesgo, empezando por el más alto con riesgo bajo.'],
   ],
   masAlla: [
-    ['Minería de procesos', 'Power Automate incluye minería de procesos (descubre ineficiencias a partir de registros de eventos de los sistemas) y minería de tareas (analiza tareas de escritorio grabadas). Requiere licencia Premium; para empezar, un mapa manual basta.'],
-    ['BPMN: el estándar para dibujar procesos', 'Cuando un proceso se comparte con TI o con una consultora, se dibuja en BPMN 2.0, el estándar de la organización OMG: tareas, decisiones (rombos), eventos de inicio y fin y carriles por responsable. Para estudiar basta la tabla; para un proyecto grande, pide a Claude que la convierta en un diagrama BPMN y revísalo con el dueño del proceso.'],
+    ['Minería de procesos', 'Power Automate incluye minería de procesos (descubre ineficiencias a partir de los registros de los sistemas) y de tareas (analiza tareas de escritorio grabadas), dentro de su licencia Premium. Para empezar, un mapa manual basta.'],
+    ['BPMN: el estándar para dibujar procesos', 'Cuando un proceso se comparte con TI o con una consultora, se dibuja en BPMN 2.0, el estándar de la organización OMG: tareas, decisiones (rombos), eventos de inicio y fin y carriles por responsable. Pide a Claude que convierta tu tabla en un diagrama BPMN y revísalo con el dueño del proceso.'],
     ['Del mapa al caso de negocio', 'Con el tiempo por caso y el volumen tienes el ahorro; con la clasificación de pasos, el diseño. Es la mitad del caso de negocio de la lección 08.3.'],
   ],
   glosario: [
     ['Mapa de proceso', 'Descripción paso a paso de cómo se hace un trabajo hoy.'],
     ['Proceso futuro', 'Cómo quedará el proceso tras automatizarlo.'],
-    ['Minería de procesos', 'Análisis automático de procesos a partir de los registros de los sistemas.'],
     ['SIPOC', 'Resumen de un proceso en cinco líneas: proveedores, entradas, proceso, salidas y clientes.'],
+    ['Minería de procesos', 'Análisis automático de procesos a partir de los registros de los sistemas.'],
     ['BPMN', 'Notación estándar para dibujar procesos de negocio (versión 2.0, de la organización OMG).'],
   ],
   fuentes: [

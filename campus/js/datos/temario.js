@@ -106,7 +106,7 @@ window.TEMARIO = [
       'Gobernar tus automatizaciones y convertirlas en un caso para tu currículum.',
     ],
     lecciones: ['09-01', '09-02', '09-03', '09-04', '09-05', '09-06', '09-07'],
-    archivos: ['m09/mapear-procesos.js', 'm09/power-automate-ia.js', 'm09/flujo-extremo.js', 'm09/ciberseguridad.js', 'm09/publicar-html.js', 'm09/legalidad.js', 'm09/gobierno-caso.js', 'm09/prueba.js'] },
+    archivos: ['m09/guia.js', 'm09/mapear-procesos.js', 'm09/power-automate-ia.js', 'm09/flujo-extremo.js', 'm09/ciberseguridad.js', 'm09/publicar-html.js', 'm09/legalidad.js', 'm09/gobierno-caso.js', 'm09/prueba.js'] },
   { id: '10', titulo: 'Dirigir agentes sin programar', lema: 'Pedir, revisar y aceptar trabajo de agentes como un jefe de proyecto exigente',
     objetivos: [
       'Trabajar con un agente en ciclos: pedir, plan, actuar, comprobar y guardar; y frenar o deshacer a tiempo.',
