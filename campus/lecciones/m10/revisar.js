@@ -32,6 +32,9 @@ window.LECCIONES_V5['10-03'] = {
   sesiones: [
     {
       id: 's1', corto: 'Evidencia', minutos: 9,
+      recuerda: { h: 'verificar',
+        p: "«Todo funciona correctamente», dice el agente. Según 01.5, ¿qué haces con esa frase?",
+        r: "Nada todavía: el tono seguro no es prueba. Se pide evidencia según el riesgo, y lo crítico se comprueba a fondo." },
       titulo: 'Revisa resultados, no código',
       pregunta: '¿Qué pido para saber si está bien sin leer el código?',
       problema: '«Todo funciona correctamente». ¿Cómo lo compruebas tú, que no programas?',
@@ -112,6 +115,9 @@ window.LECCIONES_V5['10-03'] = {
     },
     {
       id: 's3', corto: 'Segunda mirada', minutos: 8,
+      recuerda: { h: 'probar',
+        p: "El mismo agente dice que ya está todo bien. Según 03.3, ¿cómo lo compruebas antes de darlo por bueno?",
+        r: "Con casos de respuesta conocida, incluida alguna trampa. Esta sesión añade otros ojos y unos minutos de uso real." },
       titulo: 'Otros ojos y cinco minutos de uso',
       pregunta: '¿Quién revisa, y cuándo lo doy por bueno?',
       problema: 'Has corregido lo que salió en las cuatro preguntas. El mismo agente te dice que ahora sí está todo bien.',

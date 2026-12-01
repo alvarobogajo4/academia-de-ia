@@ -74,6 +74,9 @@ window.LECCIONES_V5['10-01'] = {
     },
     {
       id: 's2', corto: 'Frenar', minutos: 8,
+      recuerda: { h: 'corregir',
+        p: "Claude se pone a cambiar algo que no tenía nada que ver. Según 02.2, ¿cómo le pides que corrija el rumbo?",
+        r: "Cambia [qué] en [dónde]; mantén [lo que estaba bien]; porque [motivo]. Esta sesión añade el primer paso: frenarlo a tiempo." },
       titulo: 'Frenar a tiempo con Esc',
       pregunta: '¿Qué hago si veo que el agente va por mal camino?',
       problema: 'Pides el filtro por área. A los pocos segundos ves que Claude empieza a reescribir el archivo de acceso al panel, que no tenía nada que ver.',

@@ -37,6 +37,9 @@ window.LECCIONES_V5['09-02'] = {
   sesiones: [
     {
       id: 's1', corto: 'Las vías', minutos: 9,
+      recuerda: { h: 'donde',
+        p: "La IA tiene que leer cada solicitud aunque no estés delante. Según 01.0, ¿qué tipo de trabajo es?",
+        r: "Algo que se repite solo: un sistema. El prompt va dentro del flujo, no en el chat." },
       titulo: 'Cinco formas de unir flujo e IA',
       pregunta: '¿Cómo se mete la IA en un flujo de Power Automate?',
       problema: 'Para leer el tipo de certificado de cada correo hace falta IA dentro del flujo. Hay varias formas de ponerla, y no todas estarán aprobadas en tu empresa.',
@@ -75,6 +78,9 @@ window.LECCIONES_V5['09-02'] = {
     },
     {
       id: 's2', corto: 'Reparto', minutos: 9,
+      recuerda: { h: 'formato',
+        p: "El flujo usará lo que devuelve la IA en los pasos siguientes. Según 02.5, ¿qué forma debe tener?",
+        r: "Si lo lee una máquina, siempre la misma forma, con una regla para lo que falta: un JSON con campos fijos." },
       titulo: 'Qué herramienta hace cada parte',
       pregunta: '¿Cómo reparto el trabajo entre Claude, Copilot y un flujo?',
       problema: 'Tienes tres herramientas y un proceso. No hay una que lo haga todo bien.',

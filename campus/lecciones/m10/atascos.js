@@ -71,6 +71,9 @@ window.LECCIONES_V5['10-06'] = {
     },
     {
       id: 's2', corto: 'Diagnóstico', minutos: 8,
+      recuerda: { h: 'corregir',
+        p: "El cálculo sigue sin cuadrar y no sabes por qué. Según 02.2, ¿qué haces antes de corregir?",
+        r: "Diagnosticar: un mal resultado suele ser información que faltaba. Si no ves la causa, pregunta qué le falta y qué ha probado." },
       titulo: 'Diagnosticar antes de corregir',
       pregunta: '¿Cómo averiguo la causa si no la veo?',
       problema: 'El cálculo del coste por área sigue sin cuadrar y no sabes si le falta un dato o si el error está en otra parte.',
@@ -106,6 +109,9 @@ window.LECCIONES_V5['10-06'] = {
     },
     {
       id: 's3', corto: 'Permanente', minutos: 8,
+      recuerda: { h: 'imponer',
+        p: "Por tercera vez toca un archivo que no debía, aunque se lo dices en cada mensaje. Según 05.4, ¿qué cambias?",
+        r: "Lo que no puede pasar nunca no se pide: se impone. Un candado que lo impida, no otra frase en el mensaje." },
       titulo: 'Que no vuelva a pasar',
       pregunta: '¿Cómo evito tener que corregir lo mismo cada semana?',
       problema: 'Por tercera vez en una semana, Claude modifica el archivo de datos de prueba que no debía tocar. Siempre se lo has dicho en el mensaje.',

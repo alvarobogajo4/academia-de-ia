@@ -63,6 +63,9 @@ window.LECCIONES_V5['09-06'] = {
     },
     {
       id: 's2', corto: 'Vigilar', minutos: 8,
+      recuerda: { h: 'datos',
+        p: "Te piden un informe de «productividad» por persona a partir de su correo. Según 02.6, ¿qué límite recuerdas?",
+        r: "La pregunta decide los datos y, sobre personas concretas, decide una persona. Inferir emociones en el trabajo está prohibido; aquí verás qué más pide consulta previa." },
       titulo: 'Automatizar no es vigilar',
       pregunta: '¿Dónde está el límite entre medir y vigilar?',
       problema: 'El informe de «productividad» por empleado a partir del correo parece un simple informe más.',

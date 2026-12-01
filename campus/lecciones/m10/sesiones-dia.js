@@ -73,6 +73,9 @@ window.LECCIONES_V5['10-04'] = {
     },
     {
       id: 's2', corto: 'Dos fallos', minutos: 8,
+      recuerda: { h: 'corregir',
+        p: "Dos correcciones y el fallo vuelve, ahora con otra cosa rota. Según 02.2, ¿qué haces?",
+        r: "Dejar de insistir en la misma conversación: diagnosticar qué faltaba y empezar de nuevo con una petición mejor." },
       titulo: 'La regla de las dos correcciones',
       pregunta: '¿Cuándo dejo de corregir y empiezo de nuevo?',
       problema: 'Retomas el filtro. Claude coloca el botón abajo; le dices que arriba. Lo pone arriba pero rompe la tabla. Se lo dices; ahora la tabla va bien y el botón vuelve a estar abajo.',
@@ -108,6 +111,9 @@ window.LECCIONES_V5['10-04'] = {
     },
     {
       id: 's3', corto: 'Archivos', minutos: 9,
+      recuerda: { h: 'sitio',
+        p: "Decisiones importantes que solo se dijeron en una conversación. Según 03.1, ¿dónde deberían estar?",
+        r: "Por escrito, en un solo sitio: el archivo que les corresponde. Una conversación se cierra; un archivo se queda." },
       titulo: 'El estado vive en archivos',
       pregunta: '¿Cómo consigo que una conversación nueva se ponga al día en minutos?',
       problema: 'Para el informe mensual empiezas limpio. Pero el informe depende de decisiones que tomaste hace dos semanas y que solo se dijeron en una conversación.',

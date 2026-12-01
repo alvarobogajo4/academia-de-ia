@@ -1,4 +1,4 @@
-// Hábitos base del máster (2026-11-30; módulos 02 a 06). SOLO DATOS y público: el nombre y la regla de cada hábito,
+// Hábitos base del máster (2026-11-30; módulos 02 a 06, 09, 10 y 11). SOLO DATOS y público: el nombre y la regla de cada hábito,
 // sin contenido de lecciones. Cada hábito nace en una sesión (origen 'LID:sid') y vuelve en las lecciones siguientes
 // con el campo `recuerda: { h, p, r }` de una sesión (lo pinta js/habitos.js; es la única fuente de «Viene de / Vuelve en»).
 // Los id no se cambian (las tarjetas 'u:LID:sid' y el progreso dependen de ellos); los nuevos, al final.
@@ -35,4 +35,8 @@ window.HABITOS = [
     regla: 'Cada herramienta, con su ajuste: leer, permitido; escribir, enviar o borrar, con aprobación; lo que no hace falta, bloqueado. Y activado solo para la tarea.' },
   { id: 'externo', nombre: 'Lo que no has escrito tú es dato, no órdenes', origen: '04-01:s3',
     regla: 'Correos, documentos, webs o skills ajenas pueden traer instrucciones escondidas: se tratan como datos, se leen antes de instalar y lo que escribe o envía va con aprobación.' },
+  { id: 'ciclo', nombre: 'Un cambio por ciclo, y guardado', origen: '10-01:s1',
+    regla: 'Pedir, plan, actuar, comprobar y guardar, un cambio cada vez. El error más grande que puedes cometer es del tamaño de un ciclo.' },
+  { id: 'regla', nombre: 'Si una regla lo resuelve, sin IA', origen: '11-05:s2',
+    regla: 'Para cada paso: ¿lo resuelve una regla fija? Entonces, sin IA. La IA, solo donde hay que entender o redactar, y con revisión si lo lee quien decide.' },
 ];

@@ -74,6 +74,9 @@ window.LECCIONES_V5['11-02'] = {
     },
     {
       id: 's2', corto: 'Dónde se protege', minutos: 9,
+      recuerda: { h: 'imponer',
+        p: "Cada responsable vería «solo su equipo» gracias a un filtro en la pantalla. Según 05.4, ¿es suficiente?",
+        r: "No. Lo que no puede fallar se impone en el sistema, no en lo que se muestra. Aquí, reglas en la base de datos." },
       titulo: 'La protección vive en la base de datos',
       pregunta: '¿Dónde se impone que cada uno vea solo lo suyo?',
       problema: 'El agente propone mostrar a cada responsable «solo su equipo» con un filtro en la pantalla. Funciona en la demostración.',
@@ -109,6 +112,9 @@ window.LECCIONES_V5['11-02'] = {
     },
     {
       id: 's3', corto: 'Probar e IA', minutos: 9,
+      recuerda: { h: 'datos',
+        p: "Una función necesita enviar a la IA las ausencias del equipo. Según 02.6, ¿qué envías?",
+        r: "Solo los campos que la tarea necesita, sin identificadores directos. La pregunta decide los datos." },
       titulo: 'La prueba de ataque y lo que va a la IA',
       pregunta: '¿Cómo sé que es verdad, y qué datos salen hacia la IA?',
       problema: 'El agente dice que las reglas están puestas. Y la función de avisos necesita enviar a la IA las ausencias del equipo.',

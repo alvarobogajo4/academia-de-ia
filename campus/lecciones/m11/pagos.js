@@ -63,6 +63,9 @@ window.LECCIONES_V5['11-03'] = {
     },
     {
       id: 's2', corto: 'Confirmar', minutos: 8,
+      recuerda: { h: 'verificar',
+        p: "El cliente vuelve a tu página de «gracias». Según 01.5, ¿basta para dar el acceso?",
+        r: "No: lo crítico se comprueba contra la fuente. Aquí la fuente es la pasarela, con su aviso firmado; la página de «gracias» solo dice que alguien llegó." },
       titulo: 'Un pago cuenta cuando lo confirma la pasarela',
       pregunta: '¿Cuándo doy acceso al que ha pagado?',
       problema: 'El agente propone enviar el enlace de descarga cuando el cliente vuelve a tu página de «gracias por tu compra».',
@@ -101,6 +104,9 @@ window.LECCIONES_V5['11-03'] = {
     },
     {
       id: 's3', corto: 'Prueba', minutos: 8,
+      recuerda: { h: 'probar',
+        p: "El agente dice que el cobro funciona. Según 03.3, ¿cómo lo compruebas?",
+        r: "Con casos de respuesta conocida, incluida la trampa: un pago que sale bien y otro que debe ser rechazado, de principio a fin." },
       titulo: 'Todo en modo de prueba, y lo legal antes',
       pregunta: '¿Cómo lo pruebo sin mover dinero real?',
       problema: 'El agente dice que el cobro funciona. Quieres comprobarlo antes de que pague el primer cliente.',

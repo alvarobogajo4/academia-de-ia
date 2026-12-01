@@ -32,6 +32,9 @@ window.LECCIONES_V5['10-02'] = {
   sesiones: [
     {
       id: 's1', corto: 'Lo que ves', minutos: 9,
+      recuerda: { h: 'fuente',
+        p: "«No se entiende» es una impresión de una reunión en la que Claude no estuvo. Según 01.1, ¿qué necesita?",
+        r: "Lo que no le das, lo supone. Dale lo que tú ves (la parte concreta, una captura, lo que pasa), no la impresión." },
       titulo: 'Dile lo que no puede ver',
       pregunta: '¿Cómo describo lo que no me gusta sin saber de diseño ni de código?',
       problema: '«No se entiende» y «es un lío en el móvil» son impresiones del equipo. Claude no estuvo en la reunión ni ve la pantalla de nadie.',
@@ -68,6 +71,9 @@ window.LECCIONES_V5['10-02'] = {
     },
     {
       id: 's2', corto: 'Una mejora', minutos: 8,
+      recuerda: { h: 'ciclo',
+        p: "Salen cuatro mejoras de la reunión y apetece pedirlas juntas. Según 10.1, ¿cómo las haces?",
+        r: "Una por ciclo: pedir, plan, actuar, comprobar y guardar. Si algo falla, sabes cuál fue y tienes a qué volver." },
       titulo: 'Una mejora por ciclo, con lo que no se toca',
       pregunta: '¿Cómo pido varias mejoras sin que se mezclen?',
       problema: 'De la reunión salen cuatro mejoras. La tentación es pedirlas juntas «para aprovechar».',

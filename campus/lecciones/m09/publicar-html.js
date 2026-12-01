@@ -33,6 +33,9 @@ window.LECCIONES_V5['09-05'] = {
   sesiones: [
     {
       id: 's1', corto: 'Dónde y qué', minutos: 9,
+      recuerda: { h: 'datos',
+        p: "Vas a publicar una página. Según 02.6, ¿qué datos puede llevar dentro?",
+        r: "Solo los necesarios, y en una página publicada eso significa ninguno de personas ni ninguna clave: todo lo que contiene es legible." },
       titulo: 'Una página es un programa público en lo que contiene',
       pregunta: '¿Quién ve mi HTML y qué puede leer de él?',
       problema: 'La guía no muestra datos de personas en pantalla. Pero no has mirado qué hay en su código.',
@@ -71,6 +74,9 @@ window.LECCIONES_V5['09-05'] = {
     },
     {
       id: 's2', corto: 'Proteger', minutos: 9,
+      recuerda: { h: 'externo',
+        p: "La página carga código de fuera y muestra lo que escribe el usuario. Según 04.1, ¿cómo tratas lo que no has escrito tú?",
+        r: "Como dato, nunca como algo que se ejecuta: el texto ajeno se muestra como texto y el código de fuera, fijado y comprobado." },
       titulo: 'Scripts de fuera y texto ajeno',
       pregunta: '¿Qué riesgos tiene el código de la página, aunque no lleve datos?',
       problema: 'La guía carga una librería de una CDN y su buscador muestra lo que escribe el usuario. Dos puertas que no habías visto.',

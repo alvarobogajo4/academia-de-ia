@@ -31,6 +31,9 @@ window.LECCIONES_V5['11-06'] = {
   sesiones: [
     {
       id: 's1', corto: 'La lista', minutos: 9,
+      recuerda: { h: 'verificar',
+        p: "«Es seguro», dice el proveedor. Según 01.5, ¿qué haces con esa afirmación?",
+        r: "Convertirla en puntos comprobables, cada uno con su evidencia. Lo crítico se verifica a fondo; una afirmación no prueba nada." },
       titulo: 'Diez comprobaciones, cada una con su evidencia',
       pregunta: '¿Qué reviso antes de aceptar una app, sin leer el código?',
       problema: '«Es seguro» es una afirmación. Necesitas convertirla en puntos que se puedan comprobar uno a uno.',
@@ -99,6 +102,9 @@ window.LECCIONES_V5['11-06'] = {
     },
     {
       id: 's3', corto: 'Qué pasa si', minutos: 8,
+      recuerda: { h: 'probar',
+        p: "Todo cumple hoy. Según 03.3, ¿qué pasa con las comprobaciones cuando cambie algo?",
+        r: "Se repiten tras cada cambio grande: lo que funcionaba puede dejar de hacerlo." },
       titulo: '«Qué pasa si…» y revisar tras cada cambio',
       pregunta: '¿Qué preguntas hago para que la app aguante lo que no está previsto?',
       problema: 'Todo cumple. Pero nadie ha pensado qué pasa si el proveedor cierra, si se filtra una clave o si quien la construyó cambia de empresa.',

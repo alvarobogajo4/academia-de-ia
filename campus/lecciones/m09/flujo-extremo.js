@@ -71,6 +71,9 @@ window.LECCIONES_V5['09-03'] = {
     },
     {
       id: 's2', corto: 'Comprobar', minutos: 8,
+      recuerda: { h: 'verificar',
+        p: "La IA podría devolver un código de empleado inventado. Según 01.5, ¿qué hace el flujo antes de usarlo?",
+        r: "Comprobarlo contra la fuente: formato, valores permitidos y que exista. Lo que no pasa, a una bandeja manual." },
       titulo: 'Validar lo que devuelve la IA',
       pregunta: '¿Qué hago con la salida de la IA antes de usarla?',
       problema: '«Necesito un papel para el banco» no dice qué certificado es. Y un código de empleado inventado rellenaría una plantilla con datos de otra persona.',
@@ -108,6 +111,9 @@ window.LECCIONES_V5['09-03'] = {
     },
     {
       id: 's3', corto: 'Aprobar', minutos: 9,
+      recuerda: { h: 'datos',
+        p: "El certificado está listo para enviarse. Según 02.6, ¿quién da el visto bueno a lo que afecta a una persona?",
+        r: "Una persona. La IA prepara; quien decide, aprueba antes de que salga." },
       titulo: 'Aprobación humana y registro',
       pregunta: '¿Cómo hago que el flujo espere a una persona, y cómo demuestro lo que hizo?',
       problema: 'El certificado está listo. Antes de enviarlo, alguien de Administración de personal tiene que darle el visto bueno, y quieres saber cuánto tiempo ahorra el flujo.',

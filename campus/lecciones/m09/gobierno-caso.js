@@ -32,6 +32,9 @@ window.LECCIONES_V5['09-07'] = {
   sesiones: [
     {
       id: 's1', corto: 'Gobernar', minutos: 9,
+      recuerda: { h: 'terminado',
+        p: "Los flujos funcionan, pero todos dependen de ti. Según 01.0, ¿qué falta para darlos por terminados?",
+        r: "Un criterio de terminado escrito. Y para un proceso, terminado incluye que funcione sin ti: responsable, suplente y documentación." },
       titulo: 'Que funcione sin ti',
       pregunta: '¿Qué necesita una automatización para sobrevivir a tu ausencia?',
       problema: 'Cuatro flujos, todos con tu cuenta, ninguno documentado y los avisos de error llegan a tu correo.',
@@ -70,6 +73,9 @@ window.LECCIONES_V5['09-07'] = {
     },
     {
       id: 's2', corto: 'Revisar', minutos: 8,
+      recuerda: { h: 'verificar',
+        p: "No sabes si el flujo va mejor o peor que el mes pasado. Según 01.5, ¿qué necesitas?",
+        r: "Cifras comprobadas, no impresiones: fallos, tiempo, correcciones y coste, medidos igual cada mes." },
       titulo: 'Revisar cada mes',
       pregunta: '¿Cómo sé que una automatización sigue aportando?',
       problema: 'El flujo funciona, pero no sabes si el porcentaje de certificados corregidos ha subido ni cuánto cuestan los créditos de IA este mes.',

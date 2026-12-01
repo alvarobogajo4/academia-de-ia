@@ -70,6 +70,9 @@ window.LECCIONES_V5['09-01'] = {
     },
     {
       id: 's2', corto: 'Clasificar', minutos: 8,
+      recuerda: { h: 'regla',
+        p: "Apetece «ponerle IA a todo el proceso». Según 11.5, ¿qué preguntas en cada paso?",
+        r: "¿Lo resuelve una regla fija? Entonces, flujo sin IA. IA solo para entender o redactar, y las decisiones sobre personas, para una persona." },
       titulo: 'Flujo, IA o persona en cada paso',
       pregunta: '¿Qué pasos merecen IA y cuáles no?',
       problema: 'Con el mapa delante, la tentación es «ponerle IA a todo el proceso».',
@@ -107,6 +110,9 @@ window.LECCIONES_V5['09-01'] = {
     },
     {
       id: 's3', corto: 'Priorizar', minutos: 9,
+      recuerda: { h: 'datos',
+        p: "Uno de los candidatos a automatizar decide sobre personas. Según 02.6, ¿quién decide en ese caso?",
+        r: "Una persona. Por eso ese proceso no va primero, y cuando llegue será con garantías." },
       titulo: 'Elegir el primero con cifras y riesgo',
       pregunta: '¿Qué proceso automatizo primero?',
       problema: 'Has medido los tres candidatos durante una semana. Ahora hay que elegir uno y justificarlo ante tu responsable.',

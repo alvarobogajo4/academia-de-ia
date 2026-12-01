@@ -93,6 +93,9 @@ window.LECCIONES_V5['11-01'] = {
     },
     {
       id: 's3', corto: 'Piezas', minutos: 8,
+      recuerda: { h: 'piezas',
+        p: "«Una app para pedir vacaciones» no dice casi nada. Según 02.1, ¿qué le falta a ese encargo?",
+        r: "Sus piezas: para qué y para quién, qué debe hacer, con qué material y con qué límites. Esta sesión añade las piezas técnicas que hay que nombrar." },
       titulo: 'Nombrar las piezas antes de encargar',
       pregunta: '¿Cómo describo la app para que se pueda decidir dónde y cómo construirla?',
       problema: '«Una app para pedir vacaciones» no dice dónde se guardan las ausencias, quién entra ni qué datos de personas toca.',

@@ -1068,5 +1068,14 @@ const BITACORA = [
     ],
     porque: 'En el 04 y el 06 Claude deja de responder y empieza a actuar: los hábitos de pedir y verificar se convierten en permisos, límites y pruebas.',
     concepto: 'Del hábito al control: lo que en el chat es una frase, en un agente es un permiso', pilar: null,
+  },  {
+    fecha: '2026-12-01', titulo: 'Hábitos base en los módulos 10, 11 y 09',
+    hicimos: [
+      'Treinta y cuatro preguntas de recuperación nuevas: once en el 10, diez en el 11 y trece en el 09. Es donde todos los hábitos se juntan en proyectos reales: diagnosticar antes de corregir cuando el agente se atasca, imponer en la base de datos lo que un filtro solo muestra, comprobar el pago contra la pasarela o tratar como dato una solicitud que intenta manipular al flujo.',
+      'Dos hábitos nuevos, dieciocho en total: un cambio por ciclo, y guardado (10.1), y si una regla lo resuelve, sin IA (11.5), que vuelve al decidir qué pasos del proceso llevan IA en el 09.',
+      'Con esto, todos los módulos migrados al formato por etapas (01 a 06, 09, 10 y 11) están unidos por el mismo hilo: el 07, el 08 y el 12 lo llevarán de serie al migrarlos.',
+    ],
+    porque: 'Los proyectos de final de ruta son donde se nota si un hábito se ha quedado: el mismo consejo del módulo 01 decide aquí si un flujo es seguro o no.',
+    concepto: 'Transferencia: aplicar lo aprendido en un contexto nuevo y más complejo', pilar: null,
   },
 ];

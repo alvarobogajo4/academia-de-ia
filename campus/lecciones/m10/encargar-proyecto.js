@@ -33,6 +33,9 @@ window.LECCIONES_V5['10-05'] = {
   sesiones: [
     {
       id: 's1', corto: 'Especificar', minutos: 9,
+      recuerda: { h: 'terminado',
+        p: "Un proyecto entero descrito en una frase. Según 01.0, ¿qué tiene que quedar escrito antes de construir?",
+        r: "Terminado cuando, qué no tocar, plan antes de actuar e informe final. En un proyecto, eso es la especificación." },
       titulo: 'De la idea a la especificación',
       pregunta: '¿Cómo convierto una idea vaga en un encargo que se pueda construir?',
       problema: '«Una herramienta de solicitudes de formación» cabe en mil herramientas distintas. ¿Quién la usa? ¿Qué aprueba RR. HH.? ¿Qué pasa si se pasa del presupuesto?',
@@ -70,6 +73,9 @@ window.LECCIONES_V5['10-05'] = {
     },
     {
       id: 's2', corto: 'Criterios', minutos: 9,
+      recuerda: { h: 'probar',
+        p: "«Que sea segura» o «que vaya bien en el móvil» no se pueden comprobar. Según 03.3, ¿cómo se convierte un deseo en algo comprobable?",
+        r: "Con casos de respuesta conocida: qué haces, qué debe pasar y cómo lo ves. Si no puedes escribir la prueba, todavía es un deseo." },
       titulo: 'Criterios de aceptación comprobables',
       pregunta: '¿Cómo sabré que cada parte está terminada?',
       problema: 'La especificación dice: «Que sea segura», «que vaya bien en el móvil» y «que el coste cuadre». Son deseos razonables, pero nadie puede decir si se cumplen.',

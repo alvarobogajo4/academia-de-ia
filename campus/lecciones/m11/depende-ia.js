@@ -31,6 +31,9 @@ window.LECCIONES_V5['11-05'] = {
   sesiones: [
     {
       id: 's1', corto: 'Dos usos', minutos: 7,
+      recuerda: { h: 'escalon',
+        p: "¿Debe la app llamar a un modelo cada vez que alguien la usa? Según 01.4, ¿qué criterio aplicas?",
+        r: "El nivel más pequeño que funciona: si un paso no necesita IA en cada uso, sin ella es más barato, más rápido y más fiable." },
       titulo: 'IA para construir o IA dentro',
       pregunta: '¿Qué diferencia hay entre construir con IA y que la app use IA?',
       problema: 'La app la construirá un agente (IA para construir). La duda es si, una vez hecha, debe llamar a un modelo cada vez que alguien la usa.',

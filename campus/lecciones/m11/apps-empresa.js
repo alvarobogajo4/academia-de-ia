@@ -34,6 +34,9 @@ window.LECCIONES_V5['11-04'] = {
   sesiones: [
     {
       id: 's1', corto: 'Las tres', minutos: 8,
+      recuerda: { h: 'escalon',
+        p: "Tres sitios posibles para la misma herramienta. Según 01.4, ¿con qué criterio empiezas?",
+        r: "El nivel más pequeño que resuelve bien la tarea, con menos coste y riesgo. Se sube de nivel cuando hay una razón." },
       titulo: 'Tres sitios donde puede vivir una herramienta',
       pregunta: '¿Qué opciones tengo para una herramienta interna?',
       problema: 'Tres propuestas para la misma app. Cada una tiene sentido para algo distinto.',
@@ -72,6 +75,9 @@ window.LECCIONES_V5['11-04'] = {
     },
     {
       id: 's2', corto: 'Compartir', minutos: 8,
+      recuerda: { h: 'datos',
+        p: "Vas a compartir un prototipo. Según 02.6, ¿qué datos debería llevar?",
+        r: "Solo los necesarios, y para un prototipo no hace falta ninguno real: datos ficticios." },
       titulo: 'Cómo se comparte un artefacto',
       pregunta: '¿Quién puede ver y usar lo que creo con Claude?',
       problema: 'El prototipo funciona y quieres que lo prueben tres compañeros. Ves la opción «Cualquiera con el enlace».',
