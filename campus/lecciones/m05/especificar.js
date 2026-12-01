@@ -31,6 +31,9 @@ window.LECCIONES_V5['05-02'] = {
   sesiones: [
     {
       id: 's1', corto: 'Por qué especificar', minutos: 8,
+      recuerda: { h: 'terminado',
+        p: "Un encargo de una frase para un agente que trabajará solo. Según 01.0, ¿qué debe llevar un encargo cuanto menos vayas a estar en el bucle?",
+        r: "Terminado cuando, qué no tocar, plan antes de actuar e informe final. Una especificación es eso mismo, por escrito y comprobable." },
       titulo: 'Los dos fallos de un encargo grande en una frase',
       pregunta: '¿Por qué no basta con explicarlo bien en el mensaje?',
       problema: '«Detecta los errores del dato maestro» parece claro. Pero ¿qué errores?, ¿en qué campos?, ¿y qué hace el sistema con ellos: los corrige o solo los lista?',
@@ -67,6 +70,9 @@ window.LECCIONES_V5['05-02'] = {
     },
     {
       id: 's2', corto: 'Requisitos', minutos: 10,
+      recuerda: { h: 'probar',
+        p: "«Que sea fiable» no se puede comprobar. Según 03.3, ¿cómo se comprueba algo que va a usar otra gente?",
+        r: "Con casos de respuesta conocida, incluida alguna trampa. Con datos, esos casos se siembran: errores que tú has puesto y que el sistema debe encontrar." },
       titulo: 'De deseo a requisito comprobable',
       pregunta: '¿Cómo escribo un requisito que no sea una opinión?',
       problema: 'Tu primer borrador dice: «Que detecte bien los errores. Que sea fiable. Que no tarde mucho». Son tres deseos razonables, pero nadie puede decir si se cumplen.',

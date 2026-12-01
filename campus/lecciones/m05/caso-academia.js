@@ -30,6 +30,9 @@ window.LECCIONES_V5['05-07'] = {
   sesiones: [
     {
       id: 's1', corto: 'El método', minutos: 9,
+      recuerda: { h: 'imponer',
+        p: "El proyecto no se descontroló aunque cambió muchas veces. Según 05.4, ¿qué diferencia una regla escrita de un candado?",
+        r: "Lo que lee el modelo se puede pasar por alto; lo que aplica el sistema, no. Las reglas guían; para lo inaceptable hacen falta candados." },
       titulo: 'Escrito, por fases y con candados',
       pregunta: '¿Qué hay debajo de un proyecto que funciona?',
       problema: 'Para tu presentación necesitas explicar en dos minutos por qué el proyecto no se descontroló, aunque cambió de forma muchas veces.',
@@ -99,6 +102,9 @@ window.LECCIONES_V5['05-07'] = {
     },
     {
       id: 's3', corto: 'Comprobar de verdad', minutos: 9,
+      recuerda: { h: 'probar',
+        p: "Quieres contar cómo se encontraron los errores. Según 03.3, ¿cómo se comprueba algo antes de darlo por bueno?",
+        r: "Con casos de respuesta conocida, incluidas trampas, repetidos tras cada cambio. Y mirando el resultado real, que es lo que muestra esta sesión." },
       titulo: 'Los errores se encontraron mirando el resultado real',
       pregunta: '¿Qué tienen en común los errores que no llegaron a ti?',
       problema: 'Para cerrar tu presentación quieres contar errores reales y cómo se detectaron. Hay muchos donde elegir.',

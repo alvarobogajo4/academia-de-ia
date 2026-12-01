@@ -62,6 +62,9 @@ window.LECCIONES_V5['03-02'] = {
     },
     {
       id: 's2', corto: 'Controlarla', minutos: 8,
+      recuerda: { h: 'datos',
+        p: "Una consulta sobre una persona concreta ha quedado guardada. ¿Qué regla de 02.6 sobre datos de personas lo habría evitado?",
+        r: "Solo los datos que la pregunta necesita, y nada de personas concretas si no hace falta. Para lo delicado, además, una conversación que no deje rastro: esta sesión te enseña cuál." },
       titulo: 'Ver, corregir, pausar y apagar',
       pregunta: '¿Cómo mantengo la memoria bajo control?',
       problema: 'La definición antigua sigue ahí, y la consulta sobre el compañero también. Necesitas corregir la primera y no volver a dejar rastro de la segunda.',
@@ -100,6 +103,9 @@ window.LECCIONES_V5['03-02'] = {
     },
     {
       id: 's3', corto: 'Memoria o instrucciones', minutos: 8,
+      recuerda: { h: 'sitio',
+        p: "Una regla que debe cumplirse siempre vive solo en la memoria. Según 03.1, ¿dónde debería estar, y en cuántos sitios?",
+        r: "Por escrito, en el sitio más estrecho que no te obligue a repetirla (instrucciones del proyecto, skill o CLAUDE.md), y en uno solo. La memoria no la controlas igual." },
       titulo: 'Lo que debe cumplirse, por escrito',
       pregunta: '¿Dejo las reglas importantes en manos de la memoria?',
       problema: 'Has corregido la definición en la memoria. Pero ¿y si mañana se actualiza mal, o un compañero usa el mismo proyecto sin tu memoria? Una regla del comité no puede depender de lo que Claude recuerde.',

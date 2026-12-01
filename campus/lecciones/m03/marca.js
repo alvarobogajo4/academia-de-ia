@@ -31,6 +31,9 @@ window.LECCIONES_V5['03-05'] = {
   sesiones: [
     {
       id: 's1', corto: 'Códigos, no palabras', minutos: 8,
+      recuerda: { h: 'ejemplos',
+        p: "«Tono cercano» se interpreta de una forma distinta cada vez. Según 02.4, ¿qué enseña un estilo mejor que describirlo?",
+        r: "Los ejemplos: describir deja que Claude lo imagine; un ejemplo real le enseña cómo es. En la marca, además, códigos exactos en lugar de adjetivos." },
       titulo: 'La marca son reglas exactas, no descripciones',
       pregunta: '¿Qué hay que darle a Claude para que la marca salga igual siempre?',
       problema: '«Azul corporativo», «tipografía elegante», «tono cercano»: cada persona lo describe a su manera y Claude lo interpreta cada vez de una forma. El resultado es coherente dentro de cada documento, pero distinto entre documentos.',
@@ -108,6 +111,9 @@ window.LECCIONES_V5['03-05'] = {
     },
     {
       id: 's3', corto: 'Mantenerla', minutos: 8,
+      recuerda: { h: 'sitio',
+        p: "Cambia la guía de marca. Según 03.1, ¿por qué conviene que esté en un solo sitio?",
+        r: "Porque una regla repetida en varios sitios acaba con versiones distintas: al cambiarla, siempre queda alguna sin actualizar. Un cambio, un sitio." },
       titulo: 'Un dueño, una versión, una fecha',
       pregunta: '¿Qué pasa cuando la marca cambia?',
       problema: 'Comunicación publica la versión 2 de la guía: cambia el color de acento y la tipografía de los títulos. Si la marca estuviera repartida en las instrucciones de diez proyectos y en veinte prompts guardados, actualizarla sería imposible.',

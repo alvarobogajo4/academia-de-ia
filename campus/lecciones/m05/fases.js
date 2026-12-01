@@ -69,6 +69,9 @@ window.LECCIONES_V5['05-05'] = {
     },
     {
       id: 's2', corto: 'Cerrar', minutos: 9,
+      recuerda: { h: 'verificar',
+        p: "«Todo funciona correctamente», dice Claude. Según 01.5, ¿lo das por bueno?",
+        r: "No: el tono seguro no es prueba de nada. Las cifras se verifican con código y cuadradas contra la fuente, y lo crítico, a fondo. Fase terminada es fase comprobada con evidencia." },
       titulo: 'Comprobar, guardar y anotar',
       pregunta: '¿Cuándo está terminada una fase?',
       problema: 'Claude termina la fase 1 y te dice: «He cruzado las dos exportaciones y calculado las horas por área. Todo funciona correctamente». ¿Lo das por bueno?',
@@ -104,6 +107,9 @@ window.LECCIONES_V5['05-05'] = {
     },
     {
       id: 's3', corto: 'Reconducir', minutos: 9,
+      recuerda: { h: 'corregir',
+        p: "Dos correcciones y el fallo sigue, ahora con otro roto. Según 02.2, ¿qué haces cuando el fallo vuelve?",
+        r: "Diagnosticar qué información faltaba y, si el fallo vuelve, no insistir en la misma conversación: empezar de nuevo con una petición mejor. Aquí, con los comandos de esta sesión." },
       titulo: 'Cuando se tuerce, no insistas',
       pregunta: '¿Qué hago si una fase se complica?',
       problema: 'En la fase 3, el cálculo de formación obligatoria sale mal. Lo corriges: sale mal de otra forma. Lo vuelves a corregir: ahora también falla el coste por curso, que funcionaba.',

@@ -1,4 +1,4 @@
-// Hábitos base del máster (2026-11-30, piloto en el módulo 02). SOLO DATOS y público: el nombre y la regla de cada hábito,
+// Hábitos base del máster (2026-11-30; módulos 02, 03 y 05). SOLO DATOS y público: el nombre y la regla de cada hábito,
 // sin contenido de lecciones. Cada hábito nace en una sesión (origen 'LID:sid') y vuelve en las lecciones siguientes
 // con el campo `recuerda: { h, p, r }` de una sesión (lo pinta js/habitos.js; es la única fuente de «Viene de / Vuelve en»).
 // Los id no se cambian (las tarjetas 'u:LID:sid' y el progreso dependen de ellos); los nuevos, al final.
@@ -23,4 +23,10 @@ window.HABITOS = [
     regla: 'Si lo lee una persona, que se entienda; si lo lee una máquina, siempre la misma forma, con una regla para lo que falta.' },
   { id: 'datos', nombre: 'Solo los datos necesarios; decide una persona', origen: '02-07:s1',
     regla: 'La pregunta decide los datos: quitar, seudonimizar y agregar, con herramientas aprobadas. Sobre personas concretas, decide una persona.' },
+  { id: 'sitio', nombre: 'Cada regla en su sitio, y en uno solo', origen: '03-01:s2',
+    regla: 'El sitio más estrecho que no te obligue a repetir: perfil, proyecto, skill o mensaje. Cada regla en un solo sitio, y revisada.' },
+  { id: 'probar', nombre: 'Prueba con casos de respuesta conocida', origen: '03-03:s3',
+    regla: 'Antes de compartir algo o darlo por bueno, unas preguntas de respuesta conocida, con alguna trampa; y se repiten tras cada cambio.' },
+  { id: 'imponer', nombre: 'Lo que no puede fallar se impone', origen: '05-04:s2',
+    regla: 'Lo que lee el modelo se puede pasar por alto; lo que aplica el sistema, no. Para lo inaceptable, un candado (permisos, bloqueos, validación), no una regla en mayúsculas.' },
 ];

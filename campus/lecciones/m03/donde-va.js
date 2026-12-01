@@ -31,6 +31,9 @@ window.LECCIONES_V5['03-01'] = {
   sesiones: [
     {
       id: 's1', corto: 'Los sitios', minutos: 9,
+      recuerda: { h: 'justo',
+        p: "Esas líneas del perfil se cargan en todas tus conversaciones, también en las que no las necesitan. ¿Qué viste en 01.3 sobre lo que sobra en el contexto?",
+        r: "El contexto es un presupuesto de atención: lo que no hace falta en esa conversación resta precisión a lo que sí. Por eso cada cosa va al sitio cuyo alcance le corresponde." },
       titulo: 'Cinco sitios, cinco alcances',
       pregunta: '¿Dónde puedo dejarle información a Claude?',
       problema: 'Tus 60 líneas mezclan cuatro tipos de información: preferencias tuyas, reglas de People Analytics, el estilo de la marca y un procedimiento. Cada una tiene un sitio mejor que el perfil.',

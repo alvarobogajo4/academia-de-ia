@@ -71,7 +71,7 @@ window.LECCIONES_V5['02-04'] = {
     {
       id: 's2', corto: 'El contrato', minutos: 12,
       recuerda: { h: 'ejemplos',
-        p: "Necesitas que cientos de filas salgan exactamente con la misma forma. Según 02.3, ¿qué enseña el formato mejor que un párrafo de reglas?",
+        p: "Necesitas que cientos de filas salgan exactamente con la misma forma. Según 02.4, ¿qué enseña el formato mejor que un párrafo de reglas?",
         r: "Un ejemplo: una fila modelo con el formato exacto. Las reglas dicen qué; el ejemplo enseña cómo. En un contrato de datos, la fila de ejemplo va siempre." },
       titulo: 'El contrato de datos: campos, tipos, valores y vacíos',
       pregunta: '¿Cómo fijo la forma exacta del resultado?',

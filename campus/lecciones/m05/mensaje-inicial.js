@@ -32,6 +32,9 @@ window.LECCIONES_V5['05-03'] = {
   sesiones: [
     {
       id: 's1', corto: 'Repartir', minutos: 9,
+      recuerda: { h: 'sitio',
+        p: "Cuatro páginas de instrucciones en un solo mensaje. Según 03.1, ¿dónde va cada tipo de información?",
+        r: "En el sitio más estrecho que no te obligue a repetir: lo de siempre en el archivo del proyecto, lo de una parte en reglas o skills y solo lo de hoy en el mensaje." },
       titulo: 'Las cuatro páginas, repartidas en archivos',
       pregunta: '¿Por qué no pegar todo en el primer mensaje?',
       problema: 'Tus cuatro páginas mezclan lo que vale siempre (las reglas de privacidad), lo que vale para una parte (el formato del certificado de retenciones), un procedimiento (cómo se valida cada certificado) y lo que es solo de hoy.',
@@ -109,6 +112,9 @@ window.LECCIONES_V5['05-03'] = {
     },
     {
       id: 's3', corto: 'Cada sesión', minutos: 9,
+      recuerda: { h: 'fuente',
+        p: "Escribes «sigue» y Claude no sabe qué quedó a medias. Según 01.1, ¿de dónde debería sacar ese estado?",
+        r: "De lo que le das: cada sesión empieza sin recordar la anterior. El estado tiene que estar escrito en un archivo que lea al empezar, no en tu cabeza." },
       titulo: 'El mensaje de arranque de cada sesión',
       pregunta: '¿Cómo retomo el proyecto tras días sin tocarlo?',
       problema: 'Han pasado cuatro días. Abres Claude Code y escribes «sigue con los certificados». Claude no sabe que el de retenciones quedó a medias ni que el de empresa dejó de funcionar al cambiar la plantilla.',

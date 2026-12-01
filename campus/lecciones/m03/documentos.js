@@ -32,6 +32,9 @@ window.LECCIONES_V5['03-06'] = {
   sesiones: [
     {
       id: 's1', corto: 'Archivos de verdad', minutos: 8,
+      recuerda: { h: 'formato',
+        p: "Mucha gente pide «una tabla» en el chat y la copia a Excel a mano. Según 02.5, ¿quién decide el formato?",
+        r: "El destino. Si el resultado va a Excel para analizarlo, se pide el archivo de Excel, no un texto que hay que copiar." },
       titulo: 'Claude no te da un texto: genera el archivo',
       pregunta: '¿Qué archivos puede crear Claude y para qué uso cada uno?',
       problema: 'Muchas personas siguen pidiendo «una tabla» en el chat y copiándola a Excel a mano. Se pierde el formato, se cuelan errores y no queda ninguna fórmula.',
@@ -109,6 +112,9 @@ window.LECCIONES_V5['03-06'] = {
     },
     {
       id: 's3', corto: 'Seguridad', minutos: 8,
+      recuerda: { h: 'datos',
+        p: "Proponen subir un PDF de internet junto a la exportación de plantilla. Según 02.6, ¿qué haces con los datos antes de subir nada?",
+        r: "Solo los datos que la tarea necesita, sobre una copia seudonimizada o agregada. Y esta sesión añade otra regla: no mezclarlos con contenido de origen desconocido." },
       titulo: 'Qué subir, qué no mezclar y por qué vigilar',
       pregunta: '¿Qué riesgos tiene pedir archivos con datos de RR. HH.?',
       problema: 'Para el informe, alguien propone adjuntar a la vez la exportación de plantilla y un PDF de «buenas prácticas de rotación» que encontró en internet, para que Claude «lo tenga en cuenta».',

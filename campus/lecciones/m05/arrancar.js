@@ -70,6 +70,9 @@ window.LECCIONES_V5['05-01'] = {
     },
     {
       id: 's2', corto: 'El CLAUDE.md', minutos: 9,
+      recuerda: { h: 'fuente',
+        p: "El CLAUDE.md generado describe cada carpeta, pero no dice cómo se calcula el indicador clave. Según 01.1, ¿qué es lo que Claude no puede deducir?",
+        r: "Lo de tu empresa: definiciones, convenciones y trampas. Lo que no le das, lo supone. Eso es justo lo que tiene que decir un CLAUDE.md." },
       titulo: 'Un CLAUDE.md corto: lo que Claude no puede deducir',
       pregunta: '¿Qué escribo en las instrucciones permanentes del proyecto?',
       problema: 'Ejecutas /init y Claude genera un CLAUDE.md de 140 líneas que describe cada carpeta y cada Excel. Parece muy completo. Pero no dice lo único que importa: que «favorable» en tu empresa es la suma de las respuestas 4 y 5.',
@@ -109,6 +112,9 @@ window.LECCIONES_V5['05-01'] = {
     },
     {
       id: 's3', corto: 'Proteger', minutos: 8,
+      recuerda: { h: 'datos',
+        p: "En la carpeta hay una contraseña y datos de cada persona. Según 02.6, ¿qué datos debería tener a mano el agente?",
+        r: "Solo los que la tarea necesita, sobre una copia seudonimizada o agregada. Los secretos, fuera de su alcance: esta sesión enseña cómo." },
       titulo: 'Git, secretos fuera y permisos',
       pregunta: '¿Qué protejo el primer día, antes de que algo salga mal?',
       problema: 'En la carpeta hay un contrasena.txt con el acceso a la herramienta de encuestas y datos con área, centro y antigüedad de cada persona. Y todavía no hay ningún punto al que volver si Claude estropea algo.',

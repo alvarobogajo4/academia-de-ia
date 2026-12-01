@@ -70,6 +70,9 @@ window.LECCIONES_V5['03-04'] = {
     },
     {
       id: 's2', corto: 'Crearla', minutos: 10,
+      recuerda: { h: 'probar',
+        p: "Claude no usa tu skill cuando alguien pide la tarea. Según 03.3, ¿cómo compruebas algo antes de dárselo al equipo?",
+        r: "Con preguntas de respuesta conocida, incluida alguna trampa, repetidas tras cada cambio. En una skill, además, se pide la tarea sin nombrarla, como lo haría un compañero." },
       titulo: 'Crear una skill: el archivo SKILL.md y su descripción',
       pregunta: '¿Cómo escribo una skill que Claude use cuando toca?',
       problema: 'Escribes la skill del informe trimestral y la subes. Pero cuando alguien pide «prepárame el informe del trimestre», Claude no la usa: hace el informe a su manera.',
@@ -112,6 +115,9 @@ window.LECCIONES_V5['03-04'] = {
     },
     {
       id: 's3', corto: 'Compartir', minutos: 8,
+      recuerda: { h: 'verificar',
+        p: "Te pasan una skill de internet con un script dentro. Según 01.5, ¿cuánto la revisas antes de instalarla?",
+        r: "Según el riesgo, y aquí es alto: un script que se ejecuta con tus archivos se revisa entero y a fondo antes de instalarlo, no por encima." },
       titulo: 'Skills de organización, y cuidado con las ajenas',
       pregunta: '¿Cómo la uso en todo el equipo sin riesgos?',
       problema: 'Tu skill funciona. Ahora quieres que la usen las cinco personas del informe trimestral. Y una compañera te pasa otra skill que encontró en internet, «para analizar encuestas», con un script dentro.',

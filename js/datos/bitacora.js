@@ -1050,5 +1050,14 @@ const BITACORA = [
     ],
     porque: 'Lo del módulo 01 se olvida justo cuando la tarea se complica. Recuperarlo con esfuerzo en cada módulo, en vez de releerlo, lo fija; repetir la explicación solo alargaría las lecciones.',
     concepto: 'Currículo en espiral y práctica de recuperación: una sola fuente para el hilo entre lecciones', pilar: null,
+  },  {
+    fecha: '2026-12-01', titulo: 'Hábitos base en los módulos 03 y 05',
+    hicimos: [
+      'Veintitrés preguntas de recuperación nuevas: once en el módulo 03 y doce en el 05 (con la lección opcional del caso de la academia). Repasan los hábitos del 01 y el 02 donde de verdad hacen falta: dar la fuente al montar un proyecto, verificar una skill ajena, los datos mínimos antes de dárselos a un agente o diagnosticar antes de insistir.',
+      'Tres hábitos nuevos que nacen en estos módulos y ya vuelven dentro de ellos: cada regla en su sitio y en uno solo (03.1), probar con casos de respuesta conocida (03.3) y lo que no puede fallar se impone (05.4).',
+      'La prueba comprueba ahora que la lección que cita cada pregunta es la de origen del hábito: encontró una referencia equivocada en el piloto del 02, ya corregida.',
+    ],
+    porque: 'El 03 y el 05 son donde el trabajo deja de ser una conversación: lo aprendido al pedir se convierte en archivos, reglas y proyectos, y ahí es donde más se olvida.',
+    concepto: 'Comprobar automáticamente las referencias cruzadas del contenido', pilar: null,
   },
 ];

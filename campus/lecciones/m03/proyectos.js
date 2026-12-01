@@ -32,6 +32,9 @@ window.LECCIONES_V5['03-03'] = {
   sesiones: [
     {
       id: 's1', corto: 'Qué es', minutos: 9,
+      recuerda: { h: 'fuente',
+        p: "Cada persona pega una versión distinta del documento y salen respuestas distintas. ¿Qué viste en 01.1 sobre de dónde saca Claude lo de tu empresa?",
+        r: "Solo de lo que le das. Si cada persona le da una fuente distinta, cada una recibe una respuesta distinta. Un proyecto da a todos la misma fuente, la vigente." },
       titulo: 'Un proyecto es un espacio de trabajo con contexto propio',
       pregunta: '¿Qué aporta un proyecto frente a una conversación suelta?',
       problema: 'Hoy cada persona del equipo abre una conversación, pega la política que tiene en su carpeta (cada una, de una fecha distinta) y explica las reglas a su manera. Salen respuestas distintas para la misma pregunta.',
@@ -68,6 +71,9 @@ window.LECCIONES_V5['03-03'] = {
     },
     {
       id: 's2', corto: 'Montarlo', minutos: 12,
+      recuerda: { h: 'sitio',
+        p: "Tienes que decidir qué va en las instrucciones del proyecto. Según 03.1, ¿qué va ahí y qué no?",
+        r: "Lo breve y estable de ese tema, con sus límites. Los procedimientos largos, en una skill; tus preferencias, en el perfil; lo de hoy, en el mensaje. Y cada regla en un solo sitio." },
       titulo: 'Un tema estable, instrucciones cortas y solo lo vigente',
       pregunta: '¿Qué decido al montar el proyecto?',
       problema: 'Tienes que decidir qué entra y qué no, qué dicen las instrucciones y qué no debe hacer nunca Claude dentro del proyecto. Cada decisión tiene consecuencias para diez personas.',

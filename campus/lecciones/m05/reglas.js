@@ -32,6 +32,9 @@ window.LECCIONES_V5['05-04'] = {
   sesiones: [
     {
       id: 's1', corto: 'Cada regla, su sitio', minutos: 9,
+      recuerda: { h: 'sitio',
+        p: "Sesenta reglas en un solo archivo. Según 03.1, ¿qué haces con ellas?",
+        r: "Cada una al sitio más estrecho que le corresponde, una sola vez y revisada: lo de siempre, en el archivo principal; lo de una parte, aparte; lo de un día, en el mensaje; lo caducado, fuera." },
       titulo: 'Sesenta reglas no caben en un solo sitio',
       pregunta: '¿Por qué un CLAUDE.md largo se cumple peor?',
       problema: 'En tus 230 líneas hay de todo: reglas que valen siempre, reglas solo para los gráficos, el procedimiento entero del informe y hasta instrucciones de un mes concreto que nadie borró.',
@@ -70,6 +73,9 @@ window.LECCIONES_V5['05-04'] = {
     },
     {
       id: 's2', corto: 'Pedir o imponer', minutos: 9,
+      recuerda: { h: 'datos',
+        p: "La regla de no poner nombres de personas falló. Según 02.6, ¿qué datos debería tener el agente a su alcance?",
+        r: "Solo los necesarios: si los nombres se quitan o se seudonimizan antes, no pueden salir en el informe. Esta sesión añade la otra mitad: imponerlo en vez de pedirlo." },
       titulo: 'Lo que no puede fallar no se pide: se impone',
       pregunta: '¿Por qué una regla escrita en mayúsculas sigue fallando?',
       problema: 'La regla «NUNCA PONGAS NOMBRES DE EMPLEADOS» estaba en tu CLAUDE.md. Este mes falló igual. ¿Qué más puedes hacer?',
