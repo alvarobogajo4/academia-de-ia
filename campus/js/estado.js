@@ -21,7 +21,7 @@ window.Estado = (function () {
   }
   // Repaso espaciado: una pregunta fallada vuelve a los 2, 7 y 21 días
   const INTERVALOS = [2, 7, 21];
-  const ES_TARJETA = /^[efghr]:/;
+  const ES_TARJETA = /^[efghru]:/;
   const enDias = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
   let estado = cargar();
@@ -138,7 +138,7 @@ window.Estado = (function () {
     plan: () => estado.plan || vacio().plan,
     fijarPlan(objetivo, horas) { estado.plan = { objetivo, horas, t: Date.now() }; persistir(); },
     // Repaso espaciado (clave 'módulo:pregunta')
-    // Las claves de tarjeta empiezan por g (glosario), r (repaso), e (error frecuente), f (frase clave) o h (piloto anterior, ya no se muestra)
+    // Las claves de tarjeta empiezan por g (glosario), r (repaso), e (error frecuente), f (frase clave), u (hábito base) o h (piloto anterior, ya no se muestra)
     repasoPendiente: () => Object.entries(estado.repaso || {}).filter(([k, r]) => !ES_TARJETA.test(k) && !r.hecho && r.prox <= hoy()).map(([k, r]) => ({ k, ...r })),
     tarjetasPendientes: () => Object.entries(estado.repaso || {}).filter(([k, r]) => ES_TARJETA.test(k) && !k.startsWith('h:') && !r.hecho && r.prox <= hoy()).map(([k]) => k),
     repasoTotal: () => Object.entries(estado.repaso || {}).filter(([k, r]) => !ES_TARJETA.test(k) && !r.hecho).length,

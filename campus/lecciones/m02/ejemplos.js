@@ -32,6 +32,9 @@ window.LECCIONES_V5['02-03'] = {
   sesiones: [
     {
       id: 's1', corto: 'Ejemplos', minutos: 10,
+      recuerda: { h: 'fuente',
+        p: "Quieres que suene como los textos de tu casa. Según el hábito de 01.1, ¿qué le das: una descripción del estilo o textos reales?",
+        r: "Textos reales. Describir el estilo («cálido y cercano») deja que Claude lo imagine; darle la fuente le enseña cómo es de verdad. Esta sesión convierte esa idea en ejemplos bien elegidos." },
       titulo: 'Las instrucciones describen; los ejemplos enseñan',
       pregunta: '¿Cómo consigo que suene como nosotros?',
       problema: 'Pides «mensajes cálidos y cercanos» y salen correctos, pero con frases que nunca usaríais: «nos complace darte la bienvenida a esta apasionante aventura».',
@@ -102,6 +105,9 @@ window.LECCIONES_V5['02-03'] = {
     },
     {
       id: 's3', corto: 'Razonamiento', minutos: 8,
+      recuerda: { h: 'verificar',
+        p: "Claude mezcla lo que dice el documento con opiniones suyas. ¿Qué técnica de 01.5 te permite separar una cosa de la otra?",
+        r: "Pedir una cita literal del documento para cada afirmación y permitir el «no consta»: lo que no tenga cita es una valoración suya, y así se ve." },
       titulo: 'Hechos primero, conclusión después',
       pregunta: '¿Cómo consigo una recomendación que pueda defender?',
       problema: 'Con el rol, Claude ya recomienda el proveedor B. Pero mezcla datos de la propuesta con valoraciones propias («su metodología es más moderna») y no puedes distinguir qué está en el documento y qué es opinión.',

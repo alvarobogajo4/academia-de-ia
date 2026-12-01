@@ -32,6 +32,9 @@ window.LECCIONES_V5['02-01'] = {
   sesiones: [
     {
       id: 's1', corto: 'El compañero', minutos: 8,
+      recuerda: { h: 'fuente',
+        p: "Antes de seguir: Claude solo tiene el documento y una frase tuya. Según viste en 01.1, ¿de dónde saca lo que no está en ninguno de los dos?",
+        r: "De lo general que aprendió en su entrenamiento: lo supone. Lo de tu caso (para qué es, quién lo lee, qué se decide) solo lo sabe si se lo das. Esta sesión va de eso." },
       titulo: 'Claude es un compañero brillante que acaba de llegar',
       pregunta: '¿Por qué una petición «clara» para mí no lo es para Claude?',
       problema: 'Para ti, «resúmemelo para el comité» está clarísimo: conoces la planta, el problema del turno de noche y al director. Claude solo tiene el informe y esa frase.',
@@ -107,6 +110,9 @@ window.LECCIONES_V5['02-01'] = {
     },
     {
       id: 's3', corto: 'Cuánto escribir', minutos: 6,
+      recuerda: { h: 'justo',
+        p: "La tentación es escribir media página «para que no falte nada». ¿Qué viste en 01.3 sobre dar más contexto del necesario?",
+        r: "El contexto es un presupuesto de atención: lo que sobra resta precisión a lo que importa. Se da el conjunto más pequeño que consigue el resultado." },
       titulo: 'La extensión depende de la complejidad, no de la importancia',
       pregunta: '¿Cuándo basta una frase y cuándo hace falta una página?',
       problema: 'El resumen para el comité es importante, así que la tentación es escribir una petición de media página «para que no falte nada». Pero el director también te pide un correo de dos líneas para convocar a los mandos, y es igual de urgente.',

@@ -35,6 +35,9 @@ window.LECCIONES_V5['02-02'] = {
   sesiones: [
     {
       id: 's1', corto: 'La forma de la petición', minutos: 10,
+      recuerda: { h: 'fuente',
+        p: "Claude ha dado por hecho algo que tu petición no decía y que no puedes comprobar. ¿Qué hábito de 01.1 explica ese fallo?",
+        r: "Lo que no le das, lo supone. Si una definición, una escala o un criterio importan, se le da el documento o el dato real, no se espera que lo adivine." },
       titulo: 'Un esquema es la arquitectura de tu petición',
       pregunta: '¿Qué estructura le doy a lo que pido?',
       problema: 'Tu primer impulso: adjuntar la exportación y pegar el mensaje de la responsable de Talento. Claude devuelve un informe correcto en apariencia, pero mezcla tus instrucciones con el texto del correo, asume una escala de 1 a 5 que no es la vuestra y no sabes en qué se ha basado.',
@@ -122,6 +125,9 @@ window.LECCIONES_V5['02-02'] = {
     },
     {
       id: 's3', corto: 'Encadenar con control', minutos: 12,
+      recuerda: { h: 'verificar',
+        p: "Cada paso de la cadena lleva un criterio que compruebas tú. Según 01.5, ¿cómo decides cuánto comprobar en cada paso?",
+        r: "Según el riesgo: lo que llega a quien decide, a fondo y contra la fuente; las cifras, recalculadas con código; lo intermedio de poco riesgo, por encima." },
       titulo: 'Encadenar: explorar, planificar, validar y ejecutar',
       pregunta: '¿En qué orden pido cada parte y cómo sé que puedo seguir?',
       problema: 'Ya sabes que la calibración pide varios prompts. Pero ¿cuáles, y en qué orden? Si empiezas por «calcula la distribución por área», Claude calculará sobre lo que supone que significan las columnas.',

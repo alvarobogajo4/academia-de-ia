@@ -203,6 +203,11 @@ window.VistaProgreso = (function () {
             <p class="text-sm text-tenue">Lecciones completadas de cada dominio del examen Claude Certified Architect – Foundations, sobre las publicadas hasta ahora.</p>
             ${dominios.map(([k, n, h, t]) => `<div class="space-y-1"><div class="flex justify-between gap-3 text-sm"><span><span class="font-semibold text-navy">${k}</span> ${n}</span><span class="shrink-0 text-tenue">${t ? `${h}/${t}` : 'aún sin lecciones'}</span></div>${barra(h, t)}</div>`).join('')}
           </section>
+          ${window.Habitos ? `<section class="space-y-4 rounded-lg border border-linea p-5">
+            <h2 class="font-serif text-2xl font-semibold text-navy">Hábitos base</h2>
+            <p class="text-sm text-tenue">Lo que vuelve una y otra vez en el máster. Cuenta las lecciones completadas donde nace o donde te lo volvemos a preguntar.</p>
+            ${window.Habitos.practica().map(({ H, hechas, total }) => `<div class="space-y-1"><div class="flex justify-between gap-3 text-sm"><span class="text-tinta" title="${H.regla.replace(/"/g, '&quot;')}">${H.nombre}</span><span class="shrink-0 text-tenue">${hechas}/${total}</span></div>${barra(hechas, total, hechas === total && total ? 'bg-ok' : 'bg-navy')}</div>`).join('')}
+          </section>` : ''}
         </div>
       </div>`;
 

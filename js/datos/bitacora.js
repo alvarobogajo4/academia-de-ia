@@ -1041,5 +1041,14 @@ const BITACORA = [
     ],
     porque: 'Es el módulo que convierte lo aprendido en un proceso real automatizado y gobernado: la pieza central del perfil profesional.',
     concepto: 'Del piloto al sistema gobernado: medir, controlar y documentar', pilar: null,
+  },  {
+    fecha: '2026-12-01', titulo: 'Hábitos base: el hilo que une las lecciones (piloto en el módulo 02)',
+    hicimos: [
+      'Catálogo de diez hábitos base (js/datos/habitos.js), cada uno con la sesión donde nace: elegir dónde va, dar la fuente, el contexto justo, verificar según el riesgo, delegar con criterio de terminado, las cinco piezas, diagnosticar antes de corregir, enseñar con ejemplos, el formato según el destino y los datos mínimos.',
+      'Las sesiones que necesitan un hábito anterior llevan una pregunta de recuperación («Lo que ya sabes»), con la respuesta plegada y el enlace a su origen. De ese único campo salen «Lo que ya traes» en la apertura, «Vuelve en…» en la sesión de origen, las tarjetas de repaso y el panel de hábitos de Mi progreso.',
+      'Piloto en el módulo 02: doce preguntas, dos por lección, que repasan los hábitos del 01 y los de las lecciones anteriores del 02.',
+    ],
+    porque: 'Lo del módulo 01 se olvida justo cuando la tarea se complica. Recuperarlo con esfuerzo en cada módulo, en vez de releerlo, lo fija; repetir la explicación solo alargaría las lecciones.',
+    concepto: 'Currículo en espiral y práctica de recuperación: una sola fuente para el hilo entre lecciones', pilar: null,
   },
 ];

@@ -32,6 +32,9 @@ window.LECCIONES_V5['02-07'] = {
   sesiones: [
     {
       id: 's1', corto: 'Preparar', minutos: 10,
+      recuerda: { h: 'justo',
+        p: "Antes de leer: la exportación trae muchas más columnas de las que pide la pregunta. ¿Qué te dice el hábito de 01.3?",
+        r: "El conjunto más pequeño que consigue el resultado. Aquí, además, cada columna de más es un riesgo para las personas: esta sesión lo convierte en regla." },
       titulo: 'Solo los datos que la pregunta necesita',
       pregunta: '¿Qué datos subo y cómo los preparo?',
       problema: 'Para saber dónde se concentra la rotación, ¿hace falta el nombre? ¿El salario? ¿La fecha de nacimiento? ¿Las observaciones de la entrevista de salida?',
@@ -109,6 +112,9 @@ window.LECCIONES_V5['02-07'] = {
     },
     {
       id: 's3', corto: 'Verificar', minutos: 6,
+      recuerda: { h: 'verificar',
+        p: "Tienes la cifra y mañana la presentas. Según 01.5, ¿qué haces antes?",
+        r: "Las cifras se verifican con código y cuadradas contra la fuente: recuento de filas, una cifra calculada a mano y el mismo periodo, perímetro y fórmula que la referencia." },
       titulo: 'Verificar antes de presentar, y los límites',
       pregunta: '¿Qué compruebo antes de llevarlo al comité, y qué no debo pedir nunca?',
       problema: 'Tienes la tabla. Logística sale en el 17,2 %. Antes del comité, ¿cómo sabes que es correcta? Y un miembro del comité pregunta si se podría usar la IA para detectar qué empleados están desmotivados a partir de sus correos.',

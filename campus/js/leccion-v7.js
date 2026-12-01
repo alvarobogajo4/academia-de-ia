@@ -7,6 +7,7 @@ window.VistaLeccionV7 = (function () {
   const { esc, tabla, caja, progreso } = window.C;
   const V = () => window.VistaLeccion;
   const I = () => window.Interactivos;
+  const Hb = () => window.Habitos;   // hábitos base (js/habitos.js)
 
   // Etapas: [id, nombre corto, minutos]
   const etapas = (L) => [['apertura', 'El encargo', 3], ...L.sesiones.map((S) => [S.id, S.corto, S.minutos]), ['taller', 'Taller', L.minPractica], ['cierre', 'Cierre', 5]];
@@ -46,6 +47,7 @@ window.VistaLeccionV7 = (function () {
       <div class="relative">${imprimir ? '' : `<span class="num-sesion font-serif" aria-hidden="true">${String(n).padStart(2, '0')}</span>`}
         <h2 class="relative ${imprimir ? 'text-3xl' : '-mt-6 text-4xl sm:text-5xl'} font-serif leading-[1.02] text-navy">${S.titulo}</h2></div>
       ${problema(S.problema)}
+      ${Hb() ? Hb().bloque(S, imprimir) : ''}
       <div class="space-y-5">${lectura(S.idea)}</div>
       ${S.visual ? V().visual(S.visual) : ''}
       ${S.porDentro ? `<section class="space-y-4 border-l-2 border-acento pl-5">${sub('Por dentro', ' <span class="font-sans text-base font-normal text-tenue">· por qué funciona</span>')}${lectura(S.porDentro)}</section>` : ''}
@@ -53,6 +55,7 @@ window.VistaLeccionV7 = (function () {
       ${S.dilo ? dilo(S.dilo) : ''}
       ${S.comprueba?.length ? `<section class="space-y-4">${sub('Compruébalo')}${S.comprueba.map((P, i) => I().pintar(P, `${L.id}:${S.id}:${i}`, imprimir)).join('')}</section>` : ''}
       ${S.llevate ? `<div class="sin-corte print-color rounded-3xl border border-acento bg-oro px-6 py-5"><p class="text-[13px] font-medium text-accion">Para llevarte</p><p class="mt-1 text-[18px] font-medium leading-relaxed text-navy">${S.llevate}</p></div>` : ''}
+      ${Hb() ? Hb().vuelveEn(L, S) : ''}
     </div>`;
   }
 
@@ -72,6 +75,7 @@ window.VistaLeccionV7 = (function () {
           <span class="cifra w-6 text-xl text-tenue">${i + 1}</span><span class="flex-1"><span class="block font-semibold text-navy">${S.titulo}</span><span class="block text-sm text-tenue">${S.pregunta || S.corto}</span></span>
           <span class="shrink-0 text-sm text-tenue">${S.minutos} min</span></li>`).join('')}
           <li class="flex items-baseline gap-4 px-5 py-3"><span class="w-6"></span><span class="flex-1 font-semibold text-navy">Taller y entregable</span><span class="shrink-0 text-sm text-tenue">${L.minPractica} min</span></li></ol></section>
+      ${Hb() ? Hb().traes(L) : ''}
       ${A.preguntas?.length ? `<section class="space-y-4">${sub('Antes de empezar: ¿qué harías tú?')}
         <p class="text-[15px] text-tenue">Responde sin pensarlo mucho. No cuenta para nada: intentarlo antes de leer hace que lo que viene después se quede mejor.</p>
         ${A.preguntas.map((P, i) => I().pintar({ ...P, diferida: true }, `${L.id}:apertura:${i}`, imprimir)).join('')}</section>` : ''}

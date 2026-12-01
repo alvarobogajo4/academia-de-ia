@@ -1,6 +1,6 @@
 // Tarjetas de repaso: glosario y preguntas de repaso de las lecciones.
 // Primero las que te tocan hoy (repaso espaciado 2/7/21 días en js/estado.js); después, nuevas de tus lecciones completadas
-// (o del módulo que elijas). Claves: 'g:LID:i' (glosario) y 'r:LID:i' (repaso).
+// (o del módulo que elijas). Claves: 'g:LID:i' (glosario), 'r:LID:i' (repaso) y 'u:LID:sid' (hábito base que vuelve, js/habitos.js).
 // Piloto «lo clave» (lecciones con campo clave, hoy la 02.3): 'f:LID:i' (frase clave: situación → la frase que pones)
 // y 'e:LID:i' (error frecuente: ¿qué harías en su lugar?). Las claves 'h:' del piloto anterior ya no se muestran.
 window.VistaTarjetas = (function () {
@@ -16,12 +16,13 @@ window.VistaTarjetas = (function () {
     if (tipo === 'e') { const e = (L.errores || [])[+i]; return e && { k, L, frente: `«${e[0]}» ¿Qué harías en su lugar?`, dorso: e[1], tipo: 'Error frecuente' }; }
     if (tipo === 'f') { const F = (L.clave?.frases || [])[+i]; return F && { k, L, frente: `${F.cuando}. ¿Qué frase pones?`, dorso: `<span class="font-mono font-semibold text-navy">${F.frase}</span><br><span class="text-tenue">Evita:</span> ${F.evita}`, tipo: 'Frase clave' }; }
     if (tipo === 'h') return null;
+    if (tipo === 'u') return window.Habitos ? window.Habitos.tarjeta(k) : null;
     const r = (L.repaso || [])[+i]; return r && { k, L, frente: r[0], dorso: r[1], tipo: 'Repaso' };
   };
   function nuevas() {
     const Ls = origen === 'completadas' ? Object.values(window.LECCIONES_V5).filter((L) => E().hecha(L.id)) : window.C.leccionesDe(origen);
-    // Primero lo que se usa al escribir (frases clave y errores); después glosario y repaso
-    return Ls.flatMap((L) => [...(L.clave?.frases || []).map((_, i) => `f:${L.id}:${i}`), ...(L.clave ? (L.errores || []).map((_, i) => `e:${L.id}:${i}`) : []),
+    // Primero los hábitos base que vuelven y lo que se usa al escribir (frases clave y errores); después glosario y repaso
+    return Ls.flatMap((L) => [...(window.Habitos ? window.Habitos.claves(L) : []), ...(L.clave?.frases || []).map((_, i) => `f:${L.id}:${i}`), ...(L.clave ? (L.errores || []).map((_, i) => `e:${L.id}:${i}`) : []),
       ...(L.glosario || []).map((_, i) => `g:${L.id}:${i}`), ...(L.repaso || []).map((_, i) => `r:${L.id}:${i}`)])
       .filter((k) => !E().tarjeta(k)).slice(0, NUEVAS_POR_SESION);
   }
@@ -34,7 +35,7 @@ window.VistaTarjetas = (function () {
     raiz.innerHTML = `<header class="mb-8 border-b border-linea pb-8">
         <p class="text-sm font-semibold text-accion">Herramienta</p>
         <h1 class="mt-2 font-serif text-4xl font-semibold text-navy">Tarjetas de repaso</h1>
-        <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">Términos, preguntas, frases clave y errores frecuentes. Piensa la respuesta, gira la tarjeta y sé sincero: vuelven a los 2, 7 y 21 días.</p>
+        <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">Términos, preguntas, frases clave, errores frecuentes y hábitos base. Piensa la respuesta, gira la tarjeta y sé sincero: vuelven a los 2, 7 y 21 días.</p>
       </header>
       <div class="mb-6 flex flex-wrap items-center gap-3 text-sm">
         <label class="text-tenue">Tarjetas nuevas de

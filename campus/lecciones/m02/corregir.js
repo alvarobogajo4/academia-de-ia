@@ -32,6 +32,9 @@ window.LECCIONES_V5['02-05'] = {
   sesiones: [
     {
       id: 's1', corto: 'Diagnosticar', minutos: 8,
+      recuerda: { h: 'piezas',
+        p: "El resultado no sirve. Antes de leer: de las cinco piezas de 02.1, ¿cuál crees que faltaba?",
+        r: "Casi siempre el contexto, y dentro de él el para qué: quién lo lee, dónde y qué tiene que conseguir. Por eso aquí se diagnostica antes de corregir." },
       titulo: 'Un mal resultado casi siempre es información que faltaba',
       pregunta: '¿Por qué ha salido así?',
       problema: 'El borrador es formal y largo. ¿Por qué? Claude no sabía que lo leerán operarios en el móvil, ni que tiene que caber en la pantalla del comedor.',
@@ -111,6 +114,9 @@ window.LECCIONES_V5['02-05'] = {
     },
     {
       id: 's3', corto: 'Seguir o reiniciar', minutos: 8,
+      recuerda: { h: 'justo',
+        p: "El mismo fallo vuelve después de corregirlo dos veces. ¿Qué viste en 01.3 sobre las conversaciones que se alargan?",
+        r: "Una tarea por conversación: cada ronda añade ruido y lo que corregiste compite con lo que había antes. Cuando el fallo vuelve, se empieza de nuevo con lo que ya funciona." },
       titulo: 'Autocrítica, conversación nueva o corregir el origen',
       pregunta: '¿Qué hago si no sé qué falla, o si el fallo vuelve?',
       problema: 'Tres rondas después, el tono ya está bien, pero en cada versión vuelve a colarse la frase «según lo dispuesto en el acuerdo», que a los operarios no les dice nada. Lo has corregido dos veces.',

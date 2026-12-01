@@ -70,6 +70,9 @@ window.LECCIONES_V5['02-04'] = {
     },
     {
       id: 's2', corto: 'El contrato', minutos: 12,
+      recuerda: { h: 'ejemplos',
+        p: "Necesitas que cientos de filas salgan exactamente con la misma forma. Según 02.3, ¿qué enseña el formato mejor que un párrafo de reglas?",
+        r: "Un ejemplo: una fila modelo con el formato exacto. Las reglas dicen qué; el ejemplo enseña cómo. En un contrato de datos, la fila de ejemplo va siempre." },
       titulo: 'El contrato de datos: campos, tipos, valores y vacíos',
       pregunta: '¿Cómo fijo la forma exacta del resultado?',
       problema: 'Necesitas que la experiencia sea siempre un número, que la titulación salga de una lista concreta y que la disponibilidad para turnos sea solo «sí» o «no». ¿Y qué pasa con los CV que no dicen nada de turnos?',
@@ -109,6 +112,9 @@ window.LECCIONES_V5['02-04'] = {
     },
     {
       id: 's3', corto: 'Validar', minutos: 6,
+      recuerda: { h: 'verificar',
+        p: "La salida parece perfecta. Según 01.1 y 01.5, ¿qué hace Claude cuando le falta un dato, y cómo lo detectas?",
+        r: "Lo rellena con algo plausible. Se previene permitiendo el «no consta» y se detecta verificando: recuento de filas, valores fuera de lista y datos que no estaban en la fuente." },
       titulo: 'Validar antes de usar, y decide una persona',
       pregunta: '¿Cómo sé que puedo fiarme de lo que voy a cargar en el panel?',
       problema: 'El CSV parece perfecto. Pero ¿hay 180 filas o 176? ¿Se ha colado algún «quizá» en la columna de turnos? Y hay algo más importante: con ese panel se va a decidir a quién se llama.',
