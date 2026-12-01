@@ -1059,5 +1059,14 @@ const BITACORA = [
     ],
     porque: 'El 03 y el 05 son donde el trabajo deja de ser una conversación: lo aprendido al pedir se convierte en archivos, reglas y proyectos, y ahí es donde más se olvida.',
     concepto: 'Comprobar automáticamente las referencias cruzadas del contenido', pilar: null,
+  },  {
+    fecha: '2026-12-01', titulo: 'Hábitos base en los módulos 04 y 06',
+    hicimos: [
+      'Treinta y dos preguntas de recuperación nuevas: quince en el 04 (con sus dos opcionales) y diecisiete en el 06 (con worktrees). En conectores, agentes y permisos vuelven sobre todo los datos mínimos, imponer lo que no puede fallar, delegar con criterio de terminado y probar con casos conocidos.',
+      'Tres hábitos nuevos, dieciséis en total: el nivel más pequeño que funciona (01.4), el permiso mínimo (04.1) y tratar lo que no has escrito tú como dato, no como órdenes (04.1).',
+      'Revisadas contra los casos de las familias B a F las sesiones con caso propio, para que ninguna pregunta contradiga el encargo de otra familia.',
+    ],
+    porque: 'En el 04 y el 06 Claude deja de responder y empieza a actuar: los hábitos de pedir y verificar se convierten en permisos, límites y pruebas.',
+    concepto: 'Del hábito al control: lo que en el chat es una frase, en un agente es un permiso', pilar: null,
   },
 ];

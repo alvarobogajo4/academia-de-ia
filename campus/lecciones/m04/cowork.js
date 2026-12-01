@@ -37,6 +37,9 @@ window.LECCIONES_V5['04-04'] = {
   sesiones: [
     {
       id: 's1', corto: 'Qué es', minutos: 8,
+      recuerda: { h: 'donde',
+        p: "Decenas de archivos, una docena de pasos y un resultado que hay que crear. Según 01.0, ¿qué tipo de trabajo es?",
+        r: "Archivos creados o cambiados: trabajo de agente, no de preguntas sueltas. Describes el resultado y Claude hace los pasos." },
       titulo: 'Describes el resultado; Claude hace los pasos',
       pregunta: '¿Qué cambia cuando Claude pasa de responder a trabajar?',
       problema: 'Si lo pides como preguntas sueltas, tendrías que pedir cada paso: «une estos archivos», «ahora limpia», «ahora calcula»… y revisar cada respuesta. Son 24 exportaciones y una docena de pasos.',
@@ -104,6 +107,9 @@ window.LECCIONES_V5['04-04'] = {
     },
     {
       id: 's3', corto: 'Encargar bien', minutos: 9,
+      recuerda: { h: 'terminado',
+        p: "Escribes una línea y una hora después tienes un resultado enorme con un cálculo que no es el vuestro. Según 01.0, ¿qué le faltaba al encargo?",
+        r: "Terminado cuando, qué no tocar, plan antes de actuar e informe final. Cuanto menos estés en el bucle, más tiene que llevar el encargo." },
       titulo: 'Resultado, límites, punto de revisión y evidencia',
       pregunta: '¿Qué tiene un buen encargo a Claude?',
       problema: 'Escribes «prepara el dossier de horas extra para el comité». Claude empieza, y una hora después tienes una presentación de 25 diapositivas con un cálculo que no es el que usa el comité.',

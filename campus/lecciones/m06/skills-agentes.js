@@ -33,6 +33,9 @@ window.LECCIONES_V5['06-05'] = {
   sesiones: [
     {
       id: 's1', corto: 'Cómo se carga', minutos: 8,
+      recuerda: { h: 'sitio',
+        p: "El mismo procedimiento está copiado en cuatro proyectos. Según 03.1, ¿dónde debería estar?",
+        r: "En un solo sitio: el más estrecho que no obligue a repetirlo. Un procedimiento que se repite va a una skill, no a cada archivo de instrucciones." },
       titulo: 'La descripción siempre; el contenido, al usarla',
       pregunta: '¿Qué diferencia una skill de CLAUDE.md?',
       problema: 'Tus doce pasos de limpieza ocupan 80 líneas en cada CLAUDE.md, y se cargan en cada sesión aunque estés redactando un correo.',
@@ -105,6 +108,9 @@ window.LECCIONES_V5['06-05'] = {
     },
     {
       id: 's3', corto: 'Quién la lanza', minutos: 9,
+      recuerda: { h: 'externo',
+        p: "Quieres instalar una skill de terceros. Según 04.1, ¿cómo tratas lo que no has escrito tú?",
+        r: "Como datos que pueden traer instrucciones escondidas: se lee entera, scripts incluidos, antes de instalarla." },
       titulo: 'Automática, manual o precargada en un subagente',
       pregunta: '¿Cómo controlo cuándo se usa la skill?',
       problema: 'Quieres que la limpieza se active sola cuando hay una exportación nueva. Pero tienes otra skill, la de «publicar el informe en SharePoint», que no quieres que Claude lance por su cuenta. Y tu revisor de cifras debería conocer la limpieza desde el principio.',

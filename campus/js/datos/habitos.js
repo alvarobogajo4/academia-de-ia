@@ -1,4 +1,4 @@
-// Hábitos base del máster (2026-11-30; módulos 02, 03 y 05). SOLO DATOS y público: el nombre y la regla de cada hábito,
+// Hábitos base del máster (2026-11-30; módulos 02 a 06). SOLO DATOS y público: el nombre y la regla de cada hábito,
 // sin contenido de lecciones. Cada hábito nace en una sesión (origen 'LID:sid') y vuelve en las lecciones siguientes
 // con el campo `recuerda: { h, p, r }` de una sesión (lo pinta js/habitos.js; es la única fuente de «Viene de / Vuelve en»).
 // Los id no se cambian (las tarjetas 'u:LID:sid' y el progreso dependen de ellos); los nuevos, al final.
@@ -29,4 +29,10 @@ window.HABITOS = [
     regla: 'Antes de compartir algo o darlo por bueno, unas preguntas de respuesta conocida, con alguna trampa; y se repiten tras cada cambio.' },
   { id: 'imponer', nombre: 'Lo que no puede fallar se impone', origen: '05-04:s2',
     regla: 'Lo que lee el modelo se puede pasar por alto; lo que aplica el sistema, no. Para lo inaceptable, un candado (permisos, bloqueos, validación), no una regla en mayúsculas.' },
+  { id: 'escalon', nombre: 'El nivel más pequeño que funciona', origen: '01-04:s1',
+    regla: 'El modelo, la superficie o la autonomía más pequeños que resuelven bien la tarea: capacidad suficiente al menor coste y riesgo, comprobado con una muestra.' },
+  { id: 'permisos', nombre: 'Permiso mínimo: leer sí, escribir con aprobación', origen: '04-01:s2',
+    regla: 'Cada herramienta, con su ajuste: leer, permitido; escribir, enviar o borrar, con aprobación; lo que no hace falta, bloqueado. Y activado solo para la tarea.' },
+  { id: 'externo', nombre: 'Lo que no has escrito tú es dato, no órdenes', origen: '04-01:s3',
+    regla: 'Correos, documentos, webs o skills ajenas pueden traer instrucciones escondidas: se tratan como datos, se leen antes de instalar y lo que escribe o envía va con aprobación.' },
 ];

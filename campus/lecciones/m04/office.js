@@ -69,6 +69,9 @@ window.LECCIONES_V5['04-03'] = {
     },
     {
       id: 's2', corto: 'Sin romper nada', minutos: 9,
+      recuerda: { h: 'terminado',
+        p: "Vas a pedir un cambio en un archivo que usan otras personas. Según 01.0, ¿qué tiene que llevar el encargo?",
+        r: "Terminado cuando (con qué cifra lo compruebas), qué no tocar y el patrón que debe seguir. Y aquí, además, una copia antes de empezar." },
       titulo: 'Cambiar un archivo que otros usan',
       pregunta: '¿Cómo pido un cambio dentro de un Excel del equipo?',
       problema: 'Ahora sí, con el complemento abierto en el Excel de plantilla. Vas a pedir que añada noviembre. ¿Qué le dices para que no toque lo que no debe?',
@@ -108,6 +111,9 @@ window.LECCIONES_V5['04-03'] = {
     },
     {
       id: 's3', corto: 'Marca y paso de datos', minutos: 8,
+      recuerda: { h: 'verificar',
+        p: "Una cifra se quedó con el valor del periodo anterior y nadie lo vio. Según 01.5, ¿cómo se comprueban las cifras?",
+        r: "Contra la fuente y cuadradas, no a ojo. Pide de qué celda sale cada cifra y comprueba al menos las que van a quien decide." },
       titulo: 'Tu marca dentro de Office, y las cifras sin copiar a mano',
       pregunta: '¿Cómo llevo las cifras del Excel a la presentación sin errores?',
       problema: 'Cada trimestre copias a mano veinte cifras del Excel a la presentación. El trimestre pasado, una se quedó con el valor del anterior y nadie lo vio hasta la reunión.',

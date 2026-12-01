@@ -32,6 +32,9 @@ window.LECCIONES_V5['06-02'] = {
   sesiones: [
     {
       id: 's1', corto: 'Encadenar y enrutar', minutos: 10,
+      recuerda: { h: 'formato',
+        p: "En una cadena, cada paso lee lo que entrega el anterior. Según 02.5, ¿qué forma debe tener esa salida?",
+        r: "Si la lee una máquina, siempre la misma forma, con una regla para lo que falta. Así una comprobación en código puede decidir si se pasa al paso siguiente." },
       titulo: 'Pasos en fila y tipos de entrada',
       pregunta: '¿Cuáles son los patrones más básicos?',
       problema: 'La revisión de una oferta tiene pasos que van en orden: redactar desde la ficha, comprobar, revisar el lenguaje y publicar. Y el buzón de Selección, además, recibe consultas de tipos muy distintos.',
@@ -94,6 +97,9 @@ window.LECCIONES_V5['06-02'] = {
     },
     {
       id: 's3', corto: 'Evaluar y combinar', minutos: 11,
+      recuerda: { h: 'probar',
+        p: "Un evaluador va a mejorar los textos solo. Según 03.3, ¿cómo sabes que el evaluador acierta?",
+        r: "Con casos de respuesta conocida, incluida alguna trampa, y repitiéndolos tras cada cambio de criterios." },
       titulo: 'Iterar con criterios, y montar el flujo completo',
       pregunta: '¿Cómo mejoro la calidad del texto y cómo junto todo?',
       problema: 'Las ofertas salen correctas pero farragosas: 700 palabras, requisitos antes que funciones y siglas internas. Quieres que el sistema las mejore solo, sin dar vueltas eternas.',

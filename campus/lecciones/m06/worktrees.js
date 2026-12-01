@@ -99,6 +99,9 @@ window.LECCIONES_V5['06-09'] = {
     },
     {
       id: 's3', corto: 'Revisar y unir', minutos: 8,
+      recuerda: { h: 'probar',
+        p: "Dos sesiones dicen que han terminado. Según 03.3, ¿cómo lo das por bueno?",
+        r: "Con las pruebas de respuesta conocida, repetidas tras cada cambio: une de una en una y prueba entre medias." },
       titulo: 'Cada rama, revisada antes de unirla',
       pregunta: '¿Cómo junto el trabajo de las dos sesiones?',
       problema: 'Las dos sesiones dicen que han terminado. Tienes dos ramas con cambios y quieres que lleguen a main sin romper nada.',

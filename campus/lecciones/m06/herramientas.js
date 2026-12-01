@@ -64,6 +64,9 @@ window.LECCIONES_V5['06-06'] = {
     },
     {
       id: 's2', corto: 'Descripciones', minutos: 8,
+      recuerda: { h: 'piezas',
+        p: "La descripción de la herramienta dice solo «Busca usuarios». Según 02.1, ¿qué le falta?",
+        r: "Lo que necesita alguien recién llegado: para qué sirve, cuándo usarla, el formato de lo que recibe y sus límites. Lo que no le das, lo supone." },
       titulo: 'Escribir como para alguien nuevo en el equipo',
       pregunta: '¿Qué pongo en la descripción y los parámetros?',
       problema: 'La herramienta de TI tiene un parámetro «user» y la descripción «Busca usuarios». El agente le pasa a veces un nombre, a veces un correo y a veces un código.',
@@ -97,6 +100,9 @@ window.LECCIONES_V5['06-06'] = {
     },
     {
       id: 's3', corto: 'Respuestas y errores', minutos: 9,
+      recuerda: { h: 'datos',
+        p: "La herramienta devuelve miles de filas con DNI, dirección y salario. Según 02.6, ¿qué debería devolver?",
+        r: "Solo lo que la tarea necesita. Cada columna de más gasta contexto y expone a personas sin motivo." },
       titulo: 'Devolver lo útil, en poco espacio',
       pregunta: '¿Qué debe devolver una herramienta?',
       problema: 'listar_empleados devuelve 4.000 filas con 40 columnas: DNI, dirección, salario, códigos internos. El agente solo necesitaba saber quién del equipo tiene formación pendiente.',

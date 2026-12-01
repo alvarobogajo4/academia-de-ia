@@ -33,6 +33,9 @@ window.LECCIONES_V5['06-07'] = {
   sesiones: [
     {
       id: 's1', corto: 'Qué son', minutos: 8,
+      recuerda: { h: 'imponer',
+        p: "Dos de tus reglas no pueden fallar ni una vez. Según 05.4, ¿basta con escribirlas?",
+        r: "No: lo que lee el modelo se puede pasar por alto. Lo inaceptable se impone con algo que se ejecuta siempre, y eso es un hook." },
       titulo: 'Código que se ejecuta siempre',
       pregunta: '¿Qué diferencia un hook de una instrucción?',
       problema: 'De tus siete reglas, unas son preferencias de formato, otra es un procedimiento de cálculo y dos son líneas rojas. ¿Qué va en cada sitio?',
@@ -112,6 +115,9 @@ window.LECCIONES_V5['06-07'] = {
     },
     {
       id: 's3', corto: 'Límites y prueba', minutos: 9,
+      recuerda: { h: 'probar',
+        p: "Tu hook parece funcionar. Según 03.3, ¿cómo lo compruebas?",
+        r: "Con casos de respuesta conocida, incluidas trampas: aquí, intentar saltártelo por otro camino." },
       titulo: 'Lo que un hook no cubre, y cómo probarlo',
       pregunta: '¿Mi hook protege de verdad los originales?',
       problema: 'Tu hook bloquea cualquier Edit o Write en datos/originales/. Un día Claude, para «limpiar» un archivo, ejecuta un comando de terminal que lo sobrescribe.',

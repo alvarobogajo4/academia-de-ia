@@ -33,6 +33,9 @@ window.LECCIONES_V5['04-02'] = {
   sesiones: [
     {
       id: 's1', corto: 'Qué alcanza', minutos: 8,
+      recuerda: { h: 'fuente',
+        p: "Lo que necesitas está repartido en un documento, un hilo de correo y un canal. Según 01.1, ¿cómo llega Claude a saber lo que dicen?",
+        r: "Solo si se lo das o lo alcanza con una herramienta. El conector es la forma de darle la fuente real, en su sitio, en lugar de describirla o copiarla a trozos." },
       titulo: 'Cuatro servicios, con tu cuenta de trabajo',
       pregunta: '¿Dónde puede buscar Claude con el conector?',
       problema: 'Para el briefing necesitas tres fuentes distintas: un documento, un hilo de correo y un canal de Teams. ¿Llega el conector a las tres?',
@@ -100,6 +103,9 @@ window.LECCIONES_V5['04-02'] = {
     },
     {
       id: 's3', corto: 'Usarlo bien', minutos: 10,
+      recuerda: { h: 'verificar',
+        p: "El briefing va al comité y Claude podría mezclar fuentes. Según 01.5, ¿qué le pides para poder comprobar cada dato?",
+        r: "Una cita o un enlace por dato, y permiso para decir «no consta». Lo que llega a quien decide se comprueba a fondo, contra la fuente." },
       titulo: 'Acotar, citar y escribir solo borradores',
       pregunta: '¿Cómo escribo un encargo seguro con el conector?',
       problema: 'Ya tienes claro qué alcanza y cómo funciona. Ahora escribes el encargo del briefing, sabiendo que Claude podría llegar a los expedientes de traslado.',

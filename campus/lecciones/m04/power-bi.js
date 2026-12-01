@@ -63,6 +63,9 @@ window.LECCIONES_V5['04-08'] = {
     },
     {
       id: 's2', corto: 'Pedir y comprobar', minutos: 10,
+      recuerda: { h: 'datos',
+        p: "Vas a pedir una medida nueva. Según 02.6, ¿le das los datos o la estructura del modelo?",
+        r: "La estructura y la definición. La pregunta decide los datos, y para escribir una medida no hace falta ninguna fila de personas." },
       titulo: 'El modelo en el prompt y un trimestre a mano',
       pregunta: '¿Cómo pido una medida que no falle donde no miro?',
       problema: 'Rehaces la medida. Esta vez quieres que esté bien a la primera y poder demostrarlo antes de publicarla.',
@@ -109,6 +112,9 @@ window.LECCIONES_V5['04-08'] = {
     },
     {
       id: 's3', corto: 'El servidor MCP', minutos: 8,
+      recuerda: { h: 'escalon',
+        p: "Una medida suelta o el modelo entero: ¿chat o servidor conectado? ¿Qué hábito te ayuda a elegir?",
+        r: "El nivel más pequeño que funciona: para unas pocas medidas basta el chat; para revisar el modelo entero compensa conectarlo, con TI." },
       titulo: 'Cuándo trabajar directamente sobre el modelo',
       pregunta: '¿Y si tengo que revisar o documentar todas las medidas?',
       problema: 'Tu responsable te pide documentar las 60 medidas del modelo de RR. HH. y revisar que todas tengan descripción. Hacerlo pegando cada una en el chat llevaría días.',

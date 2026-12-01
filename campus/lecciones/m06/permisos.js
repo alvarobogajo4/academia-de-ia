@@ -35,6 +35,9 @@ window.LECCIONES_V5['06-08'] = {
   sesiones: [
     {
       id: 's1', corto: 'Las reglas', minutos: 9,
+      recuerda: { h: 'permisos',
+        p: "Aprobaste muchas reglas con «no volver a preguntar». Según 04.1, ¿qué debería quedar permitido sin preguntar?",
+        r: "Leer lo necesario. Escribir o lo que no se puede deshacer, con aprobación; lo que no hace falta, bloqueado. Lo demás se revisa y se quita." },
       titulo: 'allow, ask y deny, y cuál gana',
       pregunta: '¿Cómo se escriben los permisos y en qué orden se aplican?',
       problema: 'Entre tus 40 reglas encuentras un deny de todo datos/ y, más abajo, un allow para leer datos/trabajo/. Claude sigue sin poder leer datos/trabajo/ y no entiendes por qué.',
@@ -69,6 +72,9 @@ window.LECCIONES_V5['06-08'] = {
     },
     {
       id: 's2', corto: 'Dónde se escriben', minutos: 8,
+      recuerda: { h: 'sitio',
+        p: "Unas reglas son del proyecto y otras solo tuyas, y llegan compañeros. Según 03.1, ¿dónde va cada una?",
+        r: "Cada regla en el sitio más estrecho que le corresponde y en uno solo: lo del proyecto, compartido; lo tuyo, en tu archivo personal." },
       titulo: 'El archivo correcto para cada regla',
       pregunta: '¿Qué reglas comparto con el equipo y cuáles son mías?',
       problema: 'De tus 40 reglas, unas son del proyecto (no leer .env, preguntar antes de hacer push) y otras son tuyas (permitir el comando que abre tu editor). Dos compañeros van a usar el proyecto.',

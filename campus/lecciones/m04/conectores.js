@@ -32,6 +32,9 @@ window.LECCIONES_V5['04-01'] = {
   sesiones: [
     {
       id: 's1', corto: 'Qué es', minutos: 8,
+      recuerda: { h: 'datos',
+        p: "El buzón también trae nóminas reenviadas y conversaciones privadas. Según 02.6, ¿qué datos debería ver Claude para esta tarea?",
+        r: "Solo los que la tarea necesita. Con un conector, Claude ve lo que tú ves: el límite lo pones tú, acotando el acceso y lo que le pides." },
       titulo: 'Un conector: Claude trabajando en otro servicio',
       pregunta: '¿Qué puede ver y hacer Claude cuando conecto el correo?',
       problema: 'El buzón de selección contiene candidaturas, pero también correos con nóminas reenviadas por error, ofertas salariales y conversaciones con la dirección. ¿Lo verá todo Claude?',
@@ -62,6 +65,9 @@ window.LECCIONES_V5['04-01'] = {
     },
     {
       id: 's2', corto: 'Permisos', minutos: 9,
+      recuerda: { h: 'imponer',
+        p: "Algunas herramientas del conector envían o borran. Según 05.4, ¿basta con pedirle a Claude que no envíe nada?",
+        r: "No. Lo que no puede fallar se impone: la herramienta de enviar, con aprobación o bloqueada. Una frase en el prompt se puede pasar por alto; un ajuste, no." },
       titulo: 'Cada herramienta, con su ajuste',
       pregunta: '¿Cómo controlo lo que puede hacer el conector?',
       problema: 'Las doce herramientas del conector de correo están activas. Algunas solo leen; otras crean, envían o borran. No todas merecen la misma confianza.',

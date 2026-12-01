@@ -62,6 +62,9 @@ window.LECCIONES_V5['06-03'] = {
     },
     {
       id: 's2', corto: 'Modos', minutos: 9,
+      recuerda: { h: 'permisos',
+        p: "El agente va a trabajar sobre datos de bajas. Según 04.1, ¿qué le dejas hacer sin preguntarte?",
+        r: "Leer, sí. Escribir o lo que no se puede deshacer, con tu aprobación. Lo que no hace falta, bloqueado." },
       titulo: 'Cuánto le dejas hacer sin preguntar',
       pregunta: '¿Qué modo de permisos uso en cada momento?',
       problema: 'El script toca datos de bajas. Primero quieres entender el problema; después, que haga el arreglo; y no quieres que haga nada irreversible sin preguntarte.',
@@ -100,6 +103,9 @@ window.LECCIONES_V5['06-03'] = {
     },
     {
       id: 's3', corto: 'El ciclo', minutos: 9,
+      recuerda: { h: 'probar',
+        p: "El arreglo funciona. Según 03.3, ¿qué tienes que repetir antes de darlo por bueno?",
+        r: "Las pruebas de respuesta conocida, también las de lo que ya funcionaba: un cambio puede romper lo de al lado." },
       titulo: 'Plan, fase, evidencia y commit',
       pregunta: '¿Cómo trabajo con Claude Code sin perder el control?',
       problema: 'En modo plan, Claude encuentra la causa: el script cuenta como baja voluntaria las jubilaciones, que en el sistema de RR. HH. tienen otro código desde enero. Ahora toca arreglarlo.',

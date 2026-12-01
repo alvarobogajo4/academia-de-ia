@@ -33,6 +33,9 @@ window.LECCIONES_V5['06-04'] = {
   sesiones: [
     {
       id: 's1', corto: 'Qué son', minutos: 9,
+      recuerda: { h: 'justo',
+        p: "No quieres que cuarenta documentos largos ocupen la conversación donde vas a redactar. Según 01.3, ¿qué haces con las partes independientes?",
+        r: "El contexto es un presupuesto: las partes independientes van a subtareas con contexto limpio, y vuelve solo el resumen." },
       titulo: 'Trabajo aparte, resumen de vuelta',
       pregunta: '¿Qué es un subagente y qué gano con él?',
       problema: 'Necesitas que alguien lea los 40 expedientes, pero no quieres que todo ese texto ocupe la conversación donde vas a redactar el informe.',
@@ -69,6 +72,9 @@ window.LECCIONES_V5['06-04'] = {
     },
     {
       id: 's2', corto: 'Escribir uno', minutos: 10,
+      recuerda: { h: 'permisos',
+        p: "Cada subagente necesita sus herramientas. Según 04.1, ¿cuántas le das?",
+        r: "Las mínimas para su tarea: el que solo lee, solo lectura. Lo que no necesita, fuera." },
       titulo: 'Un archivo con nombre, descripción, herramientas y modelo',
       pregunta: '¿Cómo creo mi propio subagente?',
       problema: 'Vas a crear dos subagentes: uno que lea los expedientes y otro que revise las cifras del informe. Cada uno necesita las herramientas justas y el modelo adecuado.',

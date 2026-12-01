@@ -32,6 +32,9 @@ window.LECCIONES_V5['04-05'] = {
   sesiones: [
     {
       id: 's1', corto: 'Las piezas', minutos: 8,
+      recuerda: { h: 'permisos',
+        p: "Un compañero propone «instalar el plugin de base de datos». Según 04.1, ¿qué tienes que saber de cada herramienta antes de conectarlo?",
+        r: "Cuáles solo leen y cuáles escriben, envían o borran. Leer, permitido; escribir, con aprobación; lo que no hace falta, bloqueado." },
       titulo: 'Un estándar, tres papeles',
       pregunta: '¿Qué es MCP y quién habla con quién?',
       problema: 'Tu compañero dice «instalamos el plugin de base de datos para Claude». Para decidir con criterio, necesitas saber qué piezas intervienen y dónde está cada una.',
@@ -102,6 +105,9 @@ window.LECCIONES_V5['04-05'] = {
     },
     {
       id: 's3', corto: 'Evaluar', minutos: 8,
+      recuerda: { h: 'imponer',
+        p: "Has bloqueado en Claude las herramientas de escritura, pero el usuario que conecta puede escribir en todo. Según 05.4, ¿dónde va el límite que no puede fallar?",
+        r: "En el sistema: lo que aplica el sistema no se pasa por alto. Aquí, unas credenciales que solo puedan leer lo necesario." },
       titulo: 'El límite se pone en el sistema',
       pregunta: '¿Cómo decido si conecto un servidor y con qué credenciales?',
       problema: 'Bloqueas en Claude las herramientas de escritura del servidor. Tu compañero dice: «ya está, entonces puede usar mi usuario». Tu usuario puede escribir en todas las tablas y leer los salarios.',

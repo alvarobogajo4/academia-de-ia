@@ -109,6 +109,9 @@ window.LECCIONES_V5['04-07'] = {
     },
     {
       id: 's3', corto: 'Cuadrar y citar', minutos: 9,
+      recuerda: { h: 'verificar',
+        p: "Alguien dirá «la semana pasada me dieron otra cifra». Según 01.5, ¿qué necesitas para responder?",
+        r: "Cifras calculadas con código y cuadradas contra la fuente, con su definición, periodo y perímetro escritos. Así se explica la diferencia en treinta segundos." },
       titulo: 'Que cada cifra se pueda comprobar',
       pregunta: '¿Cómo presento la cifra para que nadie tenga que fiarse?',
       problema: 'Mañana alguien de dirección dirá: «la semana pasada me dijeron 12,9 %». Necesitas poder explicar la diferencia en treinta segundos.',

@@ -64,6 +64,9 @@ window.LECCIONES_V5['04-06'] = {
     },
     {
       id: 's2', corto: 'Qué consume', minutos: 8,
+      recuerda: { h: 'justo',
+        p: "Una conversación de cuatro horas en la que lo hiciste todo. Según 01.3, ¿qué le pasa al contexto?",
+        r: "Cada mensaje carga todo lo anterior: lo que sobra cuesta y resta precisión. Una tarea por conversación." },
       titulo: 'Lo que más pesa',
       pregunta: '¿Qué hace que una sesión consuma tanto?',
       problema: 'Tu lunes tuvo de todo: una conversación de cuatro horas, adjuntos grandes, diez conectores, el modelo más potente y el esfuerzo máximo. ¿Qué pesó más?',
@@ -98,6 +101,9 @@ window.LECCIONES_V5['04-06'] = {
     },
     {
       id: 's3', corto: 'Hábitos', minutos: 9,
+      recuerda: { h: 'escalon',
+        p: "Te quedan tres días y poco margen de uso. Según 01.4, ¿qué modelo y esfuerzo eliges para cada tarea?",
+        r: "El modelo más pequeño que hace bien la tarea, y más esfuerzo solo en lo difícil. Ahorra y no empeora el resultado." },
       titulo: 'Los hábitos que ahorran también mejoran',
       pregunta: '¿Qué cambio para que me llegue la semana?',
       problema: 'Te quedan tres días de cierre y el informe más importante. Necesitas que el uso te alcance sin trabajar peor.',

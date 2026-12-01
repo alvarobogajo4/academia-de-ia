@@ -71,6 +71,9 @@ window.LECCIONES_V5['06-01'] = {
     },
     {
       id: 's2', corto: 'Cuándo compensa', minutos: 8,
+      recuerda: { h: 'escalon',
+        p: "«¿Por qué no un agente para todo?» Según 01.4, ¿con qué criterio eliges?",
+        r: "El nivel más pequeño que resuelve bien la tarea: menos coste, menos tiempo y menos errores acumulados. Y se decide con una muestra, no con impresiones." },
       titulo: 'El nivel más bajo que resuelva la tarea',
       pregunta: '¿Por qué no usar siempre un agente, si es lo más potente?',
       problema: 'Tu directora insiste: «¿Y por qué no un agente para todo? Así no hay que programar flujos».',
@@ -106,6 +109,9 @@ window.LECCIONES_V5['06-01'] = {
     },
     {
       id: 's3', corto: 'Los límites', minutos: 9,
+      recuerda: { h: 'terminado',
+        p: "El agente puede tardar veinte pasos o doscientos. Según 01.0, ¿qué tiene que estar escrito antes de que empiece?",
+        r: "Terminado cuando, qué no tocar, plan antes de actuar e informe final. Un agente añade dos cosas más: límite de pasos y herramientas mínimas." },
       titulo: 'Autonomía con límites desde el diseño',
       pregunta: 'Si monto un agente para investigar un problema, ¿qué tengo que decidir antes?',
       problema: 'El agente de Logística va a leer exportaciones de bajas, encuestas de salida y datos de turnos. Puede tardar veinte pasos o doscientos. ¿Cómo sabes que parará y que no tocará lo que no debe?',
