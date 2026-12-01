@@ -54,7 +54,7 @@ window.Habitos = (function () {
       const us = todos.filter((u) => u.h === H.id && u.L.id !== L.id);
       const ls = [...new Map(us.map((u) => [u.L.id, u])).values()];
       const enl = ls.slice(0, 4).map((u) => `<a class="text-accion hover:underline" href="#/leccion/${u.L.id}/${u.S.id}">${etiqueta(u.L)}</a>`);
-      const donde = ls.length > 4 ? `${enl.join(', ')} y ${ls.length - 4} más` : enl.length > 1 ? `${enl.slice(0, -1).join(', ')} y ${enl[enl.length - 1]}` : enl.join('');
+      const donde = ls.length > 4 ? `${enl.join(', ')} y ${['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis'][ls.length - 4] || ls.length - 4} más` : enl.length > 1 ? `${enl.slice(0, -1).join(', ')} y ${enl[enl.length - 1]}` : enl.join('');
       return `<p class="sin-corte text-[14.5px] leading-relaxed text-tenue"><span class="font-semibold text-navy">Hábito base del máster: ${H.nombre}.</span> ${ls.length ? `Vuelve en ${donde}, donde te lo preguntaremos.` : 'Lo irás usando en los módulos siguientes.'}</p>`;
     }).join('');
   }
