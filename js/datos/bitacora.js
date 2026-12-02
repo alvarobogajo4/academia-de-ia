@@ -1087,5 +1087,15 @@ const BITACORA = [
     ],
     porque: 'Es el módulo que separa una demostración de un sistema en el que una empresa puede confiar: lo que pregunta TI y lo que debe entregar un proveedor.',
     concepto: 'De piloto a producción: medir, fallar bien, defender y mantener', pilar: null,
+  },  {
+    fecha: '2026-12-02', titulo: 'Módulo 08 en el formato por etapas',
+    hicimos: [
+      'Las siete lecciones de «Gobierno, negocio y carrera» pasan al formato por etapas con un hilo común: la cartera de propuestas de IA que llega al referente del área (datos ficticios). Ficha para el DPD, clasificación según el AI Act, caso de negocio del organigrama, adopción con ADKAR y Kirkpatrick, caso de estudio para la evaluación anual, transparencia retributiva y compra de dos herramientas. Entregable con rúbrica en todas; antes, tres no lo tenían.',
+      'Apertura y cierre del módulo con diagnóstico de siete preguntas, síntesis, tabla de qué lección aplicar y proyecto: la hoja de ruta de IA de tu área. Tres preguntas nuevas al final de la prueba.',
+      'Fuentes contrastadas de nuevo: la página del AI Act de la Comisión (actualizada el 27-11-2026; la novena práctica prohibida se aplica desde el 2-12-2026), el Real Decreto-ley 39/2026 (todas las cifras y fechas coinciden) y las notas de la AEPD (la de currículums es un apercibimiento del 23-9-2026).',
+      'Doce preguntas de recuperación de hábitos base. La guía personal de CV (protegida) no se ha tocado: sigue pendiente separarla antes de invitar a nadie.',
+    ],
+    porque: 'Es el módulo que convierte saber construir en saber gobernar, convencer y liderar: lo que hace que una empresa confíe en un referente de IA.',
+    concepto: 'Gobierno de la IA: permitido, aprobado, adoptado y demostrado', pilar: null,
   },
 ];

@@ -96,7 +96,7 @@ window.TEMARIO = [
       'Evaluar y recomendar la compra de una herramienta de IA con tus casos y tus reglas.',
     ],
     lecciones: ['08-01', '08-02', '08-03', '08-04', '08-05', '08-06', '08-07'],
-    archivos: ['m08/rgpd.js', 'm08/ai-act.js', 'm08/caso-negocio.js', 'm08/liderar-adopcion.js', 'm08/carrera.js', 'm08/transparencia.js', 'm08/comprar-ia.js', 'm08/prueba.js', 'm08/entrevista.js', 'm08/cv-roles.js'] },
+    archivos: ['m08/guia.js', 'm08/rgpd.js', 'm08/ai-act.js', 'm08/caso-negocio.js', 'm08/liderar-adopcion.js', 'm08/carrera.js', 'm08/transparencia.js', 'm08/comprar-ia.js', 'm08/prueba.js', 'm08/entrevista.js', 'm08/cv-roles.js'] },
   { id: '09', titulo: 'IA y automatización en la empresa', lema: 'Procesos automatizados con IA, seguros, legales y gobernados',
     objetivos: [
       'Mapear y medir un proceso y decidir qué automatizar con flujo, con IA o con una persona.',

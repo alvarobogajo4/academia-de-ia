@@ -1,0 +1,65 @@
+// Guía del módulo 08 (formato v7, 2026-12-02): apertura y cierre del módulo. La pinta campus/js/modulo-v7.js.
+window.GUIAS_MODULO['08'] = {
+  porque: [
+    'Saber construir con IA no basta para que una empresa confíe en ti. Hace falta saber qué está permitido con datos de personas, qué exige la ley según el uso, cómo se convence a dirección con cifras, cómo se consigue que el equipo lo use de verdad y cómo se elige lo que se compra. Es el trabajo de un referente de IA, no solo el de quien construye.',
+    'Y, al final, convertir todo eso en pruebas de tu criterio: casos con decisiones, riesgos y resultados que se puedan contar en una evaluación, en una entrevista o a un cliente.',
+  ],
+  caso: 'Un año como referente de IA del área (datos ficticios): llega una cartera de propuestas y cada lección resuelve una. La ficha de protección de datos de un estudio de absentismo, la clasificación de cinco usos según el AI Act, el caso de negocio del organigrama de dirección, la adopción en administración de personal, el caso de estudio para tu evaluación anual, la transparencia retributiva de una empresa de 600 personas y la compra de dos herramientas de proveedores. No es asesoramiento jurídico: es saber qué preguntar y a quién.',
+  requisitos: [
+    'Haber hecho los módulos 07 (sistemas en producción) y 09 (automatizar procesos con IA).',
+    'Conocer los datos mínimos y la verificación de cifras (lecciones 02.6 y 04.A1).',
+    'Saber a quién se consulta en tu empresa: DPD, asesoría jurídica, TI y representación legal.',
+  ],
+  diagnostico: [
+    { l: '08-01', p: 'Sustituyes nombres por códigos y guardas la correspondencia aparte. ¿Siguen siendo datos personales?',
+      o: ['No, ya son anónimos', 'Sí: son seudonimizados y siguen siendo personales', 'Depende de la herramienta', 'Solo si hay salarios'], c: 1 },
+    { l: '08-02', p: 'Proponen medir con IA el ánimo de los empleados en las videollamadas. ¿Qué dice el AI Act?',
+      o: ['Es alto riesgo', 'Es una práctica prohibida, salvo motivos médicos o de seguridad', 'Es riesgo mínimo', 'No lo regula'], c: 1 },
+    { l: '08-03', p: '¿Qué hace creíble un caso de negocio?',
+      o: ['Cifras optimistas', 'Un piloto medido, el coste completo y los riesgos con su control', 'Una demostración espectacular', 'El precio de la API'], c: 1 },
+    { l: '08-04', p: 'Una compañera dice: «esto nos va a sustituir». ¿Qué haces?',
+      o: ['Más formación técnica', 'Tratarlo como un bloqueo de Desire: qué sigue decidiendo una persona y en qué se usará el tiempo', 'Ignorarlo', 'Obligar a usarlo'], c: 1 },
+    { l: '08-05', p: '¿Qué demuestra mejor tu criterio en una evaluación anual?',
+      o: ['La lista de herramientas que dominas', 'Un caso con decisiones, alternativas descartadas, riesgos y resultados medidos', 'Las horas de formación', 'Tu entusiasmo'], c: 1 },
+    { l: '08-06', p: 'Un grupo supera el umbral de diferencia retributiva. ¿Quién escribe la justificación?',
+      o: ['La IA, que redacta bien', 'Las personas responsables, con Legal; la IA solo marca y prepara el detalle', 'Nadie: se oculta el grupo', 'El proveedor'], c: 1 },
+    { l: '08-07', p: '¿Cuándo se escribe la matriz para comparar proveedores?',
+      o: ['Después de las demostraciones', 'Antes de ver ninguna demostración', 'Cuando la envía el proveedor', 'No hace falta'], c: 1 },
+  ],
+  sintesis: {
+    ideas: [
+      'Datos de personas: finalidad, datos mínimos, intervención humana efectiva y el DPD antes de empezar.',
+      'El AI Act se aplica por el uso: emociones en el trabajo, prohibido; decisiones de empleo, alto riesgo; y las fechas, de la fuente oficial.',
+      'Un caso de negocio se aprueba con un piloto medido, el coste completo, los riesgos con su control y un criterio de parada.',
+      'La adopción se lidera diagnosticando bloqueos, formando con tareas reales y midiendo hasta los resultados.',
+      'Lo que compras se clasifica, se pregunta por escrito y se prueba con tus casos; y lo que haces, se convierte en pruebas de tu criterio.',
+    ],
+    decision: { titulo: 'Qué lección aplicar según el problema', cab: ['Si te pasa…', 'Vuelve a'], filas: [
+      ['Un proyecto va a usar datos de empleados o candidatos', '08.1 · RGPD y datos de personas'],
+      ['No sabes si un uso de IA está permitido o qué exige', '08.2 · AI Act'],
+      ['Tienes que conseguir que aprueben un proyecto', '08.3 · Caso de negocio'],
+      ['El equipo no usa lo que ya está aprobado', '08.4 · Liderar la adopción'],
+      ['Tienes que contar lo que has aportado', '08.5 · Tu carrera de arquitecto'],
+      ['Llega la transparencia retributiva', '08.6 · Transparencia retributiva con IA'],
+      ['Un proveedor te ofrece una herramienta de IA', '08.7 · Comprar IA'],
+    ] },
+  },
+  proyecto: {
+    titulo: 'La hoja de ruta de IA de tu área',
+    enunciado: 'Toma tres o más propuestas de IA de tu área (reales o posibles, con datos ficticios) y prepara la hoja de ruta que presentarías a dirección: qué se puede hacer y con qué garantías, qué se aprueba primero con su caso de negocio, cómo se adopta, qué se compra y qué se construye, y cómo lo contarás como caso de estudio. Es la suma de los entregables del módulo, aplicada a tu área.',
+    entrega: [
+      'Ficha de protección de datos y clasificación según el AI Act de cada propuesta (08.1, 08.2).',
+      'El caso de negocio de la primera que se aprobaría (08.3).',
+      'El plan de adopción (08.4) y, si alguna se compra, su evaluación de proveedor (08.7).',
+      'El caso de estudio de lo hecho, en versión interna y pública (08.5).',
+    ],
+    rubrica: [
+      ['Garantías', 'Sin clasificar ni consultar.', 'Cada propuesta clasificada, con datos mínimos y el DPD antes.', 'Y alguna descartada o aplazada con argumentos.'],
+      ['Priorización', 'Todo a la vez.', 'Primero lo frecuente, medible y de bajo riesgo, con caso de negocio.', 'Y criterio de parada para cada una.'],
+      ['Adopción', 'Se da por hecha.', 'Plan con diagnóstico de bloqueos y medición.', 'Y medición hasta el nivel de resultados.'],
+      ['Comprar o construir', 'Se compra por la demostración.', 'Matriz con pesos y prueba con casos propios.', 'Y lo propio compite en la misma matriz.'],
+      ['Caso de estudio', 'Lista de herramientas.', 'Problema, decisiones, riesgos y resultados.', 'Y versión pública sin nada de la empresa.'],
+    ],
+    revisar: 'Actúa como comité de dirección que decide la hoja de ruta de IA de un área de RR. HH. Evalúala con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<hoja_de_ruta>\n[pega aquí las propuestas, su clasificación, el caso de negocio, la adopción, la compra y el caso de estudio]\n</hoja_de_ruta>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita que lo justifique y una mejora concreta.\nAl final, decid qué aprobaríais este trimestre y qué no. No des asesoramiento jurídico: señala.',
+  },
+};
