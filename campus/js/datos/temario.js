@@ -84,7 +84,7 @@ window.TEMARIO = [
     ],
     lecciones: ['07-02', '07-03', '07-05', '07-07'],
     opcionales: ['07-01', '07-04'],
-    archivos: ['m07/api.js', 'm07/evaluaciones.js', 'm07/fiabilidad.js', 'm07/coste-latencia.js', 'm07/seguridad.js', 'm07/desplegar.js', 'm07/prueba.js'] },
+    archivos: ['m07/guia.js', 'm07/api.js', 'm07/evaluaciones.js', 'm07/fiabilidad.js', 'm07/coste-latencia.js', 'm07/seguridad.js', 'm07/desplegar.js', 'm07/prueba.js'] },
   { id: '08', titulo: 'Gobierno, negocio y carrera', lema: 'Hacerlo bien, venderlo y que se note en tu carrera',
     objetivos: [
       'Aplicar el RGPD a proyectos de IA con datos de empleados y candidatos.',

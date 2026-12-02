@@ -1077,5 +1077,15 @@ const BITACORA = [
     ],
     porque: 'Los proyectos de final de ruta son donde se nota si un hábito se ha quedado: el mismo consejo del módulo 01 decide aquí si un flujo es seguro o no.',
     concepto: 'Transferencia: aplicar lo aprendido en un contexto nuevo y más complejo', pilar: null,
+  },  {
+    fecha: '2026-12-02', titulo: 'Módulo 07 en el formato por etapas, con el hilo de hábitos de serie',
+    hicimos: [
+      'Las seis lecciones de «Arquitectura en producción» (cuatro y dos opcionales) pasan al formato por etapas con un solo sistema de principio a fin: el extractor de solicitudes de cambio del dato maestro (datos ficticios), que se mide, aprende a fallar, resiste correos de ataque y se publica y mantiene cuando su modelo anuncia la retirada. Entregable con rúbrica en todas; antes, cinco de seis no lo tenían.',
+      'Apertura y cierre del módulo con diagnóstico de seis preguntas, síntesis, tabla de qué lección aplicar y proyecto: un sistema con IA listo para producción. Tres preguntas nuevas al final de la prueba.',
+      'Fuentes contrastadas de nuevo: el 429 por tope de gasto no trae tiempo de espera y pausa el uso hasta el mes siguiente; el 504 y el 413; los reintentos del SDK (408, 409, 429 y 5xx, de 0,5 a 8 s); los siete motivos de parada; la caché (lectura al 10 %, menos en algunos modelos, y orden herramientas, sistema y mensajes); lotes, obsolescencias y las defensas de la guía contra la inyección (codificar el contenido ajeno, filtrar resultados de herramientas y atacar tu propio sistema).',
+      'Primer módulo migrado con los hábitos base de serie: doce preguntas de recuperación (probar, un cambio por ciclo, diagnosticar, formato, lo externo es dato, permiso mínimo, imponer, contexto justo, nivel más pequeño y dar la fuente).',
+    ],
+    porque: 'Es el módulo que separa una demostración de un sistema en el que una empresa puede confiar: lo que pregunta TI y lo que debe entregar un proveedor.',
+    concepto: 'De piloto a producción: medir, fallar bien, defender y mantener', pilar: null,
   },
 ];
