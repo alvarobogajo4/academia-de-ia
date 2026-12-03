@@ -105,6 +105,8 @@ window.Acceso = (function () {
     // El contenido de las lecciones solo se descarga con sesión (almacén privado)
     const [admin, fallos] = await Promise.all([window.Contenido.esAdmin(cliente(), usuario.id), window.Contenido.cargar(cliente())]);
     usuario.admin = admin; usuario.fallos = fallos;
+    // La guía personal de CV va en un paquete aparte que el almacén solo entrega a administradores
+    if (admin || window.Contenido.local()) await window.Contenido.cargarPersonal(cliente());
     try { await window.Estado.conectar(usuario.id, cliente()); }
     catch (e) { console.warn('Progreso en la nube:', e); }
     window.App.iniciar();

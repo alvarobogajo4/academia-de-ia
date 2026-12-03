@@ -5,6 +5,9 @@
 window.Contenido = (function () {
   const ALMACEN = 'campus';
   const modulos = () => window.TEMARIO.filter((M) => (M.archivos || []).length);
+  // Paquete personal (guía de CV con el perfil real): solo lo descargan los administradores (regla en supabase/privado.sql).
+  const PERSONAL = { id: 'personal', titulo: 'Tu guía personal de CV (solo administradores)', archivos: ['personal/cv-roles.js'], ruta: 'privado/personal.js' };
+  const ruta = (M) => M.ruta || `m${M.id}.js`;
   const local = () => /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('local');
 
   function cargarScript(src) {
@@ -35,6 +38,18 @@ window.Contenido = (function () {
     return fallos;
   }
 
+  // Solo para administradores (acceso.js lo llama tras comprobarlo). Si falla, el campus sigue sin la guía personal.
+  async function cargarPersonal(cliente) {
+    try {
+      if (local()) { for (const f of PERSONAL.archivos) await cargarScript(`lecciones/${f}`); return true; }
+      const { data, error } = await cliente.storage.from(ALMACEN).download(`${PERSONAL.ruta}?v=${Date.now()}`);
+      if (error) throw error;
+      const url = URL.createObjectURL(new Blob([await data.text()], { type: 'text/javascript' }));
+      await cargarScript(url); URL.revokeObjectURL(url);
+      return true;
+    } catch (e) { console.warn('Guía personal:', e); return false; }
+  }
+
   // Une los archivos locales de un módulo en uno solo (solo funciona en tu ordenador, donde están los archivos)
   async function empaquetar(M) {
     let js = `// Contenido del módulo ${M.id} · empaquetado ${new Date().toISOString()}\n`;
@@ -50,7 +65,7 @@ window.Contenido = (function () {
   }
   async function publicar(cliente, M) {
     const js = await empaquetar(M);
-    const { error } = await cliente.storage.from(ALMACEN).upload(`m${M.id}.js`, new Blob([js], { type: 'text/javascript' }), { upsert: true, contentType: 'text/javascript' });
+    const { error } = await cliente.storage.from(ALMACEN).upload(ruta(M), new Blob([js], { type: 'text/javascript' }), { upsert: true, contentType: 'text/javascript' });
     if (error) throw error;
     return js.length;
   }
@@ -59,5 +74,5 @@ window.Contenido = (function () {
     catch { return false; }
   }
 
-  return { cargar, publicar, esAdmin, local, modulos };
+  return { cargar, cargarPersonal, publicar, esAdmin, local, modulos, ruta, personal: PERSONAL };
 })();

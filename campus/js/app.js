@@ -267,7 +267,7 @@ window.App = (function () {
 
   // ---------- Publicar contenido (solo administradores) ----------
   function publicar() {
-    const Ms = window.Contenido.modulos();
+    const Ms = [...window.Contenido.modulos(), window.Contenido.personal];
     raiz.innerHTML = `
       <header class="mb-8 border-b border-linea pb-8">
         <p class="text-sm font-semibold text-accion">Administración</p>
@@ -278,13 +278,13 @@ window.App = (function () {
       <ol class="mt-6 divide-y divide-linea rounded-lg border border-linea">${Ms.map((M) => `
         <li class="flex flex-wrap items-center gap-4 px-5 py-4">
           <span class="font-semibold text-tenue">${M.id}</span>
-          <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${M.titulo}</span><span class="block text-sm text-tenue">${M.archivos.length} archivos → m${M.id}.js</span></span>
+          <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${M.titulo}</span><span class="block text-sm text-tenue">${M.archivos.length} archivos → ${window.Contenido.ruta(M)}</span></span>
           <span data-res="${M.id}" class="text-sm text-tenue"></span>
           <button data-publicar="${M.id}" class="rounded-md bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy2">Publicar</button>
         </li>`).join('')}</ol>
       <p class="mt-6 text-sm text-tenue">Solo funciona desde tu ordenador (donde están los archivos de las lecciones). Los alumnos verán los cambios la próxima vez que entren.</p>`;
     raiz.querySelectorAll('[data-publicar]').forEach((b) => (b.onclick = async () => {
-      const M = window.C.modulo(b.dataset.publicar); const res = raiz.querySelector(`[data-res="${M.id}"]`);
+      const M = Ms.find((x) => x.id === b.dataset.publicar); const res = raiz.querySelector(`[data-res="${M.id}"]`);
       b.disabled = true; res.className = 'text-sm text-tenue'; res.textContent = 'Publicando…';
       try { const n = await window.Contenido.publicar(window.Acceso.cliente(), M); res.className = 'text-sm text-ok'; res.textContent = `Publicado · ${Math.round(n / 1024)} KB`; }
       catch (e) { res.className = 'text-sm text-[#B91C1C]'; res.textContent = e.message; }

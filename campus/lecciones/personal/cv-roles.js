@@ -1,4 +1,5 @@
-// Guía de CV y LinkedIn por familia de rol (contenido protegido: viaja con el módulo 08, solo con sesión).
+// Guía de CV y LinkedIn por familia de rol. PERSONAL: paquete aparte (privado/personal.js) que el almacén solo entrega a administradores
+// (supabase/privado.sql). Separada del módulo 08 el 2026-12-03 para poder invitar a otras personas.
 // Parte del perfil real del alumno (LinkedIn, 2026-11-26). Los [huecos] son resultados que aún hay que medir; nunca datos de la empresa.
 window.CV_ROLES = {
   // Qué te falta fuera de la academia, en tu caso (antes en js/datos/competencias.js, que es público; movido el 2026-11-29)

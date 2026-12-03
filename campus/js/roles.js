@@ -39,7 +39,7 @@ window.VistaRoles = (function () {
   const prioridad1 = () => (propio() && window.CV_ROLES.objetivo ? `Objetivo · ${window.CV_ROLES.objetivo}` : 'Encaje directo');
   const etiquetaPrioridad = (p) => ['', prioridad1(), 'Con algo más de experiencia', 'Opcional o más adelante'][p];
 
-  // Guía de CV y LinkedIn de la familia del rol (window.CV_ROLES, contenido protegido del módulo 08)
+  // Guía de CV y LinkedIn de la familia del rol (window.CV_ROLES: paquete personal, solo administradores)
   function guiaCV(r) {
     const G = window.CV_ROLES && window.CV_ROLES.familias[r.familia];
     if (!G) return '';

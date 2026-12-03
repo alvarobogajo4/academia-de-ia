@@ -1108,4 +1108,14 @@ const BITACORA = [
     porque: 'El proyecto final es la prueba de criterio que junta todo el máster: un caso medido, seguro, gobernado y contado, que se puede enseñar sin datos de la empresa.',
     concepto: 'Del problema al resultado: especificar, diseñar, construir, medir y gobernar', pilar: null,
   },
+  {
+    fecha: '2026-12-03', titulo: 'La guía personal de CV, fuera del módulo 08',
+    hicimos: [
+      'La guía de CV con el perfil real sale del paquete del módulo 08 y pasa a uno propio, privado/personal.js, que solo se descarga si la cuenta es de administrador.',
+      'Nueva regla del almacén: lo que está bajo privado/ solo lo leen los administradores (supabase/privado.sql), con su prueba de dos usuarios que se deshace sola (supabase/prueba-privado.sql).',
+      'El módulo 08 se publica de nuevo sin la guía. El modo entrevista, que es general, se queda en el módulo.',
+    ],
+    porque: 'Ocultar algo en pantalla no lo protege: lo protege que el servidor no lo entregue. Era lo que faltaba para poder invitar a otras personas.',
+    concepto: 'Seguridad en el servidor, no en la interfaz', pilar: null,
+  },
 ];

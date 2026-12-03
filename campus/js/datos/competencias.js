@@ -3,7 +3,7 @@
 // - COMPETENCIAS: 12, comunes a todos los roles.
 // - LECCION_COMPETENCIAS: id de lección → competencias que trabaja (la primera es la principal).
 // - ROLES: cada rol con su familia, nivel realista, prioridad (1 = encaje directo), competencias clave e importantes y qué falta fuera de la academia
-//   (en general, para cualquier persona; la versión personal vive en lecciones/m08/cv-roles.js, protegido).
+//   (en general, para cualquier persona; la versión personal vive en lecciones/personal/cv-roles.js, solo para administradores).
 
 window.COMPETENCIAS = [
   { id: 'C1', titulo: 'Descubrir y priorizar procesos', detalle: 'Mapear un proceso, medir su coste y decidir qué automatizar primero (valor/esfuerzo, BPMN, SIPOC, process mining).' },
