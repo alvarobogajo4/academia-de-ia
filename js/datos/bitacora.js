@@ -1098,4 +1098,14 @@ const BITACORA = [
     porque: 'Es el módulo que convierte saber construir en saber gobernar, convencer y liderar: lo que hace que una empresa confíe en un referente de IA.',
     concepto: 'Gobierno de la IA: permitido, aprobado, adoptado y demostrado', pilar: null,
   },
+  {
+    fecha: '2026-12-03', titulo: 'Módulo 12 en el formato por etapas: el recorrido principal completo',
+    hicimos: [
+      'Las cinco fases del proyecto final pasan al formato por etapas con un hilo común: el asistente de RR. HH. (informe mensual de rotación y buzón de consultas, datos ficticios), o cualquier caso propio que cumpla los mismos criterios. Elegir y especificar, diseñar con un control por riesgo, construir por fases con agentes, medir y evaluar la IA, y gobernar y contar. Entregable con rúbrica en todas; antes, ninguna lo tenía.',
+      'Apertura y cierre del módulo con diagnóstico de cinco preguntas, síntesis, tabla de qué fase aplicar y proyecto: tu caso insignia de principio a fin. Tres preguntas nuevas al final de la prueba.',
+      'Diez preguntas de recuperación de hábitos base, de los módulos 01 a 11. Con este módulo, todo el recorrido principal está en el formato por etapas; solo quedan en el anterior dos lecciones de ampliación del módulo 01 (01.A1 y 01.A2).',
+    ],
+    porque: 'El proyecto final es la prueba de criterio que junta todo el máster: un caso medido, seguro, gobernado y contado, que se puede enseñar sin datos de la empresa.',
+    concepto: 'Del problema al resultado: especificar, diseñar, construir, medir y gobernar', pilar: null,
+  },
 ];

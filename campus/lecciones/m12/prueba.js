@@ -1,4 +1,4 @@
-// Prueba del proyecto final · casos de criterio. c = índice de la respuesta correcta; e = por qué; d = fase y dominio.
+// Prueba del proyecto final · casos de criterio (3 preguntas añadidas al final el 2026-12-03). c = índice de la respuesta correcta; e = por qué; d = fase y dominio.
 window.PRUEBAS_V5['12'] = {
   aprobado: 70,
   preguntas: [
@@ -20,5 +20,14 @@ window.PRUEBAS_V5['12'] = {
     { d: '12.5 · D1', p: 'En la entrevista te preguntan por qué no entrenaste un modelo. ¿Mejor respuesta?',
       o: ['«No sabía cómo»', '«Las políticas caben en contexto; con proyecto y citas era más simple, barato y verificable, y lo medí»', '«Es caro»', '«No hacía falta pensar en ello»'], c: 1,
       e: 'Decisión con criterio y evidencia.' },
+    { d: '12.4 · D5', p: 'Un requisito pedía al menos un 90 % de acierto y la evaluación da un 88 %. ¿Qué pones en el acta?',
+      o: ['Que pasa, porque está muy cerca', 'Pendiente, con el patrón de fallos y un plan para volver a medir', 'Cambias el requisito a 85 %', 'Nada: no hace falta acta'], c: 1,
+      e: 'Lo que no pasa se dice, con plan; mover la meta después de medir invalida la aceptación.' },
+    { d: '12.3 · D5', p: '¿Qué hace útil una exportación ficticia para el proyecto?',
+      o: ['Que use nombres de compañeros para que parezca real', 'La forma de la real, nadie real y errores sembrados que el sistema debe detectar', 'Que sea muy pequeña', 'Que no tenga fechas'], c: 1,
+      e: 'Los casos sembrados son la evidencia de que el sistema detecta errores, sin exponer a nadie.' },
+    { d: '12.5 · D1', p: '¿Qué hace que el proyecto funcione sin ti?',
+      o: ['Que los avisos de error te lleguen a ti', 'Ficha por parte, responsable y suplente, cuentas de servicio, avisos al equipo y revisión mensual', 'Que nadie lo toque', 'Tenerlo en tu ordenador'], c: 1,
+      e: 'Un sistema que depende de una persona deja de funcionar cuando esa persona no está.' },
   ],
 };

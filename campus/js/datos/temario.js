@@ -136,7 +136,7 @@ window.TEMARIO = [
       'Dejarlo gobernado y contarlo en 5 minutos, en LinkedIn y en una entrevista.',
     ],
     lecciones: ['12-01', '12-02', '12-03', '12-04', '12-05'],
-    archivos: ['m12/fase1-especificar.js', 'm12/fase2-disenar.js', 'm12/fase3-construir.js', 'm12/fase4-medir.js', 'm12/fase5-presentar.js', 'm12/prueba.js'] },
+    archivos: ['m12/guia.js', 'm12/fase1-especificar.js', 'm12/fase2-disenar.js', 'm12/fase3-construir.js', 'm12/fase4-medir.js', 'm12/fase5-presentar.js', 'm12/prueba.js'] },
 ];
 
 // Bloques del máster (v7.1): agrupan los módulos en el orden de estudio de la ruta (RUTA en js/plan.js).

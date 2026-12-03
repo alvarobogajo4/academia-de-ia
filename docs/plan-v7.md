@@ -165,6 +165,7 @@ Cada fallo en una pieza va al repaso espaciado (como ya hace «Decide tú»).
 | 4h | **Módulo 09 completo 2026-11-29** (7 lecciones, apertura y cierre; Microsoft, OWASP 2026 y NIST contrastados de nuevo) | Playwright: 42 pantallas y 35 ejercicios sin errores, móvil y oscuro |
 | 4i | **Módulo 07 completo 2026-12-02** (4 lecciones y 2 opcionales, apertura y cierre; un solo sistema de principio a fin; errores, límites, caché, lotes, obsolescencias e inyección contrastados de nuevo; hábitos base de serie) | Playwright: 36 pantallas y 34 ejercicios sin errores, móvil y oscuro |
 | 4j | **Módulo 08 completo 2026-12-02** (7 lecciones, apertura y cierre; hilo: la cartera de IA del área; AI Act, RDL 39/2026 y AEPD contrastados de nuevo; hábitos base de serie; la guía de CV protegida no se toca) | Playwright: 42 pantallas y 35 ejercicios sin errores, móvil y oscuro |
+| 4k | **Módulo 12 completo 2026-12-03** (5 fases del proyecto final, apertura y cierre; hilo: el asistente de RR. HH. o un caso propio; entregable con rúbrica en cada fase; hábitos base de serie). **Con él, todo el recorrido principal está en v7**; quedan en v6 las ampliaciones 01.A1 y 01.A2 | Playwright: 30 pantallas y 25 ejercicios sin errores, móvil y oscuro |
 | 4 | Resto de módulos, por orden de la ruta (01, 03, 04, 05, 10, 06…) | Un módulo por bloque de trabajo, y se publica al terminarlo |
 
 Riesgo principal: **84 lecciones** son mucho trabajo. Hay que priorizar los módulos que más se estudian y no migrar las lecciones opcionales hasta el final.
