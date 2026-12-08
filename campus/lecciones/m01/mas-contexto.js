@@ -123,7 +123,7 @@ window.LECCIONES_V5['01-03'] = {
       ] },
       porDentro: [
         'El resumen funciona porque conserva la <strong>señal</strong> (lo decidido) y descarta el <strong>ruido</strong> (los intentos fallidos, las versiones antiguas, las cifras de otras tareas). Es lo que Claude Code hace de forma automática cuando compacta una conversación larga.',
-        'Los subagentes llevan la idea más lejos: exploran con su propio contexto, que puede ser muy grande, y devuelven a la conversación principal solo un resumen corto. La conversación principal se mantiene limpia. Lo verás a fondo en la lección 06.4.',
+        'Los subagentes llevan la idea más lejos: exploran con su propio contexto, que puede ser muy grande, y devuelven a la conversación principal solo un resumen corto. La conversación principal se mantiene limpia. Lo verás a fondo en la lección 06.5.',
       ],
       dilo: {
         termino: 'Compactación', en: 'compaction',
@@ -216,7 +216,7 @@ window.LECCIONES_V5['01-03'] = {
   ],
   masAlla: [
     ['De ingeniería de prompts a ingeniería de contexto', 'Anthropic presenta la ingeniería de contexto como el paso siguiente: no solo escribir bien la petición, sino decidir qué información entra en cada momento, incluidas instrucciones, herramientas, ejemplos e historial.'],
-    ['Subagentes y contexto limpio', 'Un subagente explora con su propio contexto y devuelve un resumen corto. El artículo menciona resúmenes de unos pocos miles de tokens frente a exploraciones mucho mayores (lección 06.4).'],
+    ['Subagentes y contexto limpio', 'Un subagente explora con su propio contexto y devuelve un resumen corto. El artículo menciona resúmenes de unos pocos miles de tokens frente a exploraciones mucho mayores (lección 06.5).'],
     ['Las herramientas también ocupan', 'En un agente, las definiciones de herramientas y sus resultados también consumen contexto. Un agente con veinte herramientas que no necesita tiene menos atención para la tarea.'],
   ],
   glosario: [

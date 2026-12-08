@@ -1,11 +1,11 @@
-// Lección 06.5 · Skills para agentes — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 06.6 · Skills para agentes — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: el procedimiento de limpieza de las exportaciones del sistema de RR. HH., copiado en cuatro CLAUDE.md.
 // Fuentes verificadas el 2026-11-27: Claude Code · Skills (carpeta con SKILL.md; el cuerpo se carga solo al usarse; .claude/skills,
 // ~/.claude/skills y plugins; disable-model-invocation, user-invocable, context: fork, allowed-tools, paths, $ARGUMENTS; SKILL.md
 // de menos de 500 líneas; estándar abierto Agent Skills; .claude/commands sigue funcionando) y Subagents (el campo skills inyecta
 // el contenido completo, no solo la descripción).
 window.LECCIONES_V5['06-05'] = {
-  id: '06-05', modulo: '06', orden: 5, formato: 7,
+  id: '06-05', modulo: '06', orden: 6, formato: 7,
   titulo: 'Skills para agentes',
   subtitulo: 'Procedimientos empaquetados que el agente carga solo cuando los necesita',
   minutos: 26, minPractica: 30, dominios: ['D2'],
@@ -18,7 +18,7 @@ window.LECCIONES_V5['06-05'] = {
   apertura: {
     encargo: [
       'Cada exportación del sistema de RR. HH. necesita la misma <strong>limpieza</strong> antes de analizarla: fechas que vienen como texto, códigos de centro que hay que traducir, altas duplicadas por cambios de sociedad, columnas que sobran. Son <strong>doce pasos</strong>.',
-      'Los has escrito en el CLAUDE.md de cuatro proyectos distintos (rotación, absentismo, clima y formación). Hoy descubres que ya no coinciden: en dos de ellos actualizaste la tabla de centros y en los otros no. Y tu subagente revisor de cifras (lección 06.4) no conoce ninguno.',
+      'Los has escrito en el CLAUDE.md de cuatro proyectos distintos (rotación, absentismo, clima y formación). Hoy descubres que ya no coinciden: en dos de ellos actualizaste la tabla de centros y en los otros no. Y tu subagente revisor de cifras (lección 06.5) no conoce ninguno.',
     ],
     preguntas: [
       { tipo: 'elegir', diferida: true, p: '¿Dónde debería vivir el procedimiento de limpieza?',

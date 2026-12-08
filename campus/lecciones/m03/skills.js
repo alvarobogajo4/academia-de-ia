@@ -325,7 +325,7 @@ window.LECCIONES_V5['03-04'] = {
     ['¿Cómo consigue un equipo que todos usen el mismo procedimiento?', 'Con una skill repartida por los propietarios a toda la organización.'],
   ],
   masAlla: [
-    ['Las mismas skills en Claude Code', 'Las skills siguen el mismo formato en Claude Code, donde además se pueden lanzar con /nombre y equipar a subagentes (lección 06.5).'],
+    ['Las mismas skills en Claude Code', 'Las skills siguen el mismo formato en Claude Code, donde además se pueden lanzar con /nombre y equipar a subagentes (lección 06.6).'],
     ['Skills en los complementos de Office', 'Según el centro de ayuda, las skills también se aplican en los complementos de Claude para Excel, PowerPoint, Word y Outlook.'],
     ['La skill de marca', 'Un caso muy común es la skill de estilo corporativo: tipografías, colores y tono de la empresa para todos los documentos. Lo verás en la lección 03.5.'],
   ],

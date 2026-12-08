@@ -252,7 +252,7 @@ window.LECCIONES_V5['07-02'] = {
   ],
   masAlla: [
     ['Validar al corrector', 'Un modelo que corrige también se equivoca. Compara sus notas con las de una persona en una muestra antes de fiarte de él a escala, y dale rúbricas detalladas con salidas acotadas.'],
-    ['Evaluar agentes', 'En agentes, evalúa tareas completas de varios pasos con resultado comprobable y lee las transcripciones para entender por qué fallan (lecciones 06.2 y 10.3).'],
+    ['Evaluar agentes', 'En agentes, evalúa tareas completas de varios pasos con resultado comprobable y lee las transcripciones para entender por qué fallan (lecciones 06.3 y 10.3).'],
     ['Datos de las pruebas', 'Un conjunto de casos con comentarios o solicitudes reales identificables es un fichero de datos personales más, y se copia mucho. Seudonimízalo antes o constrúyelo con datos ficticios.'],
   ],
   glosario: [

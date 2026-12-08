@@ -196,7 +196,7 @@ window.LECCIONES_V5['04-05'] = {
       ['Existe un conector oficial', 'Úsalo antes que uno de terceros.'],
       ['Necesitas solo consultar', 'Credenciales de solo lectura en el sistema.'],
       ['Hay datos personales', 'Vistas agregadas sin columnas identificativas.'],
-      ['Necesitas tu propio servidor', 'Diseña sus herramientas con la lección 06.6.'],
+      ['Necesitas tu propio servidor', 'Diseña sus herramientas con la lección 06.7.'],
     ] },
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Ficha de revisión de un servidor MCP', uso: 'Antes de conectar cualquier servidor.',
@@ -210,7 +210,7 @@ window.LECCIONES_V5['04-05'] = {
     ['¿Dónde se pone el límite fuerte de acceso?', 'En el propio sistema: una cuenta de servicio de solo lectura sobre vistas sin datos personales.'],
   ],
   masAlla: [
-    ['MCP en Claude Code: ámbitos', 'Un servidor se añade con uno de tres ámbitos: local (solo tú, en este proyecto), project (en el archivo .mcp.json del repositorio, para todo el equipo) o user (tú, en todos tus proyectos). También puedes darlo solo a subagentes concretos (lección 06.4).'],
+    ['MCP en Claude Code: ámbitos', 'Un servidor se añade con uno de tres ámbitos: local (solo tú, en este proyecto), project (en el archivo .mcp.json del repositorio, para todo el equipo) o user (tú, en todos tus proyectos). También puedes darlo solo a subagentes concretos (lección 06.5).'],
     ['Claves fuera del repositorio', 'En .mcp.json puedes escribir ${NOMBRE_VARIABLE} en lugar de una clave: se sustituye al arrancar y la clave no queda en el repositorio.'],
     ['Muchos servidores sin llenar el contexto', 'Claude Code puede cargar las definiciones de las herramientas solo cuando hacen falta, en lugar de todas al inicio. Aun así, conecta solo los servidores que uses.'],
   ],

@@ -1,6 +1,6 @@
 // Lección 12.2 · Fase 2 del proyecto final — formato v7 (docs/plan-v7.md; migrada el 2026-12-03).
 // Hilo: el asistente de RR. HH. (datos ficticios) pasa de la especificación al diseño, con la seguridad desde el principio.
-// Integra 06.1-06.2, 07.3, 09.2-09.4 y 11.1-11.6.
+// Integra 06.1-06.3, 07.3, 09.2-09.4 y 11.1-11.6.
 window.LECCIONES_V5['12-02'] = {
   id: '12-02', modulo: '12', orden: 2, formato: 7,
   titulo: 'Fase 2 · Diseñar la arquitectura y la seguridad',
@@ -229,7 +229,7 @@ window.LECCIONES_V5['12-02'] = {
   ],
   masAlla: [
     ['Si no tienes Power Automate en casa', 'Para el portafolio puedes documentar el diseño del flujo y construirlo en el entorno que te permita tu empresa con datos ficticios, o simular el flujo con un artefacto o un script; lo que se evalúa es el diseño, los controles y las cifras.'],
-    ['Patrones de agentes', 'P2 es una cadena con un enrutador (lección 06.2): clasificar, luego un camino por categoría. Nombrar el patrón en la entrevista demuestra que conoces el oficio.'],
+    ['Patrones de agentes', 'P2 es una cadena con un enrutador (lección 06.3): clasificar, luego un camino por categoría. Nombrar el patrón en la entrevista demuestra que conoces el oficio.'],
   ],
   glosario: [
     ['Modelo de amenazas', 'Análisis de qué podría salir mal en un sistema y cómo se evita.'],

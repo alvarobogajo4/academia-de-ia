@@ -6,7 +6,7 @@
 //   ordenar   { tipo, p, pasos: [[texto, porqué]] }   (en el orden correcto; se muestran barajados)
 //   detectar  { tipo, p, lineas: [..], fallo: índice, porque, arreglo }
 //   mejorar   { tipo, p, original, modelo, mira: [..] }
-// Formato v8 (piloto 2026-12-08, lección 06.2):
+// Formato v8 (piloto 2026-12-08, lección 06.3):
 //   escenario { tipo, p, datos: [[variable, valor]], o: [[texto, correcta, porqué]], experto }  (decisión con varias variables)
 //   auditar   { tipo, p, lineas: [..], fallos: [[índice, porqué, arreglo]] }  (varios fallos escondidos en un prompt o diseño)
 window.Interactivos = (function () {

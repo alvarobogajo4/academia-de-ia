@@ -1,4 +1,4 @@
-// Lección 06.2 · Patrones de orquestación — PILOTO del formato v8 «caso de empresa primero» (2026-12-08).
+// Lección 06.3 · Patrones de orquestación — PILOTO del formato v8 «caso de empresa primero» (2026-12-08).
 // Pedido por el alumno: más profundidad en lo que se decide, casos resueltos completos para leer sin gastar tokens,
 // prompts profesionales enteros, escenarios de decisión difíciles y auditorías. Cuatro sectores: finanzas, mercados,
 // educación y RR. HH. Todos los datos son ficticios.
@@ -12,7 +12,7 @@
 //   la mayoría de tareas de código; evaluar con unas 20 consultas reales y un juez con rúbrica.
 // - Claude Code · Subagents: contexto propio, description decide la delegación, tools, model y maxTurns.
 window.LECCIONES_V5['06-02'] = {
-  id: '06-02', modulo: '06', orden: 2, formato: 7,
+  id: '06-02', modulo: '06', orden: 3, formato: 7,
   titulo: 'Patrones de orquestación',
   subtitulo: 'Cómo se combinan varias llamadas al modelo o varios agentes, cuándo compensa cada forma y cuánto cuesta',
   minutos: 58, minPractica: 60, dominios: ['D1', 'D2'],
@@ -50,7 +50,7 @@ window.LECCIONES_V5['06-02'] = {
       pregunta: '¿Qué tres preguntas deciden el patrón?',
       problema: 'Cuatro clientes, cuatro peticiones de «un agente». Antes de diseñar nada necesitas una forma rápida y defendible de decidir qué necesita cada uno.',
       idea: [
-        'Anthropic distingue dos familias. En los <strong>flujos</strong> (workflows), el orden de los pasos lo fijas tú en el diseño. En los <strong>agentes</strong>, el modelo decide en cada momento qué hacer y qué herramienta usar. Entre «una llamada bien preparada» y «un agente autónomo» hay una escalera de patrones, y cada escalón añade llamadas, coste, tiempo y formas nuevas de fallar.',
+        'En la lección 06.1 viste la escalera de autonomía: llamada, flujo, agente acotado y agente autónomo. Esta lección abre los escalones del medio. Dentro de «flujo» hay varias formas de combinar llamadas (cadena, enrutador, paralelo, evaluador) y, cuando el reparto lo decide el modelo, el orquestador con trabajadores, que ya es un sistema de varios agentes. Cada forma añade llamadas, coste, tiempo y maneras nuevas de fallar.',
         'La regla de oro es <strong>la solución más simple que funcione</strong>, y subir de escalón solo cuando una evaluación demuestre que mejora el resultado. Tres preguntas te sitúan en la escalera: ¿se conocen los pasos de antemano?, ¿hay partes independientes o tipos de entrada distintos?, ¿hay un criterio de calidad que se pueda comprobar?',
       ],
       visual: { tipo: 'tabla', titulo: 'Las tres preguntas', ancho: 700, cab: ['Pregunta', 'Si la respuesta es sí', 'Si es no'], filas: [
@@ -69,11 +69,11 @@ window.LECCIONES_V5['06-02'] = {
          'cada encargo, el escalón más bajo que lo resuelve, con su motivo.'],
       ] },
       dilo: {
-        termino: 'Flujo frente a agente', en: 'workflow vs. agent',
-        define: 'En un flujo, el código fija el orden de las llamadas al modelo y de las herramientas; en un agente, el modelo decide de forma dinámica qué hacer en cada paso hasta cumplir el objetivo.',
-        equipo: 'Si sabemos los pasos, los fijamos nosotros; solo dejamos decidir a la IA cuando los pasos dependen de lo que encuentre.',
-        tecnico: 'Workflow con rutas predefinidas salvo que la tarea sea abierta; el agente queda para trayectorias no predecibles, con condición de parada.',
-        direccion: 'Usamos la opción más barata y controlable que da el resultado; la autonomía se paga en coste y en riesgo.',
+        termino: 'Patrón de orquestación', en: 'orchestration pattern',
+        define: 'Forma probada de combinar varias llamadas al modelo o varios agentes (cadena, enrutador, paralelo, orquestador con trabajadores, evaluador), elegida según la forma de la tarea: pasos conocidos, tipos de entrada, partes independientes o criterio de calidad.',
+        equipo: 'No montamos «un agente»: elegimos cómo encadenar o repartir el trabajo según cómo es la tarea.',
+        tecnico: 'Selección de patrón por estructura de la tarea (chaining, routing, sectioning/voting, orchestrator-workers, evaluator-optimizer), con el coste en llamadas y tokens de cada opción.',
+        direccion: 'Cada proceso se resuelve con la combinación más simple que da el resultado, y sabemos lo que cuesta.',
       },
       comprueba: [
         { tipo: 'escenario', p: 'Una gestora quiere responder las preguntas de sus 40 clientes sobre el folleto de un fondo.',
@@ -239,7 +239,7 @@ window.LECCIONES_V5['06-02'] = {
       ] },
       porDentro: [
         'En el sistema de investigación de Anthropic, un orquestador con trabajadores en paralelo superó en un <strong>90,2 %</strong> a un único agente en su evaluación interna. Pero también registraron el fallo contrario: al principio el orquestador lanzaba 50 trabajadores para preguntas simples. Por eso el prompt del orquestador lleva <strong>reglas explícitas de esfuerzo</strong>.',
-        'En Claude Code, los trabajadores pueden ser <strong>subagentes</strong>: cada uno con su propio contexto, sus herramientas y su modelo. Claude decide cuándo delegar leyendo su <code>description</code>, y <code>maxTurns</code> limita cuántos turnos puede gastar cada uno. Lo verás a fondo en la lección de subagentes.',
+        'En Claude Code, los trabajadores pueden ser <strong>subagentes</strong>: cada uno con su propio contexto, sus herramientas y su modelo. Claude decide cuándo delegar leyendo su <code>description</code>, y <code>maxTurns</code> limita cuántos turnos puede gastar cada uno. Lo verás a fondo en la lección 06.5, Subagentes.',
       ],
       recorrido: {
         titulo: 'El plan de formación, del diagnóstico a la propuesta',
@@ -519,6 +519,20 @@ window.LECCIONES_V5['06-02'] = {
     ],
     plantilla: 'Encargo a un trabajador',
   },
+  entrevista: [
+    ['Diseña un sistema que procese 300 facturas de proveedores al mes. ¿Qué arquitectura propones?',
+     'Una cadena, no un agente: extracción del modelo con un contrato JSON y null si falta, puertas en código (cuadre de base más IVA con el total, NIF en el maestro, duplicados, pedido existente), un enrutador con confianza solo para las excepciones, la cuenta contable desde el maestro en código y la aprobación de una persona. El modelo lee; el código comprueba y decide el camino; las personas resuelven lo que tiene consecuencias. Mediría el porcentaje de facturas sin incidencia y el tiempo humano por factura.',
+     'Que separes lo que hace el modelo de lo que debe ser determinista, y que pienses en controles y métricas.'],
+    ['¿Cuándo usarías un orquestador con trabajadores en lugar de paralelizar?',
+     'Cuando las subtareas no se conocen de antemano y salen de la propia entrada. Si las conozco, paralelizo por secciones, que es más barato y predecible. Y si las partes dependen unas de otras o necesitan el mismo contexto, no reparto: varios agentes empeoran el resultado. Un sistema de varios agentes cuesta del orden de 15 veces los tokens de un chat, así que solo lo uso en tareas que lo valgan.',
+     'La diferencia entre los dos patrones y el criterio de coste y dependencias.'],
+    ['¿Cómo evitas que un orquestador lance demasiados trabajadores o que dupliquen trabajo?',
+     'Con reglas de esfuerzo explícitas en su prompt (tarea simple, un trabajador; comparación, de dos a cuatro; un máximo fijo) y con encargos estructurados: objetivo, entrada acotada, formato de salida común, límites de lo que no es suyo y fuentes permitidas. Antes de sintetizar, el orquestador revisa solapes y huecos. Es lo que Anthropic aprendió en su sistema de investigación.',
+     'Que conozcas los fallos reales de los sistemas multiagente y cómo se previenen.'],
+    ['¿Cuándo compensa un evaluador-optimizador?',
+     'Cuando hay criterios de calidad comprobables y la revisión mejora el resultado de forma medible. Lo exacto se comprueba antes en código; el evaluador va en una llamada separada, con criterios escritos y un máximo de vueltas, y si no aprueba pasa a una persona. Sin criterios ni límite, solo gasta.',
+     'Que sepas acotar los bucles y separar lo que necesita juicio de lo que es exacto.'],
+  ],
   esencial: {
     resumen: [
       'Flujos (el orden lo fijas tú) frente a agentes (lo decide el modelo): la solución más simple que funcione, y subir solo si una evaluación lo justifica.',
@@ -563,8 +577,8 @@ window.LECCIONES_V5['06-02'] = {
   ],
   masAlla: [
     ['Cómo lo evaluó Anthropic', 'Para su sistema de investigación empezaron con unas 20 consultas reales: con efectos grandes, una muestra pequeña ya enseña mucho. Usaron un juez con rúbrica (exactitud, citas, completitud, calidad de fuentes y eficiencia de herramientas) y revisión humana para lo raro. Es la misma idea que el conjunto de evaluación de la lección 07.1.'],
-    ['Equipos de agentes en Claude Code', 'Además de los subagentes, Claude Code tiene «equipos de agentes» experimentales y desactivados por defecto: varias instancias que se escriben entre sí y comparten una lista de tareas. Cuestan más tokens que los subagentes; la documentación recomienda empezar con 3 a 5 compañeros. Lo verás en la lección de subagentes.'],
-    ['De patrón a agente', 'El agente es el último escalón: el modelo decide los pasos en un bucle con herramientas. Lo verás en «Por dentro de un agente»; si un orquestador con trabajadores ya resuelve la tarea, no necesitas más autonomía.'],
+    ['Equipos de agentes en Claude Code', 'Además de los subagentes, Claude Code tiene «equipos de agentes» experimentales y desactivados por defecto: varias instancias que se escriben entre sí y comparten una lista de tareas. Cuestan más tokens que los subagentes; la documentación recomienda empezar con 3 a 5 compañeros. Lo verás en la lección 06.5, Subagentes.'],
+    ['De patrón a agente', 'El agente es el último escalón: el modelo decide los pasos en un bucle con herramientas (lección 06.2). Cada trabajador de un orquestador es, por dentro, ese mismo bucle con sus herramientas y su condición de parada; si un orquestador con trabajadores ya resuelve la tarea, no necesitas más autonomía.'],
   ],
   glosario: [
     ['Flujo (workflow)', 'Sistema en el que el código fija el orden de las llamadas al modelo y de las herramientas.'],

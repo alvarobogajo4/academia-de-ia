@@ -42,7 +42,7 @@ window.LECCIONES_V5['07-07'] = {
       ],
       porDentro: [
         'Que sea reproducible también sirve para volver atrás: si una versión falla, se publica la anterior desde el repositorio. Y deja rastro: cada publicación corresponde a un cambio con fecha y autor.',
-        'Las comprobaciones del script son tus candados: si mañana alguien añade un archivo con una clave, la publicación se detiene sola. Es la misma idea que un hook (lección 06.7), aplicada al despliegue.',
+        'Las comprobaciones del script son tus candados: si mañana alguien añade un archivo con una clave, la publicación se detiene sola. Es la misma idea que un hook (lección 06.8), aplicada al despliegue.',
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['Copiar la carpeta al servidor a mano; una vez se subió el .env con la clave.',

@@ -325,7 +325,7 @@ window.LECCIONES_V5['01-05'] = {
   masAlla: [
     ['Refinar preguntando', 'Otra técnica de la guía: usar las respuestas de Claude como base para preguntas de seguimiento que comprueben o amplíen lo dicho, detectando incoherencias.'],
     ['Una segunda mirada independiente', 'Para lo más importante, pide la revisión en una conversación nueva, sin el texto original, solo con la fuente y las afirmaciones a comprobar. Así la revisión no hereda los sesgos de quien lo escribió.'],
-    ['De la lección al procedimiento', 'Si verificas siempre igual (las mismas comprobaciones para cada informe), conviértelo en una skill de verificación de cifras: se repetirá igual cada vez (lección 06.5).'],
+    ['De la lección al procedimiento', 'Si verificas siempre igual (las mismas comprobaciones para cada informe), conviértelo en una skill de verificación de cifras: se repetirá igual cada vez (lección 06.6).'],
   ],
   glosario: [
     ['Calibración de la confianza', 'Ajustar cuánto te fías de un resultado según la procedencia de cada dato y la consecuencia de un error.'],

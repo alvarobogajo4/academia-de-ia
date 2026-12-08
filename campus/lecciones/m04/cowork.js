@@ -63,7 +63,7 @@ window.LECCIONES_V5['04-04'] = {
           o: [
             ['Una pregunta rápida sobre cómo se calcula la rotación', false, 'Es una respuesta, no un trabajo de varios pasos: basta preguntar.'],
             ['Unir 24 exportaciones, calcular horas extra por área y preparar un Excel y una presentación', true, 'Varios pasos con tus archivos y un resultado concreto.'],
-            ['Un proyecto de código que vas a mantener durante meses', false, 'Para eso está Claude Code (lección 06.3), con git y pruebas.'],
+            ['Un proyecto de código que vas a mantener durante meses', false, 'Para eso está Claude Code (lección 06.4), con git y pruebas.'],
           ] },
       ],
       llevate: 'La misma conversación se convierte en agente: describes el resultado y Claude planifica y ejecuta los pasos, en la nube o en las carpetas que conectas.',
@@ -201,7 +201,7 @@ window.LECCIONES_V5['04-04'] = {
       ['Ya la has hecho varias veces sin problemas', 'Auto, si tu empresa lo permite.'],
       ['Necesita internet', 'Solo sitios de confianza.'],
       ['Necesita el uso del ordenador', 'Activarlo solo entonces y vigilar.'],
-      ['Es un proyecto de código', 'Claude Code (lección 06.3).'],
+      ['Es un proyecto de código', 'Claude Code (lección 06.4).'],
     ] },
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'agente', nombre: 'Encargo a Claude con archivos', uso: 'Tareas de varios pasos con tus archivos.',

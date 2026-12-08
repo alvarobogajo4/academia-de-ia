@@ -13,7 +13,9 @@ window.VistaEntrevista = (function () {
   }
 
   function banco() {
-    const ent = (window.ENTREVISTA || []).map((q) => ({ ...q, origen: 'Entrevista' }));
+    // Banco general (módulo 08) + preguntas de entrevista de cada tema (formato v8: L.entrevista)
+    const deTemas = Object.values(window.LECCIONES_V5).flatMap((L) => (L.entrevista || []).map(([p, r]) => ({ p, r, l: L.id, t: `Tema ${window.C.etiqueta(L)}` })));
+    const ent = [...(window.ENTREVISTA || []), ...deTemas].map((q) => ({ ...q, origen: 'Entrevista' }));
     const rep = Object.values(window.LECCIONES_V5).flatMap((L) => (L.repaso || []).map(([p, r]) => ({ p, r, l: L.id, t: `Lección ${window.C.etiqueta(L)}`, origen: 'Repaso' })));
     const todo = fuente === 'entrevista' ? ent : fuente === 'repaso' ? rep : [...ent, ...rep];
     const R = rolSel && window.ROLES.find((r) => r.id === rolSel);

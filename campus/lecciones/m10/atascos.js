@@ -116,7 +116,7 @@ window.LECCIONES_V5['10-06'] = {
       pregunta: '¿Cómo evito tener que corregir lo mismo cada semana?',
       problema: 'Por tercera vez en una semana, Claude modifica el archivo de datos de prueba que no debía tocar. Siempre se lo has dicho en el mensaje.',
       idea: [
-        'Un fallo que se repite no se corrige en el mensaje: se hace <strong>permanente</strong>. Si es una información que siempre falta, va a <strong>CLAUDE.md</strong> (corto). Si es un procedimiento, a una <strong>skill</strong>. Y si es algo que <strong>no puede pasar nunca</strong>, a un <strong>candado</strong>: un permiso deny o un hook que lo bloquee (lecciones 06.7 y 06.8).',
+        'Un fallo que se repite no se corrige en el mensaje: se hace <strong>permanente</strong>. Si es una información que siempre falta, va a <strong>CLAUDE.md</strong> (corto). Si es un procedimiento, a una <strong>skill</strong>. Y si es algo que <strong>no puede pasar nunca</strong>, a un <strong>candado</strong>: un permiso deny o un hook que lo bloquee (lecciones 06.8 y 06.9).',
         'La diferencia es de fondo. Lo que está en el mensaje o en CLAUDE.md es orientación: el modelo normalmente la sigue, pero puede no hacerlo. Un hook o un permiso lo impone el sistema, siga o no la instrucción. Y al resolverlo, <strong>anótalo</strong>: síntoma, causa y arreglo.',
       ],
       porDentro: [

@@ -71,12 +71,12 @@ window.LECCIONES_V5['06-09'] = {
       pregunta: '¿Qué tareas puedo hacer a la vez?',
       problema: 'Además de las dos tareas, tienes otras tres pendientes. Te tienta lanzar cinco worktrees a la vez.',
       idea: [
-        'Paraleliza solo lo <strong>independiente</strong>: tareas que no tocan los mismos archivos. Si las dos cambian el mismo script, al unirlas habrá <strong>conflictos</strong> que resolver a mano. Es la paralelización por secciones de la lección 06.2, aplicada a sesiones de Claude.',
+        'Paraleliza solo lo <strong>independiente</strong>: tareas que no tocan los mismos archivos. Si las dos cambian el mismo script, al unirlas habrá <strong>conflictos</strong> que resolver a mano. Es la paralelización por secciones de la lección 06.3, aplicada a sesiones de Claude.',
         'Y no lances más sesiones de las que puedes <strong>revisar</strong>. Dos agentes trabajando a la vez significa dos conjuntos de cambios que debes entender antes de unir. Al principio, dos o tres como máximo.',
       ],
       porDentro: [
-        'Un uso menos obvio: <strong>dos enfoques de la misma tarea</strong> en dos worktrees, y te quedas con el mejor. Es la votación de la lección 06.2, aplicada a código: dos soluciones independientes y una comparación con criterios escritos.',
-        'Un subagente también puede trabajar en su propio worktree con <strong>isolation: worktree</strong> en su definición (lección 06.4): útil cuando va a hacer cambios arriesgados que quieres revisar aparte.',
+        'Un uso menos obvio: <strong>dos enfoques de la misma tarea</strong> en dos worktrees, y te quedas con el mejor. Es la votación de la lección 06.3, aplicada a código: dos soluciones independientes y una comparación con criterios escritos.',
+        'Un subagente también puede trabajar en su propio worktree con <strong>isolation: worktree</strong> en su definición (lección 06.5): útil cuando va a hacer cambios arriesgados que quieres revisar aparte.',
       ],
       dilo: {
         termino: 'Conflicto de fusión', en: 'merge conflict',
@@ -110,7 +110,7 @@ window.LECCIONES_V5['06-09'] = {
         'Después unes a main <strong>de una en una</strong>, volviendo a ejecutar las pruebas tras cada unión: la segunda rama se une sobre una main que ya incluye la primera. Y cuando termines, elimina los worktrees que ya no uses.',
       ],
       porDentro: [
-        'Unir de una en una con pruebas entre medias es la misma idea que las puertas de una cadena (lección 06.2): si algo se rompe al unir la segunda rama, sabes que es la combinación de las dos, no cualquiera de ellas por separado.',
+        'Unir de una en una con pruebas entre medias es la misma idea que las puertas de una cadena (lección 06.3): si algo se rompe al unir la segunda rama, sabes que es la combinación de las dos, no cualquiera de ellas por separado.',
       ],
       dilo: {
         termino: 'Revisión de código', en: 'code review',
@@ -204,7 +204,7 @@ window.LECCIONES_V5['06-09'] = {
   ],
   masAlla: [
     ['Más detalle en su página', 'La documentación de Claude Code tiene una página propia de worktrees con la limpieza, el archivo .worktreeinclude y cómo usar otros sistemas de control de versiones.'],
-    ['Paralelo con evaluación', 'Dos worktrees con dos enfoques de la misma tarea, y un tercer paso que compara ambos con criterios escritos: es la votación de la lección 06.2, aplicada a código.'],
+    ['Paralelo con evaluación', 'Dos worktrees con dos enfoques de la misma tarea, y un tercer paso que compara ambos con criterios escritos: es la votación de la lección 06.3, aplicada a código.'],
   ],
   glosario: [
     ['Worktree', 'Copia de trabajo adicional de un repositorio git, en su propia rama.'],

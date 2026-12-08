@@ -1,10 +1,10 @@
-// Lección 06.3 · Claude Code — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 06.4 · Claude Code — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: el script del informe de rotación da en marzo una cifra que no cuadra con el sistema de RR. HH.
 // Fuentes verificadas el 2026-11-27: Claude Code · Overview (terminal, VS Code, JetBrains, app de escritorio y web; en Windows
 // nativo se recomienda Git for Windows para usar Bash, si no usa PowerShell), Permissions (modos default/manual, acceptEdits,
 // plan, auto, dontAsk y bypassPermissions; bypassPermissions no pregunta ni siquiera al escribir en .git o .claude) y Best practices.
 window.LECCIONES_V5['06-03'] = {
-  id: '06-03', modulo: '06', orden: 3, formato: 7,
+  id: '06-03', modulo: '06', orden: 4, formato: 7,
   titulo: 'Claude Code',
   subtitulo: 'Un agente que trabaja en tu proyecto: lee, ejecuta, edita y comprueba, con el nivel de permiso que tú eliges',
   minutos: 26, minPractica: 30, dominios: ['D2'],
@@ -79,7 +79,7 @@ window.LECCIONES_V5['06-03'] = {
         ['Saltar permisos', 'Casi no pregunta.', 'Solo en un entorno aislado y desechable'],
       ] },
       porDentro: [
-        'Los modos se combinan con las reglas de permisos (lección 06.8): un «deny» sigue mandando aunque estés en un modo más permisivo. El modo por defecto se puede fijar con defaultMode en los ajustes del proyecto.',
+        'Los modos se combinan con las reglas de permisos (lección 06.9): un «deny» sigue mandando aunque estés en un modo más permisivo. El modo por defecto se puede fijar con defaultMode en los ajustes del proyecto.',
         'Saltar permisos en tu ordenador de trabajo equivale a darle las llaves de todo lo que tú puedes tocar. La documentación lo deja claro: en ese modo no hay confirmación ni para escribir en las carpetas protegidas.',
       ],
       dilo: {

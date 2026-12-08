@@ -41,7 +41,7 @@ window.VistaLeccionV7 = (function () {
         <p class="mt-3 text-[15px] text-tinta"><span class="font-semibold text-navy">Qué ha cambiado:</span> ${n}</p></div></div>`).join('')}</div>`;
   }
 
-  // Formato v8 (piloto 06.2): un caso resuelto de principio a fin, para leer sin gastar tokens.
+  // Formato v8 (piloto 06.3): un caso resuelto de principio a fin, para leer sin gastar tokens.
   // recorrido: { titulo, situacion, pasos: [[quién, qué hace, texto (prompt o salida), nota del experto]], clave }
   function recorrido(R) {
     return `<div class="space-y-4"><div class="rounded-xl border border-linea bg-white px-5 py-4"><p class="font-semibold text-navy">${R.titulo}</p><p class="mt-1 text-[15px] leading-relaxed text-tenue">${R.situacion}</p></div>
@@ -127,6 +127,19 @@ window.VistaLeccionV7 = (function () {
     </section>`;
   }
 
+  // Formato de tema (v8): preguntas de entrevista con respuesta de nivel sénior y qué evalúa quien pregunta.
+  // entrevista: [[pregunta, respuesta, qué buscan]]. También entran en el Modo entrevista (js/entrevista.js).
+  function entrevistaTema(L, imprimir) {
+    if (!L.entrevista?.length) return '';
+    return `<section class="space-y-3">${sub('Así te lo preguntarán en una entrevista')}
+      <p class="text-[15px] text-tenue">Respóndela en voz alta antes de abrir la respuesta de nivel sénior.</p>
+      ${L.entrevista.map(([p, r, busca]) => imprimir
+        ? `<div class="sin-corte rounded-xl border border-linea px-5 py-4"><p class="font-semibold text-navy">${p}</p><p class="mt-2 text-[15px] leading-relaxed text-tinta">${r}</p>${busca ? `<p class="mt-2 text-sm text-tenue"><span class="font-semibold">Qué buscan:</span> ${busca}</p>` : ''}</div>`
+        : `<details class="rounded-xl border border-linea bg-white"><summary class="cursor-pointer px-5 py-3 text-[15.5px] font-medium text-navy hover:text-accion">${p}</summary>
+          <div class="space-y-2 border-t border-linea bg-suave px-5 py-4"><p class="text-[15px] leading-relaxed text-tinta">${r}</p>${busca ? `<p class="text-sm text-tenue"><span class="font-semibold text-navy">Qué buscan:</span> ${busca}</p>` : ''}</div></details>`).join('')}
+    </section>`;
+  }
+
   function cierre(L, imprimir) {
     const Es = L.esencial;
     const previas = imprimir ? '' : (L.apertura.preguntas || []).map((P, i) => {
@@ -144,6 +157,7 @@ window.VistaLeccionV7 = (function () {
         <p class="text-[15px] text-tenue">Los términos de esta lección, con la frase precisa para usarlos ante un perfil técnico.</p>
         <dl class="divide-y divide-linea rounded-xl border border-linea bg-white">${vocab.map((D) => `<div class="sin-corte grid gap-1 px-5 py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
           <dt class="font-semibold text-navy">${D.termino}${D.en ? `<span class="block text-sm font-normal text-tenue">${D.en}</span>` : ''}</dt><dd class="text-[15px] leading-relaxed text-tinta">${D.define}</dd></div>`).join('')}</dl></section>` : ''}
+      ${entrevistaTema(L, imprimir)}
       ${Es.tabla ? `<section class="space-y-4">${sub(Es.tabla.titulo)}${tabla(Es.tabla.cab, Es.tabla.filas)}</section>` : ''}
       ${L.errores?.length ? `<section class="space-y-4">${sub('Errores frecuentes')}
         <ul class="space-y-3">${L.errores.map(([e, a]) => `<li class="sin-corte grid gap-1 rounded-xl border border-linea bg-white px-5 py-4 sm:grid-cols-2 sm:gap-6"><p class="text-[15px] text-tinta"><span class="font-semibold text-[#B91C1C]">✗</span> ${e}</p><p class="text-[15px] text-tinta"><span class="font-semibold text-ok">✓</span> ${a}</p></li>`).join('')}</ul></section>` : ''}

@@ -107,6 +107,8 @@ Pedido por el alumno: menos teoría y test fáciles; más profundidad en lo que 
 - `recorrido` en una sesión: `{ titulo, situacion, pasos: [[quién, qué hace, texto, nota]], clave }` → «Míralo hecho de principio a fin»: prompt, salida del modelo, código, decisión humana, con «Ojo de experto».
 - Pieza `escenario` `{ p, datos: [[variable, valor]], o, experto }`: decisión con varias variables y razonamiento experto.
 - Pieza `auditar` `{ p, lineas, fallos: [[índice, porqué, arreglo]] }`: varios fallos escondidos en un prompt o diseño.
+- `entrevista: [[pregunta, respuesta de nivel sénior, qué buscan]]` en la lección → «Así te lo preguntarán en una entrevista» en el cierre (plegada) y en el Modo entrevista.
+- **Plan de estudios v8** (docs/plan-estudios-v8.md, aprobado el 2026-12-08): 12 bloques + orientación, 80 temas con estructura fija de 12 partes, y retos en el puesto del alumno en lugar de TFM. Los temas reutilizan los id de las lecciones (el progreso se conserva). Bloque 8 (Agentes) en construcción: 8.1 = 06-01 (06.1), 8.2 = 06-10 (06.2, nuevo), 8.3 = 06-02 (06.3). Al insertar 06-10 se renumeraron las etiquetas 06.2-06.8 → 06.3-06.9 (orden y referencias en el texto; los id no cambian). Mientras la web siga mostrando módulos, en el texto se cita la etiqueta MM.O, no «tema 8.x».
 - Una lección v8 puede tener hasta 5 sesiones; el banco de prompts va en `esencial.plantillas` (uno principal y el resto secundarios). Una lección rehecha en v8 no lleva casos por familia (ya mezcla sectores).
 
 ### Secciones de apoyo

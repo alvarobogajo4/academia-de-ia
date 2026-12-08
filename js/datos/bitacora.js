@@ -1129,4 +1129,34 @@ const BITACORA = [
     porque: 'La diferencia profesional está en decidir el patrón, delegar bien y saber cuánto cuesta; y se aprende viendo casos completos y decidiendo en escenarios difíciles, no con test fáciles.',
     concepto: 'Flujos frente a agentes: el escalón más bajo que resuelve la tarea', pilar: null,
   },
+  {
+    fecha: '2026-12-08', titulo: 'Plan de estudios por disciplinas y primer tema del bloque de Agentes',
+    hicimos: [
+      'Aprobaste el plan de estudios v8: 12 bloques de disciplina más orientación y 80 temas, cada concepto importante con su tema a fondo. Añadiste Claude a fondo (proyectos, skills, conectores frente a API, artefactos), Tecnología para consultores (web, HTML, JSON, APIs, bases de datos, nube, identidad) y Ciberseguridad. En lugar de TFM, nueve retos en tu puesto con Claude Enterprise.',
+      'Tema 8.1 «Flujo fijo o agente» rehecho: la escalera de autonomía, seis criterios para decidir con su coste, el agente acotado que investiga la caída del margen paso a paso y el memo de decisión para defenderlo ante un cliente.',
+      'Nueva parte de cada tema: «Así te lo preguntarán en una entrevista», con respuestas de nivel sénior que también entran en el Modo entrevista. Añadida a 8.1 y a 8.3.',
+    ],
+    porque: 'Un máster profesional se organiza por lo que se evalúa en una entrevista y se usa en un proyecto, no por las herramientas.',
+    concepto: 'Nivel de autonomía: el escalón más bajo que resuelve la tarea', pilar: null,
+  },
+  {
+    fecha: '2026-12-08', titulo: 'Tema 8.2: por dentro de un agente',
+    hicimos: [
+      'Tema nuevo entre «Flujo fijo o agente» y «Patrones de orquestación»: el bucle (reunir contexto, actuar, verificar y repetir) visto mensaje a mensaje en JSON, con el código Python del bucle para leerlo, no para escribirlo.',
+      'Herramientas de cliente y de servidor, por qué la descripción decide casi todo, strict para que la entrada siempre cumpla el esquema, el contexto que crece en cada vuelta, la verificación por reglas, los motivos de parada y el presupuesto del agente.',
+      'Fuentes contrastadas en la documentación de uso de herramientas de la API, la de motivos de parada y el blog y la guía del Agent SDK. Las lecciones 06.2 a 06.8 pasan a ser 06.3 a 06.9; el progreso no cambia.',
+    ],
+    porque: 'Para revisar, dirigir o vender un agente hay que saber qué pasa dentro: quién ejecuta cada herramienta, qué ve el modelo, cuándo para y cuánto cuesta cada vuelta.',
+    concepto: 'El modelo decide; el sistema ejecuta', pilar: null,
+  },
+  {
+    fecha: '2026-12-08', titulo: 'Temas 8.3 alineado y 8.4: subagentes y sistemas de varios agentes',
+    hicimos: [
+      'Patrones de orquestación (06.3) enlazado con la escalera de autonomía del 8.1 y el bucle del 8.2, sin repetir conceptos.',
+      'Tema 8.4 rehecho: qué resuelve un subagente (ruido, paralelismo, herramientas y segunda opinión) y cuándo no usarlo, su configuración completa, una due diligence con tres especialistas en paralelo y una auditoría de seguridad resuelta, y el coste frente a skills y equipos de agentes.',
+      'Comprobado en la fuente oficial: la edición vigente es la OWASP Top 10:2025, con códigos distintos de la de 2021; los prompts de auditoría de seguridad la citan así.',
+    ],
+    porque: 'Repartir el trabajo entre agentes es potente y caro: hay que saber qué resuelve cada especialista y cuándo empeora el resultado.',
+    concepto: 'Cada subagente, por un problema concreto', pilar: null,
+  },
 ];
