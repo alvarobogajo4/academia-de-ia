@@ -1169,4 +1169,14 @@ const BITACORA = [
     porque: 'Un agente que trabaja horas o días no falla por falta de inteligencia, sino por un contexto mal gestionado.',
     concepto: 'Lo que debe sobrevivir, en archivos', pilar: null,
   },
+  {
+    fecha: '2026-12-08', titulo: 'Tema 8.6: agentes en Claude.ai y Claude Enterprise',
+    hicimos: [
+      'Tema nuevo: las piezas de un agente sin infraestructura (proyecto, skill, conectores, ejecución de código, Research, Cowork y Chrome), cuándo hace falta la API o el Agent SDK, y el gobierno en Team y Enterprise.',
+      'Caso resuelto pensado para tu puesto: el asistente de peticiones de People Analytics con instrucciones profesionales, una skill, un conector de solo lectura con la escritura bloqueada y diez pruebas con trampas. Y una política de uso de agentes para el comité de seguridad.',
+      'Fuentes contrastadas en el centro de ayuda y en las páginas de planes: permisos por herramienta, Research usa los conectores sin aprobación por llamada, Chrome no se usa con cuentas financieras, y en Enterprise auditoría de 180 días y retención por defecto indefinida.',
+    ],
+    porque: 'Es lo que ya tienes en tu empresa: saber montarlo con rigor y gobernarlo es lo que te convierte en el referente de IA del área.',
+    concepto: 'Un agente de equipo sin código, con el mismo rigor que uno programado', pilar: null,
+  },
 ];

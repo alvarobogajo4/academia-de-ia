@@ -1,4 +1,4 @@
-// Lección 06.8 · Diseñar herramientas — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 06.9 · Diseñar herramientas — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: las herramientas de un agente de consultas de plantilla sobre el sistema de RR. HH. que construirá TI.
 // Fuentes verificadas el 2026-11-27: Anthropic · Writing effective tools for agents (pocas herramientas para flujos de alto impacto,
 // consolidar; prefijos; nombres en vez de identificadores; response_format conciso o detallado; paginación, filtros y truncado;
@@ -6,7 +6,7 @@
 // a una persona nueva; evaluar con tareas de varios pasos, transcripciones y conjunto de prueba aparte) y Building effective agents
 // (más tiempo en las herramientas que en el prompt; rutas absolutas, «poka-yoke»).
 window.LECCIONES_V5['06-06'] = {
-  id: '06-06', modulo: '06', orden: 8, formato: 7,
+  id: '06-06', modulo: '06', orden: 9, formato: 7,
   titulo: 'Diseñar herramientas',
   subtitulo: 'Un agente es tan bueno como sus herramientas: pocas, claras, que devuelvan lo útil y que cuesten poco contexto',
   minutos: 26, minPractica: 25, dominios: ['D4'],

@@ -86,7 +86,7 @@ window.LECCIONES_V5['10-01'] = {
       ],
       porDentro: [
         'Mirar mientras trabaja es parte del ciclo. En la vista de Claude Code ves qué archivo abre y qué va a cambiar; ese es tu punto de control natural. Si el plan inicial era bueno y aun así se desvía, normalmente le faltaba un límite («no toques…») que no estaba en la petición.',
-        'Si el error se repite en otras sesiones, ya no es un despiste: es una regla que falta en CLAUDE.md o, si no puede pasar nunca, un permiso que lo bloquee (lecciones 06.9 y 06.10).',
+        'Si el error se repite en otras sesiones, ya no es un despiste: es una regla que falta en CLAUDE.md o, si no puede pasar nunca, un permiso que lo bloquee (lecciones 06.10 y 06.11).',
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['Ver que reescribe el acceso y esperar a que termine para quejarte.',
@@ -220,7 +220,7 @@ window.LECCIONES_V5['10-01'] = {
   ],
   masAlla: [
     ['Qué guarda un punto de control', 'Cada mensaje que inicia un turno crea uno. Se guardan los 100 más recientes y se borran unos 30 días después de que la sesión guardara el último. El menú permite restaurar código y conversación, solo uno de los dos, o resumir desde un punto.'],
-    ['Evidencia automática', 'Para que la comprobación no dependa de acordarte, un hook al terminar puede exigir que pasen las pruebas (lección 06.9). /verify, dentro de la sesión, hace que Claude construya y ejecute la aplicación.'],
+    ['Evidencia automática', 'Para que la comprobación no dependa de acordarte, un hook al terminar puede exigir que pasen las pruebas (lección 06.10). /verify, dentro de la sesión, hace que Claude construya y ejecute la aplicación.'],
   ],
   glosario: [
     ['Ciclo de trabajo', 'Secuencia pedir → plan → actuar → comprobar → guardar.'],

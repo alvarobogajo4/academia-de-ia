@@ -79,7 +79,7 @@ window.LECCIONES_V5['06-03'] = {
         ['Saltar permisos', 'Casi no pregunta.', 'Solo en un entorno aislado y desechable'],
       ] },
       porDentro: [
-        'Los modos se combinan con las reglas de permisos (lección 06.10): un «deny» sigue mandando aunque estés en un modo más permisivo. El modo por defecto se puede fijar con defaultMode en los ajustes del proyecto.',
+        'Los modos se combinan con las reglas de permisos (lección 06.11): un «deny» sigue mandando aunque estés en un modo más permisivo. El modo por defecto se puede fijar con defaultMode en los ajustes del proyecto.',
         'Saltar permisos en tu ordenador de trabajo equivale a darle las llaves de todo lo que tú puedes tocar. La documentación lo deja claro: en ese modo no hay confirmación ni para escribir en las carpetas protegidas.',
       ],
       dilo: {

@@ -1,4 +1,4 @@
-// Lección 06.10 · Permisos y sandbox — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 06.11 · Permisos y sandbox — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: la política de permisos del proyecto de bajas, compartido con dos compañeros, en un portátil Windows.
 // Fuentes verificadas el 2026-11-27: Claude Code · Permissions (deny → ask → allow, la primera coincidencia decide; un allow no abre
 // excepciones en un deny; una regla deny o ask «no es una frontera de seguridad» alrededor del programa), Settings (prioridad:
@@ -7,7 +7,7 @@
 // herramientas de archivos, los hooks ni los servidores MCP locales; en auto-permitir, deny sigue aplicando y los ask con contenido
 // siguen preguntando; no es un aislamiento completo).
 window.LECCIONES_V5['06-08'] = {
-  id: '06-08', modulo: '06', orden: 10, formato: 7,
+  id: '06-08', modulo: '06', orden: 11, formato: 7,
   titulo: 'Permisos y sandbox',
   subtitulo: 'Qué puede hacer el agente, qué tiene que preguntarte y qué no puede tocar aunque lo intente',
   minutos: 26, minPractica: 25, dominios: ['D2', 'D5'],
@@ -299,7 +299,7 @@ window.LECCIONES_V5['06-08'] = {
       ['Menos interrupciones con las pruebas', 'allow del comando concreto de pruebas.'],
       ['Limitar de verdad qué tocan los comandos', 'Sandbox (macOS, Linux o WSL2).'],
       ['Imponer reglas a toda la empresa', 'Ajustes gestionados (los configura TI).'],
-      ['Reglas más finas que un patrón', 'Hook PreToolUse (lección 06.9).'],
+      ['Reglas más finas que un patrón', 'Hook PreToolUse (lección 06.10).'],
     ] },
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Política de permisos para un proyecto de RR. HH.', uso: '.claude/settings.json',
