@@ -1118,4 +1118,15 @@ const BITACORA = [
     porque: 'Ocultar algo en pantalla no lo protege: lo protege que el servidor no lo entregue. Era lo que faltaba para poder invitar a otras personas.',
     concepto: 'Seguridad en el servidor, no en la interfaz', pilar: null,
   },
+  {
+    fecha: '2026-12-08', titulo: 'Piloto del formato «caso de empresa primero»: Patrones de orquestación',
+    hicimos: [
+      'Tras tu valoración (demasiada teoría, test fáciles, pocos prompts profesionales y poca profundidad en lo que se decide), aprobaste un temario nuevo de Agentes de diez lecciones y un formato nuevo. La lección piloto es 06.2 Patrones de orquestación.',
+      'Cinco sesiones con cuatro sectores: el mapa de decisión, 300 facturas en una cadena con puertas (finanzas), 12 empresas en paralelo con votación (mercados), un orquestador para un plan de formación (educación) y un evaluador para el informe de absentismo (RR. HH.). Cada una con un caso resuelto de principio a fin para leer sin gastar tokens.',
+      'Piezas nuevas: escenarios de decisión con varias variables y auditorías con varios fallos. Banco de siete prompts profesionales, entre ellos el encargo a Claude Code para montar una cadena con puertas.',
+      'Fuentes contrastadas: Building effective agents, el sistema de investigación multiagente de Anthropic (agente ≈4× y multiagente ≈15× los tokens de un chat; +90,2 % en su evaluación interna) y la documentación de subagentes y equipos de agentes de Claude Code.',
+    ],
+    porque: 'La diferencia profesional está en decidir el patrón, delegar bien y saber cuánto cuesta; y se aprende viendo casos completos y decidiendo en escenarios difíciles, no con test fáciles.',
+    concepto: 'Flujos frente a agentes: el escalón más bajo que resuelve la tarea', pilar: null,
+  },
 ];

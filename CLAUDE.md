@@ -102,6 +102,13 @@ Lección piloto: `campus/lecciones/m02/esquemas.js` (02.3). Una lección con `se
 - Lo clave en 2 minutos (piloto 2026-11-29 en 02.3; sustituye a «Hazlo de memoria», descartado por el alumno: escribir prompts enteros no encaja con el día a día): `clave: { frases: [{ cuando, frase, evita }], ejemplos: [[así no, así sí, qué cambia]], rapidos: [piezas elegir/detectar] }` se pinta en el cierre. Las frases entran en Tarjetas ('f:LID:i') y, en las lecciones con `clave`, también los errores ('e:LID:i'). `chuleta: { titulo, puntos, plantilla }` + las frases alimentan el botón «Antes de un prompt» (js/app.js). Frases y ejercicios rápidos, de cualquier ámbito (valen para todas las familias).
 - Navegación (v7.1): `window.BLOQUES` (temario.js) agrupa los módulos en el orden de RUTA; barra lateral ocultable (se recuerda en `campus-lateral`) y panel «Temario» en la barra superior.
 
+### Formato v8 «caso de empresa primero» (piloto 2026-12-08 en 06.2 Patrones de orquestación)
+Pedido por el alumno: menos teoría y test fáciles; más profundidad en lo que se decide, prompts profesionales completos escritos por Claude (nivel de sus notas de Drive: stack, estructura, seguridad, fallos sembrados y verificación), casos resueltos para leer sin gastar tokens, escenarios difíciles y auditorías. Sectores: finanzas, mercados, RR. HH. y datos, educación. Usa el motor v7 con tres añadidos:
+- `recorrido` en una sesión: `{ titulo, situacion, pasos: [[quién, qué hace, texto, nota]], clave }` → «Míralo hecho de principio a fin»: prompt, salida del modelo, código, decisión humana, con «Ojo de experto».
+- Pieza `escenario` `{ p, datos: [[variable, valor]], o, experto }`: decisión con varias variables y razonamiento experto.
+- Pieza `auditar` `{ p, lineas, fallos: [[índice, porqué, arreglo]] }`: varios fallos escondidos en un prompt o diseño.
+- Una lección v8 puede tener hasta 5 sesiones; el banco de prompts va en `esencial.plantillas` (uno principal y el resto secundarios). Una lección rehecha en v8 no lleva casos por familia (ya mezcla sectores).
+
 ### Secciones de apoyo
 - **Tecnologías**: qué es, cuándo usarla, cuándo no y cómo pedirla en un prompt. Nivel "saber elegir", no experto.
 - **Mis proyectos**: proyectos reales pensados para venderse a clientes.

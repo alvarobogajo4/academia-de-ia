@@ -25,26 +25,7 @@ window.CASOS = window.CASOS || {};
     },
   });
 
-  // 06-02 · Patrones: un documento que se genera desde una fuente, una revisión delicada (votación), un informe de ocho países y textos farragosos
-  const patrones = (f, d) => c(f, {
-    apertura: {
-      encargo: [
-        `${d.equipo} prepara unas <strong>${d.cuantos}</strong>. Cada una sale de ${d.fuente} y la revisan dos personas: ${d.revisan}.`,
-        `${d.quien} te pide <strong>«un agente que lo haga»</strong>. Tú ya sabes (lección 06.1) que los pasos son siempre los mismos. Pero «un flujo» tampoco dice mucho: ¿cómo se monta exactamente?`,
-      ],
-      preguntas: [{ tipo: 'elegir', diferida: true, p: `¿Cómo revisarías ${d.delicado}?`, o: [
-        ['Una sola revisión del modelo, con un buen prompt', false, `Un único fallo decide; en esta revisión, un falso «todo bien» sale caro.`],
-        ['Varias revisiones independientes, y si cualquiera marca algo, pasa a una persona', true, 'Es la paralelización por votación: más confianza donde equivocarse sale caro. Sesión 2.'],
-        ['Que el agente decida cuántas veces revisarla', false, 'Deja en manos del modelo justo lo que quieres controlar.'],
-      ] }],
-    },
-    sesiones: {
-      s1: { problema: `La revisión tiene pasos que van en orden: redactar desde ${d.fuente}, comprobar, revisar ${d.delicadoCorto} y enviar. Y el buzón del equipo, además, recibe consultas de tipos muy distintos.` },
-      s2: { problema: `Además de la revisión, te piden un informe trimestral con ${d.ocho}. Y la revisión de ${d.delicadoCorto} te preocupa: una sola revisión puede dejar pasar algo.` },
-      s3: { problema: `${d.salen} correctas pero farragosas: 700 palabras, ${d.desorden} y siglas internas. Quieres que el sistema las mejore solo, sin dar vueltas eternas.` },
-    },
-    entregable: { enunciado: `Elige un proceso de tu trabajo que alguien quiera «automatizar con un agente» (${d.ejemplos}) y diseña su flujo con los patrones de la lección, como en el ejemplo. No hace falta construirlo. Después, revísalo con el prompt de abajo y marca tu nivel en cada criterio.` },
-  });
+  // 06-02 · Patrones de orquestación: desde el piloto v8 (2026-12-08) la lección ya mezcla cuatro sectores; sin casos por familia.
 
   // 06-08 · Permisos: una semana diciendo «sí, no volver a preguntar» en un proyecto que se va a compartir
   const permisos = (f, d) => c(f, {
@@ -80,37 +61,6 @@ window.CASOS = window.CASOS || {};
       quien: 'Tu directora', quienMin: 'tu directora', informe: 'el informe mensual de asistencia', informeMay: 'El informe mensual de asistencia',
       textos: 'los 400 comentarios de los cursos', porque: 'por qué cae la finalización de la formación obligatoria en una sede', corto: 'la finalización en la sede',
       lee: 'registros de la plataforma de formación, encuestas y calendarios de turnos',
-    }),
-
-    'B:06-02': patrones('B', {
-      equipo: 'Control de gestión', cuantos: '30 notas de cierre al mes, una por área', fuente: 'el informe del sistema contable', quien: 'Tu director financiero',
-      revisan: 'que las cifras coincidan con el informe, que la causa de cada desviación esté confirmada por el responsable y que no aparezca información confidencial (márgenes por cliente, operaciones no anunciadas) en un documento que circula por toda el área',
-      delicado: 'que una nota no revela información confidencial', delicadoCorto: 'la información confidencial', ocho: 'los cierres de las filiales de ocho países',
-      salen: 'Las notas salen', desorden: 'cifras antes que conclusiones', ejemplos: 'las notas de cierre, la revisión de facturas, el informe de desviaciones',
-    }),
-    'C:06-02': patrones('C', {
-      equipo: 'El equipo de datos', cuantos: '25 fichas de indicadores al mes', fuente: 'la documentación del modelo de datos', quien: 'Tu responsable',
-      revisan: 'que la fórmula coincida con el modelo, que la ficha diga qué incluye y qué no, y que los ejemplos no muestren datos personales de clientes',
-      delicado: 'que una ficha no muestra datos personales de clientes', delicadoCorto: 'los datos personales', ocho: 'los indicadores de ocho mercados',
-      salen: 'Las fichas salen', desorden: 'detalles técnicos antes que qué significa la cifra', ejemplos: 'las fichas de indicadores, las peticiones de datos, el informe semanal',
-    }),
-    'D:06-02': patrones('D', {
-      equipo: 'Compras', cuantos: '20 altas de proveedores al mes', fuente: 'la solicitud del área y el contrato del proveedor', quien: 'Tu responsable',
-      revisan: 'que los datos coincidan con la documentación del proveedor, que el contrato no tenga cláusulas que la política de compras de tu empresa no admite y que el área tenga presupuesto',
-      delicado: 'que un contrato no tiene cláusulas de riesgo', delicadoCorto: 'las cláusulas de riesgo', ocho: 'los proveedores de ocho países',
-      salen: 'Las fichas de alta salen', desorden: 'condiciones generales antes que lo que hay que aprobar', ejemplos: 'las altas de proveedores, las solicitudes de compra, el soporte interno',
-    }),
-    'E:06-02': patrones('E', {
-      equipo: 'Tu firma', cuantos: '20 propuestas comerciales al mes', fuente: 'la plantilla de propuesta y las notas de la primera reunión', quien: 'Tu socia',
-      revisan: 'que el alcance coincida con lo hablado, que no se prometa nada que la firma no hace y que no aparezca ningún dato de otro cliente',
-      delicado: 'que una propuesta no incluye datos de otro cliente', delicadoCorto: 'los datos de otros clientes', ocho: 'las oportunidades de ocho países',
-      salen: 'Las propuestas salen', desorden: 'la presentación de la firma antes que el problema del cliente', ejemplos: 'las propuestas, los informes de avance, el análisis de entrevistas',
-    }),
-    'F:06-02': patrones('F', {
-      equipo: 'Formación', cuantos: '20 fichas de cursos nuevos al mes', fuente: 'la propuesta del proveedor o del formador', quien: 'Tu responsable',
-      revisan: 'que horas y requisitos coincidan con la propuesta, que el certificado esté bien descrito y que el lenguaje de la ficha y de los materiales sea inclusivo, como pide la guía de estilo de tu empresa',
-      delicado: 'que una ficha no contiene lenguaje excluyente', delicadoCorto: 'el lenguaje excluyente', ocho: 'los cursos de ocho países',
-      salen: 'Las fichas salen', desorden: 'el temario antes que para qué sirve el curso', ejemplos: 'las fichas de cursos, las inscripciones, el informe de evaluación',
     }),
 
     'B:06-08': permisos('B', { proyecto: 'de <strong>rentabilidad por producto</strong>', datos: 'datos financieros' }),

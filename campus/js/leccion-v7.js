@@ -41,6 +41,17 @@ window.VistaLeccionV7 = (function () {
         <p class="mt-3 text-[15px] text-tinta"><span class="font-semibold text-navy">Qué ha cambiado:</span> ${n}</p></div></div>`).join('')}</div>`;
   }
 
+  // Formato v8 (piloto 06.2): un caso resuelto de principio a fin, para leer sin gastar tokens.
+  // recorrido: { titulo, situacion, pasos: [[quién, qué hace, texto (prompt o salida), nota del experto]], clave }
+  function recorrido(R) {
+    return `<div class="space-y-4"><div class="rounded-xl border border-linea bg-white px-5 py-4"><p class="font-semibold text-navy">${R.titulo}</p><p class="mt-1 text-[15px] leading-relaxed text-tenue">${R.situacion}</p></div>
+      <ol class="space-y-4">${R.pasos.map(([quien, que, texto, nota], i) => `<li class="sin-corte overflow-hidden rounded-xl border border-linea bg-white">
+        <div class="flex flex-wrap items-baseline gap-x-3 border-b border-linea bg-suave px-5 py-2.5"><span class="cifra text-sm text-tenue">${i + 1}</span><span class="rounded-full border border-navy px-2.5 py-0.5 text-[12.5px] font-semibold text-navy">${quien}</span><span class="text-[15px] font-medium text-navy">${que}</span></div>
+        ${texto ? `<pre class="copiable max-h-[28rem] overflow-auto whitespace-pre-wrap px-5 py-4 font-mono text-[12.5px] leading-relaxed text-tinta">${esc(texto)}</pre>` : ''}
+        ${nota ? `<p class="border-t border-linea px-5 py-3 text-[15px] leading-relaxed text-tinta"><span class="font-semibold text-accion">Ojo de experto:</span> ${nota}</p>` : ''}</li>`).join('')}</ol>
+      ${R.clave ? `<p class="rounded-xl bg-oro px-5 py-4 text-[15.5px] leading-relaxed text-navy"><span class="font-semibold">La clave:</span> ${R.clave}</p>` : ''}</div>`;
+  }
+
   function sesion(L, S, n, imprimir) {
     return `<div class="space-y-8">
       ${imprimir ? '' : `<p class="text-sm text-tenue">Sesión ${n} de ${L.sesiones.length} · unos ${S.minutos} minutos</p>`}
@@ -51,6 +62,7 @@ window.VistaLeccionV7 = (function () {
       <div class="space-y-5">${lectura(S.idea)}</div>
       ${S.visual ? V().visual(S.visual) : ''}
       ${S.porDentro ? `<section class="space-y-4 border-l-2 border-acento pl-5">${sub('Por dentro', ' <span class="font-sans text-base font-normal text-tenue">· por qué funciona</span>')}${lectura(S.porDentro)}</section>` : ''}
+      ${S.recorrido ? `<section class="space-y-4">${sub('Míralo hecho de principio a fin', ' <span class="font-sans text-base font-normal text-tenue">· sin gastar tokens</span>')}${recorrido(S.recorrido)}</section>` : ''}
       ${S.ejemplo ? `<section class="space-y-4">${sub(S.ejemplo.tipo === 'resuelto' ? 'Míralo hecho' : 'Antes y después')}${ejemplo(S.ejemplo)}</section>` : ''}
       ${S.dilo ? dilo(S.dilo) : ''}
       ${S.comprueba?.length ? `<section class="space-y-4">${sub('Compruébalo')}${S.comprueba.map((P, i) => I().pintar(P, `${L.id}:${S.id}:${i}`, imprimir)).join('')}</section>` : ''}

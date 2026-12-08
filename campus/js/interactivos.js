@@ -6,11 +6,14 @@
 //   ordenar   { tipo, p, pasos: [[texto, porqué]] }   (en el orden correcto; se muestran barajados)
 //   detectar  { tipo, p, lineas: [..], fallo: índice, porque, arreglo }
 //   mejorar   { tipo, p, original, modelo, mira: [..] }
+// Formato v8 (piloto 2026-12-08, lección 06.2):
+//   escenario { tipo, p, datos: [[variable, valor]], o: [[texto, correcta, porqué]], experto }  (decisión con varias variables)
+//   auditar   { tipo, p, lineas: [..], fallos: [[índice, porqué, arreglo]] }  (varios fallos escondidos en un prompt o diseño)
 window.Interactivos = (function () {
   const { esc } = window.C;
   const registro = {};                       // clave → datos de la pieza (para corregir al pulsar)
   const ROJO = 'text-[#B91C1C]';
-  const ETIQUETA = { elegir: 'Elige', clasificar: 'Clasifica', ordenar: 'Ordena', detectar: 'Encuentra el fallo', mejorar: 'Mejóralo tú' };
+  const ETIQUETA = { elegir: 'Elige', clasificar: 'Clasifica', ordenar: 'Ordena', detectar: 'Encuentra el fallo', mejorar: 'Mejóralo tú', escenario: 'Decide como un experto', auditar: 'Audita' };
   const guardado = {
     leer: (k) => { try { return localStorage.getItem(`campus-pieza-${k}`); } catch (e) { return null; } },
     escribir: (k, v) => { try { localStorage.setItem(`campus-pieza-${k}`, v); } catch (e) {} },
@@ -46,6 +49,11 @@ window.Interactivos = (function () {
     }
     if (P.tipo === 'detectar') return marco(k, P, `<p class="mt-1 text-sm text-tenue">Pulsa la línea que falla.</p>
       <div class="mt-3 overflow-hidden rounded-lg border border-linea bg-suave">${P.lineas.map((l, i) => `<button data-linea="${i}" class="linea block w-full border-b border-linea px-4 py-2 text-left font-mono text-[13px] leading-relaxed text-tinta last:border-b-0 hover:bg-white">${esc(l) || '&nbsp;'}</button>`).join('')}</div>`);
+    if (P.tipo === 'escenario') return marco(k, P, `${datosEsc(P)}<p class="mt-4 text-sm font-semibold text-navy">¿Qué decides?</p>
+      <div class="mt-2 space-y-2">${P.o.map(([t], j) => `<button data-op="${j}" class="opcion block w-full rounded-lg border border-linea px-4 py-2.5 text-left text-[15px] hover:border-navy">${t}</button>`).join('')}</div>`);
+    if (P.tipo === 'auditar') return marco(k, P, `<p class="mt-1 text-sm text-tenue">Hay ${P.fallos.length} fallos. Marca las líneas que cambiarías y después comprueba.</p>
+      <div class="mt-3 overflow-hidden rounded-lg border border-linea bg-suave">${P.lineas.map((l, i) => `<button data-marca="${i}" aria-pressed="false" class="linea block w-full border-b border-linea px-4 py-2 text-left font-mono text-[13px] leading-relaxed text-tinta last:border-b-0 hover:bg-white">${esc(l) || '&nbsp;'}</button>`).join('')}</div>
+      ${boton('Comprobar', 'data-comprobar')}`);
     if (P.tipo === 'mejorar') {
       const borrador = guardado.leer(k) || '';
       return marco(k, P, `<div class="mt-3 rounded-lg bg-suave px-4 py-3"><p class="text-xs font-semibold text-tenue">El original</p><p class="copiable mt-1 font-mono text-[13px] text-tinta">${esc(P.original)}</p></div>
@@ -55,6 +63,9 @@ window.Interactivos = (function () {
     }
     return '';
   }
+  // Ficha de datos de un escenario: las variables que pesan en la decisión
+  const datosEsc = (P) => `<dl class="mt-3 grid gap-x-6 gap-y-2 rounded-lg bg-suave px-4 py-3 text-[14.5px] sm:grid-cols-[11rem_1fr]">${P.datos.map(([k, v]) => `<dt class="font-semibold text-navy">${k}</dt><dd class="text-tinta">${v}</dd>`).join('')}</dl>`;
+  const explicaFallos = (P) => `<ol class="list-decimal space-y-2 pl-5">${P.fallos.map(([i, por, arr]) => `<li><span class="font-mono text-[13px] text-navy">${esc(P.lineas[i])}</span><br><span class="text-tinta">${por}</span> <span class="font-semibold text-ok">Arreglo:</span> ${arr}</li>`).join('')}</ol>`;
   const filaOrden = (t, i) => `<li class="fila flex items-center gap-3 rounded-lg border border-linea bg-white px-3 py-2" data-paso="${i}">
     <span class="flex flex-col"><button data-mover="-1" class="px-1 text-tenue hover:text-navy" aria-label="Subir">▲</button><button data-mover="1" class="px-1 text-tenue hover:text-navy" aria-label="Bajar">▼</button></span>
     <span class="flex-1 text-[15px]">${t}</span><span class="marca text-sm font-semibold"></span></li>`;
@@ -67,6 +78,8 @@ window.Interactivos = (function () {
     if (P.tipo === 'clasificar') c = `<ul class="mt-2 space-y-1.5 text-[15px]">${P.items.map(([t, j, por]) => `<li>${t} → <span class="font-semibold text-navy">${P.cajas[j]}</span>${por ? ` <span class="text-tenue">· ${por}</span>` : ''}</li>`).join('')}</ul>`;
     if (P.tipo === 'ordenar') c = `<ol class="mt-2 list-decimal space-y-1.5 pl-5 text-[15px]">${P.pasos.map(([t, por]) => `<li>${t}${por ? ` <span class="text-tenue">— ${por}</span>` : ''}</li>`).join('')}</ol>`;
     if (P.tipo === 'detectar') c = `<pre class="copiable mt-2 rounded-lg bg-suave px-4 py-3 font-mono text-[13px]">${P.lineas.map((l, i) => i === P.fallo ? `<span class="font-semibold ${ROJO}">${esc(l)}   ← falla</span>` : esc(l)).join('\n')}</pre><p class="mt-2 text-[15px]">${P.porque} <span class="font-semibold text-ok">Arreglo:</span> ${P.arreglo}</p>`;
+    if (P.tipo === 'escenario') c = `${datosEsc(P)}<ul class="mt-2 space-y-1.5 text-[15px]">${P.o.map(([t, ok, por]) => `<li><span class="font-semibold ${ok ? 'text-ok' : 'text-tenue'}">${ok ? '✓' : '·'}</span> ${t}${por ? ` <span class="text-tenue">— ${por}</span>` : ''}</li>`).join('')}</ul>${P.experto ? `<p class="mt-2 text-[15px]"><span class="font-semibold text-navy">Cómo lo razona un experto:</span> ${P.experto}</p>` : ''}`;
+    if (P.tipo === 'auditar') c = `<pre class="copiable mt-2 whitespace-pre-wrap rounded-lg bg-suave px-4 py-3 font-mono text-[13px]">${P.lineas.map((l, i) => P.fallos.some(([j]) => j === i) ? `<span class="font-semibold ${ROJO}">${esc(l)}   ← falla</span>` : esc(l)).join('\n')}</pre><div class="mt-2 text-[15px]">${explicaFallos(P)}</div>`;
     if (P.tipo === 'mejorar') c = `<p class="copiable mt-2 font-mono text-[13px] text-tenue">${esc(P.original)}</p><p class="mt-2 text-sm font-semibold text-ok">Versión del experto</p><pre class="copiable mt-1 rounded-lg bg-suave px-4 py-3 font-mono text-[13px]">${esc(P.modelo)}</pre><ul class="mt-2 list-disc space-y-1 pl-5 text-[15px] text-tenue">${P.mira.map((m) => `<li>${m}</li>`).join('')}</ul>`;
     return `<div class="sin-corte rounded-lg border border-linea p-4">${cab}${c}</div>`;
   }
@@ -83,7 +96,7 @@ window.Interactivos = (function () {
 
       // Elegir: se marca la elegida y se explica CADA opción (también por qué las otras no)
       const op = e.target.closest('[data-op]');
-      if (op && P.tipo === 'elegir') {
+      if (op && (P.tipo === 'elegir' || P.tipo === 'escenario')) {
         const j = +op.dataset.op;
         caja.querySelectorAll('[data-op]').forEach((b) => { b.classList.remove('border-2', 'border-navy'); b.classList.add('border-linea'); });
         op.classList.remove('border-linea'); op.classList.add('border-2', 'border-navy');
@@ -92,7 +105,8 @@ window.Interactivos = (function () {
         P.o.forEach(([, ok], i) => { if (ok) caja.querySelector(`[data-op="${i}"]`).classList.add('border-2', 'border-ok'); });
         const bien = P.o[j][1];
         mostrar(`<p class="font-semibold ${bien ? 'text-ok' : ROJO}">${bien ? 'Correcto.' : 'No es la mejor opción.'}</p>
-          <ul class="space-y-1.5">${P.o.map(([t, ok, por]) => `<li class="flex gap-2"><span class="shrink-0 font-semibold ${ok ? 'text-ok' : 'text-tenue'}">${ok ? '✓' : '✗'}</span><span><span class="font-medium text-navy">${t}.</span> <span class="text-tenue">${por || ''}</span></span></li>`).join('')}</ul>`);
+          <ul class="space-y-1.5">${P.o.map(([t, ok, por]) => `<li class="flex gap-2"><span class="shrink-0 font-semibold ${ok ? 'text-ok' : 'text-tenue'}">${ok ? '✓' : '✗'}</span><span><span class="font-medium text-navy">${t}.</span> <span class="text-tenue">${por || ''}</span></span></li>`).join('')}</ul>
+          ${P.experto ? `<p class="rounded-lg bg-suave px-4 py-3"><span class="font-semibold text-navy">Cómo lo razona un experto:</span> ${P.experto}</p>` : ''}`);
         return;
       }
       // Clasificar: elegir caja por encargo y comprobar todos a la vez
@@ -101,6 +115,13 @@ window.Interactivos = (function () {
         const li = cj.closest('[data-item]');
         li.querySelectorAll('[data-caja]').forEach((b) => { const si = b === cj; b.setAttribute('aria-pressed', si); b.classList.toggle('bg-navy', si); b.classList.toggle('text-white', si); b.classList.toggle('border-navy', si); b.classList.toggle('text-tenue', !si); });
         caja.querySelector('[data-comprobar]').disabled = [...caja.querySelectorAll('[data-item]')].some((x) => !x.querySelector('[aria-pressed="true"]'));
+        return;
+      }
+      // Auditar: marcar o desmarcar una línea sospechosa
+      const mc = e.target.closest('[data-marca]');
+      if (mc && P.tipo === 'auditar' && !mc.disabled) {
+        const si = mc.getAttribute('aria-pressed') !== 'true'; mc.setAttribute('aria-pressed', si);
+        mc.classList.toggle('bg-white', si); mc.classList.toggle('border-l-4', si); mc.classList.toggle('border-l-navy', si); mc.classList.toggle('font-semibold', si);
         return;
       }
       // Ordenar: subir o bajar un paso
@@ -122,6 +143,18 @@ window.Interactivos = (function () {
             p.innerHTML = `<span class="font-semibold ${ok ? 'text-ok' : ROJO}">${ok ? 'Bien.' : `Mejor: ${P.cajas[j]}.`}</span> <span class="text-tenue">${por || ''}</span>`;
           });
           mostrar(`<p class="font-semibold ${bien === P.items.length ? 'text-ok' : 'text-navy'}">${bien} de ${P.items.length} bien clasificados.</p>`);
+        }
+        if (P.tipo === 'auditar') {
+          const malas = new Set(P.fallos.map(([i]) => i)); let vistos = 0; let falsos = 0;
+          caja.querySelectorAll('[data-marca]').forEach((b) => {
+            const i = +b.dataset.marca; const marcada = b.getAttribute('aria-pressed') === 'true'; b.disabled = true;
+            b.classList.remove('border-l-navy');
+            if (malas.has(i)) { if (marcada) vistos++; b.classList.add('border-l-4', marcada ? 'border-l-[#1E7A4C]' : 'border-l-[#B91C1C]', 'bg-white'); }
+            else if (marcada) { falsos++; b.classList.add('line-through'); }
+          });
+          caja.querySelector('[data-comprobar]').disabled = true;
+          mostrar(`<p class="font-semibold ${vistos === malas.size && !falsos ? 'text-ok' : 'text-navy'}">Has encontrado ${vistos} de ${malas.size} fallos${falsos ? ` y marcado ${falsos} ${falsos === 1 ? 'línea que estaba bien' : 'líneas que estaban bien'}` : ''}.</p>
+            <p class="text-tenue">Borde verde: encontrado. Borde rojo: se te escapó. Tachado: estaba bien.</p>${explicaFallos(P)}`);
         }
         if (P.tipo === 'ordenar') {
           const filas = [...caja.querySelectorAll('.fila')]; let bien = 0;
