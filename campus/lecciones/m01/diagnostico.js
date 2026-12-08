@@ -23,7 +23,7 @@ window.DIAGNOSTICO = {
       x: 'Es lo que no tiene arreglo si sale mal: un original sobrescrito o un secreto en el repositorio. Lección 05.1.' },
     { id: 't6', l: '06-08', p: 'Tienes una regla deny para toda la carpeta datos/ y una allow para datos/trabajo/. ¿Puede Claude leer datos/trabajo/?',
       o: ['Sí: la regla más concreta gana', 'Sí: allow siempre gana', 'No: deny gana sobre allow'], c: 2,
-      x: 'En los permisos de Claude Code, deny tiene prioridad sobre ask y allow. Lección 06.9.' },
+      x: 'En los permisos de Claude Code, deny tiene prioridad sobre ask y allow. Lección 06.10.' },
     { id: 't7', l: '02-03', p: 'Los textos de Claude no suenan como los de tu equipo. ¿Qué funciona mejor?',
       o: ['Pegar dos o tres textos reales y pedir que imite su tono', 'Describir el tono con más adjetivos', 'Decirle que es el mejor redactor del mundo'], c: 0,
       x: 'El tono se enseña mejor que se describe: los ejemplos son la palanca. Lección 02.3.' },

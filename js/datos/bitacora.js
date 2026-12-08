@@ -1159,4 +1159,14 @@ const BITACORA = [
     porque: 'Repartir el trabajo entre agentes es potente y caro: hay que saber qué resuelve cada especialista y cuándo empeora el resultado.',
     concepto: 'Cada subagente, por un problema concreto', pilar: null,
   },
+  {
+    fecha: '2026-12-08', titulo: 'Tema 8.5: contexto y memoria en tareas largas',
+    hicimos: [
+      'Tema nuevo: la ingeniería de contexto (la precisión baja al crecer el contexto aunque quepa), cargar justo a tiempo, limpiar resultados, compactar con foco y /clear, la memoria fuera del contexto con sus riesgos y el andamiaje de Anthropic para proyectos de días: lista de funcionalidades comprobables, una por sesión, progreso y rutina de arranque.',
+      'Caso resuelto: la migración de 120 informes financieros sesión a sesión. Y un ejemplo real: esta academia se construye con ese mismo método, y por eso sobrevive a cada compactación de la conversación.',
+      'Fuentes contrastadas: los artículos de Anthropic sobre ingeniería de contexto y agentes de larga duración, la documentación de ventanas de contexto, edición de contexto y compactación (beta) y herramienta de memoria (estable), y la memoria y los comandos de Claude Code.',
+    ],
+    porque: 'Un agente que trabaja horas o días no falla por falta de inteligencia, sino por un contexto mal gestionado.',
+    concepto: 'Lo que debe sobrevivir, en archivos', pilar: null,
+  },
 ];

@@ -196,7 +196,7 @@ window.LECCIONES_V5['04-05'] = {
       ['Existe un conector oficial', 'Úsalo antes que uno de terceros.'],
       ['Necesitas solo consultar', 'Credenciales de solo lectura en el sistema.'],
       ['Hay datos personales', 'Vistas agregadas sin columnas identificativas.'],
-      ['Necesitas tu propio servidor', 'Diseña sus herramientas con la lección 06.7.'],
+      ['Necesitas tu propio servidor', 'Diseña sus herramientas con la lección 06.8.'],
     ] },
     plantillas: [
       { tipo: 'Plantilla', nombre: 'Ficha de revisión de un servidor MCP', uso: 'Antes de conectar cualquier servidor.',
