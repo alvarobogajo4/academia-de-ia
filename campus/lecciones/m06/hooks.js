@@ -1,11 +1,11 @@
-// Lección 06.10 · Hooks — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 06.11 · Hooks — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: los candados del proyecto del informe anual de brecha salarial (exportación de retribución ficticia).
 // Fuente verificada el 2026-11-27: Claude Code · Hooks guide (eventos PreToolUse, PostToolUse, UserPromptSubmit, Stop, SessionStart,
 // Notification y unos treinta en total; código 2 bloquea y el motivo llega a Claude o al usuario según el evento; código 0 sin
 // decisión; en PreToolUse una decisión en JSON allow/ask/deny, y gana la más restrictiva; tipos command, http, mcp_tool, prompt y
 // agent, este experimental; /hooks abre el navegador de hooks).
 window.LECCIONES_V5['06-07'] = {
-  id: '06-07', modulo: '06', orden: 10, formato: 7,
+  id: '06-07', modulo: '06', orden: 11, formato: 7,
   titulo: 'Hooks',
   subtitulo: 'Lo que debe pasar siempre, sin depender de que el modelo se acuerde',
   minutos: 28, minPractica: 55, dominios: ['D2', 'D5'],
@@ -122,7 +122,7 @@ window.LECCIONES_V5['06-07'] = {
       pregunta: '¿Mi hook protege de verdad los originales?',
       problema: 'Tu hook bloquea cualquier Edit o Write en datos/originales/. Un día Claude, para «limpiar» un archivo, ejecuta un comando de terminal que lo sobrescribe.',
       idea: [
-        'Un hook cubre <strong>solo lo que comprueba</strong>. El tuyo vigila las herramientas Edit y Write; un comando de terminal que cambie el archivo pasa por otra vía. Por eso los candados se ponen en <strong>capas</strong>: hook, permiso deny (lección 06.11) y, si se puede, el atributo de solo lectura en el propio sistema de archivos.',
+        'Un hook cubre <strong>solo lo que comprueba</strong>. El tuyo vigila las herramientas Edit y Write; un comando de terminal que cambie el archivo pasa por otra vía. Por eso los candados se ponen en <strong>capas</strong>: hook, permiso deny (lección 06.12) y, si se puede, el atributo de solo lectura en el propio sistema de archivos.',
         'Y un hook se <strong>prueba a propósito</strong>: pide a Claude justo lo que debe bloquear y comprueba que se para y entiende por qué; y pide también algo que debe dejar pasar. Con <strong>/hooks</strong> ves qué hooks están activos.',
       ],
       porDentro: [
@@ -207,7 +207,7 @@ window.LECCIONES_V5['06-07'] = {
       ['Es preferencia o estilo', 'CLAUDE.md.'],
       ['Es un procedimiento para una tarea', 'Skill.'],
       ['Debe cumplirse siempre, sin excepción', 'Hook.'],
-      ['Es «no puede usar esta herramienta o archivo»', 'Permiso deny (lección 06.11); hook si la regla es más fina.'],
+      ['Es «no puede usar esta herramienta o archivo»', 'Permiso deny (lección 06.12); hook si la regla es más fina.'],
       ['Hay que comprobar algo tras cada cambio', 'Hook PostToolUse.'],
       ['Quieres un aviso cuando Claude te necesita', 'Hook Notification.'],
     ] },

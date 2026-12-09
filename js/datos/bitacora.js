@@ -1179,4 +1179,14 @@ const BITACORA = [
     porque: 'Es lo que ya tienes en tu empresa: saber montarlo con rigor y gobernarlo es lo que te convierte en el referente de IA del área.',
     concepto: 'Un agente de equipo sin código, con el mismo rigor que uno programado', pilar: null,
   },
+  {
+    fecha: '2026-12-08', titulo: 'Tema 8.7: agentes sin código con n8n, Make y Power Automate',
+    hicimos: [
+      'Tema nuevo con las dos cosas que pediste: las tres plataformas a fondo (nodo AI Agent de n8n, Run an agent de Make, Copilot Studio y agent flows) y Claude dentro de ellas (como modelo) o por encima (la plataforma como herramienta de Claude).',
+      'Caso resuelto de finanzas: el agente de gastos en Power Platform, con instrucciones profesionales, esquema JSON, la política como condiciones del flujo, aprobación del manager solo en las excepciones y veinte pruebas con trampas. Y un agente de inscripciones en n8n para educación.',
+      'Fuentes contrastadas en la documentación de n8n, Make y Microsoft Learn: Max Iterations 10 por defecto, revisión humana por herramienta, la zona UE de Make no garantiza la UE con una conexión propia de Anthropic, y en Copilot Studio un servidor MCP trae todas sus herramientas activadas. Dos páginas de Microsoft se contradicen sobre los modelos de Anthropic: la lección lo enseña como ejemplo de por qué hay que comprobarlo en el tenant.',
+    ],
+    porque: 'En tu empresa conviven Power Automate, Claude Enterprise y la API: saber dónde va cada pieza y cómo se controla es el trabajo del arquitecto.',
+    concepto: 'La IA entiende y el flujo impone', pilar: null,
+  },
 ];

@@ -127,7 +127,7 @@ window.LECCIONES_V5['10-03'] = {
       ],
       porDentro: [
         'Una sesión nueva no arrastra las suposiciones de la que hizo el trabajo. Por eso encuentra cosas que la primera da por buenas, como una dirección de prueba que se quedó escrita en el código.',
-        'Para que la evidencia no dependa de acordarte, un hook al terminar puede exigir que pasen las pruebas (lección 06.10), y /verify hace que Claude construya y ejecute la aplicación. Son ayudas: tu prueba de usuario sigue siendo la última palabra.',
+        'Para que la evidencia no dependa de acordarte, un hook al terminar puede exigir que pasen las pruebas (lección 06.11), y /verify hace que Claude construya y ejecute la aplicación. Son ayudas: tu prueba de usuario sigue siendo la última palabra.',
       ],
       dilo: {
         termino: 'Revisión independiente', en: 'independent review',
