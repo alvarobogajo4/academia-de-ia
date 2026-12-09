@@ -214,7 +214,7 @@ window.LECCIONES_V5['04-07'] = {
     ['¿Qué tres técnicas de la guía de Anthropic reducen las invenciones?', 'Permitir «no lo sé», apoyarse en citas literales y verificar cada afirmación con su fuente.'],
   ],
   masAlla: [
-    ['Las skills de tus cifras', 'Si repites este método a menudo, conviértelo en una skill (lección 03.4) con tus definiciones: el análisis y la verificación salen iguales cada vez.'],
+    ['Las skills de tus cifras', 'Si repites este método a menudo, conviértelo en una skill (lección 03.8) con tus definiciones: el análisis y la verificación salen iguales cada vez.'],
     ['Grupos pequeños', 'Para analizar, Claude no necesita nombres ni DNI. Y ninguna cifra agregada debe permitir reconocer a una persona: no muestres grupos de menos de 5.'],
   ],
   glosario: [

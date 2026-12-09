@@ -39,7 +39,7 @@ window.LECCIONES_V5['03-01'] = {
       problema: 'Tus 60 líneas mezclan cuatro tipos de información: preferencias tuyas, reglas de People Analytics, el estilo de la marca y un procedimiento. Cada una tiene un sitio mejor que el perfil.',
       idea: [
         'Claude tiene varios lugares donde dejar información de forma permanente, y cada uno tiene un <strong>alcance</strong> distinto: el conjunto de conversaciones o tareas a las que aplica. Las <strong>instrucciones del perfil</strong> valen para todas tus conversaciones. Las <strong>instrucciones del proyecto</strong> (y sus documentos de conocimiento), solo para las conversaciones de ese proyecto.',
-        'La <strong>memoria</strong> la va construyendo Claude con lo que habláis (lección 03.2). Las <strong>skills</strong> son procedimientos que se cargan solo cuando la tarea los necesita (lección 03.4). Y el <strong>mensaje</strong> es para lo de hoy.',
+        'La <strong>memoria</strong> la va construyendo Claude con lo que habláis (lección 03.3). Las <strong>skills</strong> son procedimientos que se cargan solo cuando la tarea los necesita (lección 03.8). Y el <strong>mensaje</strong> es para lo de hoy.',
       ],
       visual: { tipo: 'tarjetas', numeros: false, titulo: 'Cada información en su sitio', items: [
         ['Perfil', 'Todas tus conversaciones.', '«Respuestas en español; conclusión primero»'],

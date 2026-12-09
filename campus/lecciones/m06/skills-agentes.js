@@ -120,7 +120,7 @@ window.LECCIONES_V5['06-05'] = {
       ],
       porDentro: [
         'Otras opciones de la cabecera: <strong>context: fork</strong> ejecuta la skill en un subagente aparte; <strong>allowed-tools</strong> aprueba herramientas mientras se usa; <strong>paths</strong> la limita a ciertos archivos.',
-        'Una skill de terceros son instrucciones (y a veces scripts) que tu agente va a seguir con tus permisos. Antes de instalar una, léela entera como leerías un programa: qué ejecuta, qué lee y a dónde envía datos (lección 03.4).',
+        'Una skill de terceros son instrucciones (y a veces scripts) que tu agente va a seguir con tus permisos. Antes de instalar una, léela entera como leerías un programa: qué ejecuta, qué lee y a dónde envía datos (lección 03.8).',
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['Cuatro CLAUDE.md con 80 líneas de limpieza cada uno, ya distintas entre sí. El revisor de cifras no sabe cómo se limpió nada.',
@@ -217,7 +217,7 @@ window.LECCIONES_V5['06-05'] = {
     ['¿Qué hace el campo skills de un subagente?', 'Inyecta el contenido completo de esas skills al arrancar.'],
   ],
   masAlla: [
-    ['Skills en claude.ai y en Claude Code', 'Las skills de claude.ai (lección 03.4) y las de Claude Code siguen el mismo estándar. La documentación menciona que las de claude.ai pueden sincronizarse con Claude Code.'],
+    ['Skills en claude.ai y en Claude Code', 'Las skills de claude.ai (lección 03.8) y las de Claude Code siguen el mismo estándar. La documentación menciona que las de claude.ai pueden sincronizarse con Claude Code.'],
     ['Las órdenes antiguas', 'Si tienes archivos en .claude/commands/, siguen funcionando; las skills son la forma recomendada porque añaden archivos de apoyo y control de invocación.'],
   ],
   glosario: [

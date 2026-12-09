@@ -1,9 +1,9 @@
-// Lección 03.5 · La marca en un solo sitio — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 03.9 · La marca en un solo sitio — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: cada presentación de RR. HH. sale con un azul distinto y llega una nueva versión de la guía de marca.
 // Fuentes: Claude Help Center · skills y proyectos (verificadas el 2026-11-25). Caso de método: no hay una función oficial «marca»;
 // se usa una skill con la guía y sus plantillas, que Claude combina con las skills de Word, PowerPoint o Excel.
 window.LECCIONES_V5['03-05'] = {
-  id: '03-05', modulo: '03', orden: 5, formato: 7,
+  id: '03-05', modulo: '03', orden: 9, formato: 7,
   titulo: 'La marca en un solo sitio',
   subtitulo: 'Colores, tipografías, tono y plantillas escritos una vez y aplicados en todo lo que genera Claude',
   minutos: 25, minPractica: 30, dominios: ['D2'],
@@ -119,7 +119,7 @@ window.LECCIONES_V5['03-05'] = {
       problema: 'Comunicación publica la versión 2 de la guía: cambia el color de acento y la tipografía de los títulos. Si la marca estuviera repartida en las instrucciones de diez proyectos y en veinte prompts guardados, actualizarla sería imposible.',
       idea: [
         'Con la marca en una skill, el cambio se hace <strong>en un archivo</strong> y todo lo nuevo sale con la versión actual. Para que funcione, la skill necesita tres datos en su propio encabezado: un <strong>dueño</strong> (la persona que decide los cambios), un <strong>número de versión</strong> y una <strong>fecha</strong>.',
-        'En una empresa, la reparten los propietarios de la cuenta como skill de organización (lección 03.4). Y una regla de uso: solo material de marca que tu empresa permita usar con Claude, y nunca la marca de otra organización en tus proyectos personales o en algo que vayas a vender.',
+        'En una empresa, la reparten los propietarios de la cuenta como skill de organización (lección 03.8). Y una regla de uso: solo material de marca que tu empresa permita usar con Claude, y nunca la marca de otra organización en tus proyectos personales o en algo que vayas a vender.',
       ],
       porDentro: [
         'Es <strong>control de versiones</strong> aplicado a la identidad: saber qué versión se usó en cada documento y poder responder «¿por qué este informe tiene el color antiguo?» (se hizo con la 1.4, antes del cambio). Sin versión ni fecha, esa pregunta no tiene respuesta.',

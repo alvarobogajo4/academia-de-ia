@@ -74,7 +74,7 @@ window.LECCIONES_V5['10-05'] = {
     {
       id: 's2', corto: 'Criterios', minutos: 9,
       recuerda: { h: 'probar',
-        p: "«Que sea segura» o «que vaya bien en el móvil» no se pueden comprobar. Según 03.3, ¿cómo se convierte un deseo en algo comprobable?",
+        p: "«Que sea segura» o «que vaya bien en el móvil» no se pueden comprobar. Según 03.2, ¿cómo se convierte un deseo en algo comprobable?",
         r: "Con casos de respuesta conocida: qué haces, qué debe pasar y cómo lo ves. Si no puedes escribir la prueba, todavía es un deseo." },
       titulo: 'Criterios de aceptación comprobables',
       pregunta: '¿Cómo sabré que cada parte está terminada?',

@@ -71,7 +71,7 @@ window.LECCIONES_V5['07-07'] = {
     {
       id: 's2', corto: 'Modelos que se retiran', minutos: 9,
       recuerda: { h: 'probar',
-        p: "Vas a cambiar el modelo del extractor. Según 03.3, ¿qué repites antes de darlo por bueno?",
+        p: "Vas a cambiar el modelo del extractor. Según 03.2, ¿qué repites antes de darlo por bueno?",
         r: "Las pruebas de respuesta conocida, igual que antes del cambio. Aquí son los 40 casos de la evaluación de 07.1, con los ataques de 07.3." },
       titulo: 'Los modelos se retiran: planificarlo',
       pregunta: '¿Qué pasa cuando el modelo que usas deja de existir?',

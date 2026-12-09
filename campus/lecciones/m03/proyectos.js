@@ -1,10 +1,10 @@
-// Lección 03.3 · Proyectos bien montados — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 03.2 · Proyectos bien montados — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: el proyecto compartido de consultas de vacaciones y permisos del equipo de administración de personal.
 // Fuentes: Claude Help Center · What are projects? y RAG for projects (verificadas el 2026-11-25): conocimiento del proyecto,
 // instrucciones propias, memoria propia, modo de búsqueda automático al crecer el conocimiento (hasta unas 10 veces), compartir en
 // planes de equipo y empresa, hasta cinco proyectos en el plan gratuito.
 window.LECCIONES_V5['03-03'] = {
-  id: '03-03', modulo: '03', orden: 3, formato: 7,
+  id: '03-03', modulo: '03', orden: 2, formato: 7,
   titulo: 'Proyectos bien montados',
   subtitulo: 'Un espacio por tema con sus instrucciones, sus documentos y su memoria, probado antes de compartirlo',
   minutos: 30, minPractica: 55, dominios: ['D2', 'D5'],

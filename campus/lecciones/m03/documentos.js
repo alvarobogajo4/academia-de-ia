@@ -1,10 +1,10 @@
-// Lección 03.6 · Documentos y archivos — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 03.4 · Documentos y archivos — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: el Excel de rotación para el comité, que tiene que calcular y poder revisarse, y la presentación que sale de él.
 // Fuente: Claude Help Center · Create and edit files with Claude (verificada el 2026-11-25): crea .xlsx, .pptx, .docx, PDF, CSV y
 // gráficos; máximo 30 MB por archivo; entorno aislado con ejecución de código; riesgo de que contenido malicioso intente sacar datos,
 // por lo que recomienda vigilar la tarea; acceso a red del entorno según el plan.
 window.LECCIONES_V5['03-06'] = {
-  id: '03-06', modulo: '03', orden: 6, formato: 7,
+  id: '03-06', modulo: '03', orden: 4, formato: 7,
   titulo: 'Documentos y archivos',
   subtitulo: 'Pedir a Claude archivos de verdad: Excel que calcula, Word, PowerPoint y PDF, revisables y seguros',
   minutos: 26, minPractica: 30, dominios: ['D3'],
@@ -50,7 +50,7 @@ window.LECCIONES_V5['03-06'] = {
       ] },
       porDentro: [
         'Para crear archivos, Claude trabaja en un <strong>entorno aislado</strong> donde ejecuta código: escribe un programa que construye el Excel o el PowerPoint, lo ejecuta y te entrega el resultado. Por eso puede hacer cosas que no podría escribir «a mano» en el chat, como cientos de fórmulas o gráficos.',
-        'Detrás están las skills de Anthropic para Excel, Word, PowerPoint y PDF (lección 03.4), que Claude carga sola cuando pides uno de esos archivos. Si tienes una skill de marca, la combina con ellas (lección 03.5).',
+        'Detrás están las skills de Anthropic para Excel, Word, PowerPoint y PDF (lección 03.8), que Claude carga sola cuando pides uno de esos archivos. Si tienes una skill de marca, la combina con ellas (lección 03.9).',
       ],
       dilo: {
         termino: 'Entorno de ejecución aislado', en: 'sandboxed execution environment',

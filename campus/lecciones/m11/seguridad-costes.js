@@ -103,7 +103,7 @@ window.LECCIONES_V5['11-06'] = {
     {
       id: 's3', corto: 'Qué pasa si', minutos: 8,
       recuerda: { h: 'probar',
-        p: "Todo cumple hoy. Según 03.3, ¿qué pasa con las comprobaciones cuando cambie algo?",
+        p: "Todo cumple hoy. Según 03.2, ¿qué pasa con las comprobaciones cuando cambie algo?",
         r: "Se repiten tras cada cambio grande: lo que funcionaba puede dejar de hacerlo." },
       titulo: '«Qué pasa si…» y revisar tras cada cambio',
       pregunta: '¿Qué preguntas hago para que la app aguante lo que no está previsto?',

@@ -98,7 +98,7 @@ window.LECCIONES_V5['08-07'] = {
     {
       id: 's3', corto: 'Probar y decidir', minutos: 10,
       recuerda: { h: 'probar',
-        p: "La demostración fue impecable. Según 03.3, ¿cómo compruebas si la herramienta funciona para ti?",
+        p: "La demostración fue impecable. Según 03.2, ¿cómo compruebas si la herramienta funciona para ti?",
         r: "Con tus casos de respuesta conocida, incluidas trampas: no con los suyos. Una demostración se hace con los casos fáciles del proveedor." },
       titulo: 'Probar con tus casos y decidir con una matriz',
       pregunta: '¿Cómo se compara y quién firma?',

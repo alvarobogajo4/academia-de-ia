@@ -116,7 +116,7 @@ window.LECCIONES_V5['06-07'] = {
     {
       id: 's3', corto: 'Límites y prueba', minutos: 9,
       recuerda: { h: 'probar',
-        p: "Tu hook parece funcionar. Según 03.3, ¿cómo lo compruebas?",
+        p: "Tu hook parece funcionar. Según 03.2, ¿cómo lo compruebas?",
         r: "Con casos de respuesta conocida, incluidas trampas: aquí, intentar saltártelo por otro camino." },
       titulo: 'Lo que un hook no cubre, y cómo probarlo',
       pregunta: '¿Mi hook protege de verdad los originales?',

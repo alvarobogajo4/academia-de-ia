@@ -1,10 +1,10 @@
-// Lección 03.2 · La memoria — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 03.3 · La memoria — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: Claude sigue usando una definición de absentismo que el comité cambió hace tres meses.
 // Fuente: Claude Help Center · Use Claude's chat search and memory (verificada el 2026-11-25): memoria y búsqueda en chats,
 // memoria por proyecto, gestionar/pausar/restablecer, incógnito, control de la organización y temas que no se guardan.
 // Memoria automática de Claude Code: /memory, ajuste autoMemoryEnabled y variable CLAUDE_CODE_DISABLE_AUTO_MEMORY.
 window.LECCIONES_V5['03-02'] = {
-  id: '03-02', modulo: '03', orden: 2, formato: 7,
+  id: '03-02', modulo: '03', orden: 3, formato: 7,
   titulo: 'La memoria',
   subtitulo: 'Qué recuerda Claude entre conversaciones, cómo controlarlo y cuándo trabajar sin memoria',
   minutos: 24, minPractica: 15, dominios: ['D5'],

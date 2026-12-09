@@ -71,7 +71,7 @@ window.LECCIONES_V5['05-02'] = {
     {
       id: 's2', corto: 'Requisitos', minutos: 10,
       recuerda: { h: 'probar',
-        p: "«Que sea fiable» no se puede comprobar. Según 03.3, ¿cómo se comprueba algo que va a usar otra gente?",
+        p: "«Que sea fiable» no se puede comprobar. Según 03.2, ¿cómo se comprueba algo que va a usar otra gente?",
         r: "Con casos de respuesta conocida, incluida alguna trampa. Con datos, esos casos se siembran: errores que tú has puesto y que el sistema debe encontrar." },
       titulo: 'De deseo a requisito comprobable',
       pregunta: '¿Cómo escribo un requisito que no sea una opinión?',

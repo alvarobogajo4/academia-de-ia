@@ -36,7 +36,7 @@ window.LECCIONES_V5['04-03'] = {
       pregunta: '¿De qué formas puede trabajar Claude con Office?',
       problema: 'Tienes tres tareas este mes: el Excel de plantilla que ya existe, un informe nuevo de absentismo en Word y la presentación trimestral, que se monta sobre la del trimestre anterior.',
       idea: [
-        'Hay dos caminos. El primero ya lo conoces (lección 03.6): <strong>pedir el archivo</strong> en la conversación de Claude, y lo crea de cero. El segundo son los <strong>complementos de Claude</strong> para Excel, PowerPoint, Word y Outlook: Claude trabaja <strong>dentro</strong> del archivo que tienes abierto.',
+        'Hay dos caminos. El primero ya lo conoces (lección 03.4): <strong>pedir el archivo</strong> en la conversación de Claude, y lo crea de cero. El segundo son los <strong>complementos de Claude</strong> para Excel, PowerPoint, Word y Outlook: Claude trabaja <strong>dentro</strong> del archivo que tienes abierto.',
         'La regla para elegir es sencilla: si el archivo no existe, se pide; si ya existe y otros dependen de él, se trabaja dentro, respetando su estructura. La disponibilidad de los complementos depende de tu plan y de lo que haya aprobado tu empresa: compruébalo con TI.',
       ],
       visual: { tipo: 'tarjetas', numeros: false, titulo: 'Qué camino elegir', items: [
@@ -118,7 +118,7 @@ window.LECCIONES_V5['04-03'] = {
       pregunta: '¿Cómo llevo las cifras del Excel a la presentación sin errores?',
       problema: 'Cada trimestre copias a mano veinte cifras del Excel a la presentación. El trimestre pasado, una se quedó con el valor del anterior y nadie lo vio hasta la reunión.',
       idea: [
-        'Dos ayudas. Según el centro de ayuda, <strong>las skills también se aplican en los complementos</strong> de Excel, PowerPoint, Word y Outlook: tu skill de marca (lección 03.5) funciona dentro de PowerPoint. Y los complementos de <strong>Excel y PowerPoint pueden pasarse contexto</strong> entre sí, así que las cifras pueden ir del libro a las diapositivas sin copiarlas a mano.',
+        'Dos ayudas. Según el centro de ayuda, <strong>las skills también se aplican en los complementos</strong> de Excel, PowerPoint, Word y Outlook: tu skill de marca (lección 03.9) funciona dentro de PowerPoint. Y los complementos de <strong>Excel y PowerPoint pueden pasarse contexto</strong> entre sí, así que las cifras pueden ir del libro a las diapositivas sin copiarlas a mano.',
         'Otra opción es que <strong>Claude, trabajando con tus archivos,</strong> prepare el análisis y la presentación (lección 04.4) y después los ajustes con los complementos. En los dos casos, la revisión final se hace en el propio archivo: cifras, fórmulas y estilo.',
       ],
       porDentro: [

@@ -92,7 +92,7 @@ window.LECCIONES_V5['06-12'] = {
     {
       id: 's2', corto: 'Montarlo', minutos: 12,
       recuerda: { h: 'probar',
-        p: 'El asistente de peticiones va a responder a 40 HRBP. Según 03.3, ¿qué haces antes de compartirlo?',
+        p: 'El asistente de peticiones va a responder a 40 HRBP. Según 03.2, ¿qué haces antes de compartirlo?',
         r: 'Probarlo con preguntas de respuesta conocida, con alguna trampa, y repetirlas después de cada cambio de instrucciones o de conocimiento.' },
       titulo: 'RR. HH.: el asistente de peticiones de People Analytics',
       pregunta: '¿Cómo se monta un agente de equipo con un proyecto, una skill y un conector?',

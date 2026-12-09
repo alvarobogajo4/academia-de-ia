@@ -105,7 +105,7 @@ window.LECCIONES_V5['11-03'] = {
     {
       id: 's3', corto: 'Prueba', minutos: 8,
       recuerda: { h: 'probar',
-        p: "El agente dice que el cobro funciona. Según 03.3, ¿cómo lo compruebas?",
+        p: "El agente dice que el cobro funciona. Según 03.2, ¿cómo lo compruebas?",
         r: "Con casos de respuesta conocida, incluida la trampa: un pago que sale bien y otro que debe ser rechazado, de principio a fin." },
       titulo: 'Todo en modo de prueba, y lo legal antes',
       pregunta: '¿Cómo lo pruebo sin mover dinero real?',

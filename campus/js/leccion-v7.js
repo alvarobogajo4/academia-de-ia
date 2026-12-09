@@ -15,6 +15,22 @@ window.VistaLeccionV7 = (function () {
   const lectura = (ps) => (Array.isArray(ps) ? ps : [ps]).map((p) => `<p class="lectura text-[18px] leading-[1.75] text-tinta">${p}</p>`).join('');
   const sub = (t, extra = '') => `<h3 class="font-serif text-2xl text-navy">${t}${extra}</h3>`;
 
+  // Capturas reales de Claude (2026-12-09): imágenes en window.CAPTURAS (paquete protegido mNN/capturas.js, nunca en la web pública).
+  // capturas: [{ id, titulo, pie, marcas: [[x %, y %, texto]] }]: las marcas se numeran sobre la imagen y se explican debajo.
+  function capturas(Cs) {
+    return Cs.map((C) => {
+      const img = (window.CAPTURAS || {})[C.id];
+      const marcas = C.marcas || [];
+      return `<figure class="sin-corte space-y-3">
+        ${C.titulo ? `<p class="font-semibold text-navy">${C.titulo}</p>` : ''}
+        ${img ? `<div class="relative overflow-hidden rounded-xl border border-linea bg-white"><img src="${img.src}" alt="${esc(img.alt || C.titulo || '')}" class="block h-auto w-full" loading="lazy">
+          ${marcas.map(([x, y], i) => `<span aria-hidden="true" class="print-color absolute grid h-7 w-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-acento text-[13px] font-semibold text-sobre ring-2 ring-white" style="left:${x}%;top:${y}%">${i + 1}</span>`).join('')}</div>`
+          : `<div class="rounded-xl border border-dashed border-linea px-5 py-8 text-center text-sm text-tenue">Captura en preparación</div>`}
+        ${marcas.length ? `<ol class="space-y-1.5 text-[15px] leading-relaxed">${marcas.map(([, , t], i) => `<li class="flex gap-3"><span class="print-color mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-acento text-xs font-semibold text-sobre">${i + 1}</span><span>${t}</span></li>`).join('')}</ol>` : ''}
+        ${C.pie ? `<figcaption class="text-sm text-tenue">${C.pie}</figcaption>` : ''}</figure>`;
+    }).join('');
+  }
+
   // ---------- Piezas de una sesión ----------
   // El caso: dónde se atasca el encargo en esta sesión
   const problema = (t) => `<div class="sin-corte border-b border-t border-b-linea border-t-navy py-4"><p class="text-[13px] font-semibold text-accion">El caso</p><p class="lectura mt-1 text-[17px] leading-relaxed text-tinta">${t}</p></div>`;
@@ -61,6 +77,7 @@ window.VistaLeccionV7 = (function () {
       ${Hb() ? Hb().bloque(S, imprimir) : ''}
       <div class="space-y-5">${lectura(S.idea)}</div>
       ${S.visual ? V().visual(S.visual) : ''}
+      ${S.capturas?.length ? `<section class="space-y-6">${sub('Así se ve en Claude')}${capturas(S.capturas)}</section>` : ''}
       ${S.porDentro ? `<section class="space-y-4 border-l-2 border-acento pl-5">${sub('Por dentro', ' <span class="font-sans text-base font-normal text-tenue">· por qué funciona</span>')}${lectura(S.porDentro)}</section>` : ''}
       ${S.recorrido ? `<section class="space-y-4">${sub('Míralo hecho de principio a fin', ' <span class="font-sans text-base font-normal text-tenue">· sin gastar tokens</span>')}${recorrido(S.recorrido)}</section>` : ''}
       ${S.ejemplo ? `<section class="space-y-4">${sub(S.ejemplo.tipo === 'resuelto' ? 'Míralo hecho' : 'Antes y después')}${ejemplo(S.ejemplo)}</section>` : ''}

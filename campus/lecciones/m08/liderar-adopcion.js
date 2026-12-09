@@ -14,7 +14,7 @@ window.LECCIONES_V5['08-04'] = {
 
   apertura: {
     encargo: [
-      'De la cartera de propuestas, dos ya están aprobadas: el <strong>flujo de certificados</strong> (lección 09.3) y el <strong>proyecto de consultas de vacaciones y permisos</strong> (lección 03.3). El equipo de administración de personal son 12 personas. Tu responsable te pide «que lo usen y que se note».',
+      'De la cartera de propuestas, dos ya están aprobadas: el <strong>flujo de certificados</strong> (lección 09.3) y el <strong>proyecto de consultas de vacaciones y permisos</strong> (lección 03.2). El equipo de administración de personal son 12 personas. Tu responsable te pide «que lo usen y que se note».',
       'En una conversación previa oyes de todo: «esto va a sustituirnos», «yo no sé de informática» y «ya lo probé y se inventaba cosas».',
     ],
     preguntas: [
@@ -115,7 +115,7 @@ window.LECCIONES_V5['08-04'] = {
       pregunta: '¿Cómo sé si la adopción funciona?',
       problema: 'Haces las sesiones y la encuesta dice que han gustado mucho. Tu responsable pregunta: «¿Y se nota en algo?».',
       idea: [
-        'Lo que funciona se convierte en <strong>material compartido</strong>: un proyecto de equipo, skills de organización y plantillas. Así todos trabajan igual y la adopción no depende de ti. En los planes de equipo y empresa, los propietarios pueden repartir skills a toda la organización (lección 03.4).',
+        'Lo que funciona se convierte en <strong>material compartido</strong>: un proyecto de equipo, skills de organización y plantillas. Así todos trabajan igual y la adopción no depende de ti. En los planes de equipo y empresa, los propietarios pueden repartir skills a toda la organización (lección 03.8).',
         'Y se mide con los cuatro niveles de <strong>Kirkpatrick</strong>: <strong>reacción</strong> (¿les ha parecido útil?), <strong>aprendizaje</strong> (¿saben hacerlo?), <strong>comportamiento</strong> (¿lo hacen en su trabajo?) y <strong>resultados</strong> (¿se nota en la organización?). Que la sesión gustara (nivel 1) no dice nada de las horas ahorradas (nivel 4).',
       ],
       porDentro: [
@@ -227,7 +227,7 @@ window.LECCIONES_V5['08-04'] = {
     ['¿Qué nivel de Kirkpatrick responde a «se nota en la organización»?', 'El nivel 4, resultados.'],
   ],
   masAlla: [
-    ['Skills de organización', 'En planes de equipo y empresa, los propietarios pueden repartir skills a toda la organización, activadas por defecto: es la forma más directa de convertir una buena práctica en la práctica de todos (lección 03.4).'],
+    ['Skills de organización', 'En planes de equipo y empresa, los propietarios pueden repartir skills a toda la organización, activadas por defecto: es la forma más directa de convertir una buena práctica en la práctica de todos (lección 03.8).'],
     ['Tu bitácora como prueba', 'Lo que documentes de la adopción (casos, cifras, sesiones) es la mejor prueba de tu papel de referente (lección 08.5).'],
   ],
   glosario: [

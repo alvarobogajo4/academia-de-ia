@@ -116,7 +116,7 @@ window.LECCIONES_V5['10-03'] = {
     {
       id: 's3', corto: 'Segunda mirada', minutos: 8,
       recuerda: { h: 'probar',
-        p: "El mismo agente dice que ya está todo bien. Según 03.3, ¿cómo lo compruebas antes de darlo por bueno?",
+        p: "El mismo agente dice que ya está todo bien. Según 03.2, ¿cómo lo compruebas antes de darlo por bueno?",
         r: "Con casos de respuesta conocida, incluida alguna trampa. Esta sesión añade otros ojos y unos minutos de uso real." },
       titulo: 'Otros ojos y cinco minutos de uso',
       pregunta: '¿Quién revisa, y cuándo lo doy por bueno?',

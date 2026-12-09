@@ -68,7 +68,7 @@ window.LECCIONES_V5['08-03'] = {
     {
       id: 's2', corto: 'Piloto y coste', minutos: 10,
       recuerda: { h: 'probar',
-        p: "Antes de pedir la inversión grande, quieres demostrar que funciona. Según 03.3, ¿cómo se comprueba algo antes de darlo por bueno?",
+        p: "Antes de pedir la inversión grande, quieres demostrar que funciona. Según 03.2, ¿cómo se comprueba algo antes de darlo por bueno?",
         r: "Con casos de respuesta conocida, incluida alguna trampa. En un caso de negocio eso es un piloto pequeño con evaluación (07.1): cifras de antes y después, no impresiones." },
       titulo: 'Un piloto pequeño y el coste completo',
       pregunta: '¿Qué se prueba antes y qué costes se cuentan?',

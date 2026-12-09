@@ -14,7 +14,7 @@ window.DIAGNOSTICO = {
       x: 'Cada información va en el sitio con el alcance justo: en el perfil afectaría a todas tus conversaciones. Lección 03.1.' },
     { id: 't3', l: '03-04', p: 'Cinco personas preparan el mismo informe y cada una se lo pide a Claude a su manera. ¿Qué lo resuelve mejor?',
       o: ['Enviar a todos el prompt bueno por correo', 'Que lo haga siempre la misma persona', 'Escribir el procedimiento una vez como skill y compartirla'], c: 2,
-      x: 'Una skill guarda el procedimiento en un solo sitio, se aplica igual para todos y se actualiza una vez. Lección 03.4.' },
+      x: 'Una skill guarda el procedimiento en un solo sitio, se aplica igual para todos y se actualiza una vez. Lección 03.8.' },
     { id: 't4', l: '04-06', p: 'Te acercas a tu límite de uso. ¿Qué hábito suele ahorrar más?',
       o: ['Escribir los mensajes más cortos', 'Empezar una conversación nueva para cada tarea y desactivar los conectores que no usas', 'Usar siempre el modelo más potente para acabar antes'], c: 1,
       x: 'Cada mensaje de una conversación larga arrastra todo lo anterior, y cada herramienta activa añade peso. Lección 04.6.' },

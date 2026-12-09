@@ -75,7 +75,7 @@ window.LECCIONES_V5['12-04'] = {
     {
       id: 's2', corto: 'Evaluar la IA', minutos: 9,
       recuerda: { h: 'probar',
-        p: 'Vas a cambiar el prompt de clasificación. Según 03.3, ¿qué haces antes de darlo por bueno?',
+        p: 'Vas a cambiar el prompt de clasificación. Según 03.2, ¿qué haces antes de darlo por bueno?',
         r: 'Probarlo con casos de respuesta conocida, con alguna trampa, y repetir esas mismas pruebas tras cada cambio.' },
       titulo: 'Evaluar la IA con casos de respuesta conocida',
       pregunta: '¿Cómo sabes si la parte de IA acierta, y en qué falla?',

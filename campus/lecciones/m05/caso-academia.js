@@ -103,7 +103,7 @@ window.LECCIONES_V5['05-07'] = {
     {
       id: 's3', corto: 'Comprobar de verdad', minutos: 9,
       recuerda: { h: 'probar',
-        p: "Quieres contar cómo se encontraron los errores. Según 03.3, ¿cómo se comprueba algo antes de darlo por bueno?",
+        p: "Quieres contar cómo se encontraron los errores. Según 03.2, ¿cómo se comprueba algo antes de darlo por bueno?",
         r: "Con casos de respuesta conocida, incluidas trampas, repetidos tras cada cambio. Y mirando el resultado real, que es lo que muestra esta sesión." },
       titulo: 'Los errores se encontraron mirando el resultado real',
       pregunta: '¿Qué tienen en común los errores que no llegaron a ti?',

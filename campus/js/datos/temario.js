@@ -34,16 +34,17 @@ window.TEMARIO = [
     lecciones: ['02-01', '02-05', '02-02', '02-03', '02-04', '02-07'],   // orden de estudio (los id no cambian para conservar el progreso)
     // Archivos que se empaquetan en m02.js y se publican en el almacén privado (no se sirven en abierto)
     archivos: ['m02/guia.js', 'm02/piezas.js', 'm02/esquemas.js', 'm02/ejemplos.js', 'm02/estructuradas.js', 'm02/corregir.js', 'm02/datos-rrhh.js', 'm02/prueba.js', 'm02/casos.js'] },
-  { id: '03', titulo: 'Organiza tu trabajo', lema: 'Instrucciones, memoria, proyectos y skills: cada cosa en su sitio',
+  { id: '03', titulo: 'Claude a fondo', lema: 'Cada pieza de Claude, de cero a experto: proyectos, memoria, archivos, artefactos, Research, conectores, skills y Claude en la empresa',
     objetivos: [
-      'Colocar cada información en su sitio: perfil, proyecto, memoria, skill o mensaje.',
-      'Revisar y controlar la memoria, y saber cuándo trabajar sin ella.',
-      'Montar proyectos con instrucciones cortas y conocimiento útil.',
-      'Crear skills para procedimientos repetidos y para la marca.',
-      'Pedir archivos de Office que calculen y se puedan revisar.',
+      'Elegir la pieza de Claude adecuada para cada trabajo: chat, proyecto, artefacto, Research, conector, skill o modo autónomo.',
+      'Montar proyectos con instrucciones y conocimiento útil, y controlar la memoria.',
+      'Trabajar con archivos y documentos, y crear artefactos que se puedan compartir.',
+      'Investigar con fuentes y conectar Claude a tus herramientas con permisos mínimos.',
+      'Instalar, revisar y crear skills, también desde GitHub o con un prompt.',
+      'Usar Cowork, Claude in Chrome y Claude en Office con supervisión, y saber qué controla la empresa.',
     ],
-    lecciones: ['03-01', '03-02', '03-03', '03-04', '03-05', '03-06'],
-    archivos: ['m03/guia.js', 'm03/donde-va.js', 'm03/memoria.js', 'm03/proyectos.js', 'm03/skills.js', 'm03/marca.js', 'm03/documentos.js', 'm03/prueba.js', 'm03/casos.js'] },
+    lecciones: ['03-01', '03-03', '03-02', '03-06', '03-07', '03-08', '03-09', '03-04', '03-05', '03-10', '03-11'],
+    archivos: ['m03/guia.js', 'm03/capturas.js', 'm03/donde-va.js', 'm03/proyectos.js', 'm03/memoria.js', 'm03/documentos.js', 'm03/artefactos.js', 'm03/research.js', 'm03/conectores.js', 'm03/skills.js', 'm03/marca.js', 'm03/autonomia.js', 'm03/empresa.js', 'm03/prueba.js', 'm03/casos.js'] },
   { id: '04', titulo: 'Conecta y trabaja con archivos', lema: 'Que Claude trabaje donde están tus datos',
     objetivos: [
       'Conectar servicios con permisos mínimos y aprobación para escribir.',

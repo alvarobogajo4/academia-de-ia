@@ -31,7 +31,7 @@ window.LECCIONES_V5['07-02'] = {
     {
       id: 's1', corto: 'Criterios', minutos: 9,
       recuerda: { h: 'probar',
-        p: "Antes de dar por bueno el extractor. Según 03.3, ¿cómo se comprueba algo que van a usar otras personas?",
+        p: "Antes de dar por bueno el extractor. Según 03.2, ¿cómo se comprueba algo que van a usar otras personas?",
         r: "Con casos de respuesta conocida, incluida alguna trampa, repetidos tras cada cambio. Una evaluación es eso mismo, a escala y con números." },
       titulo: 'Qué es «funcionar»: criterios con número',
       pregunta: '¿Cómo se escribe un criterio de éxito que se pueda comprobar?',

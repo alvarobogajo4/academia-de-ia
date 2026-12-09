@@ -34,11 +34,11 @@ window.GUIAS_MODULO['03'] = {
     ],
     decision: { titulo: 'Qué lección aplicar según el problema', cab: ['Si te pasa…', 'Vuelve a'], filas: [
       ['Repites lo mismo en cada conversación', '03.1 · Dónde va cada cosa'],
-      ['Claude recuerda algo antiguo o delicado', '03.2 · La memoria'],
-      ['El equipo responde distinto a la misma pregunta', '03.3 · Proyectos'],
-      ['Cada persona hace el mismo procedimiento a su manera', '03.4 · Skills'],
-      ['Los documentos no tienen la imagen de la empresa', '03.5 · La marca'],
-      ['Las cifras no se pueden recalcular o no coinciden', '03.6 · Documentos y archivos'],
+      ['Claude recuerda algo antiguo o delicado', '03.3 · La memoria'],
+      ['El equipo responde distinto a la misma pregunta', '03.2 · Proyectos'],
+      ['Cada persona hace el mismo procedimiento a su manera', '03.8 · Skills'],
+      ['Los documentos no tienen la imagen de la empresa', '03.9 · La marca'],
+      ['Las cifras no se pueden recalcular o no coinciden', '03.4 · Documentos y archivos'],
     ] },
   },
   proyecto: {
@@ -46,10 +46,10 @@ window.GUIAS_MODULO['03'] = {
     enunciado: 'Elige un proceso de tu equipo que produzca un documento recurrente (el informe mensual de plantilla, las respuestas a consultas, el plan de formación) y monta su espacio de trabajo completo en Claude, con datos ficticios que imiten tu exportación del sistema de RR. HH. Es la suma de los entregables del módulo, aplicada a un solo proceso.',
     entrega: [
       'El reparto de la información: qué va en el perfil, en el proyecto, en skills y en el mensaje (03.1).',
-      'La política de memoria del proceso: qué se recuerda y qué va por escrito (03.2).',
-      'El proyecto compartido, con sus instrucciones, su conocimiento y la prueba de diez preguntas (03.3).',
-      'La skill del procedimiento y la de marca, con su descripción probada (03.4, 03.5).',
-      'Un archivo de salida auditable y la comprobación de que recalcula (03.6).',
+      'La política de memoria del proceso: qué se recuerda y qué va por escrito (03.3).',
+      'El proyecto compartido, con sus instrucciones, su conocimiento y la prueba de diez preguntas (03.2).',
+      'La skill del procedimiento y la de marca, con su descripción probada (03.8, 03.9).',
+      'Un archivo de salida auditable y la comprobación de que recalcula (03.4).',
     ],
     rubrica: [
       ['Organización', 'Todo en un mismo sitio.', 'Cada información con el alcance justo.', 'Y sin duplicados, con fecha de revisión.'],

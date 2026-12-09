@@ -290,7 +290,7 @@ window.LECCIONES_V5['06-02'] = {
     {
       id: 's5', corto: 'Evaluador y combinar', minutos: 10,
       recuerda: { h: 'probar',
-        p: 'Un evaluador va a dar por buenos los comentarios del informe. Según 03.3, ¿cómo sabes que el evaluador acierta?',
+        p: 'Un evaluador va a dar por buenos los comentarios del informe. Según 03.2, ¿cómo sabes que el evaluador acierta?',
         r: 'Con casos de respuesta conocida, incluida alguna trampa, y repitiéndolos tras cada cambio de criterios.' },
       titulo: 'RR. HH.: evaluador con criterios, y un sistema que combina patrones',
       pregunta: '¿Cuándo compensa que una IA revise a otra y cómo se combinan los patrones?',

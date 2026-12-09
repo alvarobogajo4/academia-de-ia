@@ -1,11 +1,11 @@
-// Lección 03.4 · Skills — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 03.8 · Skills — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: cinco personas piden el informe trimestral de RR. HH. y salen cinco formatos distintos.
 // Fuentes: Claude Help Center · What are skills?, Use skills, Create custom skills y Provision skills (verificadas el 2026-11-25):
 // carpeta con instrucciones, scripts y recursos que se carga cuando es relevante; skills de Anthropic (Excel, Word, PowerPoint, PDF);
 // requiere ejecución de código y creación de archivos; descripción de hasta 200 caracteres; la carpeta como raíz del zip;
 // los propietarios pueden repartir skills a la organización.
 window.LECCIONES_V5['03-04'] = {
-  id: '03-04', modulo: '03', orden: 4, formato: 7,
+  id: '03-04', modulo: '03', orden: 8, formato: 7,
   titulo: 'Skills',
   subtitulo: 'Procedimientos que Claude carga cuando los necesita, en la app de Claude y en Claude Code',
   minutos: 27, minPractica: 35, dominios: ['D2'],
@@ -71,7 +71,7 @@ window.LECCIONES_V5['03-04'] = {
     {
       id: 's2', corto: 'Crearla', minutos: 10,
       recuerda: { h: 'probar',
-        p: "Claude no usa tu skill cuando alguien pide la tarea. Según 03.3, ¿cómo compruebas algo antes de dárselo al equipo?",
+        p: "Claude no usa tu skill cuando alguien pide la tarea. Según 03.2, ¿cómo compruebas algo antes de dárselo al equipo?",
         r: "Con preguntas de respuesta conocida, incluida alguna trampa, repetidas tras cada cambio. En una skill, además, se pide la tarea sin nombrarla, como lo haría un compañero." },
       titulo: 'Crear una skill: el archivo SKILL.md y su descripción',
       pregunta: '¿Cómo escribo una skill que Claude use cuando toca?',
@@ -327,7 +327,7 @@ window.LECCIONES_V5['03-04'] = {
   masAlla: [
     ['Las mismas skills en Claude Code', 'Las skills siguen el mismo formato en Claude Code, donde además se pueden lanzar con /nombre y equipar a subagentes (lección 06.9).'],
     ['Skills en los complementos de Office', 'Según el centro de ayuda, las skills también se aplican en los complementos de Claude para Excel, PowerPoint, Word y Outlook.'],
-    ['La skill de marca', 'Un caso muy común es la skill de estilo corporativo: tipografías, colores y tono de la empresa para todos los documentos. Lo verás en la lección 03.5.'],
+    ['La skill de marca', 'Un caso muy común es la skill de estilo corporativo: tipografías, colores y tono de la empresa para todos los documentos. Lo verás en la lección 03.9.'],
   ],
   glosario: [
     ['Skill', 'Carpeta con instrucciones, scripts y recursos que Claude carga cuando son relevantes.'],
