@@ -97,5 +97,37 @@ window.VistaManual = (function () {
     raiz.querySelector('#imprimir').onclick = () => window.print();
   }
 
-  return { render };
+  // Un tema suelto para subrayar (2026-12-09, pedido por el alumno): A4 con margen ancho a la derecha para notas,
+  // todas las etapas con las piezas resueltas, repaso con espacio para responder y soluciones al final.
+  function tema(lid, raiz) {
+    const L = window.C.leccion(lid);
+    const hoy = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+    raiz.innerHTML = `
+    <div class="no-imprimir mb-8 flex flex-wrap items-center gap-3 rounded-lg border border-linea bg-suave px-5 py-4">
+      <p class="text-[15px] text-tinta"><span class="font-semibold text-navy">Para subrayar.</span> Pulsa el botón y elige «Guardar como PDF». Sale en A4, con un margen ancho a la derecha para tus notas.</p>
+      <button id="imprimir" class="ml-auto rounded-md bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy2">Descargar PDF</button>
+      <a href="#/leccion/${L.id}" class="text-sm font-medium text-accion hover:underline">Volver al tema</a>
+    </div>
+    <article class="margen-notas mx-auto max-w-4xl space-y-10 overflow-x-auto">
+      <header class="border-b-2 border-navy pb-5">
+        <p class="text-sm font-semibold text-accion">Tema ${L.modulo}.${L.orden} · ${L.minutos} min de lectura · ${L.minPractica} min de práctica · ${hoy}</p>
+        <h1 class="mt-1 font-serif text-4xl font-semibold text-navy">${L.titulo}</h1>
+        <p class="mt-2 font-serif text-lg text-tenue">${L.subtitulo}</p>
+      </header>
+      ${window.VistaLeccion.cuerpo(L, true)}
+      <section class="salto space-y-4 pt-6">
+        <h2 class="font-serif text-3xl font-semibold text-navy">Repaso sin mirar</h2>
+        <ol class="list-decimal space-y-3 pl-5 text-[15px]">${L.repaso.map(([p]) => `<li class="sin-corte">${p}<div class="mt-2 h-12 border-b border-dashed border-linea"></div></li>`).join('')}</ol>
+        <h2 class="pt-6 font-serif text-2xl font-semibold text-navy">Soluciones</h2>
+        <ol class="list-decimal space-y-1 pl-5 text-[15px] text-tenue">${L.repaso.map(([, r]) => `<li>${r}</li>`).join('')}</ol>
+      </section>
+      ${(L.glosario || []).length ? `<section class="sin-corte space-y-3"><h2 class="font-serif text-2xl font-semibold text-navy">Glosario</h2>
+        <dl class="divide-y divide-linea border-y border-linea">${L.glosario.map(([t, d]) => `<div class="grid gap-1 py-2 sm:grid-cols-[12rem_1fr]"><dt class="font-semibold text-navy">${t}</dt><dd class="text-[15px]">${d}</dd></div>`).join('')}</dl></section>` : ''}
+      <section class="sin-corte space-y-2 text-sm text-tenue"><p class="font-semibold text-navy">Fuentes</p>
+        <ul class="space-y-1">${(L.fuentes || []).map(([n, u]) => `<li>${esc(n)} — ${esc(u)}</li>`).join('')}</ul></section>
+    </article>`;
+    raiz.querySelector('#imprimir').onclick = () => window.print();
+  }
+
+  return { render, tema };
 })();

@@ -322,6 +322,7 @@ window.App = (function () {
       else if (vista === 'entrevista') { window.VistaEntrevista.render(raiz); miga = 'Modo entrevista'; }
       else if (vista === 'selector') { window.VistaSelector.render(raiz); miga = 'Selector de prompts'; }
       else if (vista === 'publicar' && window.Acceso.usuario?.admin && enLocal) { publicar(); miga = 'Publicar contenido'; }
+      else if (vista === 'subrayar' && window.C.leccion(arg)?.sesiones) { window.VistaManual.tema(arg, raiz); miga = `Para subrayar · ${window.C.leccion(arg).titulo}`; }
       else if (vista === 'manual' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { window.VistaManual.render(arg, raiz); miga = `Manual del módulo ${arg}`; }
       else if (vista === 'prueba' && window.PRUEBAS_V5[arg]) { prueba(arg); miga = `Prueba del módulo ${arg}`; }
       else inicio();

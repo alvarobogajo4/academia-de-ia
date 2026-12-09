@@ -111,6 +111,13 @@ Pedido por el alumno: menos teoría y test fáciles; más profundidad en lo que 
 - **Plan de estudios v8** (docs/plan-estudios-v8.md, aprobado el 2026-12-08): 12 bloques + orientación, 80 temas con estructura fija de 12 partes, y retos en el puesto del alumno en lugar de TFM. Los temas reutilizan los id de las lecciones (el progreso se conserva). Bloque 8 (Agentes) en construcción: 8.1 = 06-01 (06.1), 8.2 = 06-10 (06.2, nuevo), 8.3 = 06-02 (06.3), 8.4 = 06-04 (06.5), 8.5 = 06-11 (06.6, nuevo), 8.6 = 06-12 (06.7, nuevo), 8.7 = 06-13 (06.8, nuevo). Al insertar temas nuevos se renumeran las etiquetas del módulo 06 (hoy: 06.9 Skills para agentes, 06.10 Herramientas, 06.11 Hooks, 06.12 Permisos) (orden y referencias en el texto; los id no cambian). Mientras la web siga mostrando módulos, en el texto se cita la etiqueta MM.O, no «tema 8.x».
 - Una lección v8 puede tener hasta 5 sesiones; el banco de prompts va en `esencial.plantillas` (uno principal y el resto secundarios). Una lección rehecha en v8 no lleva casos por familia (ya mezcla sectores).
 
+### Plan v9 «de cero a experto» (aprobado el 2026-12-09)
+- Índice completo en docs/plan-estudios-v9.md: 4 niveles, 16 bloques y 96 temas, de lo simple a lo complejo. Nada se usa antes de explicarse desde cero (API, SDK, Git, formatos…).
+- Cada tema en tres escalones: s1 «Desde cero» (lenguaje cotidiano, analogía, esquema, cada término definido al aparecer), s2 «Cómo se usa» (paso a paso con ejemplos copiables) y s3-s4 «Nivel profesional» (formato v8: recorrido, escenarios, auditoría, entrevista).
+- Bloque 2 del v9 = módulo 13 «El vocabulario técnico, desde cero» (13-01 a 13-06), en la ruta justo después del 01 (RUTA en plan.js, diagnostico.js, habitos.js y roles.js). Sus temas solo pueden recordar hábitos del módulo 01.
+- Botón «Descargar para subrayar (PDF)» en cada tema v7/v8: #/subrayar/LID (VistaManual.tema en js/manual.js), A4 con margen ancho para notas.
+- Los temas se redactan con subagentes Sonnet (brief común en el scratchpad) y Claude revisa, prueba y publica. Borradores de agentes 8.8 y 8.9 en la rama borrador-bloque-agentes.
+
 ### Secciones de apoyo
 - **Tecnologías**: qué es, cuándo usarla, cuándo no y cómo pedirla en un prompt. Nivel "saber elegir", no experto.
 - **Mis proyectos**: proyectos reales pensados para venderse a clientes.

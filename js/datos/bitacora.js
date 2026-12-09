@@ -1189,4 +1189,15 @@ const BITACORA = [
     porque: 'En tu empresa conviven Power Automate, Claude Enterprise y la API: saber dónde va cada pieza y cómo se controla es el trabajo del arquitecto.',
     concepto: 'La IA entiende y el flujo impone', pilar: null,
   },
+  {
+    fecha: '2026-12-09', titulo: 'Plan v9 y módulo 13: el vocabulario técnico, desde cero',
+    hicimos: [
+      'Nuevo índice del máster (plan v9): 4 niveles, 16 bloques y 96 temas, ordenados de lo simple a lo complejo, a petición tuya: nada se da por sabido.',
+      'Módulo 13 con seis temas en tres escalones (desde cero, cómo se usa y nivel profesional): la web, los formatos de datos, qué es una API y la de Anthropic, programa, librería, paquete y SDK (Client SDK y Agent SDK), Git y GitHub, y dónde se ejecuta cada cosa.',
+      'Botón «Descargar para subrayar» en cada tema: el tema completo en A4 con margen para notas, repaso y soluciones.',
+      'Los temas los redactaron subagentes con un modelo más económico (Sonnet), con fuentes oficiales; yo los revisé, corregí y probé.',
+    ],
+    porque: 'Sin el vocabulario base, cada tema avanzado es un muro; con él, puedes hablar con TI y con un cliente con precisión.',
+    concepto: 'De cero a experto: definir antes de usar', pilar: null,
+  },
 ];

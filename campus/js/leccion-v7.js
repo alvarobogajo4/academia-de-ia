@@ -208,6 +208,7 @@ window.VistaLeccionV7 = (function () {
             <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-tenue"><span>${L.sesiones.length} sesiones de unos 10 minutos</span><span>${L.minPractica} min de taller</span>${L.entregable ? '<span>Entregable con rúbrica</span>' : ''}${(L.dominios || []).map((d) => `<span title="${window.DOMINIOS[d]}">Certificación ${d}</span>`).join('')}</p>`
           : `<p class="mt-1 font-semibold text-navy">${L.titulo}</p>`}
           ${window.Casos ? window.Casos.cabecera(L) : ''}
+          ${actual === 'apertura' ? `<p class="no-imprimir mt-4"><a href="#/subrayar/${L.id}" class="inline-flex items-center gap-2 rounded-full border border-linea px-4 py-2 text-sm font-medium text-accion hover:border-navy">Descargar para subrayar (PDF)</a></p>` : ''}
         </header>
         <nav aria-label="Etapas de la lección" class="no-imprimir mb-10 border-b border-linea">
           <ol class="flex flex-wrap gap-1.5 pb-4">${Es.map(([e, t], i) => `<li><a href="${enlace(e)}" title="${t}" ${e === actual ? 'aria-current="step"' : ''}

@@ -137,12 +137,23 @@ window.TEMARIO = [
     ],
     lecciones: ['12-01', '12-02', '12-03', '12-04', '12-05'],
     archivos: ['m12/guia.js', 'm12/fase1-especificar.js', 'm12/fase2-disenar.js', 'm12/fase3-construir.js', 'm12/fase4-medir.js', 'm12/fase5-presentar.js', 'm12/prueba.js'] },
+  { id: '13', titulo: 'El vocabulario técnico, desde cero', lema: 'Web, formatos, APIs, SDK, Git y dónde se ejecuta cada cosa, sin dar nada por sabido',
+    objetivos: [
+      'Explicar con tus palabras qué pasa al abrir una página web y leer un código de error.',
+      'Reconocer y elegir formatos de datos (Markdown, CSV, JSON, YAML) según quién los lea.',
+      'Entender qué es una API, leer una llamada a la API de Anthropic y estimar su coste y sus riesgos.',
+      'Distinguir programa, script, librería, paquete y SDK, y saber cuándo usar el Client SDK o el Agent SDK.',
+      'Usar lo básico de Git y GitHub y revisar un repositorio antes de instalar algo de él.',
+      'Saber dónde se ejecuta cada pieza (tu equipo, el navegador, un servidor o la nube) y dónde quedan los datos.',
+    ],
+    lecciones: ['13-01', '13-02', '13-03', '13-04', '13-05', '13-06'],
+    archivos: ['m13/guia.js', 'm13/web.js', 'm13/formatos.js', 'm13/api.js', 'm13/sdk.js', 'm13/git.js', 'm13/donde-se-ejecuta.js', 'm13/prueba.js'] },
 ];
 
 // Bloques del máster (v7.1): agrupan los módulos en el orden de estudio de la ruta (RUTA en js/plan.js).
 // Los pinta la barra lateral, el panel «Temario» y la portada. Los id de módulo no cambian.
 window.BLOQUES = [
-  { id: '1', titulo: 'Fundamentos', lema: 'Entender cómo funciona la IA y pedirle bien', modulos: ['01', '02', '03'] },
+  { id: '1', titulo: 'Fundamentos', lema: 'Entender cómo funciona la IA y pedirle bien', modulos: ['01', '13', '02', '03'] },
   { id: '2', titulo: 'Trabajo real con IA', lema: 'Proyectos grandes y Claude conectado a tus datos', modulos: ['05', '04'] },
   { id: '3', titulo: 'Agentes y tecnología', lema: 'Delegar con control y entender lo que encargas', modulos: ['06', '10', '11'] },
   { id: '4', titulo: 'Empresa y producción', lema: 'Automatizar, medir y gobernar en la empresa', modulos: ['09', '07', '08'] },

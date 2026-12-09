@@ -4,7 +4,7 @@
 window.VistaRoles = (function () {
   const { esc } = window.C;
   const E = () => window.Estado;
-  const RUTA = ['01', '02', '03', '05', '04', '06', '10', '11', '09', '07', '08', '12'];   // mismo orden que Mi plan
+  const RUTA = ['01', '13', '02', '03', '05', '04', '06', '10', '11', '09', '07', '08', '12'];   // mismo orden que Mi plan
   const PESO = { clave: 3, importante: 2 };
   let filtro = 'todos';   // familia del catálogo
 
