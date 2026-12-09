@@ -1200,4 +1200,14 @@ const BITACORA = [
     porque: 'Sin el vocabulario base, cada tema avanzado es un muro; con él, puedes hablar con TI y con un cliente con precisión.',
     concepto: 'De cero a experto: definir antes de usar', pilar: null,
   },
+  {
+    fecha: '2026-12-09', titulo: 'Bloque 3: Claude a fondo, con capturas reales',
+    hicimos: [
+      'El módulo 03 pasa a ser «Claude a fondo» con 11 temas de cero a experto: el mapa de Claude, proyectos, memoria, archivos, artefactos, Research, conectores, skills (con instalación desde ZIP, GitHub o un prompt), la marca, Cowork, Chrome y Office, y Claude en la empresa.',
+      'Capturas reales de tu cuenta de Claude, recortadas sin datos personales, con marcas numeradas que explican cada botón; viajan en un paquete protegido, nunca en la web pública.',
+      'Cinco lecciones rehechas con su mismo id (tu progreso se conserva) y cinco temas nuevos; los temas los redactaron subagentes Sonnet en dos tandas, tras el límite de uso, y yo los revisé y probé.',
+    ],
+    porque: 'Para enseñar Claude a tu equipo y usarlo como referente hay que dominar cada pieza y saber cuál usar, con la pantalla delante.',
+    concepto: 'Cada pieza de Claude para su trabajo', pilar: null,
+  },
 ];
