@@ -43,8 +43,8 @@ window.App = (function () {
           ${window.C.opcionalesDe(M.id).map((L) => `
           <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] italic ${L.id === lAct ? 'border-white text-white' : 'border-transparent text-white/45 hover:text-white'}">
           <span class="${progreso.hecha(L.id) ? 'text-[#7FD1A6]' : 'text-white/30'}">${progreso.hecha(L.id) ? '✓' : '+'}</span>${L.titulo}</a></li>`).join('')}
-          ${window.VistaModulo.tiene(M.id) ? `<li><a href="#/cierre/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/cierre/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◇</span>Cierre del módulo</a></li>` : ''}
-          ${window.PRUEBAS_V5[M.id] ? `<li><a href="#/prueba/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/prueba/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◆</span>Prueba del módulo</a></li>` : ''}</ol>` : ''}
+          ${window.VistaModulo.tiene(M.id) ? `<li><a href="#/cierre/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/cierre/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◇</span>Cierre</a></li>` : ''}
+          ${window.PRUEBAS_V5[M.id] ? `<li><a href="#/prueba/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/prueba/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◆</span>Prueba final</a></li>` : ''}</ol>` : ''}
       </div>`;
     }).join('')).join('')}`).join('');
     document.querySelectorAll('.enlace-lateral').forEach((a) => a.classList.toggle('bg-white/10', ruta.includes(a.dataset.ruta)));
@@ -208,7 +208,7 @@ window.App = (function () {
                 <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${L.titulo}</span><span class="block text-sm text-tenue">${L.subtitulo}</span></span>
                 <span class="hidden shrink-0 text-sm text-tenue sm:block">${L.minutos + L.minPractica} min</span></a></li>`).join('')}
               ${P ? `<li><a href="#/prueba/${mid}" class="flex items-center gap-4 px-5 py-4 hover:bg-suave"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full ${nota >= P.aprobado ? 'bg-ok text-white' : 'bg-navy text-white'} text-sm">◆</span>
-                <span class="flex-1"><span class="block font-medium text-navy">Prueba del módulo</span><span class="block text-sm text-tenue">${preguntasPrueba(mid).length} preguntas · se aprueba con ${P.aprobado} %${nota != null ? ` · tu mejor nota: ${nota} %` : ''}</span></span></a></li>` : ''}
+                <span class="flex-1"><span class="block font-medium text-navy">Prueba final</span><span class="block text-sm text-tenue">${preguntasPrueba(mid).length} preguntas · se aprueba con ${P.aprobado} %${nota != null ? ` · tu mejor nota: ${nota} %` : ''}</span></span></a></li>` : ''}
             </ol></section>
           ${Os.length ? `<section class="space-y-3"><h2 class="font-serif text-2xl font-semibold text-navy">Para ampliar <span class="font-sans text-base font-normal text-tenue">· opcionales: no cuentan para tu avance ni para tu plan</span></h2>
             <ol class="divide-y divide-linea rounded-lg border border-dashed border-linea">${Os.map((L) => `
@@ -240,7 +240,7 @@ window.App = (function () {
     raiz.innerHTML = `
       <header class="mb-8 border-b border-linea pb-8">
         <p class="text-sm font-semibold text-accion">${window.C.nombreModulo(mid)} · ${M.titulo}</p>
-        <h1 class="mt-2 font-serif text-4xl font-semibold text-navy">Prueba del módulo</h1>
+        <h1 class="mt-2 font-serif text-4xl font-semibold text-navy">Prueba final</h1>
         <p class="mt-3 font-serif text-xl text-tenue">${Q.length} casos prácticos. Se aprueba con un ${P.aprobado} %. Al corregir verás por qué cada respuesta es la buena.</p>
       </header>
       <form id="prueba" class="max-w-3xl space-y-6">${Q.map((q, n) => `
@@ -325,9 +325,9 @@ window.App = (function () {
       else if (vista === 'entrevista') { window.VistaEntrevista.render(raiz); miga = 'Modo entrevista'; }
       else if (vista === 'selector') { window.VistaSelector.render(raiz); miga = 'Selector de prompts'; }
       else if (vista === 'publicar' && window.Acceso.usuario?.admin && enLocal) { publicar(); miga = 'Publicar contenido'; }
-      else if (vista === 'subrayar' && window.C.leccion(arg)?.sesiones) { window.VistaManual.tema(arg, raiz); miga = `Para subrayar · ${window.C.leccion(arg).titulo}`; }
-      else if (vista === 'manual' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { window.VistaManual.render(arg, raiz); miga = `Manual del módulo ${arg}`; }
-      else if (vista === 'prueba' && window.PRUEBAS_V5[arg]) { prueba(arg); miga = `Prueba del módulo ${arg}`; }
+      else if (vista === 'subrayar' && (window.C.leccion(arg)?.sesiones || window.C.leccion(arg)?.formato === 10)) { window.VistaManual.tema(arg, raiz); miga = `Para subrayar · ${window.C.leccion(arg).titulo}`; }
+      else if (vista === 'manual' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { window.VistaManual.render(arg, raiz); miga = `Manual · ${window.C.nombreModulo(arg)}`; }
+      else if (vista === 'prueba' && window.PRUEBAS_V5[arg]) { prueba(arg); miga = `Prueba · ${window.C.nombreModulo(arg)}`; }
       else inicio();
       window.scrollTo(0, 0);
     }

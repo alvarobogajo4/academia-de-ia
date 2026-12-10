@@ -18,6 +18,9 @@ Un Data Analyst de RR. HH. que **empieza desde cero** en tecnología y quiere ll
 - Cada pieza interactiva explica por qué es correcta o incorrecta **cada** opción. Reparte la posición de la respuesta correcta (el validador avisa si más de la mitad cae en el mismo sitio).
 - En textos que se pintan como HTML, las etiquetas se escriben como `&lt;…&gt;`.
 
+## Hilo de agentes (siempre, desde el 2026-12-11)
+Cuando el tema lo permita, una pantalla `profesional` o `idea` titulada «¿Y con un agente?»: qué haría distinto un agente o un subagente, cuándo compensa crearlo y cuándo basta el chat, y qué cuesta (tokens, contexto, supervisión). Sin usar términos que el tema no haya explicado antes.
+
 ## Formato de datos
 - **Hasta que exista el formato v10** (después del piloto con 13.1): formato v7/v8 descrito en `docs/formato-lecciones.md`. Copia la estructura de la lección piloto que te indiquen; no leas otras lecciones salvo que te lo pidan.
 - Los id no se cambian nunca. Las preguntas nuevas de una prueba se añaden al final de su lista.

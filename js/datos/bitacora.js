@@ -1266,4 +1266,14 @@ const BITACORA = [
     porque: 'Dos numeraciones a la vez desorientan. Y una regla de presentación en un único sitio se cambia una vez, no ocho.',
     concepto: 'Una sola fuente de verdad para lo que se repite', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Tema 2.2 en formato v10, hilo de agentes y «subrayar» para temas nuevos',
+    hicimos: [
+      'Tema 2.2 «Formatos de datos» rehecho por el subagente redactor-tema: 38 pantallas, 12 preguntas de test, 3 prompts profesionales y la primera pantalla «¿Y con un agente?», nueva regla fija del máster.',
+      'Script de recorrido reutilizable (Playwright): pasa por todas las pantallas, responde, hace el test y comprueba errores en un tema cualquiera. 2.1 y 2.2: 0 errores.',
+      '«Descargar para subrayar» vuelve a funcionar en los temas v10 (25 páginas A4 en el 2.1). Pestañas, manual y packs dicen «Bloque 2» en vez de «módulo 13». Taste-skill anotada como recurso del Bloque 7.',
+    ],
+    porque: 'Una prueba que se escribe una vez y se repite en cada tema es más barata y más fiable que revisar a mano cada vez.',
+    concepto: 'Automatizar la verificación repetida', pilar: null,
+  },
 ];

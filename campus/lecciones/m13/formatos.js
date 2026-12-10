@@ -1,5 +1,7 @@
-// Tema 13.2 · Formatos de datos: texto, Markdown, CSV, JSON y YAML — formato de tema v8 (de cero a experto, plan docs/plan-estudios-v9.md; nuevo el 2026-12-09).
-// Casos: RR. HH. (exportación del sistema de RR. HH. que llega mal a Excel), finanzas (extractos y gastos), educación (notas) y mercados.
+// Tema 2.2 (módulo 13, id 13-02) · Formatos de datos: texto, Markdown, CSV, JSON y YAML — FORMATO v10 (rehecho el 2026-12-11; plan docs/plan-estudios-v9.md y docs/guia-redaccion.md).
+// Cuatro lecciones: qué es un formato y cómo se guarda el texto, Markdown y CSV, JSON y YAML, y elegir formato y pedir a Claude una salida fija (con hilo de agentes).
+// Analogía única en todo el tema: el formulario frente a la carta (un formato son las casillas acordadas de un archivo).
+// Casos: RR. HH. (exportación del sistema de RR. HH. que llega mal a Excel, motivos de baja), finanzas, educación y mercados, con datos ficticios.
 // Fuentes verificadas el 2026-12-09:
 // - RFC 8259 (JSON): un valor es objeto, lista (array), número, texto (string) o los literales true, false y null (en minúsculas); el
 //   texto JSON que se intercambia entre sistemas debe ir en UTF-8 y sin marca BOM; los nombres de un objeto «deberían» ser únicos;
@@ -20,385 +22,555 @@
 //   válido para el esquema; también «strict tool use»; esquema con additionalProperties: false en los objetos; sin esquemas recursivos,
 //   sin oneOf (usar anyOf) y sin minimum/maximum/minLength/maxLength (los asistentes de los SDK los pasan a la descripción y validan
 //   después en tu código). El primer uso de un esquema añade algo de latencia.
+// Subagentes (Claude Code Docs · Subagents; formato confirmado por el archivo real del proyecto): archivo Markdown en .claude/agents/ con cabecera YAML
+//   (name y description obligatorios; tools y model opcionales). Caso real: .claude/agents/redactor-tema.md de este proyecto.
 window.LECCIONES_V5['13-02'] = {
-  id: '13-02', modulo: '13', orden: 2, formato: 7,
+  id: '13-02', modulo: '13', orden: 2, formato: 10, etiqueta: '2.2', revisado: '2026-12-10T23:30:00Z',
   titulo: 'Formatos de datos: texto, Markdown, CSV, JSON y YAML',
-  subtitulo: 'Cómo se guarda la información para que la lea una persona o una máquina: cuándo elegir cada formato, qué se rompe por el camino y cómo pedirle a Claude un JSON que puedas comprobar',
-  minutos: 42, minPractica: 40, dominios: ['D1', 'D4'],
-  aprender: [
-    ['Reconocer cada formato', 'Qué es texto plano, Markdown, CSV, JSON y YAML, quién lo lee (persona o máquina) y cómo se ve uno de cada tipo.'],
-    ['Usarlos y arreglar lo que se rompe', 'Tildes rotas, separadores, decimales con coma, ceros que desaparecen y cómo leer un JSON sin miedo.'],
-    ['Elegir con criterio', 'Formato según el destino, contrato de datos con esquema y null, JSON validable que pides a Claude y riesgos de datos personales y fórmulas en CSV.'],
-  ],
-
-  apertura: {
-    encargo: [
-      'Tu equipo de People Analytics recibe cada mes la exportación de plantilla del <strong>sistema de RR. HH.</strong> en un archivo .csv. Al abrirla en Excel, todo aparece en una sola columna, los nombres con tilde salen como «JosÃ©», los códigos de empleado que empiezan por 0 pierden el cero y el salario 1.234,50 se convierte en otra cosa. Nadie sabe si el archivo está mal o si lo está abriendo mal Excel.',
-      'A la vez, tu responsable quiere que un informe con las cifras de rotación por departamento viaje a un flujo automático de Power Automate, que lo lee y avisa por Teams. «Pásalo a JSON», te dicen, y esperan que sepas qué es, cómo se comprueba y por qué no vale cualquier texto que escriba Claude. Te toca arreglar lo primero y diseñar lo segundo.',
+  subtitulo: 'Cómo se guarda la información para que la lea una persona o una máquina: qué formato elegir, qué se rompe por el camino y cómo pedirle a Claude una salida con forma fija que puedas comprobar',
+  minutos: 55, dominios: ['D1', 'D4'],
+  portada: {
+    podras: [
+      'Decidir si un archivo lo va a leer una persona o una máquina y elegir el formato adecuado.',
+      'Arreglar una tabla guardada como texto que llega mal a Excel: tildes rotas, una sola columna, ceros que desaparecen.',
+      'Leer y escribir datos con nombre sencillos sin miedo, y detectar el fallo cuando no funcionan.',
+      'Pedir a Claude una salida en un formato fijo, comprobarla y saber cuándo compensa algo más que el chat.'
     ],
-    preguntas: [
-      { tipo: 'elegir', diferida: true, p: 'El informe de rotación tiene que llegar a un flujo automático que lo lea. ¿Qué formato pides?',
-        o: [
-          ['Un texto bien redactado en un párrafo, que se entiende mejor', false, 'Un flujo no «entiende»: necesita campos con nombre y tipo. Sesión 3.'],
-          ['Un JSON con un esquema acordado, con null para lo que falta y comprobado antes de usarlo', true, 'La máquina lee campos con nombre; el esquema fija la forma y la comprobación evita que entre algo roto. Sesiones 2 y 3.'],
-          ['Una tabla en Markdown, que queda muy bonita', false, 'Markdown está pensado para que lo lea una persona: un flujo no lo trocea de forma fiable. Sesión 1.'],
-        ] },
+    porque: 'Casi todo el trabajo con datos es mover información de un sitio a otro: del sistema de RR. HH. a Excel, de Excel a un informe, de un informe a un flujo automático. Si no entiendes el formato, cada traspaso puede cambiar una cifra sin que nadie lo vea. Quien lo domina evita errores silenciosos y pide a Claude resultados que otro programa puede usar.',
+    requisitos: [
+      'Saber qué es un navegador y un servidor (tema 2.1).',
+      'Haber abierto alguna vez una exportación de datos en Excel.'
     ],
+    proyecto: 'Al terminar tendrás la ficha de un archivo de entrada y la descripción de las casillas de salida de un informe. Son la base del Copiloto de People Analytics: lo que entra desde el sistema de RR. HH. y lo que sale hacia un flujo.'
   },
-
-  sesiones: [
+  lecciones: [
     {
-      id: 's1', corto: 'Qué es', minutos: 11,
-      titulo: 'Un formato es el idioma en el que se guarda un dato',
-      pregunta: '¿Qué es un formato de datos y por qué importa quién lo va a leer?',
-      problema: 'Ante el archivo que llega mal a Excel y el informe que debe leer un flujo, necesitas entender qué es un formato y cuál es de personas y cuál de máquinas.',
-      idea: [
-        'Piensa en la carta que le escribes a un amigo y en un formulario de la administración. La carta se entiende, pero no se puede rellenar sola; el formulario tiene casillas fijas y cualquiera las encuentra. Un <strong>formato de datos</strong> (en inglés, <strong>data format</strong>) es la forma acordada en la que se escribe la información en un archivo: qué va primero, qué separa un dato de otro y qué reglas hay. Todo se reduce a una pregunta: <strong>¿lo va a leer una persona o una máquina?</strong>',
-        'Los cinco de este tema, de los más libres a los más estrictos. El <strong>texto plano</strong> (.txt) es solo letras, sin formato. <strong>Markdown</strong> (.md) es texto con marcas sencillas (# para un título, - para una lista) que usa Claude para dar formato a sus respuestas. <strong>CSV</strong> es una tabla guardada como texto, con una fila por línea. <strong>JSON</strong> guarda datos con nombre y orden anidado, y es el favorito de las máquinas. <strong>YAML</strong> es una variante más ligera, pensada para configuraciones que también lee una persona.',
-      ],
-      visual: { tipo: 'tarjetas', numeros: false, items: [
-        ['Texto plano · .txt', 'Letras sin más. Para una persona o para pegar en Claude.'],
-        ['Markdown · .md', 'Texto con marcas. Para que lo lea una persona con buen aspecto.'],
-        ['CSV · .csv', 'Tabla de filas y columnas. Para Excel, Power BI y bases de datos.'],
-        ['JSON y YAML', 'Datos con nombre. Para máquinas, APIs, flujos y configuraciones.'],
-      ] },
-      porDentro: [
-        'Debajo de todos ellos hay lo mismo: un archivo de <strong>texto</strong>, que el ordenador guarda como números con una tabla de equivalencias. Esa tabla se llama <strong>codificación</strong> (<strong>encoding</strong>). La habitual hoy es <strong>UTF-8</strong>, que sabe escribir tildes, la ñ, el euro y emojis. Si un programa abre un archivo en UTF-8 creyendo que usa otra tabla, lee mal los caracteres especiales: ahí nace el «JosÃ©» en lugar de «José». El archivo no está roto; lo están leyendo con la tabla equivocada. El estándar de JSON exige UTF-8 cuando se intercambia entre sistemas (RFC 8259).',
-        'Que un formato sea «de máquina» no significa que sea ilegible: un JSON o un YAML bien escritos se leen. Significa que tienen <strong>reglas estrictas</strong>: una coma de más y el programa se niega a leerlo. Una persona perdona una errata; una máquina no.',
-      ],
-      dilo: {
-        termino: 'Formato de datos', en: 'data format',
-        define: 'Forma acordada de escribir información en un archivo (estructura, separadores y reglas) para que otra persona o programa la lea sin ambigüedad.',
-        equipo: 'Antes de pasar un archivo, decidimos quién lo lee: si es una persona, lo hacemos legible; si es una máquina, lo hacemos estricto.',
-        tecnico: 'Serialización de datos en texto con una gramática definida; la codificación (UTF-8) es independiente del formato y de ella dependen los caracteres no ASCII.',
-        direccion: 'Cada dato viaja en el formato que su destino puede leer sin errores ni interpretaciones.',
-      },
-      comprueba: [
-        { tipo: 'clasificar', p: '¿Quién va a leer principalmente cada archivo?',
+      id: 'l1', titulo: 'Qué es un formato y cómo se guarda el texto', minutos: 12,
+      pantallas: [
+        { tipo: 'idea', titulo: 'Un formulario y una carta',
+          texto: [
+            'Una carta a un amigo se entiende, pero nadie puede rellenarla solo con mirarla. Un formulario tiene casillas fijas y cualquiera las encuentra. Un <strong>formato de datos</strong> (<em>data format</em>) es la forma acordada de escribir información en un archivo: qué va primero, qué separa un dato de otro y qué reglas hay.',
+            'Todo se reduce a una pregunta: ¿lo va a leer una persona o una máquina? Una persona perdona una errata. Una máquina no perdona ni una coma.'
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'clasificar', p: '¿Quién va a leer principalmente cada archivo?',
           cajas: ['Una persona', 'Una máquina'],
           items: [
-            ['Una nota de resumen que Claude te escribe para pegar en un correo', 0, 'Texto o Markdown: se lee con los ojos.'],
-            ['El resultado que tiene que recibir un flujo de Power Automate para decidir una rama', 1, 'Campos con nombre y tipo: JSON.'],
-            ['Una tabla de notas que cargarás en Power BI', 1, 'CSV: filas y columnas con reglas fijas.'],
-            ['Una guía de uso con títulos y listas para el equipo', 0, 'Markdown: legible y con estructura sencilla.'],
+            ['Una nota de resumen para pegar en un correo', 0, 'Se lee con los ojos: basta un texto con buena presentación.'],
+            ['El resultado que debe recibir un flujo automático para decidir un aviso', 1, 'Lo lee un programa: necesita casillas fijas y reglas estrictas.'],
+            ['Una tabla de notas que cargará una herramienta de análisis', 1, 'Lo lee un programa que espera filas y columnas con reglas fijas.'],
+            ['Una guía de uso con títulos y listas para el equipo', 0, 'Es para personas: legible y con una estructura sencilla.']
+          ] } },
+        { tipo: 'idea', titulo: 'Los cinco formatos de este tema',
+          texto: [
+            'Van de los más libres a los más estrictos. Los dos primeros se parecen a la carta y los dos últimos, al formulario. Sus nombres los verás uno a uno en las lecciones siguientes.'
+          ],
+          visual: { tipo: 'tarjetas', numeros: false, items: [
+            ['Texto sin formato', 'Solo letras. Para una persona o para pegar en Claude.'],
+            ['Texto con marcas', 'Marcas sencillas que dan estructura. Lo usa Claude en sus respuestas.'],
+            ['Tabla guardada como texto', 'Una fila por línea. La usan Excel y Power BI.'],
+            ['Datos con nombre', 'Dos formatos para flujos, programas y configuraciones.']
+          ] } },
+        { tipo: 'idea', titulo: 'Por dentro, todo es texto',
+          texto: [
+            'Debajo de todos esos formatos hay lo mismo: un archivo de texto que el ordenador guarda como números, con una tabla de equivalencias. Esa tabla es la <strong>codificación</strong> (<em>encoding</em>).',
+            'La habitual hoy es <strong>UTF-8</strong>, que sabe escribir tildes, la ñ, el euro y emojis. El estándar del formato de datos que usan los flujos exige UTF-8 cuando el texto viaja entre sistemas (RFC 8259).'
           ] },
-      ],
-      llevate: 'Un formato es el idioma acordado de un archivo. Primero pregunta quién lo lee: una persona (texto, Markdown) o una máquina (CSV, JSON, YAML). Y las tildes rotas son un problema de codificación, no del dato.',
+        { tipo: 'animacion', titulo: 'De dónde sale «JosÃ©»',
+          nodos: [['Archivo', 'Escrito en UTF-8'], ['Programa que lo abre', 'Elige una tabla'], ['Pantalla', 'Lo que ves']],
+          pasos: [
+            [0, 1, 'El archivo guarda «José» como números con la tabla UTF-8', 'El archivo está bien: cada carácter es un número de esa tabla.'],
+            [1, 1, 'El programa cree que usa otra tabla', 'Nadie le ha dicho que es UTF-8 y supone otra por su cuenta.'],
+            [1, 2, 'Traduce los mismos números con la tabla equivocada: «JosÃ©»', 'Dos números se leen como dos letras raras en lugar de una é.'],
+            [2, 0, 'Solución: indicar que el origen es UTF-8 y volver a abrir', 'No se toca el dato: se cambia cómo se lee.']
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'elegir', p: 'En un archivo de empleados ficticios, todos los nombres con tilde salen como «JosÃ©». ¿Qué haces?',
+          o: [
+            ['Reabrirlo indicando que el origen es UTF-8, sin editar nada', true, 'El dato está bien; se leía con la tabla equivocada. Se cambia la lectura.'],
+            ['Corregir a mano cada nombre en el archivo', false, 'Es lento, no es repetible y estás cambiando un dato que estaba bien.'],
+            ['Pedir al sistema que vuelva a exportar sin tildes', false, 'Perderías información válida por un problema de lectura.']
+          ] } },
+        { tipo: 'idea', titulo: 'Texto plano: simple y por eso útil',
+          texto: [
+            'El <strong>texto plano</strong> (<em>plain text</em>) es un archivo con letras y nada más: sin negritas, sin colores, sin columnas. Se abre en cualquier sitio, también en un programa de hace veinte años.',
+            'Sirve para lo que lee una persona: una nota, un acta, un fragmento que pegas a Claude. No sirve para que una máquina extraiga cifras con fiabilidad: no hay casillas.'
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'escenario', p: 'RR. HH. · Quieres pasar a un flujo automático la lista de departamentos con su número de bajas del mes. Un compañero propone escribirlo en un correo, como siempre.',
+          datos: [
+            ['Contenido', 'Cuatro departamentos con su número de bajas'],
+            ['Quién lo lee', 'Un flujo automático, sin persona delante'],
+            ['Propuesta', 'Párrafo de texto en un correo'],
+            ['Riesgo', 'Que el flujo lea mal una cifra']
+          ],
+          o: [
+            ['Un formato estricto con casillas (lo veremos en las lecciones 2 y 3), no un párrafo', true, 'Lo que lee una máquina necesita campos con nombre y reglas; un párrafo se interpreta.'],
+            ['Un párrafo, pero muy bien redactado', false, 'Una buena redacción ayuda a una persona, no a un programa.'],
+            ['Un párrafo en negrita para que destaque', false, 'La negrita es presentación para ojos humanos; no crea casillas.']
+          ],
+          experto: 'Primero pregunto quién lo lee. Si es una máquina, elijo el formato más estricto que pueda leer.' } }
+      ]
     },
     {
-      id: 's2', corto: 'Cómo se usa', minutos: 13,
-      recuerda: { h: 'fuente',
-        p: 'Quieres que Claude te ayude con un CSV real. Según 01.1, ¿qué le das: una descripción del archivo o el archivo (o una muestra)?',
-        r: 'El archivo o una muestra con datos ficticios: lo que no ve, lo supone, y con los CSV el problema suele estar en los detalles (separador, decimales, codificación).' },
-      titulo: 'Leer y arreglar un CSV, un JSON y un YAML',
-      pregunta: '¿Qué aspecto tiene cada formato y qué se rompe al pasar de uno a otro?',
-      problema: 'Tienes el CSV que llega mal a Excel. Primero hay que ver cómo es por dentro y entender cada fallo; después, cómo se escribe lo mismo en JSON.',
-      idea: [
-        'Un <strong>CSV</strong> (<strong>comma-separated values</strong>, valores separados por comas) es una línea por fila, y dentro de cada línea los campos van separados por un <strong>separador</strong>. La primera línea suele ser la <strong>cabecera</strong> (los nombres de las columnas). Aquí está el origen de tus tres problemas: el separador depende de la configuración regional. En España, Excel usa la coma como decimal (1.234,50), así que su separador de lista es el <strong>punto y coma</strong>; si el archivo trae comas y Excel espera punto y coma, lo ve todo como una sola columna. Las tildes rotas son la codificación de la sesión anterior, y los ceros que desaparecen (007421 que pasa a 7421) los borra Excel porque cree que es un número.',
-        'Un <strong>JSON</strong> (<strong>JavaScript Object Notation</strong>) escribe los datos con nombre. Un <strong>objeto</strong> va entre llaves, con pares «clave»: valor. Una <strong>lista</strong> (<strong>array</strong>) va entre corchetes. Los valores pueden ser texto (entre comillas), número, verdadero o falso (true, false, en minúsculas) o null, que significa «no hay dato». Un <strong>YAML</strong> es lo mismo con menos símbolos: la <strong>sangría</strong> (los espacios al principio de la línea) marca qué cuelga de qué, y las listas empiezan por un guion. Se usa en configuraciones, y el bloque que abre cada archivo SKILL.md de una skill es YAML entre dos líneas de tres guiones.',
-      ],
-      visual: { tipo: 'tabla', titulo: 'El mismo dato en tres formatos', ancho: 720, cab: ['Formato', 'Ejemplo', 'Se rompe si…'], filas: [
-        ['CSV', 'codigo;nombre;salario\n007421;José Pérez;1234,50', 'Cambia el separador, la codificación o Excel interpreta 007421 como número'],
-        ['JSON', '{"codigo": "007421", "nombre": "José Pérez", "salario": 1234.5, "baja": null}', 'Falta una coma o una comilla, o hay coma final'],
-        ['YAML', 'codigo: "007421"\nnombre: José Pérez\nsalario: 1234.5', 'Se sangra con tabulador o con espacios desiguales'],
-      ] },
-      porDentro: [
-        'Reglas que conviene saber. En <strong>JSON</strong> (RFC 8259) el texto va siempre con comillas dobles, no hay comentarios ni coma tras el último elemento, y el decimal es siempre un punto (1234.5), nunca coma, aunque tu Excel use coma. Por eso un código con ceros a la izquierda se guarda como <strong>texto</strong> ("007421"), no como número: un número no puede conservar ceros. En <strong>CSV</strong>, un campo que contiene el separador, comillas o un salto de línea debe ir entre comillas dobles, y una comilla dentro se escribe duplicada (RFC 4180). Ojo: ese documento es solo informativo, no un estándar, y Excel no siempre lo cumple.',
-        'En <strong>YAML</strong> (especificación 1.2.2) la sangría se hace solo con espacios, nunca con tabulador, y los comentarios empiezan por #. Es el formato donde más fácil es equivocarse sin ver nada: un espacio de más cambia el significado. Por eso, para datos que pasan de un sistema a otro, JSON es más seguro, y YAML se deja para cosas que una persona edita a mano, como la cabecera de una skill.',
-      ],
-      ejemplo: { tipo: 'resuelto',
-        titulo: 'Arreglar la exportación del sistema de RR. HH. que llega mal a Excel',
-        situacion: 'Archivo ficticio con codificación UTF-8, separador coma y decimales con punto, abierto en un Excel configurado en español.',
-        decisiones: [
-          ['¿Está mal el archivo?', 'No: es un CSV correcto en UTF-8 con coma. Lo que no coincide es lo que Excel espera en una configuración española (punto y coma, otra codificación por defecto).'],
-          ['¿Cómo lo abro?', 'No con doble clic. En Excel, pestaña Datos → Obtener datos → Desde texto o CSV: elijo el origen del archivo (UTF-8) y el delimitador (coma) y veo la vista previa antes de cargar.'],
-          ['¿Y los ceros del código?', 'En esa pantalla, Transformar datos y fijo la columna «codigo_empleado» como Texto, antes de cargar. Si ya se perdieron, no se recuperan del archivo abierto: se vuelve a importar desde el original.'],
-          ['¿Y para que no vuelva a pasar?', 'Dejo la importación como consulta de Power Query (vuelve a ejecutarse cada mes con los mismos ajustes) y documento el separador, la codificación y los tipos de cada columna.'],
-        ],
-        resultado: { nombre: 'Ficha del archivo de entrada (contrato mínimo)',
-          texto: 'Archivo: exportacion_plantilla_AAAAMM.csv\nCodificación: UTF-8 · Separador: coma · Decimal: punto · Cabecera: sí\nColumnas: codigo_empleado (TEXTO, 6 caracteres con ceros) · nombre (texto) · departamento (texto) · fecha_alta (AAAA-MM-DD) · salario_bruto (número, punto decimal)\nImportar con: Datos → Desde texto o CSV, origen UTF-8, columna codigo_empleado como Texto.\nComprobación: nº de filas del archivo = nº de filas cargadas; ningún código con menos de 6 caracteres.' },
-        clave: 'El archivo estaba bien; faltaba decirle a Excel cómo leerlo. Se importa con tipos explícitos, no con doble clic, y se comprueba que no se ha perdido ninguna fila.' },
-      dilo: {
-        termino: 'Separador, codificación y tipo', en: 'delimiter, encoding and data type',
-        define: 'Los tres ajustes que decide quien lee un CSV: qué carácter separa los campos, con qué tabla de caracteres se interpreta y si cada columna es texto, número o fecha.',
-        equipo: 'El archivo está bien: hay que importarlo indicando separador, codificación y que el código de empleado es texto.',
-        tecnico: 'Importación explícita con Power Query o pandas (sep, encoding, dtype), en lugar de dejar que el lector infiera el esquema.',
-        direccion: 'Los datos no se pierden ni se alteran al pasar de un sistema a otro: la importación está documentada y es repetible.',
-      },
-      comprueba: [
-        { tipo: 'clasificar', p: '¿Qué problema tiene cada síntoma de la exportación?',
+      id: 'l2', titulo: 'Markdown y CSV', minutos: 14,
+      pantallas: [
+        { tipo: 'idea', titulo: 'Markdown: texto con marcas',
+          texto: [
+            '<strong>Markdown</strong> es texto plano con marcas sencillas que indican la estructura. Un <code>#</code> al principio de una línea hace un título, un guion hace una lista y los asteriscos dobles ponen negrita. Se escribe en cualquier editor y un programa lo muestra con buen aspecto.',
+            'Claude responde en Markdown: por eso ves títulos y listas en el chat. La norma que define sus reglas básicas es CommonMark. Las tablas no son de ese núcleo, sino de una extensión de GitHub, y por eso se ven distinto según dónde las abras.'
+          ] },
+        { tipo: 'desglose', titulo: 'Un texto en Markdown por dentro',
+          intro: 'Texto inventado. Al unir los cuatro fragmentos sale el documento completo.',
+          partes: [
+            ['# Bajas de noviembre', 'Título', 'Un # al principio de la línea crea un título de primer nivel.'],
+            ['\n\n- Finanzas: 2 bajas', 'Elemento de lista', 'Una línea vacía separa bloques; un guion y un espacio crean un punto de lista.'],
+            ['\n- Operaciones: **9** bajas', 'Negrita', 'Dos asteriscos antes y después resaltan una palabra o un número.'],
+            ['\n- Formación: sin dato', 'Otro punto de lista', 'Cada línea con guion es un punto más de la misma lista.']
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'elegir', p: 'Quieres que Claude escriba un título y una lista de tres puntos en un documento Markdown. ¿Qué marcas usas?',
+          o: [
+            ['Un asterisco en cada línea y el título en mayúsculas', false, 'Los asteriscos simples sirven para énfasis, y las mayúsculas no marcan un título.'],
+            ['Un # delante del título y un guion delante de cada punto', true, 'Es lo que define CommonMark: # para un título y guion para un punto de lista.'],
+            ['Llaves y comillas alrededor de cada línea', false, 'Eso es otro formato, de datos con nombre, que se verá más adelante.']
+          ] } },
+        { tipo: 'idea', titulo: 'CSV: una tabla guardada como texto',
+          texto: [
+            'Un <strong>CSV</strong> (<em>comma-separated values</em>, valores separados por comas) es una tabla escrita en texto: una fila por línea. Dentro de cada línea, un <strong>separador</strong> (<em>delimiter</em>) marca dónde acaba un dato y empieza el siguiente. La primera línea suele ser la cabecera: los nombres de las columnas.',
+            'Es el formato de las exportaciones: Excel, Power BI y casi cualquier sistema de RR. HH. lo entienden. Pero guarda solo texto: no dice si una columna es un número, una fecha o un código.'
+          ] },
+        { tipo: 'desglose', titulo: 'Una línea de CSV por dentro',
+          intro: 'Archivo ficticio con coma como separador y punto decimal. Al unir los fragmentos sale el CSV completo.',
+          partes: [
+            ['codigo_empleado,nombre,fecha_alta,salario_bruto', 'Cabecera', 'Los nombres de las columnas; sirven para que cada dato tenga etiqueta.'],
+            ['\n007421', 'Código', 'Los ceros iniciales forman parte del código: es texto, no un número.'],
+            [',"Pérez, José"', 'Texto con coma', 'Lleva comillas dobles porque contiene una coma que, sin ellas, parecería un separador (RFC 4180).'],
+            [',2024-03-15', 'Fecha', 'Año-mes-día: así no se confunde el 3 de abril con el 4 de marzo.'],
+            [',1234.50', 'Número', 'Con punto como decimal, que es lo habitual en los archivos para máquinas.']
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'detectar', p: 'Al cargar este CSV ficticio, una fila sale con una columna de más. ¿Qué línea lo provoca?',
+          lineas: ['codigo,departamento,motivo', '000318,Formación,Mejor oferta', '000412,Operaciones,Cambio de ciudad, por familia', '000590,Finanzas,Fin de contrato'],
+          fallo: 2, porque: 'El motivo lleva una coma y no va entre comillas: el lector la toma como un separador y ve cuatro campos en lugar de tres.',
+          arreglo: '000412,Operaciones,"Cambio de ciudad, por familia"' } },
+        { tipo: 'idea', titulo: 'Por qué Excel en español lo ve mal',
+          texto: [
+            'Excel toma el separador de la configuración regional del ordenador (Microsoft Support). En español la coma ya es el decimal (1.234,50), así que el separador de lista suele ser el <strong>punto y coma</strong>. Si el archivo trae comas, Excel ve una sola columna.',
+            'Hay otros dos fallos típicos. Un doble clic no pasa por el asistente de importación y Excel supone los tipos: un código 007421 se convierte en el número 7421. Y una fecha como 03/04/2024 es ambigua: puede ser el 3 de abril o el 4 de marzo.'
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'clasificar', p: '¿Qué problema explica cada síntoma?',
           cajas: ['Separador', 'Codificación', 'Tipo de columna'],
           items: [
-            ['Todo el contenido aparece en una sola columna de Excel', 0, 'Excel espera punto y coma y el archivo trae comas (o al revés).'],
-            ['«JosÃ©» en lugar de «José»', 1, 'Se lee con otra tabla de caracteres distinta de UTF-8.'],
-            ['El código 007421 aparece como 7421', 2, 'Excel lo interpretó como número: la columna debe ser texto.'],
+            ['Todo el contenido aparece en una sola columna de Excel', 0, 'Excel espera punto y coma y el archivo trae comas, o al revés.'],
+            ['«Operaciones» sale bien, pero «Formación» sale como «FormaciÃ³n»', 1, 'Se lee con otra tabla de caracteres distinta de UTF-8.'],
+            ['El código 000318 aparece como 318', 2, 'Excel lo tomó por un número: la columna debe importarse como texto.'],
+            ['Una fecha 05/06/2024 se interpreta como 6 de mayo', 2, 'Es un problema de tipo y formato de la columna; por eso se usa AAAA-MM-DD.']
+          ] } },
+        { tipo: 'prompt', titulo: 'Convertir una exportación CSV en una tabla limpia, explicando cada decisión',
+          donde: 'chat',
+          situacion: 'Tienes una exportación ficticia del sistema de RR. HH. que llega con tres defectos y quieres una tabla limpia que puedas importar, con cada decisión explicada. Pegas solo una muestra de datos inventados, nunca la exportación real.',
+          piezas: [
+            ['Eres analista de People Analytics. Te paso una muestra ficticia de una exportación del sistema de RR. HH. y quiero una tabla limpia para cargarla en Power BI. Explica cada decisión que tomes.',
+              'Fija el papel y el destino, y exige que cada decisión quede explicada.',
+              'Recibes una tabla «arreglada» sin saber qué cambió ni por qué.'],
+            ['MUESTRA (separador punto y coma, decimal con coma):\ncodigo_empleado;departamento;fecha_alta;horas_semana;coste_hora\n007421;Finanzas;03/04/2024;37,5;18,40\n007422;Operaciones;2024-05-12;40;17,9\n000318;Formación;15/11/2023;;16,25',
+              'Es lo que Claude necesita ver: los defectos reales. Los datos son inventados y no hay nombres.',
+              'Claude supone el separador y los tipos, y acierta o no por casualidad.'],
+            ['TAREA: devuélveme la tabla en CSV con coma como separador y punto decimal; los códigos como texto con sus seis caracteres; las fechas en AAAA-MM-DD. Si una fecha es ambigua (03/04/2024), no adivines: déjala marcada y dime qué necesitas saber.',
+              'Define el formato de salida y prohíbe adivinar donde hay ambigüedad.',
+              'Claude elige un orden de día y mes al azar y una cifra queda mal sin avisar.'],
+            ['LÍMITES: lo que falte (horas_semana de la tercera fila) déjalo vacío y avísame; no lo estimes. No cambies ninguna cifra que no tenga un defecto de formato.',
+              'Distingue arreglar el formato de inventar un dato.',
+              'Un hueco aparece rellenado con una media que parece un dato real.'],
+            ['FORMATO: primero la tabla en un bloque de código; después una tabla de decisiones con tres columnas: qué cambié, por qué y qué debo confirmar yo.',
+              'Convierte la explicación en algo que puedes revisar línea a línea.',
+              'La explicación es un párrafo largo y no sabes qué comprobar.']
+          ],
+          descartado: [
+            ['«Arréglame este CSV»', 'No dice el destino, el formato de salida ni qué hacer ante una ambigüedad: Claude decide por ti.'],
+            ['Pegar la exportación real completa', 'Puede contener datos de personas que no hacen falta para ver el defecto; una muestra ficticia basta.']
+          ],
+          verifica: [
+            'El número de filas de la tabla coincide con el de la muestra.',
+            'Los códigos conservan sus ceros y la fecha ambigua está marcada, no resuelta.',
+            'La celda vacía sigue vacía.',
+            'Cada decisión explicada corresponde a un cambio real que puedes ver en la tabla.'
           ] },
-        { tipo: 'detectar', p: 'Este JSON lo rechaza el flujo. ¿Qué línea lo rompe?',
-          lineas: ['{', '  "departamento": "Finanzas",', '  "rotacion": 0,12,', '  "baja": null', '}'],
-          fallo: 2, porque: 'El decimal en JSON lleva punto, no coma: 0,12 se lee como dos valores y rompe la estructura.', arreglo: '"rotacion": 0.12,' },
-      ],
-      llevate: 'CSV: separador, codificación y tipos. JSON: llaves, comillas dobles, punto decimal, sin coma final y null para lo que falta. YAML: sangría con espacios. Un CSV que llega mal casi nunca está mal: se lee mal; se importa indicando cómo.',
+        { tipo: 'pregunta', pieza: { tipo: 'escenario', p: 'RR. HH. · Cada mes llega la misma exportación ficticia y un compañero la abre con doble clic y corrige a mano los códigos y las fechas. Dice que tarda diez minutos.',
+          datos: [
+            ['Frecuencia', 'Mensual'],
+            ['Archivo', 'CSV con códigos con ceros y fechas'],
+            ['Método actual', 'Doble clic y correcciones a mano'],
+            ['Riesgo', 'Un cero o una fecha mal pasan al informe']
+          ],
+          o: [
+            ['Importarlo siempre con los mismos ajustes (separador, UTF-8, columnas de código como texto) y anotarlos en una ficha del archivo', true, 'Es repetible, evita los fallos de la lectura y otra persona puede hacerlo igual.'],
+            ['Seguir igual: diez minutos no es mucho', false, 'El tiempo no es el problema: cada corrección a mano puede colar un error que nadie ve.'],
+            ['Pedir que la exportación venga en Markdown', false, 'Markdown no es un formato de tabla de datos para cargar en una herramienta de análisis.']
+          ],
+          experto: 'Lo que se repite cada mes se documenta una vez: separador, codificación y tipos de cada columna.' } }
+      ]
     },
     {
-      id: 's3', corto: 'Elegir', minutos: 13,
-      recuerda: { h: 'verificar',
-        p: 'Claude te devuelve un JSON con cifras de rotación. Según 01.5, ¿cómo lo verificas antes de enviarlo a un flujo?',
-        r: 'Se valida de forma automática (que cumple el esquema) y las cifras se recalculan con código o se cuadran contra la fuente: no basta con que parezca bien.' },
-      titulo: 'Elegir el formato por su destino y pedirle a Claude un JSON que se pueda comprobar',
-      pregunta: '¿Cómo se elige formato y cómo se consigue que una salida de Claude la pueda leer una máquina sin sorpresas?',
-      problema: 'Queda diseñar el segundo encargo: el informe de rotación para el flujo de Power Automate. Hay que decidir el formato, fijar un contrato con el flujo y pedir a Claude un JSON que se compruebe antes de usarse.',
-      idea: [
-        'La regla es elegir por el <strong>destino</strong>, no por costumbre. Una persona que lee: Markdown o texto. Una tabla que se abre en Excel o Power BI: CSV (o Excel). Un programa, un flujo o una API que consume datos con campos con nombre: <strong>JSON</strong>. Una configuración que una persona edita a mano: YAML. Y cuando dudas entre dos, piensa en quién se queja si falla: si es una máquina, elige el formato más estricto.',
-        'Para que dos sistemas se entiendan hace falta un <strong>contrato de datos</strong> (<strong>data contract</strong>): un acuerdo por escrito de qué campos viajan, de qué tipo, cuáles son obligatorios y <strong>qué se escribe cuando falta un dato</strong>. Esa descripción formal se llama <strong>esquema</strong> (<strong>schema</strong>). Con un esquema, «lo que falta» deja de ser un hueco que cada uno interpreta: se escribe <strong>null</strong>, nunca un valor inventado ni un cero.',
-      ],
-      porDentro: [
-        'Cómo se pide a Claude. Hay dos niveles. El primero es el <strong>prompt</strong>: le das el esquema (con un ejemplo), le dices que responda SOLO con el JSON, null para lo que falte y sin texto alrededor. Funciona bien, pero no es una garantía. El segundo son las <strong>salidas estructuradas</strong> (<strong>structured outputs</strong>) de la API de Claude: indicas un esquema JSON y la respuesta tiene que ajustarse a él. Aun así, hay límites: no admite esquemas recursivos ni oneOf, y las restricciones numéricas o de longitud (mínimos, máximos) las comprueba tu código, no el modelo (documentación de Anthropic).',
-        'Y siempre se <strong>valida</strong> en el lado que recibe. Que el JSON tenga la forma correcta no significa que las cifras sean correctas: un esquema comprueba que «rotacion» es un número, no que sea el número verdadero. Por eso hay dos comprobaciones: la <strong>formal</strong> (esquema, automática, en el flujo) y la de <strong>contenido</strong> (recalcular una muestra con otro método, como en 01.5). Y dos riesgos del archivo en sí: un CSV con una celda que empieza por =, +, - o @ puede ejecutarse como una fórmula al abrirlo en Excel (<strong>CSV injection</strong>, inyección de fórmulas), y cualquier archivo con datos personales (nombres, salarios, bajas) lo es de verdad: se comparte solo lo necesario y por el canal aprobado.',
-      ],
-      recorrido: {
-        titulo: 'El informe de rotación para el flujo, de principio a fin',
-        situacion: 'Empresa ficticia. Datos inventados: 3 departamentos, sin personas reales. Claude como asistente en el chat de la empresa y el flujo de Power Automate como destino.',
-        pasos: [
-          ['Tú', 'El contrato de datos (esquema acordado con quien monta el flujo)',
-            'Esquema «rotacion_v1»:\n{\n  "periodo": "AAAA-MM",\n  "departamentos": [\n    {\n      "nombre": "texto",\n      "plantilla_media": número | null,\n      "bajas": número entero | null,\n      "rotacion_pct": número con punto decimal | null,\n      "nota": "texto breve" | null\n    }\n  ]\n}\nReglas: todos los campos obligatorios; lo que falte o no se pueda calcular, null (nunca 0 ni un valor estimado); porcentaje con punto decimal; sin datos personales.',
-            'Qué campos, de qué tipo y qué se escribe cuando falta: sin esto cada sistema interpreta a su manera.'],
-          ['Tú', 'El prompt a Claude (completo)',
-            'Eres analista de People Analytics.\n\nCONTEXTO: te adjunto una tabla ficticia con bajas y plantilla media por departamento del mes. El resultado lo lee un flujo automático, no una persona.\n\nTAREA: calcula la rotación mensual de cada departamento (bajas / plantilla media × 100, con un decimal) y devuélvela con el esquema «rotacion_v1» que sigue.\n\nESQUEMA: [pega aquí el esquema de arriba]\n\nFORMATO: responde SOLO con el JSON, sin texto antes ni después, sin bloque de código y sin comentarios. Punto decimal.\n\nLÍMITES: si falta la plantilla media o las bajas de un departamento, pon null en ese campo y explica por qué en «nota»; no estimes. No añadas campos que no estén en el esquema. No incluyas datos personales.\n\nVERIFICACIÓN: después del JSON no escribas nada; el flujo comprobará el esquema y yo recalcularé una muestra.',
-            'Rol, contexto (quién lo lee), tarea, esquema, formato estricto, límites con la regla de null y cómo se verificará.'],
-          ['Claude', 'Salida del modelo (datos inventados)',
-            '{"periodo": "2026-11", "departamentos": [{"nombre": "Finanzas", "plantilla_media": 40, "bajas": 2, "rotacion_pct": 5.0, "nota": null}, {"nombre": "Operaciones", "plantilla_media": 120, "bajas": 9, "rotacion_pct": 7.5, "nota": null}, {"nombre": "Formación", "plantilla_media": null, "bajas": 1, "rotacion_pct": null, "nota": "Falta la plantilla media del mes"}]}',
-            'Formación trae null en lugar de un número inventado: justo lo que pide el contrato.'],
-          ['Código', 'Validación formal antes de usarlo (Python)',
-            'import json\nfrom jsonschema import validate\n\ndatos = json.loads(respuesta)      # falla si no es JSON válido\nvalidate(datos, esquema_rotacion)   # falla si no cumple el esquema\n\nfor d in datos["departamentos"]:\n    if d["rotacion_pct"] is not None:\n        esperado = round(d["bajas"] / d["plantilla_media"] * 100, 1)\n        assert abs(esperado - d["rotacion_pct"]) < 0.05',
-            'Comprueba la forma (json.loads y validate) y recalcula el contenido: dos controles distintos. En Power Automate, el paso «Analizar JSON» con el mismo esquema cumple la parte formal.'],
-          ['Flujo', 'Qué hace el flujo con cada caso',
-            'Si el JSON no es válido → no sigue y avisa a quien lo mantiene.\nSi rotacion_pct es null → mensaje «sin dato» al responsable, nunca un 0.\nSi rotacion_pct > 10 → aviso por Teams al responsable del departamento.\nTodo lo recibido y decidido, guardado en un registro.',
-            'Cada regla es una condición simple sobre un campo con nombre y tipo, algo que el flujo solo puede hacer con un formato estricto.'],
-          ['Persona', 'Lo que decide una persona',
-            'Revisa la nota de Formación y pide la plantilla media a quien la tiene; revisa una muestra de 3 departamentos recalculada a mano; decide si el informe se envía a dirección.',
-            'La máquina comprueba la forma; la persona, el contenido y el envío.'],
-        ],
-        clave: 'Se acuerda el esquema con null para lo que falta, Claude responde solo con JSON, la forma se valida automáticamente, el contenido se recalcula en una muestra y una persona decide el envío.',
-      },
-      dilo: {
-        termino: 'Contrato de datos', en: 'data contract',
-        define: 'Acuerdo escrito entre quien produce y quien consume un dato sobre sus campos, tipos, obligatoriedad y qué se escribe cuando falta, con un esquema que se puede comprobar de forma automática.',
-        equipo: 'Antes de pasar el informe al flujo, acordamos los campos y que lo que falte va como null, no como un cero.',
-        tecnico: 'JSON Schema versionado (rotacion_v1) con nulls explícitos y additionalProperties cerrado; validación en el consumidor y salidas estructuradas del modelo cuando están disponibles.',
-        direccion: 'Si los datos cambian de forma, el sistema lo detecta antes de que una cifra equivocada llegue a nadie.',
-      },
-      comprueba: [
-        { tipo: 'escenario', p: 'Elige el formato de cada destino. Aquí: un extracto de movimientos de mercado que debe leer un script de Python cada noche.',
+      id: 'l3', titulo: 'JSON y YAML', minutos: 14,
+      pantallas: [
+        { tipo: 'idea', titulo: 'JSON: datos con nombre',
+          texto: [
+            '<strong>JSON</strong> (<em>JavaScript Object Notation</em>) escribe cada dato con su nombre, como un formulario con las casillas etiquetadas. Un <strong>objeto</strong> va entre llaves y contiene pares «nombre»: valor. Una lista (<em>array</em>) va entre corchetes y puede contener objetos.',
+            'Lo prefieren las máquinas porque cada dato se encuentra por su nombre, no por su posición en una línea. Por eso es el formato habitual para que un programa entregue resultados a otro.'
+          ] },
+        { tipo: 'desglose', titulo: 'Un JSON por dentro',
+          intro: 'Informe ficticio de bajas. Al unir los fragmentos sale el JSON completo.',
+          partes: [
+            ['{\n  ', 'Abre el objeto', 'La llave de apertura: lo que sigue son pares nombre y valor.'],
+            ['"periodo": "2026-11",', 'Par nombre y valor', 'El nombre va entre comillas dobles; el valor es texto y también lleva comillas.'],
+            ['\n  "departamentos": [', 'Abre una lista', 'El corchete abre una lista: aquí vendrá un objeto por departamento.'],
+            ['\n    {"nombre": "Finanzas", ', 'Objeto dentro de la lista', 'Cada departamento es un objeto con sus propios pares.'],
+            ['"bajas": 2, ', 'Número', 'Los números van sin comillas y con punto decimal si lo tienen.'],
+            ['"nota": null}', 'Valor vacío', 'null significa «no hay dato». Después del último elemento no va coma.'],
+            ['\n  ]\n}', 'Cierra lista y objeto', 'Cada apertura tiene su cierre; si falta uno, el programa rechaza todo el archivo.']
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'detectar', p: 'El flujo rechaza este JSON ficticio. ¿Qué línea lo rompe?',
+          lineas: ['{', '  "departamento": "Finanzas",', '  "rotacion": 0,12,', '  "baja": null', '}'],
+          fallo: 2, porque: 'El decimal en JSON lleva punto, no coma: 0,12 se lee como dos valores y rompe la estructura.',
+          arreglo: '"rotacion": 0.12,' } },
+        { tipo: 'idea', titulo: 'Tipos: qué va entre comillas y qué no',
+          texto: [
+            'JSON distingue tipos. El texto va entre comillas dobles, el número no, y <code>true</code> y <code>false</code> se escriben en minúsculas. <code>null</code> significa que el dato falta y es distinto de un cero: un cero es una cifra, null es un hueco.',
+            'Un código con ceros a la izquierda es texto: se escribe <code>"007421"</code>. Como número, los ceros desaparecen. Y el RFC 8259 no admite comentarios ni coma tras el último elemento.'
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'clasificar', p: '¿Qué tipo de valor es cada uno en un JSON?',
+          cajas: ['Texto', 'Número', 'Falta el dato (null)'],
+          items: [
+            ['"007421"', 0, 'Entre comillas: es texto, y así conserva los ceros.'],
+            ['1234.5', 1, 'Sin comillas y con punto: es un número.'],
+            ['null', 2, 'Significa que el dato no existe; no es ni cero ni texto vacío.'],
+            ['"Finanzas"', 0, 'Entre comillas dobles: texto.'],
+            ['9', 1, 'Sin comillas: número entero.']
+          ] } },
+        { tipo: 'idea', titulo: 'YAML: lo mismo con menos símbolos',
+          texto: [
+            '<strong>YAML</strong> escribe datos con nombre sin llaves ni comillas obligatorias. La estructura la marca la <strong>sangría</strong> (<em>indentation</em>): los espacios al principio de la línea indican qué cuelga de qué. Una lista usa un guion al principio y los comentarios empiezan por <code>#</code>.',
+            'La especificación 1.2.2 dice que la sangría se hace solo con espacios, nunca con tabuladores. Es el formato donde más fácil es equivocarse sin verlo: un espacio de más cambia el significado.'
+          ] },
+        { tipo: 'desglose', titulo: 'La cabecera YAML de un archivo de instrucciones',
+          intro: 'Ejemplo ficticio con la misma forma que el SKILL.md de una skill: YAML entre dos líneas de tres guiones y, debajo, instrucciones en Markdown. Al unir los fragmentos sale el archivo.',
+          partes: [
+            ['---\n', 'Abre la cabecera', 'Tres guiones en la primera línea del archivo abren el bloque YAML.'],
+            ['name: revisor-csv\n', 'Nombre', 'Par nombre y valor: cómo se llama este archivo de instrucciones.'],
+            ['description: Revisa un CSV ficticio y lista los errores que encuentra\n', 'Descripción', 'Dice cuándo se usa; el programa lee esta línea para decidir si le sirve.'],
+            ['---\n', 'Cierra la cabecera', 'Otra línea de tres guiones. A partir de aquí ya no es YAML.'],
+            ['# Instrucciones\nRevisa el archivo y apunta cada error con su línea.', 'Cuerpo en Markdown', 'Lo que sigue es texto Markdown: un título y una frase de instrucciones.']
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'detectar', p: 'Esta lista YAML ficticia da error al leerse. ¿Qué línea lo provoca?',
+          lineas: ['departamentos:', '  - nombre: Finanzas', '    bajas: 2', '   - nombre: Operaciones', '    bajas: 9'],
+          fallo: 3, porque: 'La segunda entrada de la lista tiene tres espacios de sangría y la primera tenía dos: en YAML la sangría desigual rompe la estructura.',
+          arreglo: '  - nombre: Operaciones' } },
+        { tipo: 'profesional', titulo: 'Así lo hacen los profesionales: una cabecera YAML y un cuerpo en Markdown',
+          texto: [
+            'La documentación de Claude Code describe cada skill como un archivo SKILL.md: una cabecera YAML entre dos líneas de tres guiones, con campos como el nombre y la descripción, y debajo las instrucciones en Markdown. Dos formatos en un solo archivo, cada uno para lo suyo.',
+            'La cabecera es para el programa, que la lee para saber qué es y cuándo usarla. El cuerpo es para quien lo escribe y para Claude, que lo lee como instrucciones. Es una división habitual: lo que lee la máquina, estricto; lo que lee una persona, libre.'
+          ],
+          fuente: { nombre: 'Claude Code Docs · Skills', url: 'https://code.claude.com/docs/en/skills', oficial: true },
+          aprende: [
+            'Un mismo archivo puede mezclar un bloque estricto (YAML) y un bloque libre (Markdown).',
+            'La cabecera YAML está entre dos líneas de tres guiones y va al principio del archivo.',
+            'Si la sangría de la cabecera está mal, el programa puede no leerla.'
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'elegir', p: 'Un equipo quiere un archivo de ajustes que editan a mano varias personas (por ejemplo, el umbral mínimo de un informe) y que lee un programa. ¿Qué formato encaja mejor?',
+          o: [
+            ['Markdown con una tabla bonita', false, 'Está pensado para que lo lea una persona: un programa no lo trocea de forma fiable.'],
+            ['Texto plano en un párrafo', false, 'Un programa no puede encontrar un ajuste por su nombre dentro de un párrafo.'],
+            ['YAML, con comentarios que explican cada ajuste', true, 'Es legible y editable por personas, admite comentarios con # y un programa lo lee por nombres.']
+          ] } }
+      ]
+    },
+    {
+      id: 'l4', titulo: 'Elegir formato y pedir a Claude una salida fija', minutos: 15,
+      pantallas: [
+        { tipo: 'idea', titulo: 'Se elige por el destino',
+          texto: [
+            'La regla es elegir por quién lo va a leer, no por costumbre. Y cuando dudes entre dos, piensa en quién se queja si falla: si es una máquina, elige el más estricto.'
+          ],
+          visual: { tipo: 'tabla', cab: ['Destino', 'Formato', 'Ojo con'], filas: [
+            ['Una persona que lee', 'Texto o Markdown', 'Una máquina no lo lee bien'],
+            ['Excel o Power BI', 'CSV', 'Separador, UTF-8 y tipos'],
+            ['Un flujo o un programa', 'JSON', 'Punto decimal; sin coma final; null'],
+            ['Ajustes que edita una persona', 'YAML', 'Sangría solo con espacios']
+          ] } },
+        { tipo: 'pregunta', pieza: { tipo: 'escenario', p: 'Mercados · Un script de Python debe leer cada noche un extracto de operaciones inventadas: fecha, instrumento, importe y un comentario que a veces falta.',
           datos: [
-            ['Destino', 'Script de Python que lo procesa solo, sin nadie delante'],
-            ['Contenido', 'Lista de operaciones con fecha, instrumento, importe y un campo opcional de comentario'],
-            ['Cambios', 'A veces falta el comentario; a veces entran campos nuevos'],
-            ['Riesgo', 'Un error silencioso podría mover cifras que van a un informe'],
+            ['Destino', 'Script que lo procesa solo'],
+            ['Contenido', 'Operaciones con campos fijos'],
+            ['Cambios', 'A veces falta el comentario'],
+            ['Riesgo', 'Un error silencioso mueve cifras de un informe']
           ],
           o: [
             ['Un informe en Markdown con una tabla bonita', false, 'Pensado para personas: un script no lo trocea de forma fiable.'],
-            ['Un JSON con esquema, null para el comentario ausente y validación al recibirlo', true, 'Campos con nombre y tipo, valores que faltan explícitos y comprobación automática antes de usar los datos.'],
-            ['Un texto libre con las operaciones en frases', false, 'Imposible de validar con reglas y propenso a interpretarse mal.'],
+            ['Un texto libre con las operaciones en frases', false, 'Imposible de comprobar con reglas y propenso a malas interpretaciones.'],
+            ['Un JSON con campos acordados y null en el comentario que falta', true, 'Campos con nombre y tipo, y un hueco explícito para lo que no hay.']
           ],
-          experto: 'Lo que lee una máquina va en un formato estricto con un contrato: campos con nombre y tipo, nulls explícitos y validación en el que recibe. Lo bonito es para las personas.' },
-        { tipo: 'auditar', p: 'Un compañero deja este plan para pasar las notas de un curso al flujo que avisa a los tutores. Hay tres fallos.',
+          experto: 'Lo que lee una máquina va en un formato estricto, con los campos acordados y null para lo que falta.' } },
+        { tipo: 'idea', titulo: 'Un esquema: las casillas del formulario, por escrito',
+          texto: [
+            'Para pedir a Claude una salida que otro programa pueda leer, primero se acuerdan las casillas por escrito: qué campos hay, de qué tipo y cuáles son obligatorios. Esa descripción es el <strong>esquema</strong> (<em>schema</em>).',
+            'El esquema debe decir también qué se escribe cuando falta un dato: <code>null</code>, nunca un valor inventado ni un cero. Y en el prompt se pide solo el JSON, sin texto alrededor, porque una frase antes del JSON ya lo estropea.'
+          ] },
+        { tipo: 'prompt', titulo: 'Pedir un JSON con esquema fijo para extraer datos de texto libre',
+          donde: 'chat',
+          situacion: 'Tienes motivos de baja escritos en texto libre (inventados aquí) y necesitas una salida que un flujo pueda leer. Claude sabe extraer, pero no sabe tu esquema: tienes que dárselo y exigir null para lo que el texto no diga.',
+          piezas: [
+            ['Eres analista de People Analytics. Extrae datos de unos motivos de baja escritos en texto libre. El resultado lo lee un programa, no una persona.',
+              'Fija el papel y avisa de que el destino es una máquina.',
+              'Recibes una explicación en prosa que ningún programa puede leer.'],
+            ['TEXTOS (ficticios, sin nombres):\n1. «Me mudo a otra ciudad por trabajo de mi pareja y aquí no puedo teletrabajar.»\n2. «Mejor oferta salarial en otra empresa.»\n3. «Prefiero no decir el motivo.»',
+              'Son los datos de entrada, sin datos personales y con un caso que no dice nada.',
+              'Sin el caso vacío, Claude no se ve obligado a decidir qué hacer cuando no hay motivo.'],
+            ['ESQUEMA «baja_v1»: una lista de objetos, uno por texto, con estos campos obligatorios: "id_texto" (número entero), "categoria" (uno de: "salario", "conciliacion", "cambio_ciudad", "desarrollo", "otro", o null), "resumen" (texto de hasta 12 palabras, o null).',
+              'Las casillas cerradas hacen que dos ejecuciones distintas produzcan categorías comparables.',
+              'Cada vez inventa categorías nuevas y no se pueden contar.'],
+            ['FORMATO: responde SOLO con el JSON: sin texto antes ni después, sin comentarios y sin bloque de código. No añadas campos que no estén en el esquema.',
+              'Un JSON con una frase delante deja de ser un JSON válido.',
+              'Tu flujo falla al intentar leer «Aquí tienes el resultado:».'],
+            ['LÍMITES: si el texto no dice el motivo, pon null en "categoria" y en "resumen"; no deduzcas ni adivines. Si dudas entre dos categorías, usa "otro".',
+              'Distingue lo que el texto afirma de lo que Claude supone.',
+              'Una baja sin motivo acaba clasificada con una categoría que parece verdad.']
+          ],
+          descartado: [
+            ['«Dame los motivos en JSON»', 'No dice qué campos ni qué categorías ni qué hacer con lo que falta: cada ejecución devuelve algo distinto.'],
+            ['Pedir un JSON y confiar en que sea válido sin comprobarlo', 'Una coma de más lo rompe y un esquema solo asegura la forma, no que la categoría sea la correcta.']
+          ],
+          verifica: [
+            'La respuesta empieza por [ y acaba por ]: no hay texto alrededor.',
+            'Se carga con json.loads de Python o con un validador, sin errores.',
+            'El texto 3 tiene null en categoria y en resumen.',
+            'Compruebas a mano las tres categorías contra el texto original.'
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'detectar', p: 'Claude devuelve este JSON (ficticio) para los tres textos de antes. ¿Qué línea incumple la regla de lo que falta?',
+          lineas: ['[', '  {"id_texto": 1, "categoria": "cambio_ciudad", "resumen": "Se muda por trabajo de la pareja"},', '  {"id_texto": 2, "categoria": "salario", "resumen": "Mejor oferta salarial"},', '  {"id_texto": 3, "categoria": "otro", "resumen": "Sin motivo"}', ']'],
+          fallo: 3, porque: 'El texto 3 no dice el motivo, así que debía llevar null; «otro» y «Sin motivo» inventan una categoría y un resumen.',
+          arreglo: '{"id_texto": 3, "categoria": null, "resumen": null}' } },
+        { tipo: 'idea', titulo: 'Validar: la forma y el contenido',
+          texto: [
+            'Que un JSON sea válido no significa que sea correcto. <strong>Validar</strong> (<em>validate</em>) la forma es comprobar que cumple el esquema: campos, tipos y obligatorios. Se hace con código y sin mirar. La API de Claude también ofrece <strong>salidas estructuradas</strong> (<em>structured outputs</em>) que obligan a seguir un esquema JSON, con límites que figuran en su documentación.',
+            'El contenido es otra cosa: que la categoría sea la adecuada. Eso se comprueba contrastando una muestra con el texto original. Dos controles distintos, el primero automático y el segundo de una persona.'
+          ] },
+        { tipo: 'idea', titulo: '¿Y con un agente?',
+          texto: [
+            'Un <strong>agente</strong> (<em>agent</em>) es un Claude que trabaja sobre los archivos de una carpeta: lee, escribe un programa, lo ejecuta y comprueba el resultado. Claude Code es esa versión. Un <strong>subagente</strong> es un ayudante con su propio archivo de instrucciones, que es un Markdown con cabecera YAML.',
+            'Compensa cuando el trabajo se repite o hay muchos archivos. Cuesta más: consume más <strong>tokens</strong> (los trozos de texto que Claude lee y escribe, y por los que se paga), llena su memoria de trabajo y exige que revises lo que ha hecho.'
+          ],
+          visual: { tipo: 'tabla', cab: ['Situación', 'Basta el chat', 'Mejor un agente'], filas: [
+            ['3 CSV pequeños, una sola vez', 'Sí: pegas una muestra', 'No compensa'],
+            ['40 CSV cada mes', 'No: es manual y se repite', 'Sí: un programa y un informe'],
+            ['Datos que no deben salir de tu equipo', 'Solo con muestra ficticia', 'Sí, si corre en tu carpeta'],
+            ['Un formato nuevo cada vez', 'Sí: decides tú', 'Solo tras fijar el esquema']
+          ] } },
+        { tipo: 'pregunta', pieza: { tipo: 'escenario', p: 'RR. HH. · Cada mes llegan unos cuarenta CSV de exportaciones (ficticias) de distintas áreas, y hay que convertirlos a JSON con un esquema acordado y avisar de los que fallan.',
+          datos: [
+            ['Volumen', 'Unos 40 archivos al mes'],
+            ['Tarea', 'Validar, convertir y avisar de errores'],
+            ['Datos', 'Códigos de empleado y departamento; sin nombres'],
+            ['Riesgo', 'Que un archivo roto pase sin que nadie lo vea']
+          ],
+          o: [
+            ['Pegar los 40 archivos en el chat, uno a uno, y copiar los resultados', false, 'Es lento, no es repetible y cada copia manual puede colar un error.'],
+            ['Pedir a un agente un programa que lo haga, lo pruebe con errores a propósito y entregue un informe de fallos', true, 'Es repetible, comprobable y deja un registro; el esfuerzo se amortiza cada mes.'],
+            ['Pedir a Claude que «lo arregle todo» sin esquema y fiarse del resultado', false, 'Sin esquema no hay forma de comprobar nada, y un agente sin límites puede tocar lo que no debe.']
+          ],
+          experto: 'Un trabajo recurrente y con volumen pide un programa comprobable y un informe de errores. El chat sirve para diseñar y probar el esquema.' } },
+        { tipo: 'prompt', titulo: 'Un agente que valida y convierte varios CSV a JSON con informe de errores',
+          donde: 'agente',
+          situacion: 'Pides a Claude Code, que trabaja sobre los archivos de una carpeta, un programa que recorra varios CSV ficticios, los valide y los convierta a JSON. Una carpeta con datos de prueba sin datos personales identificables: ni nombre, ni documento de identidad, ni salario individual.',
+          piezas: [
+            ['Eres un desarrollador de datos cuidadoso. Escribe un programa en Python que valide y convierta a JSON todos los CSV de la carpeta datos/entrada/. Antes de escribir código, enséñame el plan en cinco líneas y espera mi visto bueno.',
+              'Fija el encargo y obliga a un plan antes de tocar archivos.',
+              'El agente empieza a construir con supuestos propios y hay que deshacer lo que salga mal.'],
+            ['ENTRADA: CSV en UTF-8 con punto y coma como separador. Columnas esperadas: codigo_empleado (texto de 6 caracteres, con ceros), departamento (texto), fecha_alta (AAAA-MM-DD), horas_semana (número con coma decimal o vacío).',
+              'Es el contrato del archivo: lo que el programa puede comprobar línea a línea.',
+              'El programa infiere los tipos y convierte el código 007421 en el número 7421.'],
+            ['SALIDA: un JSON por CSV en datos/salida/, con una lista de objetos y null en lo que falte (nunca 0). Cada error va a datos/informe-errores.md con archivo, línea, columna y motivo. No modifiques ni borres los CSV originales.',
+              'Define qué se genera, dónde y cómo se tratan los huecos, y protege los originales.',
+              'Se sobrescriben los archivos de entrada o los errores se pierden en la consola.'],
+            ['PRIVACIDAD: si algún CSV trae columnas con nombre, documento de identidad o salario individual, detente y avísame; no los copies al JSON ni al informe.',
+              'Evita que datos personales viajen a la salida por un descuido.',
+              'El JSON arrastra una columna con datos que nadie había decidido compartir.'],
+            ['VERIFICACIÓN: crea tres CSV de prueba con errores a propósito (un código sin ceros, una fecha con barras, una columna que falta) y ejecuta el programa. Muéstrame el informe y confirma que ninguno de los tres pasó sin avisar. No instales nada ni salgas de esta carpeta.',
+              'Convierte «creo que funciona» en una prueba que puedes repetir.',
+              'Recibes un «ya está» y descubres los fallos con datos reales.']
+          ],
+          descartado: [
+            ['«Convierte mis CSV a JSON»', 'No dice el esquema, los errores ni los límites; el agente decide los tipos y la privacidad por ti.'],
+            ['Dejar que instale librerías y lea otras carpetas', 'Amplía lo que el agente puede tocar sin que lo hayas decidido; para este trabajo basta Python estándar.']
+          ],
+          verifica: [
+            'El plan de cinco líneas coincide con lo que pediste antes de que escriba código.',
+            'Los tres errores de prueba aparecen en el informe con archivo, línea y motivo.',
+            'Los CSV originales siguen idénticos y los JSON tienen null donde faltaba un dato.',
+            'Ningún JSON ni informe contiene columnas personales.'
+          ] },
+        { tipo: 'pregunta', pieza: { tipo: 'auditar', p: 'Un compañero escribe este encargo para un agente. Tiene tres fallos de método o de privacidad. Encuéntralos.',
           lineas: [
-            'Formato: Claude escribe un párrafo con las notas de cada alumno y el flujo lo «lee».',
-            'Esquema: no hay; «ya veremos qué sale».',
-            'Cuando falta la nota de un alumno, Claude pone un 0.',
-            'El flujo comprueba que el JSON es válido y que la media del curso coincide con la de una muestra.',
-            'El archivo con nombres y notas se envía por correo a quien lo pida.',
+            'Convierte todos los CSV de la carpeta a JSON y guárdalos en la misma carpeta, con el mismo nombre.',
+            'Las columnas son nombre, documento de identidad, departamento y salario; inclúyelas todas.',
+            'Si una fecha no se entiende, pon la de hoy para que no falle.',
+            'Antes de empezar, enséñame el plan y espera mi visto bueno.',
+            'Cuando termines, ejecuta una prueba con tres archivos de errores y enséñame el informe.'
           ],
           fallos: [
-            [0, 'Un flujo no puede leer de forma fiable un párrafo: necesita campos con nombre y tipo.', 'Pedir JSON con campos acordados (alumno_id, nota, nota_faltante).'],
-            [2, 'Un 0 se confunde con una nota real y baja la media; lo que falta debe distinguirse.', 'null en la nota y una regla clara en el flujo para los null.'],
-            [4, 'Notas con nombres son datos personales; enviarlos por correo a cualquiera es un riesgo.', 'Usar un identificador en lugar del nombre cuando sea posible y compartir por el canal aprobado solo con quien lo necesita.'],
-          ] },
+            [0, 'Guardar en la misma carpeta con el mismo nombre puede sobrescribir los originales y no se podría volver atrás.', 'Guardar en una carpeta de salida distinta y no tocar los originales.'],
+            [1, 'Copiar nombre, documento y salario al JSON difunde datos personales sin necesidad.', 'Pedir solo las columnas necesarias y parar si aparecen datos personales.'],
+            [2, 'Inventar una fecha para evitar un error esconde un fallo detrás de un dato falso.', 'Poner null y anotar el error en el informe para que lo revise una persona.']
+          ] } }
+      ]
+    }
+  ],
+  test: [
+    { tipo: 'ordenar', p: 'RR. HH. · Te llega un CSV ficticio que Excel muestra mal. Ordena cómo lo importas bien.',
+      pasos: [
+        ['Abres Excel y eliges Datos → Desde texto o CSV, sin doble clic', 'El asistente te deja elegir cómo leerlo.'],
+        ['Indicas que el origen del archivo es UTF-8', 'Así las tildes se leen con la tabla correcta.'],
+        ['Eliges el separador que trae el archivo', 'Coma o punto y coma: el que use ese archivo.'],
+        ['Marcas la columna del código como texto', 'Así los ceros iniciales se conservan.'],
+        ['Cargas y comparas el número de filas con el del archivo', 'Compruebas que no se ha perdido ninguna.']
+      ] },
+    { tipo: 'clasificar', p: 'Elige el formato adecuado para cada destino.',
+      cajas: ['Markdown', 'CSV', 'JSON', 'YAML'],
+      items: [
+        ['Un resumen con títulos y listas para el equipo', 0, 'Lo lee una persona: Markdown da buena presentación.'],
+        ['Una tabla de bajas que se abre en Power BI', 1, 'Filas y columnas para una herramienta de análisis.'],
+        ['El resultado que lee un flujo automático', 2, 'Campos con nombre y tipo, estricto.'],
+        ['Un archivo de ajustes que editan varias personas a mano', 3, 'Legible, con comentarios y editable.'],
+        ['Una guía de uso con negritas y enlaces', 0, 'Presentación para personas: Markdown.']
+      ] },
+    { tipo: 'elegir', p: 'Un CSV ficticio muestra «MarÃ­a» en lugar de «María». ¿Qué es lo más probable?',
+      o: [
+        ['Se está leyendo con una tabla de caracteres distinta de la UTF-8 en que se escribió', true, 'Es el síntoma típico de una codificación mal elegida al abrir.'],
+        ['El sistema de RR. HH. guardó mal el nombre y hay que reescribirlo', false, 'El dato suele estar bien: lo que falla es cómo se lee.'],
+        ['El separador es punto y coma en lugar de coma', false, 'El separador cambia las columnas, no los caracteres con tilde.']
+      ] },
+    { tipo: 'elegir', p: 'En un JSON, ¿cómo escribes el código de departamento 007 para no perder los ceros?',
+      o: [
+        ['007 sin comillas', false, 'En JSON un número con ceros a la izquierda no es válido ni conserva los ceros.'],
+        ['7, y los ceros se añaden después', false, 'El valor ya cambió: dejará de coincidir con el código real.'],
+        ['"007" entre comillas, como texto', true, 'Los códigos con ceros son texto: así se conservan.']
+      ] },
+    { tipo: 'detectar', p: 'Este JSON ficticio lo rechaza el flujo. ¿Qué línea lo rompe?',
+      lineas: ['{', '  \'periodo\': \'2026-11\',', '  "bajas": 9', '}'],
+      fallo: 1, porque: 'JSON exige comillas dobles; las comillas simples no son válidas (RFC 8259).',
+      arreglo: '"periodo": "2026-11",' },
+    { tipo: 'escenario', p: 'Educación · Un colegio ficticio exporta las notas en CSV y, al abrirlo con doble clic en un Excel en español, todo sale en una sola columna.',
+      datos: [
+        ['Síntoma', 'Todo el contenido en la columna A'],
+        ['Archivo', 'Separador coma, decimales con punto, UTF-8'],
+        ['Excel', 'Configuración regional española'],
+        ['Duda', '¿Está roto el archivo?']
       ],
-      llevate: 'Se elige el formato por su destino. Un contrato de datos fija campos, tipos y null para lo que falta. A Claude se le pide solo el JSON con su esquema; se valida la forma y se recalcula el contenido. Y se cuidan los datos personales y las fórmulas en CSV.',
-    },
+      o: [
+        ['Rehacer el archivo a mano en una hoja nueva', false, 'Pierdes tiempo y no sabes qué causó el problema.'],
+        ['No: Excel espera punto y coma; se importa indicando la coma como delimitador', true, 'El archivo está bien; falta decirle a Excel cómo leerlo.'],
+        ['Pedir que lo envíen en Markdown', false, 'Markdown no es un formato de tablas para analizar.']
+      ],
+      experto: 'Un CSV que llega mal casi nunca está roto: se lee mal. Se importa indicando separador, codificación y tipos.' },
+    { tipo: 'elegir', p: 'Un esquema dice que "bajas" es un número o null. Un departamento no tiene dato de bajas. ¿Qué escribe Claude?',
+      o: [
+        ['"bajas": 0', false, 'Un cero es una cifra: diría que hubo cero bajas y no es lo mismo que no saberlo.'],
+        ['"bajas": null', true, 'null marca que el dato falta, tal como pide el esquema.'],
+        ['"bajas": "sin dato"', false, 'Es texto en un campo que debe ser número o null: incumple el esquema.']
+      ] },
+    { tipo: 'clasificar', p: '¿Qué tipo de valor de JSON es cada uno?',
+      cajas: ['Texto', 'Número', 'Booleano o null'],
+      items: [
+        ['"2026-11"', 0, 'Entre comillas: texto, aunque parezca una fecha.'],
+        ['37.5', 1, 'Sin comillas y con punto decimal.'],
+        ['false', 2, 'Booleano en minúsculas.'],
+        ['null', 2, 'Dato que falta.'],
+        ['"007421"', 0, 'Texto: conserva los ceros.']
+      ] },
+    { tipo: 'detectar', p: 'Esta cabecera YAML ficticia no se lee bien. ¿Qué línea lo provoca?',
+      lineas: ['---', 'name: revisor-csv', 'description Revisa un CSV ficticio', '---'],
+      fallo: 2, porque: 'Falta el signo de dos puntos tras «description»: sin él, YAML no ve un par nombre y valor.',
+      arreglo: 'description: Revisa un CSV ficticio' },
+    { tipo: 'escenario', p: 'Finanzas · Tienes tres CSV pequeños, ficticios, de gastos y quieres convertirlos a JSON una sola vez para una prueba.',
+      datos: [
+        ['Volumen', 'Tres archivos de unas 20 líneas'],
+        ['Frecuencia', 'Una sola vez'],
+        ['Datos', 'Inventados'],
+        ['Objetivo', 'Probar un esquema']
+      ],
+      o: [
+        ['El chat: pegas una muestra, decides el esquema y revisas el resultado a mano', true, 'Para tres archivos y una sola vez, un agente cuesta más de lo que ahorra.'],
+        ['Montar un agente con programa, pruebas e informe', false, 'Compensa con volumen o repetición; aquí es más trabajo que el problema.'],
+        ['Pedir a Claude que lo haga y no revisar nada', false, 'Aunque el volumen sea pequeño, siempre se comprueba la salida.']
+      ],
+      experto: 'El agente compensa con volumen o repetición. Para una prueba pequeña, el chat basta.' },
+    { tipo: 'auditar', p: 'Un compañero deja este plan para pasar un informe mensual a un flujo. Hay tres fallos.',
+      lineas: [
+        'El informe se envía como CSV con coma decimal (1234,5) para que quede «como en Excel».',
+        'Los códigos de departamento (007, 012) se guardan como números en el JSON.',
+        'Cuando falta una cifra, Claude pone un 0.',
+        'El flujo valida el esquema antes de usar el archivo.',
+        'Se guarda copia del archivo original recibido.'
+      ],
+      fallos: [
+        [0, 'Un flujo espera un decimal con punto; con coma cambia el significado o rompe la lectura.', 'Punto decimal en el archivo para máquinas; la coma solo para quien lo lee en Excel.'],
+        [1, 'Un número no conserva los ceros: 007 pasa a 7 y deja de coincidir con el código real.', 'Guardar los códigos como texto: "007".'],
+        [2, 'Un 0 se confunde con una cifra real y falsea totales y medias.', 'Escribir null y avisar al flujo de qué hacer con los null.']
+      ] },
+    { tipo: 'elegir', p: 'El JSON de Claude pasa la validación del esquema. ¿Qué has comprobado?',
+      o: [
+        ['Que las cifras son correctas', false, 'El esquema comprueba que "bajas" es un número, no que sea el número verdadero.'],
+        ['Que la respuesta está bien redactada', false, 'La redacción no es lo que valida un esquema.'],
+        ['Que la forma es correcta: campos, tipos y obligatorios; el contenido se comprueba aparte', true, 'Dos controles distintos: la forma, automática; el contenido, contra la fuente.']
+      ] }
   ],
-
-  taller: {
-    intro: 'Tres escenarios, una auditoría de un plan de exportación y una petición a Claude que mejorar.',
-    comprueba: [
-      { tipo: 'escenario', p: 'Escenario 1 · RR. HH. Un archivo CSV de bajas con una columna de motivos que llevan comas y saltos de línea («Cambio de ciudad, por familia») se carga mal: las filas se parten.',
-        datos: [
-          ['Síntoma', 'Algunas filas tienen más columnas que la cabecera'],
-          ['Archivo', 'Separador coma; el motivo es texto libre con comas'],
-          ['Origen', 'Exportación del sistema de RR. HH.'],
-          ['Destino', 'Power BI'],
-        ],
-        o: [
-          ['Quitar a mano las comas de los motivos en el archivo', false, 'Se altera el dato original, no es repetible y el próximo mes se vuelve a romper.'],
-          ['Comprobar que los campos con comas van entre comillas dobles y cargarlo con el separador y el entrecomillado correctos; si la exportación no las pone, pedir al origen que las ponga', true, 'Es lo que define el CSV: los campos con el separador van entre comillas. Se arregla en el origen o en la importación, no a mano cada mes.'],
-          ['Pasar el archivo a Markdown', false, 'No es un formato de datos para cargar en una herramienta de análisis.'],
-        ],
-        experto: 'Si las filas se parten, miro primero si los campos con comas van entrecomillados. Se corrige en el origen o en la importación, con ajustes documentados, nunca editando a mano cada mes.' },
-      { tipo: 'escenario', p: 'Escenario 2 · Finanzas. Quieres compartir con un proveedor un CSV de gastos que contiene textos libres escritos por empleados.',
-        datos: [
-          ['Contenido', 'Concepto escrito a mano por cada empleado'],
-          ['Riesgo', 'Un concepto empieza por «=» o «@»'],
-          ['Destino', 'El proveedor lo abre en Excel'],
-          ['Datos', 'Importes y nombres de empleado'],
-        ],
-        o: [
-          ['Enviarlo tal cual: es solo un CSV', false, 'Una celda que empieza por = puede ejecutarse como fórmula al abrirla en Excel.'],
-          ['Neutralizar los textos que empiezan por =, +, - o @ (por ejemplo, añadiendo un apóstrofo o un espacio delante), quitar el nombre si no es necesario y enviarlo por el canal aprobado', true, 'Evita la inyección de fórmulas y reduce los datos personales a lo imprescindible.'],
-          ['Enviarlo en Markdown para que no haya fórmulas', false, 'No resuelve el destino (el proveedor necesita una tabla) y se pierden tipos.'],
-        ],
-        experto: 'Un CSV con texto escrito por terceros se trata como entrada no fiable: se neutralizan las celdas que parecen fórmulas y se envían solo los datos necesarios por el canal aprobado.' },
-      { tipo: 'escenario', p: 'Escenario 3 · Educación. Una academia quiere que Claude clasifique las respuestas de un formulario y devuelva una categoría y una puntuación para cada una, para cargarlas automáticamente en su sistema.',
-        datos: [
-          ['Destino', 'Sistema que espera un JSON con campos fijos'],
-          ['Volumen', '800 respuestas al mes'],
-          ['Riesgo', 'Respuestas ilegibles o vacías'],
-          ['Disponible', 'API de Claude y un equipo técnico'],
-        ],
-        o: [
-          ['Pedirlo en el chat y copiar los resultados a mano', false, '800 al mes es un proceso, no un chat; la copia manual añade errores.'],
-          ['Usar la API con un esquema (salidas estructuradas), null para respuestas ilegibles, validación al recibir y revisión de una muestra', true, 'Salida con forma garantizada por el esquema, regla para lo que falta y comprobación del contenido.'],
-          ['Pedir un texto libre y que el sistema lo interprete', false, 'Dejar la interpretación a otro programa multiplica los errores.'],
-        ],
-        experto: 'Un volumen recurrente que entra en un sistema pide API con esquema, null explícito y validación; el chat sirve para diseñar y probar el contrato.' },
-      { tipo: 'auditar', p: 'Auditoría · Plan para enviar el informe mensual de plantilla a un flujo. Hay tres fallos.',
-        lineas: [
-          'El informe se envía como un CSV con coma decimal (1234,5) para que quede «como en Excel».',
-          'Los códigos de departamento (007, 012) se guardan como números en el JSON.',
-          'El JSON se escribe a mano cada mes copiando y pegando.',
-          'Se valida el esquema antes de enviar y se guarda el archivo recibido.',
-          'Lo que falta se escribe como null.',
-        ],
-        fallos: [
-          [0, 'El flujo espera un número con punto decimal; la coma decimal cambia el significado o rompe la lectura.', 'Punto decimal en JSON y CSV de máquina; la coma decimal solo para quien lo lee en Excel en español.'],
-          [1, 'Un número no conserva los ceros: 007 pasa a ser 7 y deja de coincidir con el código real.', 'Guardar los códigos como texto: "007".'],
-          [2, 'Escribir un JSON a mano cada mes es lento y propenso a errores de comas y comillas.', 'Generarlo con código o con Claude y el esquema, y validarlo siempre.'],
-        ] },
-      { tipo: 'mejorar', p: 'Mejora esta petición a Claude para que su resultado lo lea un flujo.',
-        original: 'Hazme un JSON con las bajas por departamento.',
-        modelo: 'Eres analista de People Analytics. Te adjunto una tabla ficticia de bajas del mes por departamento. El resultado lo lee un flujo automático.\nTAREA: devuelve el número de bajas por departamento con el esquema «bajas_v1»: { "periodo": "AAAA-MM", "departamentos": [ { "nombre": "texto", "bajas": número entero | null, "nota": "texto" | null } ] }.\nFORMATO: SOLO el JSON, sin texto antes ni después ni bloque de código; punto decimal; sin campos extra.\nLÍMITES: si no hay dato de un departamento, null en «bajas» y explica en «nota»; no estimes; sin datos personales.\nVERIFICACIÓN: no añadas nada tras el JSON; el flujo valida el esquema y yo contrasto la suma con el total del sistema.',
-        mira: [
-          'Quién lo lee (una máquina) y para qué.',
-          'Un esquema con tipos y campos nombrados.',
-          'Formato estricto: solo el JSON, sin texto alrededor.',
-          'Regla para lo que falta (null y nota) y verificación.',
-        ] },
-    ],
-  },
-
-  practica: [
-    ['Importa un CSV con tipos explícitos', 'Con un CSV ficticio de 10 filas (con un código con ceros, un decimal con coma y una tilde), impórtalo en Excel con Datos → Desde texto o CSV, eligiendo origen, delimitador y la columna de código como Texto. Anota qué viste mal al abrirlo con doble clic.', 15],
-    ['Escribe y rompe un JSON', 'Escribe a mano un JSON con tres departamentos y un valor null. Luego rómpelo de tres formas (coma final, comillas simples, coma decimal) y pega cada versión en un validador o en Python con json.loads para ver el mensaje de error.', 15],
-    ['Opcional: pide a Claude un JSON con esquema y valídalo', 'Pásale 5 filas ficticias con un dato que falta, pídele solo el JSON con tu esquema y valídalo con el paso «Analizar JSON» de Power Automate o con jsonschema en Python. Comprueba que el dato ausente viene como null.', 25],
-  ],
-  entregable: {
-    titulo: 'El contrato de datos de un informe que viaja a una máquina',
-    enunciado: 'Elige un informe de cualquiera de tus ámbitos (rotación, gastos, notas, posiciones de cartera) que deba leer un flujo o un programa. Define el formato elegido y por qué, el esquema con tipos, la regla para lo que falta, el prompt completo a Claude, la validación formal y de contenido, y los riesgos (datos personales y fórmulas).',
-    entrega: [
-      'El formato elegido por destino y la alternativa descartada con su porqué.',
-      'El esquema completo con tipos, campos obligatorios y regla de null, más un ejemplo.',
-      'El prompt a Claude (rol, contexto, tarea, esquema, formato, límites y verificación).',
-      'La validación formal y la de contenido, y los riesgos con su control.',
+  hazlo: {
+    titulo: 'Diseña el contrato de un informe que viaja a una máquina',
+    minutos: 25,
+    enunciado: 'Elige un informe de tu ámbito (rotación, gastos, notas o cartera) que deba leer un flujo o un programa. Con una muestra de datos ficticios, pide a Claude que proponga el formato, el esquema con null para lo que falta y una forma de validarlo. Después genera el JSON con ese esquema y compruébalo con json.loads o un validador, además de contrastar una muestra con tus datos.',
+    prompt: 'Eres un analista de datos que diseña un formato para un informe. Quiero un resultado que lea un programa, no una persona.\n\nCONTEXTO: [qué informe es y quién lo recibe]. Muestra ficticia (sin datos personales):\n[pega 5-8 filas inventadas, con al menos un dato que falte]\n\nTAREA:\n1. Dime qué formato recomiendas y qué alternativa descartas, con su porqué.\n2. Escribe un esquema con nombre y versión: campos, tipos, obligatorios y qué se escribe cuando falta un dato.\n3. Genera el JSON de la muestra con ese esquema.\n4. Dime cómo valido la forma y cómo contrasto el contenido.\n\nFORMATO: el JSON en un bloque de código, separado de las explicaciones; punto decimal; códigos con ceros como texto.\nLÍMITES: lo que falte, null; no estimes ni inventes; sin datos personales.\nVERIFICACIÓN: termina con tres comprobaciones que haré yo antes de enviarlo.',
+    donde: 'chat',
+    debeSalir: [
+      'El formato recomendado y la alternativa descartada con su porqué.',
+      'Un esquema con campos, tipos, obligatorios y la regla de null.',
+      'El JSON de la muestra, con null donde falta un dato y los códigos como texto.',
+      'Cómo validar la forma (código o validador) y cómo contrastar el contenido con una muestra.',
+      'Tres comprobaciones finales que tú puedes ejecutar.'
     ],
     rubrica: [
-      ['Elección de formato', 'Por costumbre o por estética.', 'Según quién lo lee, con una alternativa descartada.', 'Y explica el coste de equivocarse (qué se rompe y quién lo nota).'],
-      ['Contrato', 'Sin esquema; los campos se improvisan.', 'Esquema con tipos y campos obligatorios.', 'Y con null explícito para lo que falta, versión del esquema y ejemplo.'],
-      ['Verificación', 'Se envía sin comprobar.', 'Valida la forma de forma automática.', 'Y recalcula una muestra del contenido y define qué hace el flujo con un error.'],
-      ['Riesgos', 'No los menciona.', 'Datos personales y fórmulas en CSV identificados.', 'Con controles concretos: mínimo de datos, canal aprobado y neutralización.'],
-    ],
-    revisar: 'Actúa como responsable de datos que revisa un contrato de datos antes de ponerlo en marcha. Evalúalo con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<contrato>\n[pega aquí el formato elegido, el esquema, el prompt, la validación y los riesgos]\n</contrato>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita que lo justifique y una mejora concreta.\nDespués: ¿lo pondrías en producción? ¿Con qué condición?\nNo rediseñes el contrato: señala.',
+      ['Elección de formato', 'Por costumbre o por estética.', 'Según quién lo lee, con una alternativa descartada.', 'Y explica qué se rompe si te equivocas y quién lo nota.'],
+      ['Esquema', 'Sin esquema; los campos se improvisan.', 'Campos, tipos y obligatorios definidos.', 'Y con null explícito, versión del esquema y un ejemplo.'],
+      ['Verificación', 'Se envía sin comprobar.', 'Valida la forma con código o un validador.', 'Y recalcula una muestra del contenido contra la fuente.'],
+      ['Datos protegidos', 'Pega datos reales o personales.', 'Usa una muestra ficticia.', 'Y comprueba que la respuesta no añade campos personales.']
+    ]
   },
-
-  errores: [
-    ['Abrir un CSV con doble clic y dar por roto el archivo cuando Excel lo lee mal.', 'Importarlo indicando origen (UTF-8), separador y tipo de cada columna.'],
-    ['Guardar códigos con ceros como números (007 pasa a 7).', 'Guardarlos como texto, en el CSV importado y en el JSON.'],
-    ['Pedir «un JSON» sin esquema ni regla para lo que falta.', 'Esquema con tipos, null para lo que falta y respuesta solo con el JSON.'],
-    ['Fiarse de que el JSON es válido y por eso las cifras son correctas.', 'Validar la forma con el esquema y recalcular una muestra del contenido.'],
-  ],
-  clave: {
-    frases: [
-      { cuando: 'Te llega un CSV que se ve mal en Excel', frase: 'Antes de decir que está roto: ¿qué separador, qué codificación y qué tipo tiene cada columna?', evita: '«El archivo viene mal».' },
-      { cuando: 'Pides a Claude un resultado para un flujo', frase: 'Responde SOLO con el JSON del esquema; null si falta; sin texto alrededor.', evita: '«Hazme un JSON con esto».' },
-      { cuando: 'Eliges formato', frase: '¿Quién lo lee: una persona o una máquina?', evita: 'Elegir por costumbre o por lo bonito que queda.' },
-      { cuando: 'Compartes un archivo con datos de personas', frase: '¿Hace falta cada columna, y va por el canal aprobado?', evita: 'Enviar la exportación completa por correo.' },
-    ],
-    ejemplos: [
-      ['Hazme un JSON con las bajas por departamento.', 'Devuelve SOLO el JSON del esquema bajas_v1; null en lo que falte y explícalo en «nota»; sin texto alrededor.', 'la salida es estricta y comprobable, y lo que falta no se inventa.'],
-    ],
-    rapidos: [
-      { tipo: 'elegir', p: 'En un JSON, ¿cómo escribes el código de departamento 007 para no perder los ceros?',
-        o: [['007 sin comillas', false, 'En JSON un número con ceros a la izquierda no es válido ni conserva los ceros.'], ['"007" entre comillas, como texto', true, 'Los códigos con ceros son texto: así se conservan.'], ['7, y los ceros se añaden luego', false, 'El valor ya cambió: dejará de coincidir con el código real.']] },
-      { tipo: 'detectar', p: '¿Qué línea hace que este JSON no sea válido?',
-        lineas: ['{', '  "periodo": "2026-11",', '  "bajas": 9,', '  "nota": null,', '}'],
-        fallo: 3, porque: 'JSON no admite coma después del último elemento (RFC 8259).', arreglo: '"nota": null' },
-    ],
-  },
-  chuleta: {
-    titulo: 'Formatos de datos: texto, Markdown, CSV, JSON y YAML',
-    puntos: [
-      'Primero, quién lo lee: persona (texto, Markdown) o máquina (CSV, JSON, YAML). Si lo lee una máquina, formato estricto y contrato.',
-      'CSV mal en Excel = separador, codificación y tipos: se importa indicándolos. JSON: comillas dobles, punto decimal, sin coma final, null para lo que falta.',
-      'A Claude: esquema, solo el JSON, null y verificación. Se valida la forma y se recalcula el contenido. Cuidado con datos personales y fórmulas en CSV.',
-    ],
-    plantilla: 'Contrato de datos para un JSON que lee una máquina',
-  },
-  entrevista: [
-    ['Un cliente te pasa un CSV de plantilla y dice que «llega mal». ¿Qué haces?',
-     'No asumo que esté roto. Compruebo tres cosas: separador (coma o punto y coma según la configuración regional), codificación (UTF-8 frente a la que usa el programa) y tipos (códigos con ceros como texto, fechas y decimales). Lo importo indicando esos ajustes y compruebo que el número de filas cargadas coincide con el del archivo. Después documento el contrato del archivo para que sea repetible.',
-     'Diagnóstico ordenado y no culpar al dato; pensar en repetibilidad.'],
-    ['¿Cuándo usarías JSON, CSV o YAML?',
-     'Por destino. CSV para tablas que se abren en Excel o Power BI o se cargan en una base de datos. JSON para datos con nombre que consume un programa, un flujo o una API, sobre todo si hay estructura anidada o valores que faltan. YAML para configuraciones que una persona edita a mano. Y Markdown o texto cuando lo lee una persona. Si lo lee una máquina, el más estricto, con un esquema acordado.',
-     'Criterio por destino y no por preferencia.'],
-    ['¿Cómo consigues que Claude devuelva un JSON fiable para un sistema?',
-     'Acuerdo antes un esquema con tipos y una regla para lo que falta (null). En el prompt pido solo el JSON, sin texto alrededor. Si es recurrente, uso las salidas estructuradas de la API con el esquema, sabiendo sus límites. En el receptor valido siempre la forma y recalculo una muestra del contenido, porque un JSON válido puede contener una cifra equivocada, y una persona decide lo que sale al exterior.',
-     'Distinguir validez formal y exactitud, y no confiar solo en el prompt.'],
-    ['¿Qué riesgos tiene compartir un CSV exportado?',
-     'Dos principales. Datos personales: nombres, salarios o bajas viajan en claro, así que comparto solo las columnas necesarias, preferiblemente con identificadores, y por el canal aprobado. E inyección de fórmulas: una celda de texto libre que empieza por =, +, - o @ puede ejecutarse como fórmula al abrirla en Excel, así que neutralizo esas celdas antes de compartir.',
-     'Seguridad práctica y mentalidad de datos personales.'],
-  ],
-  esencial: {
-    resumen: [
-      'Un formato es la forma acordada de escribir un dato; se elige por quién lo lee: una persona (texto, Markdown) o una máquina (CSV, JSON, YAML).',
-      'Un CSV que llega mal casi nunca está roto: separador (coma o punto y coma), codificación (UTF-8) y tipos (códigos con ceros como texto). Se importa indicándolos.',
-      'JSON: llaves y corchetes, texto con comillas dobles, punto decimal, true/false/null en minúsculas y sin coma final. YAML: sangría con espacios y listas con guion; así empieza un SKILL.md.',
-      'Contrato de datos: esquema con campos, tipos y qué se escribe cuando falta (null, nunca un valor inventado). A Claude se le pide solo el JSON con ese esquema.',
-      'Se valida la forma (esquema) y el contenido (muestra recalculada). Riesgos del archivo: datos personales y fórmulas en CSV.',
-    ],
-    tabla: { titulo: 'Qué formato según el destino', cab: ['Si el destino es…', 'Usa', 'Ojo con'], filas: [
-      ['Una persona que lee o edita un texto', 'Texto plano o Markdown', 'Markdown no es para que lo lea una máquina'],
-      ['Excel, Power BI o una base de datos (una tabla)', 'CSV (o Excel)', 'Separador, codificación y tipos; fórmulas en celdas de texto'],
-      ['Un flujo, una API o un programa', 'JSON con esquema', 'Punto decimal, sin coma final, null para lo que falta'],
-      ['Una configuración que edita una persona', 'YAML', 'Sangría solo con espacios'],
-      ['Datos recurrentes que genera Claude para un sistema', 'JSON con salidas estructuradas de la API', 'Los límites del esquema y validar en el receptor'],
-    ] },
-    plantillas: [
-      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Contrato de datos para un JSON que lee una máquina', uso: 'Para pedir a Claude un resultado en JSON que un flujo o un programa va a consumir y que puedas validar.',
-        texto: 'Eres [papel, p. ej. analista de People Analytics].\n\nCONTEXTO: te adjunto [datos ficticios o reales aprobados]. El resultado lo lee [un flujo / un programa], no una persona.\n\nTAREA: [qué calcular o clasificar].\n\nESQUEMA «[nombre_v1]»:\n{\n  "periodo": "AAAA-MM",\n  "[lista]": [\n    { "[campo_texto]": "texto", "[campo_numero]": número | null, "nota": "texto" | null }\n  ]\n}\nTodos los campos son obligatorios. Punto decimal. Códigos con ceros como texto.\n\nFORMATO: responde SOLO con el JSON, sin texto antes ni después, sin bloque de código y sin comentarios.\n\nLÍMITES: lo que falte o no se pueda calcular, null y la razón en «nota»; no estimes ni inventes; no añadas campos; sin datos personales que no estén en el esquema.\n\nVERIFICACIÓN: no escribas nada después del JSON. Yo validaré el esquema y recalcularé una muestra.' },
-      { tipo: 'Plantilla', secundaria: true, nombre: 'Ficha de un archivo CSV de entrada', uso: 'Para documentar cómo leer un CSV (por ejemplo, la exportación del sistema de RR. HH.) y que la importación sea repetible.',
-        texto: 'Archivo: [nombre y patrón de fecha]\nOrigen: [sistema y quién lo exporta] · Frecuencia: [mensual]\nCodificación: [UTF-8] · Separador: [coma / punto y coma] · Decimal: [punto / coma] · Cabecera: [sí]\nColumnas: [nombre (tipo: TEXTO / número / fecha AAAA-MM-DD / ...)] · [...]\nCampos con ceros a la izquierda: [lista, como TEXTO]\nImportar con: [Datos → Desde texto o CSV / Python con sep, encoding y dtype]\nComprobaciones: filas del archivo = filas cargadas · [ningún código con menos de n caracteres] · [totales cuadran con el sistema]\nDatos personales: [columnas] · quién puede verlo: [ ] · canal: [ ]\nCeldas de texto libre: neutralizar las que empiezan por = + - @ antes de compartir.' },
-      { tipo: 'Plantilla', secundaria: true, nombre: 'Lista de control antes de enviar un archivo a un sistema', uso: 'Para repasar un CSV o un JSON antes de que lo consuma un flujo, un proveedor o una API.',
-        texto: '[ ] He decidido el formato según quién lo lee (persona o máquina)\n[ ] El esquema está escrito: campos, tipos, obligatorios y regla de null\n[ ] Los códigos con ceros son texto; los decimales llevan punto en JSON\n[ ] La codificación es UTF-8 y está indicada\n[ ] El JSON es válido (sin coma final, comillas dobles) y cumple el esquema\n[ ] He recalculado una muestra del contenido contra la fuente\n[ ] Las celdas de texto libre que empiezan por = + - @ están neutralizadas\n[ ] Solo van las columnas necesarias; los datos personales, por el canal aprobado\n[ ] El flujo sabe qué hacer con un JSON inválido y con un null' },
-    ],
-  },
-  repaso: [
-    ['¿Qué pregunta decide el formato de un archivo?', 'Quién lo va a leer: una persona (texto, Markdown) o una máquina (CSV, JSON, YAML).'],
-    ['¿Por qué un CSV con tildes puede mostrar «JosÃ©» y qué se hace?', 'Se lee con una codificación distinta de la UTF-8 en que está escrito; se importa indicando el origen UTF-8, no se edita el dato.'],
-    ['¿Cómo se escribe el código 007421 en un JSON para no perder los ceros, y cómo el decimal 1.234,50?', 'Como texto entre comillas ("007421"); el decimal con punto, 1234.5.'],
-    ['¿Qué es un contrato de datos y qué lleva para lo que falta?', 'Un acuerdo con el esquema de campos y tipos; lo que falta se escribe como null, nunca como un cero ni un valor inventado.'],
-    ['Si el JSON de Claude pasa la validación del esquema, ¿ya es correcto?', 'No: el esquema comprueba la forma; el contenido se verifica recalculando una muestra con otro método.'],
-  ],
-  masAlla: [
-    ['Excel, JSON Lines y otros formatos', 'Excel (.xlsx) conserva tipos mejor que un CSV pero lo lee peor un programa; JSON Lines (un JSON por línea) sirve para volúmenes grandes; XML sigue en sistemas antiguos y Parquet en análisis de datos masivos. Son los siguientes pasos cuando el volumen crece.'],
-    ['Salidas estructuradas en la API', 'La API de Claude puede limitar la respuesta a un esquema JSON (output_config.format) o validar las herramientas (strict tool use), con límites del esquema (sin recursión ni oneOf, mínimos y máximos validados por tu código). Se verá en la parte de API y se comprueba en la documentación vigente.'],
-    ['Markdown y sus variantes', 'CommonMark define títulos, listas y énfasis; las tablas pertenecen a la extensión de GitHub (GFM). Distintos programas pintan Markdown de forma algo distinta: por eso una tabla de Claude puede verse bien en un sitio y mal en otro.'],
+  profundizar: [
+    { titulo: 'RFC 8259 · The JavaScript Object Notation (JSON) Data Interchange Format', url: 'https://www.rfc-editor.org/rfc/rfc8259', oficial: true, minutos: 15, busca: 'Los tipos de valor, las reglas de comillas y la ausencia de coma final.' },
+    { titulo: 'RFC 4180 · Common Format and MIME Type for CSV Files', url: 'https://www.rfc-editor.org/rfc/rfc4180', oficial: true, minutos: 10, busca: 'Cuándo un campo lleva comillas dobles y cómo se escapa una comilla; nota que es informativo.' },
+    { titulo: 'YAML Specification 1.2.2', url: 'https://yaml.org/spec/1.2.2/', oficial: true, minutos: 15, busca: 'Los ejemplos de sangría y de listas con guion; la regla de no usar tabuladores.' },
+    { titulo: 'CommonMark Spec 0.31.2', url: 'https://spec.commonmark.org/0.31.2/', oficial: true, minutos: 10, busca: 'Los títulos con # y las listas; comprueba que las tablas no están en el núcleo.' },
+    { titulo: 'Anthropic · Salidas estructuradas', url: 'https://platform.claude.com/docs/en/build-with-claude/structured-outputs', oficial: true, minutos: 15, busca: 'Cómo se indica un esquema JSON y qué límites tiene.' },
+    { titulo: 'Claude Code Docs · Skills', url: 'https://code.claude.com/docs/en/skills', oficial: true, minutos: 15, busca: 'La cabecera YAML de un SKILL.md y el cuerpo en Markdown.' },
+    { titulo: 'Microsoft Support · Importar o exportar archivos de texto (.txt o .csv)', url: 'https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba', oficial: true, minutos: 10, busca: 'Por qué el separador depende de la configuración regional y cómo conservar los ceros.' }
   ],
   glosario: [
-    ['Formato de datos', 'Forma acordada de escribir información en un archivo para que otra persona o programa la lea sin ambigüedad.'],
-    ['UTF-8', 'Codificación de caracteres estándar que escribe tildes, ñ, euro y emojis; si se lee con otra tabla, salen caracteres raros.'],
-    ['CSV', 'Tabla guardada como texto, una fila por línea y campos separados por un separador (coma o punto y coma).'],
-    ['JSON', 'Formato de datos con nombre: objetos entre llaves, listas entre corchetes, texto, número, true/false y null.'],
-    ['YAML', 'Formato ligero para configuraciones que marca la estructura con sangría de espacios; abre cada archivo SKILL.md.'],
-    ['Contrato de datos / esquema', 'Acuerdo y descripción formal de los campos, tipos y obligatoriedad de un dato, incluida la regla para lo que falta.'],
+    ['Formato de datos (data format)', 'Forma acordada de escribir información en un archivo para que otra persona o programa la lea sin ambigüedad.'],
+    ['Codificación (encoding) y UTF-8', 'La tabla que traduce los números de un archivo en letras; UTF-8 es la habitual y escribe tildes, ñ y euro.'],
+    ['Texto plano (plain text)', 'Archivo con letras y nada más: sin formato, sin columnas.'],
+    ['Markdown', 'Texto plano con marcas sencillas (#, guiones, asteriscos) para dar estructura; lo usa Claude en sus respuestas.'],
+    ['CSV y separador (delimiter)', 'Tabla guardada como texto, una fila por línea; el separador (coma o punto y coma) marca dónde acaba cada dato.'],
+    ['JSON', 'Datos con nombre: objetos entre llaves, listas entre corchetes, texto, número, true/false y null.'],
+    ['null', 'Valor de JSON que significa que el dato falta; no es un cero ni un texto vacío.'],
+    ['YAML y sangría (indentation)', 'Formato ligero para configuraciones que marca la estructura con espacios al principio de la línea.'],
+    ['Esquema (schema)', 'Descripción escrita de los campos de un dato, sus tipos, cuáles son obligatorios y qué se escribe cuando falta.'],
+    ['Validar (validate)', 'Comprobar con código que un archivo cumple el esquema; comprueba la forma, no que las cifras sean ciertas.'],
+    ['Agente y subagente', 'Un agente es un Claude que trabaja sobre los archivos de una carpeta; un subagente es un ayudante con su propio archivo de instrucciones.']
+  ],
+  repaso: [
+    ['¿Qué pregunta decide el formato de un archivo?', 'Quién lo va a leer: una persona (texto, Markdown) o una máquina (CSV, JSON, YAML).'],
+    ['¿Por qué puede salir «JosÃ©» y qué se hace?', 'Se lee con una tabla de caracteres distinta de la UTF-8 en que está escrito; se reabre indicando UTF-8, sin editar el dato.'],
+    ['¿Por qué un CSV sale en una sola columna en Excel en español?', 'Excel espera punto y coma por la configuración regional y el archivo trae comas; se importa indicando el separador.'],
+    ['¿Cómo se escribe en JSON el código 007421 y el decimal 1.234,50?', 'El código como texto, "007421"; el decimal con punto, 1234.5.'],
+    ['¿Qué significa null y en qué se diferencia de un cero?', 'null dice que el dato falta; un cero es una cifra y falsea totales y medias.'],
+    ['¿Qué dos formatos mezcla el archivo de instrucciones de una skill?', 'Una cabecera YAML entre dos líneas de tres guiones y un cuerpo en Markdown.'],
+    ['Si el JSON de Claude cumple el esquema, ¿ya es correcto?', 'No: el esquema comprueba la forma; el contenido se contrasta con una muestra de la fuente.'],
+    ['¿Cuándo compensa un agente para convertir formatos?', 'Con volumen o repetición (muchos archivos cada mes), con un programa comprobable y un informe de errores; para pocos archivos basta el chat.']
   ],
   fuentes: [
     ['RFC 8259 · The JavaScript Object Notation (JSON) Data Interchange Format', 'https://www.rfc-editor.org/rfc/rfc8259'],
@@ -408,6 +580,6 @@ window.LECCIONES_V5['13-02'] = {
     ['GitHub Flavored Markdown Spec (tablas)', 'https://github.github.com/gfm/'],
     ['Claude Code Docs · Skills (SKILL.md y su cabecera YAML)', 'https://code.claude.com/docs/en/skills'],
     ['Anthropic · Salidas estructuradas', 'https://platform.claude.com/docs/en/build-with-claude/structured-outputs'],
-    ['Microsoft Support · Importar o exportar archivos de texto (.txt o .csv)', 'https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba'],
-  ],
+    ['Microsoft Support · Importar o exportar archivos de texto (.txt o .csv)', 'https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba']
+  ]
 };

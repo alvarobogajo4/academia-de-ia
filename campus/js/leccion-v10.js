@@ -166,6 +166,7 @@ window.VistaLeccionV10 = (function () {
       </div>
       ${(Po.requisitos || []).length ? `<p class="mt-6 text-[15px] text-tenue"><span class="font-semibold text-navy">Antes de empezar:</span> ${Po.requisitos.join(' · ')}</p>` : ''}
       ${Po.proyecto ? `<p class="mt-2 text-[15px] text-tenue"><span class="font-semibold text-navy">Para tu proyecto:</span> ${Po.proyecto}</p>` : ''}
+      <p class="no-imprimir mt-6"><a href="#/subrayar/${L.id}" class="inline-flex items-center gap-2 rounded-full border border-linea px-4 py-2 text-sm font-medium text-tinta hover:border-navy">↓ Descargar el tema para subrayar (PDF)</a></p>
     </section>`;
   }
 

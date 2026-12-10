@@ -13,7 +13,7 @@ window.VistaManual = (function () {
 
     raiz.innerHTML = `
     <div class="no-imprimir mb-8 flex flex-wrap items-center gap-3 rounded-lg border border-linea bg-suave px-5 py-4">
-      <p class="text-[15px] text-tinta"><span class="font-semibold text-navy">Manual del módulo ${mid}.</span> Pulsa el botón y elige «Guardar como PDF» (o tu impresora). Formato A4.</p>
+      <p class="text-[15px] text-tinta"><span class="font-semibold text-navy">Manual · ${window.C.nombreModulo(mid)}.</span> Pulsa el botón y elige «Guardar como PDF» (o tu impresora). Formato A4.</p>
       <button id="imprimir" class="ml-auto rounded-md bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy2">Descargar PDF</button>
     </div>
 
@@ -70,7 +70,7 @@ window.VistaManual = (function () {
         <h2 class="font-serif text-3xl font-semibold text-navy">Autoevaluación</h2>
         <p class="text-[15px] text-tenue">Responde por escrito antes de mirar las soluciones. Si fallas una, vuelve a «La idea» de esa lección.</p>
         ${Ls.map((L) => `<div class="sin-corte space-y-2"><p class="font-semibold text-navy">${mid}.${L.orden} · ${L.titulo}</p>
-          <ol class="list-decimal space-y-2 pl-5 text-[15px]">${L.repaso.map(([p]) => `<li>${p}<div class="mt-2 h-10 border-b border-dashed border-linea"></div></li>`).join('')}</ol></div>`).join('')}
+          <ol class="list-decimal space-y-2 pl-5 text-[15px]">${(L.repaso || []).map(([p]) => `<li>${p}<div class="mt-2 h-10 border-b border-dashed border-linea"></div></li>`).join('')}</ol></div>`).join('')}
         ${P ? `<div class="space-y-3 pt-4"><p class="font-semibold text-navy">Prueba del módulo (${window.App.preguntasPrueba(mid).length} preguntas)</p>
           <ol class="list-decimal space-y-4 pl-5 text-[15px]">${window.App.preguntasPrueba(mid).map((q) => `<li class="sin-corte">${q.p}<ul class="mt-2 space-y-1">${q.o.map((o, j) => `<li class="flex gap-2"><span class="font-semibold text-tenue">${'abcd'[j]})</span>${o}</li>`).join('')}</ul></li>`).join('')}</ol></div>` : ''}
       </section>
@@ -78,7 +78,7 @@ window.VistaManual = (function () {
       <section class="salto space-y-6 pt-10">
         <h2 class="font-serif text-3xl font-semibold text-navy">Soluciones</h2>
         ${Ls.map((L) => `<div class="sin-corte space-y-2"><p class="font-semibold text-navy">${mid}.${L.orden} · ${L.titulo}</p>
-          <ol class="list-decimal space-y-1 pl-5 text-[15px] text-tenue">${L.repaso.map(([, r]) => `<li>${r}</li>`).join('')}</ol></div>`).join('')}
+          <ol class="list-decimal space-y-1 pl-5 text-[15px] text-tenue">${(L.repaso || []).map(([, r]) => `<li>${r}</li>`).join('')}</ol></div>`).join('')}
         ${P ? `<div class="space-y-2 pt-2"><p class="font-semibold text-navy">Prueba del módulo</p>
           <ol class="list-decimal space-y-1 pl-5 text-[15px] text-tenue">${window.App.preguntasPrueba(mid).map((q) => `<li><span class="font-semibold text-tinta">${'abcd'[q.c]})</span> ${q.e}</li>`).join('')}</ol></div>` : ''}
       </section>
@@ -110,16 +110,16 @@ window.VistaManual = (function () {
     </div>
     <article class="margen-notas mx-auto max-w-4xl space-y-10 overflow-x-auto">
       <header class="border-b-2 border-navy pb-5">
-        <p class="text-sm font-semibold text-accion">Tema ${L.modulo}.${L.orden} · ${L.minutos} min de lectura · ${L.minPractica} min de práctica · ${hoy}</p>
+        <p class="text-sm font-semibold text-accion">Tema ${window.C.etiqueta(L)} · ${L.minutos} min${L.minPractica ? ` de lectura · ${L.minPractica} min de práctica` : ''} · ${hoy}</p>
         <h1 class="mt-1 font-serif text-4xl font-semibold text-navy">${L.titulo}</h1>
-        <p class="mt-2 font-serif text-lg text-tenue">${L.subtitulo}</p>
+        <p class="mt-2 font-serif text-lg text-tenue">${L.subtitulo || ''}</p>
       </header>
       ${window.VistaLeccion.cuerpo(L, true)}
       <section class="salto space-y-4 pt-6">
         <h2 class="font-serif text-3xl font-semibold text-navy">Repaso sin mirar</h2>
-        <ol class="list-decimal space-y-3 pl-5 text-[15px]">${L.repaso.map(([p]) => `<li class="sin-corte">${p}<div class="mt-2 h-12 border-b border-dashed border-linea"></div></li>`).join('')}</ol>
+        <ol class="list-decimal space-y-3 pl-5 text-[15px]">${(L.repaso || []).map(([p]) => `<li class="sin-corte">${p}<div class="mt-2 h-12 border-b border-dashed border-linea"></div></li>`).join('')}</ol>
         <h2 class="pt-6 font-serif text-2xl font-semibold text-navy">Soluciones</h2>
-        <ol class="list-decimal space-y-1 pl-5 text-[15px] text-tenue">${L.repaso.map(([, r]) => `<li>${r}</li>`).join('')}</ol>
+        <ol class="list-decimal space-y-1 pl-5 text-[15px] text-tenue">${(L.repaso || []).map(([, r]) => `<li>${r}</li>`).join('')}</ol>
       </section>
       ${(L.glosario || []).length ? `<section class="sin-corte space-y-3"><h2 class="font-serif text-2xl font-semibold text-navy">Glosario</h2>
         <dl class="divide-y divide-linea border-y border-linea">${L.glosario.map(([t, d]) => `<div class="grid gap-1 py-2 sm:grid-cols-[12rem_1fr]"><dt class="font-semibold text-navy">${t}</dt><dd class="text-[15px]">${d}</dd></div>`).join('')}</dl></section>` : ''}

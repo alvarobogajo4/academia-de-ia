@@ -49,8 +49,8 @@ window.VistaBiblioteca = (function () {
       </div>
       <div class="mb-6 flex flex-wrap items-center gap-3 rounded-lg bg-suave px-4 py-3 text-sm">
         <span class="text-tenue">${visibles.length} piezas</span>
-        ${modulos.map((m) => `<button data-pack="${m}" class="ml-auto font-medium text-accion hover:underline">Descargar pack del módulo ${m} (.md)</button>
-          <a href="#/manual/${m}" class="font-medium text-accion hover:underline">Manual del módulo ${m} (PDF)</a>`).join('')}
+        ${modulos.map((m) => `<button data-pack="${m}" class="ml-auto font-medium text-accion hover:underline">Descargar pack · ${window.C.nombreModulo(m)} (.md)</button>
+          <a href="#/manual/${m}" class="font-medium text-accion hover:underline">Manual · ${window.C.nombreModulo(m)} (PDF)</a>`).join('')}
       </div>
       <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">${visibles.map((p) => p.tabla
         ? `<div class="space-y-2"><p class="text-sm"><span class="font-semibold text-navy">${p.nombre}</span> <a href="#/leccion/${p.L.id}" class="text-tenue hover:text-accion">· ${p.L.modulo}.${p.L.orden} ${p.L.titulo}</a></p>${tabla(p.tabla.cab, p.tabla.filas, 0)}</div>`
