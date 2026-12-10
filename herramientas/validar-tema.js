@@ -58,7 +58,7 @@ for (const l of lecciones) {
 
 // Formato v10: lecciones → pantallas (docs/guia-redaccion.md)
 function validarV10(l) {
-  const EXPLICA = ['idea', 'animacion', 'desglose', 'captura', 'prompt', 'profesional'];
+  const EXPLICA = ['idea', 'animacion', 'desglose', 'captura', 'prompt', 'profesional', 'video'];
   const CAMPOS = ['portada', 'lecciones', 'test', 'hazlo', 'profundizar', 'glosario', 'repaso', 'fuentes'];
   CAMPOS.forEach((c) => { if (!l[c]) aviso('tema', `falta el campo «${c}»`); });
   let leido = JSON.stringify(l.portada || {});
@@ -80,6 +80,7 @@ function validarV10(l) {
       });
       if (P.tipo === 'prompt' && (!P.piezas || P.piezas.length < 3)) aviso(donde, 'un prompt profesional necesita al menos 3 piezas anotadas');
       if (P.tipo === 'animacion') (P.pasos || []).forEach(([de, a]) => { if (!P.nodos[de] || !P.nodos[a]) aviso(donde, `paso con nodo inexistente (${de} → ${a})`); });
+      if (P.tipo === 'video' && (!/^[\w-]{11}$/.test(P.youtube || '') || !P.porque)) aviso(donde, 'vídeo sin id de YouTube válido (11 caracteres) o sin «porque» (qué mirar)');
       if (P.tipo === 'desglose' && (!P.partes || P.partes.length < 2)) aviso(donde, 'desglose con menos de 2 partes');
       leido += ' ' + JSON.stringify(P);
     });

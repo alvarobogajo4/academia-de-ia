@@ -1276,4 +1276,14 @@ const BITACORA = [
     porque: 'Una prueba que se escribe una vez y se repite en cada tema es más barata y más fiable que revisar a mano cada vez.',
     concepto: 'Automatizar la verificación repetida', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Temas 2.3 y 2.4, vídeos verificados y propuestas de agentes y apps de IA',
+    hicimos: [
+      'Temas 2.3 «Qué es una API» y 2.4 «Programa, script, librería, paquete y SDK» en formato v10, escritos en paralelo por dos subagentes. Precios de la API recomprobados con la referencia oficial (Haiku 5.5 y Sonnet 5.5) y fuentes del 2.4 abiertas una a una.',
+      'Pantalla de vídeo en el motor: miniatura y, solo al pulsar, el reproductor de YouTube sin cookies. 64 vídeos comprobados con oEmbed (docs/videos-recomendados.md); los temas 2.1 a 2.4 llevan uno dentro y dos en «Para profundizar».',
+      'Investigación verificada de 15 apps de IA conectables a Claude (docs/apps-ia-conectables.md) y dos propuestas de temario: bloque 12 de agentes con 16 temas y bloque 10 ampliado con apps de IA.',
+    ],
+    porque: 'Un vídeo bueno vale más que mil palabras, pero un enlace roto o inventado resta confianza: por eso cada ID se comprueba antes de publicarlo.',
+    concepto: 'Paralelizar con subagentes y verificar cada fuente', pilar: null,
+  },
 ];

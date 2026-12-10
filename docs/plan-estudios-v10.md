@@ -51,3 +51,22 @@ Se mantienen las de docs/guia-redaccion.md: una idea por pantalla, 2 términos n
 1. Motor v10 (pantallas, animación explicativa, captura anotada, prompt anotado, test del tema, «por revisar») + los dos ambientes visuales.
 2. Piloto: el tema 2.1 completo. Lo revisa el alumno.
 3. Nivel I (bloques 0 a 4), un tema cada vez, con el subagente `redactor-tema` y el validador.
+
+## Propuestas pendientes de aprobación (2026-12-11, petición del alumno)
+
+### P1 · Agentes y subagentes: el Bloque 12 pasa de 10 a 16 temas, en cuatro escalones
+El alumno pide dedicar «mucho temario» a crear bien agentes y subagentes: es lo que de verdad funciona. Además del hilo transversal (punto 6), el bloque 12 se amplía:
+- **Entender:** 12.1 Qué es un agente: bucle, herramientas y condición de parada · 12.2 ¿Hace falta un agente? Complejidad, valor, viabilidad y coste del error (criterios de Anthropic) · 12.3 Patrones: encadenar, enrutar, paralelizar, orquestador-trabajadores, evaluador-optimizador.
+- **Construir en Claude Code:** 12.4 Tu primer subagente: el archivo, la descripción que lo activa, herramientas mínimas y modelo · 12.5 Cuándo se crea un subagente y cómo verlo (tareas en segundo plano, informe final) · 12.6 Subagentes que ahorran tokens: contexto aislado, modelo barato e informe corto (caso real: `redactor-tema` de esta academia) · 12.7 Equipos de agentes: reparto, paralelismo y cuándo no compensa · 12.8 Skills, hooks y comandos al servicio de un agente.
+- **Construir fuera de Claude Code:** 12.9 Claude Agent SDK · 12.10 Agentes alojados por Anthropic (Managed Agents): programados, con resultado y rúbrica · 12.11 Diseñar herramientas y MCP para agentes · 12.12 Contexto y memoria en tareas largas.
+- **Producción:** 12.13 Controlar un agente: permisos, sandbox y aprobación humana · 12.14 Evaluar un agente: conjuntos de prueba y jueces · 12.15 Coste, vigilancia y mantenimiento · 12.16 Agentes sin código: n8n, Make, Power Automate y Copilot Studio.
+- Vídeos verificados para todo el bloque en `docs/videos-recomendados.md` (25 sobre agentes, entre ellos la charla de Anthropic sobre agentes eficaces y el taller del Agent SDK).
+
+### P2 · Claude + otras apps de IA: el Bloque 10 pasa a «Herramientas, integración y apps de IA» (de 4 a 10 temas)
+Ampliar el bloque 10 evita renumerar los bloques 11-17. Investigación verificada en `docs/apps-ia-conectables.md` (15 apps con fuente oficial):
+10.1 Uso de herramientas · 10.2 Diseñar herramientas · 10.3 MCP por dentro · **10.4 El directorio de conectores y cómo elegir uno** · **10.5 Presentaciones y diseño con IA (Gamma, Canva)** · **10.6 Investigar con fuentes (Perplexity) y verificar citas** · **10.7 Voz y audio (ElevenLabs): transcribir y analizar entrevistas** · **10.8 Reuniones y tareas (Granola, Zoom, Notion)** · **10.9 Automatizar con Zapier, Make, n8n y Power Automate** · 10.10 Integrar con la empresa: Microsoft 365, gobierno, coste y privacidad de cada conector.
+- Alternativa: un bloque nuevo propio, que obligaría a renumerar los bloques 11-17 (todavía no son visibles en la web).
+
+### P3 · Vídeos en todos los temas (ya disponible en el motor)
+Pantalla `video` (miniatura y reproductor sin cookies al pulsar) y vídeos en «Para profundizar». Solo vídeos comprobados con oEmbed; los de la comunidad, marcados como no oficiales. Pendiente: ver los vídeos para afinar «qué mirar» y el minuto útil.
+

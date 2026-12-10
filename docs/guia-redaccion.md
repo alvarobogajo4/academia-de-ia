@@ -21,6 +21,9 @@ Un Data Analyst de RR. HH. que **empieza desde cero** en tecnología y quiere ll
 ## Hilo de agentes (siempre, desde el 2026-12-11)
 Cuando el tema lo permita, una pantalla `profesional` o `idea` titulada «¿Y con un agente?»: qué haría distinto un agente o un subagente, cuándo compensa crearlo y cuándo basta el chat, y qué cuesta (tokens, contexto, supervisión). Sin usar términos que el tema no haya explicado antes.
 
+## Vídeos (desde el 2026-12-11)
+Una pantalla `video` por tema cuando haya uno bueno: `{ tipo: 'video', youtube: '<id de 11 caracteres>', titulo, canal, idioma: 'es'|'en', oficial, porque: 'qué mirar' }`. Solo ID comprobados (lista en docs/videos-recomendados.md); nunca inventes un ID. Colócala al final de la lección que explica la idea, después de una pregunta, para que su texto no use términos aún no explicados. Otros 1-2 vídeos van en «Para profundizar» con `youtube` en vez de `url`.
+
 ## Formato de datos
 - **Hasta que exista el formato v10** (después del piloto con 13.1): formato v7/v8 descrito en `docs/formato-lecciones.md`. Copia la estructura de la lección piloto que te indiquen; no leas otras lecciones salvo que te lo pidan.
 - Los id no se cambian nunca. Las preguntas nuevas de una prueba se añaden al final de su lista.

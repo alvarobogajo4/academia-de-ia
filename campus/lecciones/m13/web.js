@@ -20,6 +20,7 @@
 //   cada petición con su nombre y su estado (Status). POR CONFIRMAR: nombres exactos de columnas y atajo de teclado en la versión actual.
 // - GitHub · página 404 (https://github.com/404): captura de una página 404 real. POR CONFIRMAR que esa dirección sigue sirviendo la página.
 // Lo que NO se afirma: tiempos de caducidad de certificados, cuotas de ninguna plataforma ni opciones concretas de compartir de un producto.
+// Vídeos (oEmbed verificado el 2026-12-11, docs/videos-recomendados.md): de la comunidad, marcados como no oficiales.
 window.LECCIONES_V5['13-01'] = {
   "id": "13-01",
   "modulo": "13",
@@ -480,6 +481,15 @@ window.LECCIONES_V5['13-01'] = {
               ]
             ]
           }
+        },
+        {
+          "tipo": "video",
+          "youtube": "d2bhSW-iJpI",
+          "titulo": "Una URL y el protocolo HTTP, explicados fácil",
+          "canal": "Julián López",
+          "idioma": "es",
+          "oficial": false,
+          "porque": "cómo una dirección se convierte en un pedido al servidor y cómo vuelve la respuesta. Compáralo con la analogía del restaurante."
         },
         {
           "tipo": "idea",
@@ -1614,6 +1624,18 @@ window.LECCIONES_V5['13-01'] = {
       "oficial": true,
       "minutos": 15,
       "busca": "Qué es una cookie de sesión y para qué sirven Secure, HttpOnly y SameSite."
+    },
+    {
+      "youtube": "Allly1Ydglk",
+      "titulo": "Vídeo · ¿Cómo funciona DNS? (Manolo Tech)",
+      "busca": "Cómo el DNS convierte un nombre de dominio en la dirección de un servidor.",
+      "oficial": false
+    },
+    {
+      "youtube": "-PyzPnHcMow",
+      "titulo": "Vídeo · HTTP y HTTPS desde cero (CiberFox)",
+      "busca": "Qué añade la «S» de HTTPS, con esquemas paso a paso.",
+      "oficial": false
     }
   ],
   "glosario": [

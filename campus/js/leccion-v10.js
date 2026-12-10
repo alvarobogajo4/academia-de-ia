@@ -139,7 +139,23 @@ window.VistaLeccionV10 = (function () {
       ${(P.aprende || []).length ? `<div class="mt-5 rounded-xl bg-suave px-5 py-4"><p class="font-semibold text-navy">Qué te llevas</p><ul class="mt-2 space-y-1.5 text-[15px] leading-relaxed">${P.aprende.map((a) => `<li class="flex gap-2"><span class="text-accion">→</span><span>${a}</span></li>`).join('')}</ul></div>` : ''}
     </div>`;
 
+  // Vídeo de YouTube: miniatura y, solo al pulsar, el reproductor sin cookies (privacidad y carga rápida).
+  // Campos: youtube (id), titulo, canal, minutos, idioma ('es'/'en'), oficial, porque (qué mirar), desde (segundos, opcional)
+  const urlYT = (V) => `https://www.youtube.com/watch?v=${V.youtube}${V.desde ? `&t=${V.desde}s` : ''}`;
+  function video(V, k) {
+    return `${kicker('Míralo en vídeo')}${h2(V.titulo)}
+    ${V.porque ? `<p class="lectura mt-3 max-w-[680px] text-[18px] leading-relaxed text-tinta"><span class="font-semibold text-navy">Qué mirar:</span> ${V.porque}</p>` : ''}
+    <figure class="mt-5" data-video="${k}">
+      <button data-yt="${V.youtube}" data-desde="${V.desde || 0}" class="group relative block aspect-video w-full overflow-hidden rounded-2xl border border-linea bg-navy no-imprimir" aria-label="Reproducir el vídeo: ${esc(V.titulo)}">
+        <img src="https://i.ytimg.com/vi/${V.youtube}/hqdefault.jpg" alt="" loading="lazy" class="h-full w-full object-cover opacity-80 transition group-hover:opacity-100">
+        <span class="absolute inset-0 grid place-items-center"><span class="grid h-16 w-16 place-items-center rounded-full bg-white/95 text-2xl text-navy shadow-lg transition group-hover:scale-110">▶</span></span>
+      </button>
+      <figcaption class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-tenue">${insignia(V.oficial)}<span>${V.canal || ''}</span>${V.minutos ? `<span>· ${V.minutos} min</span>` : ''}${V.idioma ? `<span>· ${V.idioma === 'en' ? 'en inglés (activa los subtítulos en español)' : 'en español'}</span>` : ''}
+        <a href="${urlYT(V)}" target="_blank" rel="noopener" class="ml-auto font-medium text-accion hover:underline">Abrir en YouTube ↗</a></figcaption>
+    </figure>`;
+  }
   function pantallaHtml(P, k) {
+    if (P.tipo === 'video') return video(P, k);
     if (P.tipo === 'idea') return `${kicker('La idea')}${h2(P.titulo)}<div class="mt-4 max-w-[680px] space-y-4">${parrafos(P.texto)}</div>${visual(P.visual)}`;
     if (P.tipo === 'animacion') return animacion(P, k);
     if (P.tipo === 'desglose') return desglose(P, k);
@@ -228,9 +244,9 @@ window.VistaLeccionV10 = (function () {
   function cierre(L) {
     return `<section class="v10-entra space-y-8">
       <div><p class="text-sm font-semibold text-accion">Para profundizar</p><h2 class="mt-1 text-3xl font-semibold text-navy">Documentación seleccionada</h2>
-        <div class="mt-5 grid gap-4 sm:grid-cols-2">${(L.profundizar || []).map((R) => `<a href="${R.url}" target="_blank" rel="noopener" class="eleva block rounded-2xl border border-linea bg-white p-5 hover:border-navy">
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">${(L.profundizar || []).map((R) => `<a href="${R.url || urlYT(R)}" target="_blank" rel="noopener" class="eleva block rounded-2xl border border-linea bg-white p-5 hover:border-navy">
           <div class="flex items-center justify-between gap-2">${insignia(R.oficial)}<span class="text-xs text-tenue">${R.minutos ? R.minutos + ' min' : ''}</span></div>
-          <p class="mt-3 font-semibold text-navy">${R.titulo} <span aria-hidden="true">↗</span></p><p class="mt-1.5 text-[14.5px] leading-relaxed text-tinta/80"><span class="font-medium">Qué buscar:</span> ${R.busca || ''}</p></a>`).join('')}</div></div>
+          ${R.youtube ? `<img src="https://i.ytimg.com/vi/${R.youtube}/mqdefault.jpg" alt="" loading="lazy" class="mt-3 aspect-video w-full rounded-lg object-cover">` : ''}<p class="mt-3 font-semibold text-navy">${R.youtube ? '▶ ' : ''}${R.titulo} <span aria-hidden="true">↗</span></p><p class="mt-1.5 text-[14.5px] leading-relaxed text-tinta/80"><span class="font-medium">Qué buscar:</span> ${R.busca || ''}</p></a>`).join('')}</div></div>
       ${(L.glosario || []).length ? `<div><h3 class="text-xl font-semibold text-navy">Tu vocabulario de este tema</h3><dl class="mt-4 grid gap-3 sm:grid-cols-2">${L.glosario.map(([t, d]) => `<div class="rounded-xl border border-linea bg-white px-4 py-3"><dt class="font-semibold text-navy">${t}</dt><dd class="mt-1 text-[14.5px] leading-relaxed text-tinta/85">${d}</dd></div>`).join('')}</dl></div>` : ''}
       ${(L.repaso || []).length ? `<div><h3 class="text-xl font-semibold text-navy">Repaso rápido</h3><div class="mt-4 space-y-2">${L.repaso.map(([p, r]) => `<details class="rounded-xl border border-linea bg-white px-4 py-3"><summary class="cursor-pointer font-medium text-navy">${p}</summary><p class="mt-2 text-[15px] leading-relaxed text-tinta">${r}</p></details>`).join('')}</div></div>` : ''}
       ${(L.fuentes || []).length ? `<details class="text-sm text-tenue"><summary class="cursor-pointer">Fuentes verificadas</summary><ul class="mt-2 list-disc space-y-1 pl-5">${L.fuentes.map((f) => `<li>${f}</li>`).join('')}</ul></details>` : ''}
@@ -342,6 +358,12 @@ window.VistaLeccionV10 = (function () {
     }
     const cap = raiz.querySelector('[data-captura]');
     if (cap && (P.marcas || []).length) raiz.querySelector('[data-marca-sig]').onclick = () => verMarca(cap, P.marcas.length, +cap.dataset.marca + 1);
+    raiz.querySelectorAll('[data-yt]').forEach((b) => (b.onclick = () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&start=${b.dataset.desde}`;
+      f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.className = 'aspect-video w-full rounded-2xl border border-linea'; b.replaceWith(f);
+    }));
     const pr = raiz.querySelector('[data-prompt]');
     if (pr) {
       const abrir = (btn, si) => { btn.setAttribute('aria-expanded', si); btn.nextElementSibling.classList.toggle('hidden', !si); if (si) btn.nextElementSibling.classList.add('v10-entra'); };
