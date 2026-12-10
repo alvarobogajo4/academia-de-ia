@@ -23,7 +23,7 @@ window.LECCIONES_V5['06-07'] = {
     preguntas: [
       { tipo: 'elegir', diferida: true, p: '¿Basta con tenerlas en CLAUDE.md?',
         o: [
-          ['Sí, si están en mayúsculas y al principio', false, 'CLAUDE.md lo lee el modelo: casi siempre se cumple, pero no siempre (lección 05.4).'],
+          ['Sí, si están en mayúsculas y al principio', false, 'CLAUDE.md lo lee el modelo: casi siempre se cumple, pero no siempre (lección 05.2).'],
           ['No: lo que no puede fallar ni una vez se impone con un hook, que se ejecuta siempre', true, 'Un hook es código que Claude Code ejecuta en un momento fijo, sin depender del modelo. Sesión 1.'],
           ['Sí, si además se lo recuerdas en cada mensaje', false, 'Repetir no convierte una petición en una garantía.'],
         ] },
@@ -34,7 +34,7 @@ window.LECCIONES_V5['06-07'] = {
     {
       id: 's1', corto: 'Qué son', minutos: 8,
       recuerda: { h: 'imponer',
-        p: "Dos de tus reglas no pueden fallar ni una vez. Según 05.4, ¿basta con escribirlas?",
+        p: "Dos de tus reglas no pueden fallar ni una vez. Según 05.2, ¿basta con escribirlas?",
         r: "No: lo que lee el modelo se puede pasar por alto. Lo inaceptable se impone con algo que se ejecuta siempre, y eso es un hook." },
       titulo: 'Código que se ejecuta siempre',
       pregunta: '¿Qué diferencia un hook de una instrucción?',

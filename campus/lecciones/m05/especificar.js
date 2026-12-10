@@ -1,9 +1,9 @@
-// Lección 05.2 · Especificar antes de construir — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 05.7 · Especificar antes de construir — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: «algo con IA que detecte los errores del dato maestro» del sistema de RR. HH. (datos ficticios).
 // Fuentes verificadas el 2026-11-27: Anthropic · Effective harnesses for long-running agents (dos fallos típicos,
 // lista de requisitos en JSON con «passes», JSON frente a Markdown) y Claude Code · Best practices (entrevista, SPEC.md, sesión nueva).
 window.LECCIONES_V5['05-02'] = {
-  id: '05-02', modulo: '05', orden: 2, formato: 7,
+  id: '05-02', modulo: '05', orden: 7, formato: 7,
   titulo: 'Especificar antes de construir',
   subtitulo: 'Escribir qué significa «terminado» antes de pedir la primera línea',
   minutos: 28, minPractica: 55, dominios: ['D1', 'D5'],

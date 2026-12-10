@@ -1219,4 +1219,13 @@ const BITACORA = [
     porque: 'Los fundamentos sostienen todo lo demás, y las webs y la venta convierten lo aprendido en servicios que un cliente paga.',
     concepto: 'De los fundamentos al servicio vendible', pilar: null,
   },
+  {
+    fecha: '2026-12-10', titulo: 'Bloque 5: Claude Code de cero a experto',
+    hicimos: [
+      'El módulo 05 pasa a ser «Claude Code y proyectos grandes»: instalarlo (Windows y macOS), CLAUDE.md y la memoria del proyecto, trabajar en ciclos con modo plan y puntos de control, permisos y modos, comandos y skills, y plugins y marketplaces (instalar con un comando o un enlace de GitHub y revisarlos antes).',
+      'Especificar, el prompt inicial y las fases siguen como cierre del bloque; sus referencias se renumeraron en todo el campus.',
+    ],
+    porque: 'Claude Code es la herramienta con la que construirás todo lo demás, empezando por las webs para clientes.',
+    concepto: 'Herramienta propia dominada antes de construir para otros', pilar: null,
+  },
 ];

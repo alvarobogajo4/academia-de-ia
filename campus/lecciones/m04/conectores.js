@@ -66,7 +66,7 @@ window.LECCIONES_V5['04-01'] = {
     {
       id: 's2', corto: 'Permisos', minutos: 9,
       recuerda: { h: 'imponer',
-        p: "Algunas herramientas del conector envían o borran. Según 05.4, ¿basta con pedirle a Claude que no envíe nada?",
+        p: "Algunas herramientas del conector envían o borran. Según 05.2, ¿basta con pedirle a Claude que no envíe nada?",
         r: "No. Lo que no puede fallar se impone: la herramienta de enviar, con aprobación o bloqueada. Una frase en el prompt se puede pasar por alto; un ajuste, no." },
       titulo: 'Cada herramienta, con su ajuste',
       pregunta: '¿Cómo controlo lo que puede hacer el conector?',

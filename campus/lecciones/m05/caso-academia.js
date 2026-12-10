@@ -31,19 +31,19 @@ window.LECCIONES_V5['05-07'] = {
     {
       id: 's1', corto: 'El método', minutos: 9,
       recuerda: { h: 'imponer',
-        p: "El proyecto no se descontroló aunque cambió muchas veces. Según 05.4, ¿qué diferencia una regla escrita de un candado?",
+        p: "El proyecto no se descontroló aunque cambió muchas veces. Según 05.2, ¿qué diferencia una regla escrita de un candado?",
         r: "Lo que lee el modelo se puede pasar por alto; lo que aplica el sistema, no. Las reglas guían; para lo inaceptable hacen falta candados." },
       titulo: 'Escrito, por fases y con candados',
       pregunta: '¿Qué hay debajo de un proyecto que funciona?',
       problema: 'Para tu presentación necesitas explicar en dos minutos por qué el proyecto no se descontroló, aunque cambió de forma muchas veces.',
       idea: [
-        'Todo lo que has visto en este módulo se aplicó aquí. Un <strong>CLAUDE.md</strong> con el objetivo, la forma de trabajar y la regla «explica el porqué antes de actuar» (05.1 y 05.3). Un <strong>temario escrito</strong> y un plan por versión antes de rehacer lecciones (05.2). <strong>Candados</strong>: permisos que prohíben borrar en masa, forzar pushes y leer .env, y un hook que comprueba cada archivo JavaScript (05.4).',
-        'Y el estado <strong>fuera de la conversación</strong>: una bitácora por paso, los planes en docs/ y git como punto de vuelta (05.3). Gracias a eso, cuando una conversación se agotaba, la siguiente retomaba el trabajo leyendo los archivos, sin perder decisiones.',
+        'Todo lo que has visto en este módulo se aplicó aquí. Un <strong>CLAUDE.md</strong> con el objetivo, la forma de trabajar y la regla «explica el porqué antes de actuar» (05.1 y 05.8). Un <strong>temario escrito</strong> y un plan por versión antes de rehacer lecciones (05.7). <strong>Candados</strong>: permisos que prohíben borrar en masa, forzar pushes y leer .env, y un hook que comprueba cada archivo JavaScript (05.2).',
+        'Y el estado <strong>fuera de la conversación</strong>: una bitácora por paso, los planes en docs/ y git como punto de vuelta (05.8). Gracias a eso, cuando una conversación se agotaba, la siguiente retomaba el trabajo leyendo los archivos, sin perder decisiones.',
       ],
       visual: { tipo: 'tarjetas', numeros: false, titulo: 'Las decisiones del proyecto', items: [
-        ['Reglas permanentes', 'CLAUDE.md con objetivo, forma de trabajar y convenciones.', 'Lecciones 05.1 y 05.3'],
-        ['Especificación', 'Temario y plan por versión antes de construir.', 'Lección 05.2'],
-        ['Candados', 'Permisos deny y un hook de comprobación.', 'Lección 05.4'],
+        ['Reglas permanentes', 'CLAUDE.md con objetivo, forma de trabajar y convenciones.', 'Lecciones 05.1 y 05.8'],
+        ['Especificación', 'Temario y plan por versión antes de construir.', 'Lección 05.7'],
+        ['Candados', 'Permisos deny y un hook de comprobación.', 'Lección 05.2'],
         ['Seguridad en el servidor', 'Reglas por fila y almacén privado.', 'Módulo 07'],
       ] },
       porDentro: [
@@ -59,7 +59,7 @@ window.LECCIONES_V5['05-07'] = {
       },
       comprueba: [
         { tipo: 'clasificar', p: 'Decisiones de este proyecto. ¿Qué lección del módulo aplica cada una?',
-          cajas: ['05.2 Especificar', '05.3 Primer mensaje y estado', '05.4 Reglas y candados', '05.5 Fases'],
+          cajas: ['05.7 Especificar', '05.8 Primer mensaje y estado', '05.2 Reglas y candados', '05.9 Fases'],
           items: [
             ['Un plan escrito de la nueva versión antes de rehacer ninguna lección.', 0, 'Es la especificación.'],
             ['Una bitácora con una entrada al cerrar cada paso.', 1, 'Estado fuera de la conversación.'],

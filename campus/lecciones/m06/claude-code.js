@@ -111,11 +111,11 @@ window.LECCIONES_V5['06-03'] = {
       problema: 'En modo plan, Claude encuentra la causa: el script cuenta como baja voluntaria las jubilaciones, que en el sistema de RR. HH. tienen otro código desde enero. Ahora toca arreglarlo.',
       idea: [
         'El ciclo es el del módulo 05, aplicado a cada tarea. <strong>Plan</strong>: que investigue y proponga sin tocar. <strong>Fase</strong>: una cada vez, en el modo que toque. <strong>Evidencia</strong>: que ejecute la comprobación y te enseñe la salida (aquí, que marzo da 2,7 % y los demás meses no cambian). <strong>Commit</strong>: el punto de vuelta.',
-        'Y entre tareas, <strong>/clear</strong>: una conversación limpia por tarea. Si algo se tuerce a mitad, <strong>Esc</strong> detiene a Claude conservando lo hecho y <strong>/rewind</strong> vuelve atrás en el código o en la conversación (lección 05.5).',
+        'Y entre tareas, <strong>/clear</strong>: una conversación limpia por tarea. Si algo se tuerce a mitad, <strong>Esc</strong> detiene a Claude conservando lo hecho y <strong>/rewind</strong> vuelve atrás en el código o en la conversación (lección 05.9).',
       ],
       porDentro: [
         'Pedir evidencia es especialmente importante aquí: arreglar marzo es fácil; lo difícil es no romper los otros once meses. Una prueba que recalcula todos los meses contra el sistema de RR. HH. convierte «creo que funciona» en «funciona».',
-        'Si corriges dos veces lo mismo, no es un error puntual: es una regla que falta en CLAUDE.md («las jubilaciones no son bajas voluntarias; código JUB desde 2026») o, si es inaceptable, un candado (lección 05.4).',
+        'Si corriges dos veces lo mismo, no es un error puntual: es una regla que falta en CLAUDE.md («las jubilaciones no son bajas voluntarias; código JUB desde 2026») o, si es inaceptable, un candado (lección 05.2).',
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['«Arregla el script del informe de rotación» y aceptar todo lo que propone.',

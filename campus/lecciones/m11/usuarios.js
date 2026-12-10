@@ -75,7 +75,7 @@ window.LECCIONES_V5['11-02'] = {
     {
       id: 's2', corto: 'Dónde se protege', minutos: 9,
       recuerda: { h: 'imponer',
-        p: "Cada responsable vería «solo su equipo» gracias a un filtro en la pantalla. Según 05.4, ¿es suficiente?",
+        p: "Cada responsable vería «solo su equipo» gracias a un filtro en la pantalla. Según 05.2, ¿es suficiente?",
         r: "No. Lo que no puede fallar se impone en el sistema, no en lo que se muestra. Aquí, reglas en la base de datos." },
       titulo: 'La protección vive en la base de datos',
       pregunta: '¿Dónde se impone que cada uno vea solo lo suyo?',

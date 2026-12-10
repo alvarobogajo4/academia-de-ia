@@ -137,7 +137,7 @@ window.LECCIONES_V5['06-13'] = {
     {
       id: 's3', corto: 'Montarlo', minutos: 13,
       recuerda: { h: 'imponer',
-        p: 'La política de gastos dice que el hotel no pasa de 120 € por noche. Según 05.4, ¿basta con escribirlo en las instrucciones del agente?',
+        p: 'La política de gastos dice que el hotel no pasa de 120 € por noche. Según 05.2, ¿basta con escribirlo en las instrucciones del agente?',
         r: 'No: lo que lee el modelo se puede pasar por alto. El límite se comprueba en el flujo, con una condición, y lo que no cumple va a una persona.' },
       titulo: 'Finanzas: el agente de gastos, de principio a fin',
       pregunta: '¿Cómo se monta un agente sin código que no se salte la política?',

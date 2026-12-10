@@ -31,7 +31,7 @@ window.LECCIONES_V5['07-07'] = {
     {
       id: 's1', corto: 'Publicar', minutos: 9,
       recuerda: { h: 'imponer',
-        p: "«No subir nunca la clave» es una regla que no puede fallar. Según 05.4, ¿basta con acordarse?",
+        p: "«No subir nunca la clave» es una regla que no puede fallar. Según 05.2, ¿basta con acordarse?",
         r: "No: lo que no puede fallar se impone. En un despliegue, eso es una comprobación automática que bloquea la publicación si encuentra un secreto." },
       titulo: 'Publicar con un proceso, no a mano',
       pregunta: '¿Qué tiene que tener un despliegue para que no dependa de tu memoria?',

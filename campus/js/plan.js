@@ -13,7 +13,7 @@ window.VistaPlan = (function () {
   const MIN_SIN_PUBLICAR = 45;   // estimación para lecciones del temario aún no escritas
   const HITOS = [
     ['linkedin-1', '2026-12-07', 'LinkedIn: titular y «Acerca de» provisionales', 'Parte de la guía de tu rol en «Mi rol objetivo»: analista de RR. HH. que automatiza procesos con IA de forma segura.'],
-    ['portafolio-4', '2026-12-20', 'Portafolio: 4 entregables competentes', 'La base de cualquier rol: especificar (05.2), mapear un proceso (09.1), evaluar (07.1) y el caso de negocio (08.3). Se marca solo.', 4],
+    ['portafolio-4', '2026-12-20', 'Portafolio: 4 entregables competentes', 'La base de cualquier rol: especificar (05.7), mapear un proceso (09.1), evaluar (07.1) y el caso de negocio (08.3). Se marca solo.', 4],
     ['p1', '2026-12-31', 'P1 · Copiloto de informes de RR. HH.', 'Proyecto final, fases 1-3: con Claude Code, exportación ficticia → informe con cifras cuadradas.'],
     ['linkedin-2', '2027-01-10', 'Publicación en LinkedIn: el caso P1', 'Problema, decisiones, resultado medido. Sin datos de la empresa.'],
     ['cv', '2027-01-15', 'CV nuevo con resultados medidos', 'Parte de las líneas de CV de tu rol en «Mi rol objetivo» y rellena los huecos con cifras medidas (lección 08.5).'],

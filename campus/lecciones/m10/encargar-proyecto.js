@@ -120,7 +120,7 @@ window.LECCIONES_V5['10-05'] = {
       pregunta: '¿Cómo se construye y se cierra el proyecto?',
       problema: 'La especificación tiene doce requisitos. Claude propone construirlo todo de una vez «para que esté listo mañana».',
       idea: [
-        'Con los criterios, el trabajo se reparte en <strong>fases</strong> pequeñas (lección 05.5): primero lo más incierto o lo que todo lo demás necesita (por ejemplo, quién ve qué), cada fase con su evidencia y su commit. Es el ciclo de la lección 10.1 a escala de proyecto.',
+        'Con los criterios, el trabajo se reparte en <strong>fases</strong> pequeñas (lección 05.9): primero lo más incierto o lo que todo lo demás necesita (por ejemplo, quién ve qué), cada fase con su evidencia y su commit. Es el ciclo de la lección 10.1 a escala de proyecto.',
         'Y se acepta <strong>criterio a criterio</strong>, con la evidencia delante, en un <strong>acta de aceptación</strong>: qué criterio, qué evidencia y si pasa. Lo que no se puede comprobar, no está hecho. Es lo que hace un buen cliente con un proveedor humano, y lo que te permite llevar proyectos de IA en una empresa sin programar.',
       ],
       porDentro: [
@@ -223,7 +223,7 @@ window.LECCIONES_V5['10-05'] = {
     ['¿Cómo aceptas un proyecto?', 'Criterio a criterio, con la evidencia de cada uno, en un acta.'],
   ],
   masAlla: [
-    ['Agentes de largo recorrido', 'Anthropic describe cómo hacer que un agente sostenga proyectos largos: una lista de requisitos con su estado, progreso escrito y trabajo por partes. Es la base de las lecciones 05.2 y 05.5, vista desde el papel de cliente.'],
+    ['Agentes de largo recorrido', 'Anthropic describe cómo hacer que un agente sostenga proyectos largos: una lista de requisitos con su estado, progreso escrito y trabajo por partes. Es la base de las lecciones 05.7 y 05.9, vista desde el papel de cliente.'],
     ['Con proveedores humanos', 'El mismo método sirve cuando la empresa contrata a un proveedor: especificación, criterios de aceptación y entregas por fases. Saber hacerlo con agentes te prepara para hacerlo con personas.'],
     ['Esta academia como caso', 'El campus se especificó así: «solo por invitación», «el progreso se guarda por usuario», «a 390 px no hay desplazamiento horizontal», «sin sesión no se descarga ninguna lección». Cada uno se comprueba en cada cambio.'],
   ],

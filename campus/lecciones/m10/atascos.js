@@ -110,7 +110,7 @@ window.LECCIONES_V5['10-06'] = {
     {
       id: 's3', corto: 'Permanente', minutos: 8,
       recuerda: { h: 'imponer',
-        p: "Por tercera vez toca un archivo que no debía, aunque se lo dices en cada mensaje. Según 05.4, ¿qué cambias?",
+        p: "Por tercera vez toca un archivo que no debía, aunque se lo dices en cada mensaje. Según 05.2, ¿qué cambias?",
         r: "Lo que no puede pasar nunca no se pide: se impone. Un candado que lo impida, no otra frase en el mensaje." },
       titulo: 'Que no vuelva a pasar',
       pregunta: '¿Cómo evito tener que corregir lo mismo cada semana?',

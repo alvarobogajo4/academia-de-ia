@@ -7,7 +7,7 @@ window.GUIAS_MODULO['12'] = {
   caso: 'Tu caso insignia en cinco fases. El caso por defecto es el asistente de RR. HH. (datos ficticios): un informe mensual de rotación que hoy lleva 16 horas y un buzón de unas 60 consultas a la semana. Cada lección es una fase: elegir y especificar, diseñar con seguridad, construir con agentes, medir y evaluar, y gobernar y presentar. Si tu puesto es otro o prefieres un proyecto personal, vale cualquier caso que cumpla los mismos criterios.',
   requisitos: [
     'Haber hecho el resto de módulos, sobre todo el 05 (proyectos grandes), el 10 (dirigir agentes) y el 07 (producción).',
-    'Tener a mano tus entregables del máster: la especificación (05.2), el modelo de amenazas (07.3), la evaluación (07.1) y el caso de estudio (08.5).',
+    'Tener a mano tus entregables del máster: la especificación (05.7), el modelo de amenazas (07.3), la evaluación (07.1) y el caso de estudio (08.5).',
     'Reservar de 6 a 8 semanas, con una o dos sesiones de trabajo por semana.',
   ],
   diagnostico: [

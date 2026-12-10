@@ -1,6 +1,6 @@
 // Lección 12.1 · Fase 1 del proyecto final — formato v7 (docs/plan-v7.md; migrada el 2026-12-03).
 // Hilo del módulo: tu caso insignia de principio a fin. Caso por defecto: el asistente de RR. HH. (informe mensual + buzón de consultas),
-// siempre con datos ficticios; vale cualquier caso propio que cumpla los mismos criterios. Integra 05.2, 08.1, 08.2, 09.1, 09.6, 10.5 y 11.5.
+// siempre con datos ficticios; vale cualquier caso propio que cumpla los mismos criterios. Integra 05.7, 08.1, 08.2, 09.1, 09.6, 10.5 y 11.5.
 window.LECCIONES_V5['12-01'] = {
   id: '12-01', modulo: '12', orden: 1, formato: 7,
   titulo: 'Fase 1 · Elegir el caso y especificarlo',
@@ -123,7 +123,7 @@ window.LECCIONES_V5['12-01'] = {
       pregunta: '¿Qué tiene que decir SPEC.md para que el proyecto se pueda construir y aceptar?',
       problema: 'Tienes el caso y las cifras. Si se lo cuentas a un agente en un párrafo, cada sesión entenderá una cosa distinta, y al final no sabrás si está terminado.',
       idea: [
-        'La especificación es el documento base del proyecto: <strong>SPEC.md</strong>. Lleva el problema con su partida, los usuarios, los <strong>requisitos numerados</strong> y, para cada uno, su <strong>criterio de aceptación</strong>: la evidencia concreta que demuestra que se cumple. «Que detecte errores» es un deseo; «los 5 casos sembrados en la exportación aparecen en la lista» es un requisito (lección 05.2).',
+        'La especificación es el documento base del proyecto: <strong>SPEC.md</strong>. Lleva el problema con su partida, los usuarios, los <strong>requisitos numerados</strong> y, para cada uno, su <strong>criterio de aceptación</strong>: la evidencia concreta que demuestra que se cumple. «Que detecte errores» es un deseo; «los 5 casos sembrados en la exportación aparecen en la lista» es un requisito (lección 05.7).',
         'Y cuatro apartados que nunca faltan: <strong>datos</strong> (solo ficticios, con sus columnas), <strong>legal y riesgos</strong> (semáforo y a quién se consulta), <strong>dependencia de la IA</strong> (en qué pasos está, plan B y coste; lección 11.5) y <strong>fuera de alcance</strong>. Para escribirla, deja que Claude te entreviste con la plantilla de la lección 10.5.',
       ],
       porDentro: [

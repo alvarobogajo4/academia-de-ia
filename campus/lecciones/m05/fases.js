@@ -1,10 +1,10 @@
-// Lección 05.5 · Trabajar por fases — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 05.9 · Trabajar por fases — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: el cuadro de mando de formación (exportaciones del sistema de RR. HH. y de la plataforma de formación, datos ficticios).
 // Fuentes verificadas el 2026-11-27: Anthropic · Effective harnesses for long-running agents (una funcionalidad cada vez,
 // «estado limpio», probar de principio a fin como un usuario) y Claude Code · Best practices (tras dos correcciones fallidas,
 // /clear y una petición mejor; Esc conserva lo hecho; /rewind vuelve atrás en código o conversación).
 window.LECCIONES_V5['05-05'] = {
-  id: '05-05', modulo: '05', orden: 5, formato: 7,
+  id: '05-05', modulo: '05', orden: 9, formato: 7,
   titulo: 'Trabajar por fases',
   subtitulo: 'Cuándo cortar, qué tamaño debe tener cada fase y cómo cerrarla antes de seguir',
   minutos: 27, minPractica: 25, dominios: ['D1', 'D2'],
@@ -17,7 +17,7 @@ window.LECCIONES_V5['05-05'] = {
   apertura: {
     encargo: [
       'Dirección de personas quiere un <strong>cuadro de mando de formación</strong>: horas por empleado y área, coste por curso, formación obligatoria pendiente y satisfacción. Los datos vienen de dos sitios: la exportación de plantilla del <strong>sistema de RR. HH.</strong> y la de la plataforma de formación, que usa otro identificador de empleado.',
-      'Tienes la SPEC y el andamiaje (lecciones 05.2 y 05.3). Tu primer impulso es pedir en Claude Code: «Hazme el cuadro completo: carga, limpieza, cruce, indicadores y el modelo para Power BI».',
+      'Tienes la SPEC y el andamiaje (lecciones 05.7 y 05.8). Tu primer impulso es pedir en Claude Code: «Hazme el cuadro completo: carga, limpieza, cruce, indicadores y el modelo para Power BI».',
     ],
     preguntas: [
       { tipo: 'elegir', diferida: true, p: '¿Qué pondrías en la primera fase?',
@@ -327,7 +327,7 @@ window.LECCIONES_V5['05-05'] = {
   masAlla: [
     ['Lotes para cambios mecánicos', 'Si una fase es el mismo cambio en muchos archivos (renombrar un campo en 40 consultas), divídela en lotes pequeños que se puedan revisar por separado. Así migramos esta academia de formato: una lección piloto, revisión y después el resto, módulo a módulo.'],
     ['Trabajo en paralelo', 'Cuando las fases no dependen entre sí, se pueden hacer en paralelo en copias separadas del proyecto (worktrees), y una segunda sesión puede revisar el trabajo de la primera. Lo verás en el módulo 06.'],
-    ['Lo que corriges dos veces', 'Si tienes que corregir lo mismo en dos fases distintas, no es un error puntual: es una regla que falta. Llévala a CLAUDE.md o, si es inaceptable, a un candado (lección 05.4).'],
+    ['Lo que corriges dos veces', 'Si tienes que corregir lo mismo en dos fases distintas, no es un error puntual: es una regla que falta. Llévala a CLAUDE.md o, si es inaceptable, a un candado (lección 05.2).'],
   ],
   glosario: [
     ['Fase vertical', 'Parte del proyecto que entrega una funcionalidad completa, usable y comprobable por sí sola.'],

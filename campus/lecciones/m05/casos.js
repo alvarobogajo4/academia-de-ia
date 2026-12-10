@@ -4,19 +4,7 @@ window.CASOS = window.CASOS || {};
 (function () {
   const c = (f, o) => ({ familia: f, revision: 'pendiente', ...o });
 
-  // 05-01 · Arrancar un proyecto: una carpeta desordenada, un secreto suelto y ningún punto de vuelta
-  const arrancar = (f, d) => c(f, {
-    apertura: { encargo: [
-      `${d.quien} quiere ${d.encargo}. Vas a trabajarlo con <strong>Claude Code</strong> durante unas seis semanas.`,
-      `Abres la carpeta Escritorio/${d.carpeta} y encuentras <strong>14 Excel sueltos</strong> (${d.archivo}_v2.xlsx, ${d.archivo}_final_BUENO.xlsx…), ${d.exportacion}, un script de Python que dejó una compañera y un archivo de texto con la contraseña de ${d.herramienta}. Tienes ganas de escribir «analiza esto» y empezar.`,
-    ] },
-    sesiones: {
-      s1: { problema: `En tu carpeta conviven los datos tal como llegaron, copias retocadas a mano, ${d.anterior} y el script. Si Claude trabaja ahí, no sabrá qué puede modificar y qué no.` },
-      s2: { problema: `Ejecutas /init y Claude genera un CLAUDE.md de 140 líneas que describe cada carpeta y cada Excel. Parece muy completo. Pero no dice lo único que importa: ${d.regla}.` },
-      s3: { problema: `En la carpeta hay un contrasena.txt con el acceso a ${d.herramienta} y ${d.sensibles}. Y todavía no hay ningún punto al que volver si Claude estropea algo.` },
-    },
-    entregable: { enunciado: `Elige un análisis que vayas a trabajar durante semanas (${d.ejemplos}) y arráncalo bien en Claude Code, con datos ficticios que imiten tus exportaciones.` },
-  });
+  // 05-01 (Qué es Claude Code y arrancar un proyecto): tema v9 desde el 2026-12-10, ya mezcla sectores; sin casos por familia.
 
   // 05-02 · Especificar: «hazme algo con IA que detecte los errores» de una revisión manual mensual
   const especificar = (f, d) => c(f, {
@@ -36,7 +24,7 @@ window.CASOS = window.CASOS || {};
     apertura: {
       encargo: [
         `${d.quien} quiere ${d.cuadro}. Los datos vienen de dos sitios: ${d.fuentes}, que no usan el mismo identificador.`,
-        `Tienes la SPEC y el andamiaje (lecciones 05.2 y 05.3). Tu primer impulso es pedir en Claude Code: «Hazme el cuadro completo: carga, limpieza, cruce, indicadores y el modelo para ${d.destino}».`,
+        `Tienes la SPEC y el andamiaje (lecciones 05.7 y 05.8). Tu primer impulso es pedir en Claude Code: «Hazme el cuadro completo: carga, limpieza, cruce, indicadores y el modelo para ${d.destino}».`,
       ],
       preguntas: [{ tipo: 'elegir', diferida: true, p: '¿Qué pondrías en la primera fase?', o: [
         ['Todo el diseño visual del cuadro, para que dirección lo vea pronto', false, 'Es lo más vistoso y lo menos incierto. Si después el cruce de datos falla, el diseño no sirve de nada.'],
@@ -52,37 +40,6 @@ window.CASOS = window.CASOS || {};
   });
 
   Object.assign(window.CASOS, {
-    'B:05-01': arrancar('B', {
-      quien: 'Dirección financiera', encargo: 'un <strong>análisis de rentabilidad por línea de producto</strong>, con comparación frente al año pasado', carpeta: 'rentabilidad', archivo: 'margenes',
-      exportacion: 'la exportación del sistema contable', herramienta: 'la herramienta de informes contables', anterior: 'resultados del año anterior',
-      regla: 'que en tu empresa los costes de estructura se reparten por horas de máquina, no por ventas', sensibles: 'márgenes por cliente que no deben salir del equipo',
-      ejemplos: 'la rentabilidad por producto, la previsión anual, el análisis de costes',
-    }),
-    'C:05-01': arrancar('C', {
-      quien: 'La dirección comercial', encargo: 'un <strong>análisis de la cartera de clientes</strong> por segmento y región, con comparación frente al año pasado', carpeta: 'cartera-clientes', archivo: 'clientes',
-      exportacion: 'la exportación del sistema de clientes', herramienta: 'la base de datos de ventas', anterior: 'resultados del año anterior',
-      regla: 'que en tu empresa un «cliente activo» es el que ha comprado en los últimos seis meses', sensibles: 'datos de contacto de miles de clientes',
-      ejemplos: 'la segmentación de clientes, un modelo de BI nuevo, una auditoría de calidad del dato',
-    }),
-    'D:05-01': arrancar('D', {
-      quien: 'Operaciones', encargo: 'un <strong>análisis del proceso de compras</strong> para decidir qué automatizar primero', carpeta: 'proceso-compras', archivo: 'solicitudes',
-      exportacion: 'el registro de eventos del sistema de compras', herramienta: 'la plataforma de automatización', anterior: 'las pruebas de un piloto anterior',
-      regla: 'que en tu empresa una solicitud «urgente» es la que bloquea una línea de producción, no la que el solicitante marca como urgente', sensibles: 'nombres y correos de cada solicitante',
-      ejemplos: 'el análisis de un proceso, la especificación de un flujo, la evaluación de un piloto',
-    }),
-    'E:05-01': arrancar('E', {
-      quien: 'Un cliente', encargo: 'un <strong>diagnóstico de su área de atención al cliente</strong>, con comparación frente a su año pasado', carpeta: 'cliente-diagnostico', archivo: 'incidencias',
-      exportacion: 'la exportación de incidencias que os pasó el cliente', herramienta: 'el portal del cliente', anterior: 'el diagnóstico de otro cliente que usaste de modelo',
-      regla: 'que para este cliente una incidencia «resuelta» es la que el cliente final confirma, no la que se cierra', sensibles: 'transcripciones de entrevistas con nombres',
-      ejemplos: 'un diagnóstico, una propuesta con análisis de datos, el seguimiento de un proyecto',
-    }),
-    'F:05-01': arrancar('F', {
-      quien: 'Dirección', encargo: 'el <strong>informe anual de formación</strong> por área y modalidad, con comparación frente al año pasado', carpeta: 'informe-formacion', archivo: 'formacion',
-      exportacion: 'la exportación de la plataforma de formación', herramienta: 'la plataforma de formación', anterior: 'el informe del año anterior',
-      regla: 'que en tu empresa un curso cuenta como «finalizado» con el 80 % de asistencia y el examen aprobado', sensibles: 'notas de examen de cada persona',
-      ejemplos: 'el informe anual de formación, la evaluación de un programa, el diseño de un itinerario',
-    }),
-
     'B:05-02': especificar('B', {
       quien: 'una persona de cuentas a pagar', fuente: 'las facturas registradas en el sistema contable', errores: 'facturas duplicadas, centros de coste que no existen, importes de impuestos que no cuadran con la base',
       pide: 'las facturas con errores', dudas: '¿qué hacer con las facturas de otra moneda?, ¿quién recibe la lista?, ¿hay que guardar el histórico?',

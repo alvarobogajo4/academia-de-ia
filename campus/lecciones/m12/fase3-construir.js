@@ -1,6 +1,6 @@
 // Lección 12.3 · Fase 3 del proyecto final — formato v7 (docs/plan-v7.md; migrada el 2026-12-03).
 // Hilo: el asistente de RR. HH. se construye por fases cortas dirigiendo agentes, con datos ficticios y evidencia en cada fase.
-// Integra 05.1-05.5, 06.4, 06.11-06.12, 09.3 y 10.1-10.6.
+// Integra 05.1-05.9, 06.4, 06.11-06.12, 09.3 y 10.1-10.6.
 window.LECCIONES_V5['12-03'] = {
   id: '12-03', modulo: '12', orden: 3, formato: 7,
   titulo: 'Fase 3 · Construir por fases con agentes',
@@ -38,7 +38,7 @@ window.LECCIONES_V5['12-03'] = {
       problema: 'Tienes SPEC.md y el diseño. No sabes por dónde empezar, y un encargo enorme al agente te asusta con razón.',
       idea: [
         'Primero el <strong>esqueleto</strong> (lección 05.1): carpetas, CLAUDE.md con las reglas del proyecto, permisos mínimos, un <strong>hook que protege los originales</strong> (06.11) y git. Antes de la primera línea de lógica, el proyecto ya impone lo que no puede fallar.',
-        'Después, <strong>fases cortas</strong> de una o dos sesiones (05.5), cada una con un resultado y una <strong>evidencia</strong> que se pide en el encargo: el hook bloquea una edición, la prueba de cuadre pasa, seis casos del buzón dan lo esperado. Primero P1, que es más sencillo y te da confianza; después P2.',
+        'Después, <strong>fases cortas</strong> de una o dos sesiones (05.9), cada una con un resultado y una <strong>evidencia</strong> que se pide en el encargo: el hook bloquea una edición, la prueba de cuadre pasa, seis casos del buzón dan lo esperado. Primero P1, que es más sencillo y te da confianza; después P2.',
       ],
       visual: { tipo: 'flujo', titulo: 'Las fases de construcción del asistente', items: [
         ['0 · Esqueleto', 'Carpetas, CLAUDE.md, permisos, hook y git. Evidencia: editar un original queda bloqueado'],

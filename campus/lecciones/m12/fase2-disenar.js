@@ -74,7 +74,7 @@ window.LECCIONES_V5['12-02'] = {
     {
       id: 's2', corto: 'Amenazas', minutos: 9,
       recuerda: { h: 'imponer',
-        p: 'Ninguna respuesta puede salir sin aprobación. Según 05.4, ¿basta con escribirlo en las instrucciones del prompt?',
+        p: 'Ninguna respuesta puede salir sin aprobación. Según 05.2, ¿basta con escribirlo en las instrucciones del prompt?',
         r: 'No: lo que lee el modelo se puede pasar por alto. Lo que no puede fallar se impone con el sistema: el flujo no tiene paso de envío sin aprobación.' },
       titulo: 'El modelo de amenazas: un control para cada riesgo',
       pregunta: '¿Qué podría salir mal y qué lo impide?',

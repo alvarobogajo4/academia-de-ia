@@ -1,10 +1,10 @@
-// Lección 05.3 · El prompt inicial de un proyecto enorme — formato v7 (docs/plan-v7.md, 2026-11-27).
+// Lección 05.8 · El prompt inicial de un proyecto enorme — formato v7 (docs/plan-v7.md, 2026-11-27).
 // Encargo que recorre la lección: el generador de certificados para empleados, un proyecto de varias semanas en Claude Code (datos ficticios).
 // Fuentes verificadas el 2026-11-27: Anthropic · Effective harnesses for long-running agents (primera sesión que prepara:
 // init.sh, claude-progress.txt, primer commit; mismas herramientas, solo cambia el mensaje; cada sesión lee progreso y git
 // y hace una prueba básica antes de seguir) y Claude Code · Best practices / Memory.
 window.LECCIONES_V5['05-03'] = {
-  id: '05-03', modulo: '05', orden: 3, formato: 7,
+  id: '05-03', modulo: '05', orden: 8, formato: 7,
   titulo: 'El prompt inicial de un proyecto enorme',
   subtitulo: 'Qué va en el primer mensaje, qué va en archivos y cómo arrancar cada sesión sin perder el rumbo',
   minutos: 27, minPractica: 25, dominios: ['D2', 'D3', 'D5'],
@@ -17,7 +17,7 @@ window.LECCIONES_V5['05-03'] = {
   apertura: {
     encargo: [
       'Administración de personal recibe cada mes unas <strong>300 peticiones de certificados</strong>: de empresa, de retenciones, de vacaciones disfrutadas. Vas a construir con Claude Code un generador que los prepara a partir de la exportación del sistema de RR. HH., para que una persona solo los revise y firme. Calculas <strong>cuatro o cinco semanas</strong> de sesiones.',
-      'Ya tienes la SPEC.md (lección 05.2). Y tienes un documento de cuatro páginas con todo lo que sabes: los tipos de certificado, las reglas de cada uno, el estilo de la carta, la tecnología, los datos que no pueden salir… Tu idea es pegarlo entero en el primer mensaje y terminar con «empieza».',
+      'Ya tienes la SPEC.md (lección 05.7). Y tienes un documento de cuatro páginas con todo lo que sabes: los tipos de certificado, las reglas de cada uno, el estilo de la carta, la tecnología, los datos que no pueden salir… Tu idea es pegarlo entero en el primer mensaje y terminar con «empieza».',
     ],
     preguntas: [
       { tipo: 'elegir', diferida: true, p: '¿Qué debería hacer la primera sesión con Claude?',

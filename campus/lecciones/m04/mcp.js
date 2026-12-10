@@ -106,7 +106,7 @@ window.LECCIONES_V5['04-05'] = {
     {
       id: 's3', corto: 'Evaluar', minutos: 8,
       recuerda: { h: 'imponer',
-        p: "Has bloqueado en Claude las herramientas de escritura, pero el usuario que conecta puede escribir en todo. Según 05.4, ¿dónde va el límite que no puede fallar?",
+        p: "Has bloqueado en Claude las herramientas de escritura, pero el usuario que conecta puede escribir en todo. Según 05.2, ¿dónde va el límite que no puede fallar?",
         r: "En el sistema: lo que aplica el sistema no se pasa por alto. Aquí, unas credenciales que solo puedan leer lo necesario." },
       titulo: 'El límite se pone en el sistema',
       pregunta: '¿Cómo decido si conecto un servidor y con qué credenciales?',
