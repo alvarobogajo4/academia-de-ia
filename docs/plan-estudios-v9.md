@@ -1,6 +1,6 @@
 # Plan de estudios v9 · Índice completo del máster (propuesta del 2026-12-09)
 
-Reordena el plan v8 (docs/plan-estudios-v8.md) para que el máster avance **de lo simple a lo complejo**, a petición del alumno: nada se usa antes de haberse explicado desde cero (qué es una API, un SDK, un repositorio, un conector, una skill o un plugin). No se recorta contenido: todo lo del v8 sigue, reubicado. Pendiente de aprobación.
+Reordena el plan v8 (docs/plan-estudios-v8.md) para que el máster avance **de lo simple a lo complejo**, a petición del alumno: nada se usa antes de haberse explicado desde cero (qué es una API, un SDK, un repositorio, un conector, una skill o un plugin). No se recorta contenido: todo lo del v8 sigue, reubicado. Aprobado el 2026-12-09; ampliado el 2026-12-10 con los bloques 7 (Webs profesionales con Claude Code) y 16 (Vender servicios y productos con IA). Orden de construcción elegido: tras el bloque 1, Claude Code (5), Tecnología a fondo (6) y Webs (7).
 
 ## Principios de orden
 1. **Prerrequisitos antes de uso.** Un concepto se explica desde cero antes del primer tema que lo da por sabido.
@@ -94,113 +94,139 @@ Lo que el resto del máster da por sabido, explicado sin suponer nada.
 | 6.7 Identidad y acceso: autenticación, autorización, SSO, OAuth y roles | v8 4.10 · 11.2 |
 | 6.8 Elegir tecnología: artefacto, Excel, Power BI, flujo, script o aplicación, y cómo pedirla | v8 4.11 · 11.5, 11.4 |
 
-#### Bloque 7 · La API de Claude y sus SDK (4 temas)
+#### Bloque 7 · Webs profesionales con Claude Code (10 temas, nuevo el 2026-12-10)
+Para entender, crear, auditar, mejorar y mantener webs de clientes. Fuentes oficiales (MDN, web.dev, W3C/WCAG, OWASP, Google Search Central, documentación de cada plataforma) y, a petición del alumno, también no oficiales (blogs de referencia, comunidades, guías y precios de agencias), marcadas como tales.
 | Tema | Sale de |
 |---|---|
-| 7.1 La Consola de Anthropic: claves, espacios de trabajo, límites y facturación | 07.A1 (parte), Nuevo |
-| 7.2 Tu primera llamada a la API: mensajes, instrucciones de sistema y parámetros | 07.A1 |
-| 7.3 Client SDK, Agent SDK, Claude Code y agentes alojados: la escalera para construir | 06.9 (borrador del 8.8, parte), Nuevo |
-| 7.4 Salidas estructuradas por la API y validación en código | 02.5, 07.A1 |
+| 7.1 Anatomía de una web profesional: dominio, DNS, hosting, frontend, backend y gestor de contenidos | 11.1, 13.1 (nuevo en buena parte) |
+| 7.2 Elegir cómo se construye: web estática, framework (Astro, Next.js…), WordPress o constructor visual | Nuevo |
+| 7.3 Especificar una web con un cliente: objetivos, mapa del sitio, contenidos y requisitos | 05.2 (nuevo en buena parte) |
+| 7.4 Diseño y sistema de diseño: tokens, componentes y diseño adaptable | Nuevo (caso: esta academia) |
+| 7.5 Construir con Claude Code de principio a fin: estructura, CLAUDE.md, ciclos y pruebas | 05.x, 10.1 |
+| 7.6 Accesibilidad (WCAG) y usabilidad | Nuevo |
+| 7.7 Rendimiento y SEO: Core Web Vitals, metadatos y Search Console | Nuevo |
+| 7.8 Seguridad y legal: HTTPS, cabeceras, formularios, cookies, RGPD y LSSI | 09.5, 11.6 |
+| 7.9 Auditar y mejorar la web de un cliente: método, herramientas e informe que se vende | Nuevo |
+| 7.10 Desplegar y mantener: despliegue continuo, dependencias, copias, monitorización, documentación y entrega | 07.4, 09.5 |
 
-#### Bloque 8 · Conocimiento y datos (5 temas)
+#### Bloque 8 · La API de Claude y sus SDK (4 temas)
 | Tema | Sale de |
 |---|---|
-| 8.1 RAG: recuperar antes de generar | v8 5.1 · 01.7, 01.5 |
-| 8.2 RAG, contexto largo, proyectos o ajuste fino: cómo decidir | v8 5.2 · 01.7, 03.3 |
-| 8.3 IA sobre datos estructurados: análisis con código, texto a SQL o DAX | v8 5.3 · 04.A1, 04.A2, 02.6 |
-| 8.4 Calidad y gobierno del dato para IA | v8 5.4 · 04.A1, 09.7 |
-| 8.5 Datos personales por diseño: minimización, seudonimización y RGPD | v8 5.5 · 02.6, 08.1 |
+| 8.1 La Consola de Anthropic: claves, espacios de trabajo, límites y facturación | 07.A1 (parte), Nuevo |
+| 8.2 Tu primera llamada a la API: mensajes, instrucciones de sistema y parámetros | 07.A1 |
+| 8.3 Client SDK, Agent SDK, Claude Code y agentes alojados: la escalera para construir | 06.9 (borrador del 8.8, parte), Nuevo |
+| 8.4 Salidas estructuradas por la API y validación en código | 02.5, 07.A1 |
 
-#### Bloque 9 · Herramientas e integración (4 temas)
+#### Bloque 9 · Conocimiento y datos (5 temas)
 | Tema | Sale de |
 |---|---|
-| 9.1 Uso de herramientas: cómo un modelo llama a funciones | v8 6.1 · 06.2 (parte), 07.A1 |
-| 9.2 Diseñar herramientas para agentes | v8 6.2 · 06.13 |
-| 9.3 MCP por dentro: servidores, transporte, permisos y cómo revisarlos | v8 6.3 · 04.5 |
-| 9.4 Integrar con la empresa: Microsoft 365, Power Automate y APIs internas | v8 6.4 · 04.2, 09.2 |
+| 9.1 RAG: recuperar antes de generar | v8 5.1 · 01.7, 01.5 |
+| 9.2 RAG, contexto largo, proyectos o ajuste fino: cómo decidir | v8 5.2 · 01.7, 03.3 |
+| 9.3 IA sobre datos estructurados: análisis con código, texto a SQL o DAX | v8 5.3 · 04.A1, 04.A2, 02.6 |
+| 9.4 Calidad y gobierno del dato para IA | v8 5.4 · 04.A1, 09.7 |
+| 9.5 Datos personales por diseño: minimización, seudonimización y RGPD | v8 5.5 · 02.6, 08.1 |
+
+#### Bloque 10 · Herramientas e integración (4 temas)
+| Tema | Sale de |
+|---|---|
+| 10.1 Uso de herramientas: cómo un modelo llama a funciones | v8 6.1 · 06.2 (parte), 07.A1 |
+| 10.2 Diseñar herramientas para agentes | v8 6.2 · 06.13 |
+| 10.3 MCP por dentro: servidores, transporte, permisos y cómo revisarlos | v8 6.3 · 04.5 |
+| 10.4 Integrar con la empresa: Microsoft 365, Power Automate y APIs internas | v8 6.4 · 04.2, 09.2 |
 
 **Reto R3** · Analista de peticiones a medida.
 
 ### NIVEL III · Diseñar sistemas con IA
 
-#### Bloque 10 · Ciberseguridad para consultores de IA (8 temas)
+#### Bloque 11 · Ciberseguridad para consultores de IA (8 temas)
 | Tema | Sale de |
 |---|---|
-| 10.1 Fundamentos: confidencialidad, integridad, disponibilidad y modelo de amenazas | v8 7.1 · 07.3 |
-| 10.2 Secretos y credenciales: claves, variables de entorno, gestores y rotación | v8 7.2 · 09.5, 11.6 |
-| 10.3 Identidad y acceso: mínimo privilegio, MFA, SSO y cuentas de servicio | v8 7.3 · 04.1, 09.4, 09.7 |
-| 10.4 Seguridad de aplicaciones web: OWASP Top 10, HTTPS y cabeceras | v8 7.4 · 09.5, 11.2, 11.6 |
-| 10.5 Seguridad propia de la IA: inyección de instrucciones, fuga de datos y agentes con herramientas | v8 7.5 · 07.3, 06.10 |
-| 10.6 Datos en la empresa: clasificación, cifrado, retención, fugas e IA no aprobada | v8 7.6 · 09.4, 08.1 |
-| 10.7 Proveedores y cumplimiento: ISO 27001, SOC 2, ENS y contrato de encargado | v8 7.7 · 08.7 |
-| 10.8 Revisar la seguridad de un proyecto con IA: la lista del consultor | v8 7.8 · 06.10, 11.6 |
+| 11.1 Fundamentos: confidencialidad, integridad, disponibilidad y modelo de amenazas | v8 7.1 · 07.3 |
+| 11.2 Secretos y credenciales: claves, variables de entorno, gestores y rotación | v8 7.2 · 09.5, 11.6 |
+| 11.3 Identidad y acceso: mínimo privilegio, MFA, SSO y cuentas de servicio | v8 7.3 · 04.1, 09.4, 09.7 |
+| 11.4 Seguridad de aplicaciones web: OWASP Top 10, HTTPS y cabeceras | v8 7.4 · 09.5, 11.2, 11.6 |
+| 11.5 Seguridad propia de la IA: inyección de instrucciones, fuga de datos y agentes con herramientas | v8 7.5 · 07.3, 06.10 |
+| 11.6 Datos en la empresa: clasificación, cifrado, retención, fugas e IA no aprobada | v8 7.6 · 09.4, 08.1 |
+| 11.7 Proveedores y cumplimiento: ISO 27001, SOC 2, ENS y contrato de encargado | v8 7.7 · 08.7 |
+| 11.8 Revisar la seguridad de un proyecto con IA: la lista del consultor | v8 7.8 · 06.10, 11.6 |
 
 **Reto R4** · Revisión de seguridad de la IA del equipo.
 
-#### Bloque 11 · Agentes y orquestación (10 temas; 7 ya construidos en v8)
+#### Bloque 12 · Agentes y orquestación (10 temas; 7 ya construidos en v8)
 | Tema | Sale de |
 |---|---|
-| 11.1 Flujo fijo o agente | 06.1 (v8) |
-| 11.2 Por dentro de un agente: el bucle, las herramientas y la condición de parada | 06.2 (v8) |
-| 11.3 Patrones de orquestación | 06.3 (v8) |
-| 11.4 Subagentes y sistemas de varios agentes | 06.5 (v8) |
-| 11.5 Contexto y memoria en tareas largas | 06.6 (v8) |
-| 11.6 Agentes en Claude.ai y Claude Enterprise | 06.7 (v8) |
-| 11.7 Agentes sin código: n8n, Make y Power Automate | 06.8 (v8) |
-| 11.8 Agentes propios con el Agent SDK | borrador 06-14 |
-| 11.9 Controlar un agente: permisos, hooks, sandbox y aprobación humana | borrador 06-08, 06.14 Hooks |
-| 11.10 Evaluar, vigilar y costear un agente | 07.1, 07.A2 (pendiente) |
+| 12.1 Flujo fijo o agente | 06.1 (v8) |
+| 12.2 Por dentro de un agente: el bucle, las herramientas y la condición de parada | 06.2 (v8) |
+| 12.3 Patrones de orquestación | 06.3 (v8) |
+| 12.4 Subagentes y sistemas de varios agentes | 06.5 (v8) |
+| 12.5 Contexto y memoria en tareas largas | 06.6 (v8) |
+| 12.6 Agentes en Claude.ai y Claude Enterprise | 06.7 (v8) |
+| 12.7 Agentes sin código: n8n, Make y Power Automate | 06.8 (v8) |
+| 12.8 Agentes propios con el Agent SDK | borrador 06-14 |
+| 12.9 Controlar un agente: permisos, hooks, sandbox y aprobación humana | borrador 06-08, 06.14 Hooks |
+| 12.10 Evaluar, vigilar y costear un agente | 07.1, 07.A2 (pendiente) |
 
 **Reto R5** · Comentario automático del informe mensual.
 
-#### Bloque 12 · Evaluación y producción (5 temas)
+#### Bloque 13 · Evaluación y producción (5 temas)
 | Tema | Sale de |
 |---|---|
-| 12.1 Evaluaciones: conjuntos, jueces y pruebas de regresión | v8 9.1 · 07.1 |
-| 12.2 Observabilidad: trazas, registros y métricas | v8 9.2 · 07.4 |
-| 12.3 Fiabilidad: errores, reintentos y plan B | v8 9.3 · 07.2 |
-| 12.4 Coste y latencia: caché, lotes y elección de modelo | v8 9.4 · 07.A2, 04.6 |
-| 12.5 Desplegar y mantener: versiones y obsolescencia de modelos | v8 9.5 · 07.4 |
+| 13.1 Evaluaciones: conjuntos, jueces y pruebas de regresión | v8 9.1 · 07.1 |
+| 13.2 Observabilidad: trazas, registros y métricas | v8 9.2 · 07.4 |
+| 13.3 Fiabilidad: errores, reintentos y plan B | v8 9.3 · 07.2 |
+| 13.4 Coste y latencia: caché, lotes y elección de modelo | v8 9.4 · 07.A2, 04.6 |
+| 13.5 Desplegar y mantener: versiones y obsolescencia de modelos | v8 9.5 · 07.4 |
 
 **Reto R6** · Copiloto del presupuesto de plantilla.
 
-#### Bloque 13 · Automatización y arquitectura de soluciones (5 temas)
+#### Bloque 14 · Automatización y arquitectura de soluciones (5 temas)
 | Tema | Sale de |
 |---|---|
-| 13.1 Mapear procesos y elegir qué automatizar | v8 10.1 · 09.1 |
-| 13.2 Elegir plataforma: Power Automate, n8n, Make o código | v8 10.2 · 09.2, 11.4 |
-| 13.3 Un proceso de extremo a extremo con una persona en el bucle | v8 10.3 · 09.3 |
-| 13.4 Autoservicio de datos y aplicaciones internas | v8 10.4 · 11.4 |
-| 13.5 El documento de diseño: diagramas, decisiones y registro de decisiones | v8 10.5 · 05.2, 11.1 |
+| 14.1 Mapear procesos y elegir qué automatizar | v8 10.1 · 09.1 |
+| 14.2 Elegir plataforma: Power Automate, n8n, Make o código | v8 10.2 · 09.2, 11.4 |
+| 14.3 Un proceso de extremo a extremo con una persona en el bucle | v8 10.3 · 09.3 |
+| 14.4 Autoservicio de datos y aplicaciones internas | v8 10.4 · 11.4 |
+| 14.5 El documento de diseño: diagramas, decisiones y registro de decisiones | v8 10.5 · 05.2, 11.1 |
 
 **Reto R7** · Autoservicio para managers.
 
 ### NIVEL IV · Dirigir y liderar
 
-#### Bloque 14 · Gestión de proyectos y producto de IA (7 temas)
+#### Bloque 15 · Gestión de proyectos y producto de IA (7 temas)
 | Tema | Sale de |
 |---|---|
-| 14.1 Descubrir y priorizar casos de uso: la cartera | v8 11.1 · 09.1 |
-| 14.2 Caso de negocio, ROI y coste total | v8 11.2 · 08.3 |
-| 14.3 Especificar un producto de IA: requisitos y criterios de aceptación | v8 11.3 · 05.2, 10.5 |
-| 14.4 Ciclo de vida: prototipo, piloto, producción y escala | v8 11.4 · 05.5, 12 |
-| 14.5 Comprar, construir o configurar | v8 11.5 · 08.7 |
-| 14.6 Gestión del cambio y adopción | v8 11.6 · 08.4 |
-| 14.7 Gobierno y regulación: AI Act, RGPD, políticas y comité | v8 11.7 · 08.1, 08.2, 09.6, 08.6 |
+| 15.1 Descubrir y priorizar casos de uso: la cartera | v8 11.1 · 09.1 |
+| 15.2 Caso de negocio, ROI y coste total | v8 11.2 · 08.3 |
+| 15.3 Especificar un producto de IA: requisitos y criterios de aceptación | v8 11.3 · 05.2, 10.5 |
+| 15.4 Ciclo de vida: prototipo, piloto, producción y escala | v8 11.4 · 05.5, 12 |
+| 15.5 Comprar, construir o configurar | v8 11.5 · 08.7 |
+| 15.6 Gestión del cambio y adopción | v8 11.6 · 08.4 |
+| 15.7 Gobierno y regulación: AI Act, RGPD, políticas y comité | v8 11.7 · 08.1, 08.2, 09.6, 08.6 |
 
 **Reto R8** · La cartera de IA de RR. HH.
 
-#### Bloque 15 · Liderazgo y carrera (4 temas)
+#### Bloque 16 · Vender servicios y productos con IA (6 temas, nuevo el 2026-12-10)
+Cómo convertir lo aprendido (agentes, webs, implantaciones de Claude) en servicios y productos que un cliente paga.
 | Tema | Sale de |
 |---|---|
-| 15.1 Comunicar a dirección: relato con datos y demo de 5 minutos | v8 12.1 · 12.5 |
-| 15.2 Liderar un programa de IA en tu área: hoja de ruta, equipo y comunidad | v8 12.2 · 08.4 |
-| 15.3 La entrevista de diseño de sistemas con IA: método y seis casos resueltos | v8 12.3 · Modo entrevista |
-| 15.4 Portafolio, CV y marca profesional | v8 12.4 · 08.5, guía personal de CV |
+| 16.1 Qué se puede vender con IA: implantaciones, agentes a medida, productos, webs y formación | Nuevo |
+| 16.2 Tu oferta y tu cliente ideal: propuesta de valor, casos y portafolio | 17.4 (parte), Nuevo |
+| 16.3 Precios y costes: coste por ejecución, márgenes y modelos de precio (puesta en marcha, cuota, uso, resultado) | 13.4, Nuevo |
+| 16.4 Contratos y legal: condiciones de Anthropic, encargado de tratamiento, responsabilidad, propiedad intelectual y compatibilidad con tu empleo | 15.7, Nuevo |
+| 16.5 Del agente al producto: varios clientes, soporte, niveles de servicio y facturación del uso | 12.8, Nuevo |
+| 16.6 Vender y entregar: propuesta comercial, demo, piloto pagado y mantenimiento | 17.1, Nuevo |
+
+#### Bloque 17 · Liderazgo y carrera (4 temas)
+| Tema | Sale de |
+|---|---|
+| 17.1 Comunicar a dirección: relato con datos y demo de 5 minutos | v8 12.1 · 12.5 |
+| 17.2 Liderar un programa de IA en tu área: hoja de ruta, equipo y comunidad | v8 12.2 · 08.4 |
+| 17.3 La entrevista de diseño de sistemas con IA: método y seis casos resueltos | v8 12.3 · Modo entrevista |
+| 17.4 Portafolio, CV y marca profesional | v8 12.4 · 08.5, guía personal de CV |
 
 **Reto R9** · Programa de adopción.
 
-**Total: 16 bloques y 96 temas** (80 del v8 más 16 nuevos o separados para explicar desde cero). Estimación: unas 64 horas de temas, 40 de proyectos y exámenes de bloque y 55 de retos: **unas 160 horas, unas 20 semanas a 8 horas por semana**. Lo ya estudiado cuenta y acorta el camino.
+**Total: 18 bloques y 112 temas** (80 del v8, 16 nuevos o separados para explicar desde cero y 16 de los bloques de webs y de vender, añadidos el 2026-12-10). Estimación: unas 64 horas de temas, 40 de proyectos y exámenes de bloque y 55 de retos: **unas 160 horas, unas 20 semanas a 8 horas por semana**. Lo ya estudiado cuenta y acorta el camino.
 
 ## Qué cambia frente al v8
 - **Nuevo bloque 2 (vocabulario técnico desde cero)**, antes de Claude a fondo: API, SDK, Git y GitHub, formatos y dónde se ejecuta cada cosa.

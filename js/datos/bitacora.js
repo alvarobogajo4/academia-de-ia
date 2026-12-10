@@ -1210,4 +1210,13 @@ const BITACORA = [
     porque: 'Para enseñar Claude a tu equipo y usarlo como referente hay que dominar cada pieza y saber cuál usar, con la pantalla delante.',
     concepto: 'Cada pieza de Claude para su trabajo', pilar: null,
   },
+  {
+    fecha: '2026-12-10', titulo: 'Bloque 1 de cero a experto y dos bloques nuevos: webs y vender',
+    hicimos: [
+      'Cinco lecciones del módulo 01 rehechas en tres escalones: qué es un modelo y por qué alucina, tokens y coste (con caché y lotes), elegir modelo y esfuerzo con datos, fiabilidad según el riesgo, y embeddings y RAG; con precios y modelos comprobados hoy.',
+      'El índice del máster crece a 18 bloques y 112 temas, a petición tuya: «Webs profesionales con Claude Code» (entender, crear, auditar y mantener webs de clientes) y «Vender servicios y productos con IA».',
+    ],
+    porque: 'Los fundamentos sostienen todo lo demás, y las webs y la venta convierten lo aprendido en servicios que un cliente paga.',
+    concepto: 'De los fundamentos al servicio vendible', pilar: null,
+  },
 ];
