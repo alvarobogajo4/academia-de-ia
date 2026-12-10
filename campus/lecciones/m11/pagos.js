@@ -1,11 +1,11 @@
-// Lección 11.3 · Pasarelas de pago — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
+// Lección 11.4 · Pasarelas de pago — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
 // Encargo que recorre la lección: un proyecto personal, vender un pack de plantillas propias por 15 € (todo en modo de prueba).
 // Fuentes verificadas el 2026-11-29: Stripe · Testing (4242 4242 4242 4242 pago correcto; 4000 0000 0000 0002 rechazo genérico;
 // 4000 0000 0000 9995 fondos insuficientes), Webhooks (no garantiza el orden; el mismo evento puede llegar más de una vez; en
 // modo real reintenta hasta tres días; verificar la firma), Integration security guide (muchos negocios no necesitan manejar
 // datos de tarjeta; las integraciones de bajo riesgo reducen las obligaciones de PCI) y Checkout (página de pago alojada).
 window.LECCIONES_V5['11-03'] = {
-  id: '11-03', modulo: '11', orden: 3, formato: 7,
+  id: '11-03', modulo: '11', orden: 4, formato: 7,
   titulo: 'Pasarelas de pago',
   subtitulo: 'Cómo se cobra en una app sin tocar nunca una tarjeta: página de pago, confirmación y modo de prueba',
   minutos: 24, minPractica: 20, dominios: ['D5'],
@@ -116,7 +116,7 @@ window.LECCIONES_V5['11-03'] = {
       ],
       porDentro: [
         'Nunca se prueba con una tarjeta real, ni la tuya, ni se pide a un agente que lo haga. Las claves de prueba y las reales son distintas: el modo de prueba no puede cobrar aunque quieras.',
-        'Para tus cuentas, la pasarela cobra una comisión por cada pago: inclúyela en el precio desde el principio (lección 11.6).',
+        'Para tus cuentas, la pasarela cobra una comisión por cada pago: inclúyela en el precio desde el principio (lección 11.7).',
       ],
       dilo: {
         termino: 'Entorno de pruebas', en: 'sandbox',

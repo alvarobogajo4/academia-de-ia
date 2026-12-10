@@ -1,4 +1,4 @@
-// Lección 11.4 · Apps para toda la empresa — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
+// Lección 11.5 · Apps para toda la empresa — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
 // Encargo que recorre la lección: dónde vive la app de vacaciones y permisos (datos ficticios).
 // Fuentes verificadas el 2026-11-29: Claude Help Center · Share artifacts y What are artifacts (empiezan privados; en Team y
 // Enterprise: solo personas invitadas, toda la organización o cualquiera con el enlace si el propietario activó la compartición
@@ -6,7 +6,7 @@
 // almacenamiento personal o compartido en planes de pago, hasta 100 MB y 25.000 documentos por defecto; quien solo tiene el
 // enlace ve menos: lo que usa Claude o conexiones no funciona para él) y Microsoft Learn · Power Apps overview (2026-10-13).
 window.LECCIONES_V5['11-04'] = {
-  id: '11-04', modulo: '11', orden: 4, formato: 7,
+  id: '11-04', modulo: '11', orden: 5, formato: 7,
   titulo: 'Apps para toda la empresa',
   subtitulo: 'Artefacto de Claude, Power Apps o una web propia: cuál elegir para una herramienta interna',
   minutos: 24, minPractica: 20, dominios: ['D1', 'D4'],
@@ -18,7 +18,7 @@ window.LECCIONES_V5['11-04'] = {
 
   apertura: {
     encargo: [
-      'Ya sabes de qué piezas está hecha la <strong>app de vacaciones y permisos</strong> (11.1) y quién ve qué (11.2). Falta decidir <strong>dónde vive</strong>. Un compañero dice que lo monta en una tarde con Claude; TI pregunta si no sería mejor en Power Apps; tu responsable, que si no conviene una web propia «como la de la academia».',
+      'Ya sabes de qué piezas está hecha la <strong>app de vacaciones y permisos</strong> (11.1) y quién ve qué (11.3). Falta decidir <strong>dónde vive</strong>. Un compañero dice que lo monta en una tarde con Claude; TI pregunta si no sería mejor en Power Apps; tu responsable, que si no conviene una web propia «como la de la academia».',
       'La usarán 40 personas, durante años, con datos de ausencias.',
     ],
     preguntas: [
@@ -67,7 +67,7 @@ window.LECCIONES_V5['11-04'] = {
           items: [
             ['Probar esta semana la idea de la app de vacaciones con tres compañeros', 0, 'Prototipo.'],
             ['La app de vacaciones para 40 personas, durante años', 1, 'Proceso interno duradero.'],
-            ['El pack de plantillas que vendes a particulares (lección 11.3)', 2, 'Clientes de fuera y cobro.'],
+            ['El pack de plantillas que vendes a particulares (lección 11.4)', 2, 'Clientes de fuera y cobro.'],
             ['Una calculadora de días de vacaciones para tu equipo', 0, 'Herramienta de equipo sencilla.'],
           ] },
       ],

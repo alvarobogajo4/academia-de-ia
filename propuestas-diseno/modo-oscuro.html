@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta: modo oscuro</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #2a2a2a; color: #f2f2f2; }
+  main { max-width: 1500px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 28px; margin: 0 0 4px; } p { color: #bbb; margin: 0 0 24px; max-width: 70ch; line-height: 1.5; }
+  h2 { font-size: 18px; margin: 36px 0 10px; }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .par.movil { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  figure { margin: 0; } figcaption { font-size: 14px; color: #bbb; margin-bottom: 6px; }
+  img { width: 100%; border-radius: 8px; border: 1px solid #444; display: block; }
+  @media (max-width: 800px) { .par, .par.movil { grid-template-columns: 1fr; } }
+</style></head>
+<body><main>
+  <h1>Modo oscuro: propuesta</h1>
+  <p>A la izquierda, el diseño actual (claro); a la derecha, el oscuro. Un botón en la cabecera alterna Automático (sigue a tu sistema), Claro y Oscuro, y se recuerda en este navegador. La barra lateral y la franja «Hoy toca» siguen oscuras en los dos; los bloques destacados se invierten (claros sobre oscuro); los PDF salen siempre en claro.</p>
+  <h2>Portada</h2>
+  <div class="par"><figure><figcaption>Claro</figcaption><img src="oscuro-claro-portada.png" alt="Portada en claro"></figure><figure><figcaption>Oscuro</figcaption><img src="oscuro-oscuro-portada.png" alt="Portada en oscuro"></figure></div>
+  <h2>Lección: ejemplo resuelto</h2>
+  <div class="par"><figure><figcaption>Claro</figcaption><img src="oscuro-claro-leccion.png" alt="Lección en claro"></figure><figure><figcaption>Oscuro</figcaption><img src="oscuro-oscuro-leccion.png" alt="Lección en oscuro"></figure></div>
+  <h2>Lección: rúbrica del entregable</h2>
+  <div class="par"><figure><figcaption>Claro</figcaption><img src="oscuro-claro-rubrica.png" alt="Rúbrica en claro"></figure><figure><figcaption>Oscuro</figcaption><img src="oscuro-oscuro-rubrica.png" alt="Rúbrica en oscuro"></figure></div>
+  <h2>Móvil</h2>
+  <div class="par movil"><figure><figcaption>Claro</figcaption><img src="oscuro-claro-movil.png" alt="Móvil en claro"></figure><figure><figcaption>Oscuro</figcaption><img src="oscuro-oscuro-movil.png" alt="Móvil en oscuro"></figure></div>
+</main></body></html>

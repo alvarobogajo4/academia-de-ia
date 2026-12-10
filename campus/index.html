@@ -128,9 +128,40 @@
     /* Tema para subrayar: margen ancho a la derecha, con una línea discontinua, para tomar notas a mano */
     #contenido article.margen-notas { margin-right: 52mm !important; padding-right: 8mm; border-right: 1px dashed #c3c9d3; }
   }
+  /* ---------- v10 (2026-12-11): ambientes A · claro sereno (anillos finos) y B · oscuro inmersivo (aurora y grano) ---------- */
+  #ambiente { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  #ambiente .anillos-a { position: absolute; right: -300px; top: -340px; width: 840px; height: 840px; opacity: .5; animation: v10-gira 160s linear infinite; }
+  #ambiente .aurora { position: absolute; border-radius: 50%; filter: blur(30px); opacity: 0; transition: opacity .6s; animation: v10-deriva 22s ease-in-out infinite; }
+  #ambiente .a1 { width: 900px; height: 900px; left: -260px; top: -380px; background: radial-gradient(closest-side, rgba(70,110,215,.42), transparent); }
+  #ambiente .a2 { width: 760px; height: 760px; right: -300px; top: 22%; background: radial-gradient(closest-side, rgba(40,150,180,.20), transparent); animation-duration: 27s; animation-direction: reverse; }
+  #ambiente .a3 { width: 980px; height: 980px; left: 25%; bottom: -580px; background: radial-gradient(closest-side, rgba(45,75,170,.36), transparent); animation-duration: 31s; }
+  #ambiente .grano { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; mix-blend-mode: overlay; }
+  :root[data-tema="oscuro"] #ambiente .aurora { opacity: 1; } :root[data-tema="oscuro"] #ambiente .grano { opacity: .14; } :root[data-tema="oscuro"] #ambiente .anillos-a { opacity: .22; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) #ambiente .aurora { opacity: 1; } :root:not([data-tema="claro"]) #ambiente .grano { opacity: .14; } :root:not([data-tema="claro"]) #ambiente .anillos-a { opacity: .22; } }
+  /* Animaciones del tema v10 (js/leccion-v10.js) */
+  @keyframes v10-entra-k { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .v10-entra { animation: v10-entra-k .5s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes v10-aparece-k { from { opacity: 0; transform: scale(.92); } }
+  .v10-aparece { animation: v10-aparece-k .45s cubic-bezier(.2,.8,.2,1) both; }
+  .v10-crece { transform-origin: left; animation: v10-crece-k .7s cubic-bezier(.2,.8,.2,1) both; } @keyframes v10-crece-k { from { transform: scaleX(0); } }
+  @keyframes v10-viaja-k { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: calc(100% - 12px); opacity: 0; } }
+  .v10-viaja { animation: v10-viaja-k 1.6s ease-in-out 2 both; } .v10-viaja-inv { animation: v10-viaja-k 1.6s ease-in-out 2 reverse both; }
+  .v10-late { animation: v10-late-k 1.2s ease-out 2; } @keyframes v10-late-k { 0% { box-shadow: 0 0 0 0 rgb(var(--brillo) / .6); } 100% { box-shadow: 0 0 0 14px rgb(var(--brillo) / 0); } }
+  .v10-anillo { animation: v10-anillo-k 1.3s .2s cubic-bezier(.2,.8,.2,1) both; } @keyframes v10-anillo-k { from { stroke-dashoffset: 327; } }
+  .v10-onda { animation: v10-onda-k 1.6s .5s ease-out 2 both; } @keyframes v10-onda-k { from { transform: scale(.6); opacity: .7; } to { transform: scale(2); opacity: 0; } }
+  .v10-chispa { animation: v10-chispa-k 1s 1.2s ease-out both; } @keyframes v10-chispa-k { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-92px); opacity: 0; } }
+  @keyframes v10-gira { to { transform: rotate(360deg); } } @keyframes v10-deriva { 50% { transform: translate(50px, -40px) scale(1.1); } }
+  #pantalla-v10 [data-pieza] .respuesta:not(.hidden) { animation: v10-entra-k .4s ease-out both; }
+  @media (prefers-reduced-motion: reduce) { .v10-entra, .v10-aparece, .v10-crece, .v10-viaja, .v10-viaja-inv, .v10-late, .v10-anillo, .v10-onda, .v10-chispa, #ambiente * { animation: none !important; } .v10-onda, .v10-chispa { display: none; } }
+  @media print { #ambiente { display: none !important; } }
 </style>
 </head>
 <body class="bg-fondo font-sans text-tinta antialiased">
+<div id="ambiente" aria-hidden="true">
+  <svg class="anillos-a" viewBox="0 0 760 760" fill="none" stroke="rgb(var(--brillo))" stroke-width="1"><circle cx="380" cy="380" r="370" opacity=".5"/><circle cx="380" cy="380" r="310" opacity=".6" stroke-dasharray="2 10"/><circle cx="380" cy="380" r="250" opacity=".7"/><circle cx="380" cy="380" r="190" opacity=".5" stroke-dasharray="40 14"/><circle cx="380" cy="380" r="130" opacity=".6"/></svg>
+  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+  <svg class="grano"><filter id="grano-f"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grano-f)"/></svg>
+</div>
 
 <!-- Pantalla de acceso (la pinta js/acceso.js). El campus no se muestra sin sesión. -->
 <div id="acceso"></div>
@@ -218,6 +249,7 @@
 <script src="js/interactivos.js"></script>
 <script src="js/leccion.js"></script>
 <script src="js/leccion-v7.js"></script>
+<script src="js/leccion-v10.js"></script>
 <script src="js/modulo-v7.js"></script>
 <script src="js/biblioteca.js"></script>
 <script src="js/manual.js"></script>

@@ -34,11 +34,11 @@ window.GUIAS_MODULO['11'] = {
     ],
     decision: { titulo: 'Qué lección aplicar según el problema', cab: ['Si te pasa…', 'Vuelve a'], filas: [
       ['Te piden «una app» y no sabes qué pedir', '11.1 · Cómo funciona una web o una app'],
-      ['Varios perfiles deben ver cosas distintas', '11.2 · Varios usuarios'],
-      ['Quieres cobrar por algo', '11.3 · Pasarelas de pago'],
-      ['No sabes dónde debe vivir una herramienta', '11.4 · Apps para toda la empresa'],
-      ['Te proponen poner IA en todo', '11.5 · ¿Depende de la IA?'],
-      ['Tienes que firmar que una app está lista', '11.6 · Seguridad y costes'],
+      ['Varios perfiles deben ver cosas distintas', '11.3 · Varios usuarios'],
+      ['Quieres cobrar por algo', '11.4 · Pasarelas de pago'],
+      ['No sabes dónde debe vivir una herramienta', '11.5 · Apps para toda la empresa'],
+      ['Te proponen poner IA en todo', '11.6 · ¿Depende de la IA?'],
+      ['Tienes que firmar que una app está lista', '11.7 · Seguridad y costes'],
     ] },
   },
   proyecto: {
@@ -46,10 +46,10 @@ window.GUIAS_MODULO['11'] = {
     enunciado: 'Elige una herramienta que tu equipo necesite (vacaciones y permisos, un panel de indicadores, un seguimiento de onboarding) y prepara la ficha con la que la encargarías y la aceptarías, con datos ficticios. Es la suma de los entregables del módulo, aplicada a una sola herramienta.',
     entrega: [
       'Las piezas y lo que es igual para todos frente a lo que cambia (11.1).',
-      'La tabla de permisos, la prueba de ataque y lo que se envía a la IA (11.2).',
-      'Dónde vivirá, con la alternativa descartada, y cómo se comparte el prototipo (11.4).',
-      'Qué funciones son reglas y cuáles IA, con la ficha de dependencia (11.5).',
-      'La auditoría de seguridad y costes en una página, con responsable y próxima revisión (11.6).',
+      'La tabla de permisos, la prueba de ataque y lo que se envía a la IA (11.3).',
+      'Dónde vivirá, con la alternativa descartada, y cómo se comparte el prototipo (11.5).',
+      'Qué funciones son reglas y cuáles IA, con la ficha de dependencia (11.6).',
+      'La auditoría de seguridad y costes en una página, con responsable y próxima revisión (11.7).',
     ],
     rubrica: [
       ['Piezas', '«Una web».', 'Piezas nombradas con su porqué.', 'Y dónde vive cada dato sensible.'],

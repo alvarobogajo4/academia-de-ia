@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta C · Mezcla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<style>
+/* Tokens: tinta casi negra, blanco puro, un solo acento (naranja energía) para la acción, oro para destacar, verde para lo completado */
+:root{--tinta:#141414;--grafito:#2A2A2A;--gris:#6B6B6B;--linea:#E4E2DD;--fondo:#FAFAF8;--blanco:#FFFFFF;--acento:#F2621C;--acento-osc:#C94C0F;--oro:#F4C24D;--verde:#1E8A5A;--verde-claro:#E1F3EA}
+*{box-sizing:border-box;margin:0}
+body{background:var(--fondo);color:var(--tinta);font:16px/1.55 Archivo,system-ui,sans-serif;font-stretch:100%}
+a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+aside{background:var(--tinta);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:20px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em;padding:0 8px}
+.marca i{width:32px;height:32px;border-radius:9px;background:var(--acento);display:grid;place-items:center;font-style:normal;font-weight:900}
+nav p{font-size:12px;color:#8E8E8E;padding:0 10px 6px;font-weight:600}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;color:#CFCFCF;font-size:14.5px}
+nav a small{color:#8E8E8E;font-size:12px;font-variant-numeric:tabular-nums}
+nav a.on{background:#fff;color:var(--tinta);font-weight:700}nav a.on small{color:var(--acento-osc)}
+main{min-width:0}
+/* Banda oscura de la portada */
+.banda{background:var(--tinta);color:#fff;padding:44px 48px 40px;position:relative;overflow:hidden}
+.banda::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(242,98,28,.35),rgba(242,98,28,0) 65%);pointer-events:none}
+.banda-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end;position:relative;z-index:1;max-width:1180px}
+.contexto{font-size:15px;color:#BDBDBD}
+.titular{font-weight:900;font-stretch:72%;font-size:96px;line-height:.9;letter-spacing:-.01em;margin-top:12px}
+.franja{display:inline-block;margin-top:18px;background:var(--oro);color:var(--tinta);font-weight:800;font-stretch:80%;font-size:22px;padding:6px 14px}
+.acciones{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:14px 22px;font-weight:800;font-size:16px;border:2px solid transparent}
+.btn.pri{background:var(--acento);color:#fff;box-shadow:0 4px 0 var(--acento-osc);transition:transform .12s,box-shadow .12s}
+.btn.pri:active{transform:translateY(3px);box-shadow:0 1px 0 var(--acento-osc)}
+.btn.sec{border-color:#5A5A5A;color:#fff}
+.fichas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ficha{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);backdrop-filter:blur(6px);border-radius:16px;padding:16px 18px}
+.ficha b{display:block;font-size:38px;font-weight:900;font-stretch:80%;line-height:1;font-variant-numeric:tabular-nums}
+.ficha span{font-size:13.5px;color:#C9C9C9}
+.ficha.destacada{background:var(--acento);border-color:var(--acento)}.ficha.destacada span{color:#FFE3D4}
+/* Zona clara */
+.zona{padding:40px 48px;max-width:1276px}
+.zona h2{font-size:30px;font-weight:900;font-stretch:85%;letter-spacing:-.01em}
+.zona .sub{color:var(--gris);margin-top:4px}
+.mapa{margin-top:18px;background:var(--blanco);border:2px solid var(--tinta);border-radius:18px;padding:22px 24px}
+.barras{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;align-items:end;height:140px}
+.barra{height:100%;background:#F0EEE9;border-radius:8px;position:relative;overflow:hidden}
+.barra b{position:absolute;left:0;right:0;bottom:0;background:var(--tinta);border-radius:8px;animation:sube 1s cubic-bezier(.2,.8,.2,1) both}
+.barra.clave b{background:var(--acento)}
+@keyframes sube{from{height:0}}
+@media (prefers-reduced-motion:reduce){.barra b{animation:none}}
+.etis{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:8px;text-align:center;font-size:12.5px;font-weight:700;color:var(--gris)}
+.leyenda{display:flex;gap:18px;margin-top:12px;font-size:13.5px;color:var(--grafito)}.leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.mod{background:var(--blanco);border:2px solid var(--tinta);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.mod .n{font-weight:900;font-stretch:75%;font-size:34px;line-height:1;color:#CFCBC3}
+.mod h3{font-size:19px;font-weight:800;line-height:1.2}
+.mod p{font-size:14px;color:var(--gris)}
+.mod .pie{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.mod .prog{flex:1;height:8px;border-radius:9px;background:#F0EEE9;overflow:hidden}.mod .prog b{display:block;height:100%;background:var(--verde)}
+.mod.actual{background:var(--acento);border-color:var(--acento);color:#fff}.mod.actual .n{color:#FFC9AE}.mod.actual p{color:#FFE3D4}.mod.actual .prog{background:rgba(255,255,255,.3)}.mod.actual .prog b{background:#fff}
+.mod.actual .seguir{font-size:13px;font-weight:800;background:#fff;color:var(--acento-osc);border-radius:99px;padding:4px 10px;align-self:flex-start}
+/* Lección */
+.lec-cab{background:var(--blanco);border-bottom:2px solid var(--tinta);padding:36px 48px 30px}
+.migas{font-size:14px;color:var(--gris);font-weight:600}
+.lec-cab h1{font-weight:900;font-stretch:78%;font-size:76px;line-height:.95;letter-spacing:-.01em;margin-top:10px}
+.lec-cab .sub{font-family:Literata,serif;font-size:20px;color:var(--grafito);margin-top:14px;max-width:34em}
+.datos{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px}
+.datos div b{display:block;font-size:28px;font-weight:900;font-stretch:80%;line-height:1}
+.datos div span{font-size:13px;color:var(--gris)}
+.comps{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.comps span{font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--verde-claro);color:var(--verde)}
+.lec{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:48px;padding:36px 48px;max-width:1240px}
+.sec{margin-bottom:40px}
+.sec h2{display:flex;gap:14px;align-items:center;font-size:30px;font-weight:900;font-stretch:85%}
+.sec h2 i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--tinta);color:#fff;font-size:15px;font-stretch:100%}
+.aprender{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.aprender div{border:2px solid var(--tinta);border-radius:16px;padding:18px;background:var(--blanco)}
+.aprender div:first-child{background:var(--tinta);color:#fff}
+.aprender b{display:block;font-size:16.5px;font-weight:800}.aprender span{font-size:14px;color:var(--gris)}.aprender div:first-child span{color:#C9C9C9}
+.lectura{font-family:Literata,serif;font-size:18.5px;line-height:1.72;max-width:36em;margin-top:14px}
+.regla{margin-top:18px;max-width:46em;border-left:6px solid var(--oro);background:#FFF7E2;border-radius:0 14px 14px 0;padding:16px 20px;font-size:16px}
+.indice{position:sticky;top:24px;font-size:14px}
+.indice p{font-weight:800;margin-bottom:10px}
+.indice a{display:block;padding:6px 0 6px 12px;border-left:3px solid var(--linea);color:var(--gris)}
+.indice a.on{border-color:var(--acento);color:var(--tinta);font-weight:700}
+.indice .btn{margin-top:18px;width:100%;justify-content:center;font-size:14px;padding:10px}
+.pantalla{display:none}.pantalla.ver{display:block}
+.movil{display:none}
+@media (max-width:700px){
+ .app{grid-template-columns:1fr}aside{display:none}
+ .movil{display:flex;justify-content:space-between;align-items:center;background:var(--tinta);color:#fff;padding:12px 16px;font-weight:800}
+ .movil .btn{padding:7px 12px;font-size:13px;box-shadow:none}
+ .banda,.zona,.lec-cab,.lec{padding-left:16px;padding-right:16px}
+ .banda-grid,.lec{grid-template-columns:1fr}.indice{display:none}
+ .titular{font-size:62px}.lec-cab h1{font-size:50px}.franja{font-size:18px}
+ .mods,.aprender{grid-template-columns:1fr}.barras{height:110px;gap:5px}.etis{gap:5px;font-size:10.5px}
+ .lectura{font-size:17.5px}
+}
+</style></head><body>
+<div class="movil"><span>☰ Academia de IA</span><span class="btn pri">Lo esencial</span></div>
+<div class="app">
+<aside>
+  <div class="marca"><i>A</i>Academia de IA</div>
+  <nav><p>Módulos</p>
+    <a>01 · Entiende la IA <small>2/8</small></a><a class="on">02 · Cómo hablarle a Claude <small>0/6</small></a><a>03 · Organiza tu trabajo <small>0/6</small></a><a>04 · Conecta y trabaja… <small>0/6</small></a><a>05 · Proyectos grandes <small>1/5</small></a><a>06 · Agentes y Claude Code <small>0/8</small></a><a>07 · Arquitectura en producción <small>0/4</small></a>
+  </nav>
+  <nav><p>Tu carrera</p><a>Mi rol objetivo</a><a>Mi plan</a><a>Mi progreso</a></nav>
+  <nav><p>Herramientas</p><a>Selector de prompts</a><a>Tarjetas de repaso</a><a>Modo entrevista</a><a>Biblioteca</a></nav>
+</aside>
+<main>
+<section class="pantalla" id="inicio">
+  <div class="banda"><div class="banda-grid">
+    <div>
+      <p class="contexto">Máster en arquitectura de IA aplicada a la empresa · martes 26 de noviembre</p>
+      <h1 class="titular">Hoy toca: esquemas de prompt</h1>
+      <span class="franja">Lección 02.3 · 75 min · entregable para tu portafolio</span>
+      <div class="acciones"><a class="btn pri">Continuar la lección</a><a class="btn sec">Ver mi plan de la semana</a></div>
+    </div>
+    <div class="fichas">
+      <div class="ficha destacada"><b>3 días</b><span>de racha estudiando</span></div>
+      <div class="ficha"><b>3 / 72</b><span>lecciones completadas</span></div>
+      <div class="ficha"><b>0</b><span>entregables competentes</span></div>
+      <div class="ficha"><b>2 %</b><span>preparación · People Analytics</span></div>
+    </div>
+  </div></div>
+  <div class="zona">
+    <h2>Tu mapa de competencias</h2><p class="sub">Las 12 que piden los puestos a los que apuntas. En naranja, las clave para tu rol.</p>
+    <div class="mapa">
+      <div class="barras"><div class="barra"><b style="height:12%"></b></div><div class="barra"><b style="height:22%"></b></div><div class="barra"><b style="height:30%"></b></div><div class="barra"><b style="height:8%"></b></div><div class="barra"><b style="height:14%"></b></div><div class="barra clave"><b style="height:6%"></b></div><div class="barra clave"><b style="height:10%"></b></div><div class="barra"><b style="height:4%"></b></div><div class="barra"><b style="height:3%"></b></div><div class="barra"><b style="height:9%"></b></div><div class="barra clave"><b style="height:5%"></b></div><div class="barra"><b style="height:2%"></b></div></div>
+      <div class="etis"><span>C1</span><span>C2</span><span>C3</span><span>C4</span><span>C5</span><span>C6</span><span>C7</span><span>C8</span><span>C9</span><span>C10</span><span>C11</span><span>C12</span></div>
+      <div class="leyenda"><span><i style="background:var(--acento)"></i>Clave para tu rol</span><span><i style="background:var(--tinta)"></i>Resto</span></div>
+    </div>
+    <h2 style="margin-top:40px">Módulos</h2>
+    <div class="mods">
+      <a class="mod"><span class="n">01</span><h3>Entiende la IA</h3><p>Cómo funciona por dentro para saber cuándo fiarte.</p><div class="pie"><div class="prog"><b style="width:25%"></b></div>2 de 8</div></a>
+      <a class="mod actual"><span class="n">02</span><h3>Cómo hablarle a Claude</h3><p>Pedir bien a la primera y corregir con precisión.</p><span class="seguir">Estás aquí</span><div class="pie"><div class="prog"><b style="width:4%"></b></div>0 de 6</div></a>
+      <a class="mod"><span class="n">03</span><h3>Organiza tu trabajo</h3><p>Instrucciones, memoria, proyectos y skills: cada cosa en su sitio.</p><div class="pie"><div class="prog"><b style="width:0"></b></div>0 de 6</div></a>
+    </div>
+  </div>
+</section>
+<section class="pantalla" id="leccion">
+  <div class="lec-cab">
+    <p class="migas">Módulo 02 · Cómo hablarle a Claude · lección 3 de 6</p>
+    <h1>Esquemas de prompt</h1>
+    <p class="sub">Cinco estructuras para cinco tipos de encargo, cuándo una sola no basta y cómo encadenarlas.</p>
+    <div class="datos"><div><b>25 min</b><span>de lectura</span></div><div><b>50 min</b><span>de práctica</span></div><div><b>1</b><span>entregable con rúbrica</span></div><div><b>4</b><span>casos en «Decide tú»</span></div></div>
+    <div class="comps"><span>C3 Comunicarse con la IA</span><span>C2 Especificar soluciones</span></div>
+  </div>
+  <div class="lec"><div>
+    <div class="sec"><h2><i>1</i>Qué vas a aprender</h2>
+      <div class="aprender"><div><b>Elegir el esquema adecuado</b><span>El más corto que no deje huecos.</span></div><div><b>Detectar una tarea demasiado grande</b><span>Cinco señales de que no cabe en un prompt.</span></div><div><b>Encadenar prompts</b><span>Explorar, planificar, validar y ejecutar.</span></div></div></div>
+    <div class="sec"><h2><i>2</i>La idea</h2>
+      <p class="lectura">Un esquema es el esqueleto de una petición: el orden en que das la información. Ayuda a Claude a distinguir qué es instrucción, qué es material y qué resultado esperas. La regla: el más corto que no deje huecos.</p>
+      <div class="regla"><b>Regla.</b> Si la tarea no cabe en un prompt, encadena prompts cortos y comprobables en vez de escribir uno enorme.</div></div>
+  </div>
+  <div class="indice"><p>En esta lección</p><a class="on">Qué vas a aprender</a><a>La idea</a><a>Cómo se hace</a><a>Antes y después</a><a>Si te pasa esto…</a><a>Errores frecuentes</a><a>Ponlo en práctica</a><a>Lo esencial</a><a class="btn pri">Lo esencial en 1 minuto</a></div>
+  </div>
+</section>
+</main></div>
+<script>document.getElementById(location.hash.slice(1)||'inicio').classList.add('ver')</script>
+</body></html>

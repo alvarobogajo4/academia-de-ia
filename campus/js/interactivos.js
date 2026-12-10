@@ -93,6 +93,7 @@ window.Interactivos = (function () {
       const k = caja.dataset.pieza; const P = registro[k]; if (!P) return;
       const res = caja.querySelector('.respuesta');
       const mostrar = (html) => { res.innerHTML = html; res.classList.remove('hidden'); };
+      const avisar = (ok) => caja.dispatchEvent(new CustomEvent('pieza-corregida', { bubbles: true, detail: { k, ok } }));
 
       // Elegir: se marca la elegida y se explica CADA opción (también por qué las otras no)
       const op = e.target.closest('[data-op]');
@@ -103,7 +104,7 @@ window.Interactivos = (function () {
         if (P.diferida) { guardado.escribir(k, String(j)); mostrar('<p class="text-tenue">Anotado. No hay nota: al final de la lección volverás a esta pregunta para ver si cambiarías tu respuesta.</p>'); return; }
         caja.querySelectorAll('[data-op]').forEach((b) => (b.disabled = true));
         P.o.forEach(([, ok], i) => { if (ok) caja.querySelector(`[data-op="${i}"]`).classList.add('border-2', 'border-ok'); });
-        const bien = P.o[j][1];
+        const bien = P.o[j][1]; avisar(bien);
         mostrar(`<p class="font-semibold ${bien ? 'text-ok' : ROJO}">${bien ? 'Correcto.' : 'No es la mejor opción.'}</p>
           <ul class="space-y-1.5">${P.o.map(([t, ok, por]) => `<li class="flex gap-2"><span class="shrink-0 font-semibold ${ok ? 'text-ok' : 'text-tenue'}">${ok ? '✓' : '✗'}</span><span><span class="font-medium text-navy">${t}.</span> <span class="text-tenue">${por || ''}</span></span></li>`).join('')}</ul>
           ${P.experto ? `<p class="rounded-lg bg-suave px-4 py-3"><span class="font-semibold text-navy">Cómo lo razona un experto:</span> ${P.experto}</p>` : ''}`);
@@ -142,7 +143,7 @@ window.Interactivos = (function () {
             const p = li.querySelector('.porque'); p.classList.remove('hidden');
             p.innerHTML = `<span class="font-semibold ${ok ? 'text-ok' : ROJO}">${ok ? 'Bien.' : `Mejor: ${P.cajas[j]}.`}</span> <span class="text-tenue">${por || ''}</span>`;
           });
-          mostrar(`<p class="font-semibold ${bien === P.items.length ? 'text-ok' : 'text-navy'}">${bien} de ${P.items.length} bien clasificados.</p>`);
+          mostrar(`<p class="font-semibold ${bien === P.items.length ? 'text-ok' : 'text-navy'}">${bien} de ${P.items.length} bien clasificados.</p>`); avisar(bien === P.items.length);
         }
         if (P.tipo === 'auditar') {
           const malas = new Set(P.fallos.map(([i]) => i)); let vistos = 0; let falsos = 0;
@@ -152,12 +153,12 @@ window.Interactivos = (function () {
             if (malas.has(i)) { if (marcada) vistos++; b.classList.add('border-l-4', marcada ? 'border-l-[#1E7A4C]' : 'border-l-[#B91C1C]', 'bg-white'); }
             else if (marcada) { falsos++; b.classList.add('line-through'); }
           });
-          caja.querySelector('[data-comprobar]').disabled = true;
+          caja.querySelector('[data-comprobar]').disabled = true; avisar(vistos === malas.size && !falsos);
           mostrar(`<p class="font-semibold ${vistos === malas.size && !falsos ? 'text-ok' : 'text-navy'}">Has encontrado ${vistos} de ${malas.size} fallos${falsos ? ` y marcado ${falsos} ${falsos === 1 ? 'línea que estaba bien' : 'líneas que estaban bien'}` : ''}.</p>
             <p class="text-tenue">Borde verde: encontrado. Borde rojo: se te escapó. Tachado: estaba bien.</p>${explicaFallos(P)}`);
         }
         if (P.tipo === 'ordenar') {
-          const filas = [...caja.querySelectorAll('.fila')]; let bien = 0;
+          const filas = [...caja.querySelectorAll('.fila')]; let bien = 0; setTimeout(() => avisar(bien === filas.length));
           filas.forEach((f, pos) => { const ok = +f.dataset.paso === pos; if (ok) bien++; const m = f.querySelector('.marca'); m.textContent = ok ? '✓' : '✗'; m.className = `marca text-sm font-semibold ${ok ? 'text-ok' : ROJO}`; });
           mostrar(bien === filas.length
             ? `<p class="font-semibold text-ok">Orden correcto.</p><ol class="list-decimal space-y-1 pl-5 text-tenue">${P.pasos.map(([t, por]) => `<li><span class="font-medium text-navy">${t}:</span> ${por || ''}</li>`).join('')}</ol>`
@@ -168,7 +169,7 @@ window.Interactivos = (function () {
       // Detectar: pulsar la línea que falla
       const ln = e.target.closest('[data-linea]');
       if (ln && P.tipo === 'detectar') {
-        const i = +ln.dataset.linea; const ok = i === P.fallo;
+        const i = +ln.dataset.linea; const ok = i === P.fallo; avisar(ok);
         caja.querySelectorAll('[data-linea]').forEach((b) => (b.disabled = true));
         caja.querySelector(`[data-linea="${P.fallo}"]`).classList.add('bg-white', 'font-semibold', 'border-l-4', 'border-l-[#B91C1C]');
         if (!ok) ln.classList.add('line-through');

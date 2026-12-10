@@ -210,7 +210,7 @@ window.LECCIONES_V5['07-05'] = {
       ['Recibe texto de usuarios', 'Filtro previo y validación.'],
       ['Lee documentos o correos de terceros', 'Como resultado de herramienta, marcado como no fiable.'],
       ['Puede escribir, enviar o borrar', 'Aprobación humana.'],
-      ['Accede a datos personales', 'Mínimo privilegio y reglas en el servidor (lección 11.2).'],
+      ['Accede a datos personales', 'Mínimo privilegio y reglas en el servidor (lección 11.3).'],
       ['Usa claves de API', 'Gestor de secretos, alcance mínimo, rotación y nunca en el navegador.'],
     ] },
     plantillas: [

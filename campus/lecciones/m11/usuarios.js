@@ -1,4 +1,4 @@
-// Lección 11.2 · Varios usuarios: quién entra y qué ve — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
+// Lección 11.3 · Varios usuarios: quién entra y qué ve — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
 // Encargo que recorre la lección: la app de vacaciones y permisos del equipo (datos ficticios). Caso real: este campus.
 // Fuentes verificadas el 2026-11-29: Supabase · API keys (clave publicable, segura en la web y limitada por RLS; clave secreta,
 // se salta RLS y nunca va al navegador; las claves antiguas anon y service_role se retiran a principios de 2027) y Row Level
@@ -8,7 +8,7 @@
 // borran; lo marcado por seguridad, hasta 2 años; la retención cero se acuerda por organización y no cubre todas las funciones).
 // Incluye la antigua lección 07.6 (Usuarios y datos), fusionada el 2026-11-26.
 window.LECCIONES_V5['11-02'] = {
-  id: '11-02', modulo: '11', orden: 2, formato: 7,
+  id: '11-02', modulo: '11', orden: 3, formato: 7,
   titulo: 'Varios usuarios: quién entra y qué ve',
   subtitulo: 'Autenticación, autorización, claves y reglas por usuario: cómo una app separa los datos de cada persona y qué envía a la IA',
   minutos: 30, minPractica: 60, dominios: ['D5'],

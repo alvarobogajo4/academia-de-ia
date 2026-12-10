@@ -71,7 +71,7 @@ window.LECCIONES_V5['09-01'] = {
     {
       id: 's2', corto: 'Clasificar', minutos: 8,
       recuerda: { h: 'regla',
-        p: "Apetece «ponerle IA a todo el proceso». Según 11.5, ¿qué preguntas en cada paso?",
+        p: "Apetece «ponerle IA a todo el proceso». Según 11.6, ¿qué preguntas en cada paso?",
         r: "¿Lo resuelve una regla fija? Entonces, flujo sin IA. IA solo para entender o redactar, y las decisiones sobre personas, para una persona." },
       titulo: 'Flujo, IA o persona en cada paso',
       pregunta: '¿Qué pasos merecen IA y cuáles no?',
@@ -81,7 +81,7 @@ window.LECCIONES_V5['09-01'] = {
         'En los certificados: leer qué certificado piden y en qué idioma es entender texto (IA); buscar datos y rellenar la plantilla, reglas fijas (flujo); y como es un documento oficial, una persona aprueba antes de enviarlo.',
       ],
       porDentro: [
-        'Es la misma decisión de la lección 11.5 aplicada paso a paso: si una regla lo resuelve, no pongas IA. La IA en un paso de regla fija añade coste por uso, variabilidad y un proveedor más sin ninguna ventaja.',
+        'Es la misma decisión de la lección 11.6 aplicada paso a paso: si una regla lo resuelve, no pongas IA. La IA en un paso de regla fija añade coste por uso, variabilidad y un proveedor más sin ninguna ventaja.',
         'Los pasos que deciden sobre personas (contratar, evaluar, sancionar) no se automatizan aunque se pueda: además del riesgo, entran en juego el comité de empresa y el AI Act (lecciones 09.6 y 08.2).',
       ],
       ejemplo: { tipo: 'antesDespues', items: [

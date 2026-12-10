@@ -1,9 +1,9 @@
-// Lección 11.6 · Seguridad y costes de una app — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
+// Lección 11.7 · Seguridad y costes de una app — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
 // Encargo que recorre la lección: la revisión final antes de abrir la app de vacaciones y permisos a 40 personas (datos ficticios).
-// Integra 11.1-11.5 y 09.4-09.5. Fuentes verificadas el 2026-11-29: Supabase · API keys y Row Level Security, Stripe ·
+// Integra 11.1-11.6 y 09.4-09.5. Fuentes verificadas el 2026-11-29: Supabase · API keys y Row Level Security, Stripe ·
 // Integration security guide y OWASP · Cross Site Scripting Prevention Cheat Sheet.
 window.LECCIONES_V5['11-06'] = {
-  id: '11-06', modulo: '11', orden: 6, formato: 7,
+  id: '11-06', modulo: '11', orden: 7, formato: 7,
   titulo: 'Seguridad y costes de una app',
   subtitulo: 'La lista que revisas antes de dar por buena cualquier app, propia o de un proveedor',
   minutos: 24, minPractica: 25, dominios: ['D5'],
@@ -15,7 +15,7 @@ window.LECCIONES_V5['11-06'] = {
 
   apertura: {
     encargo: [
-      'La <strong>app de vacaciones y permisos</strong> está construida: piezas nombradas (11.1), permisos probados (11.2), sitio decidido (11.4) e IA solo donde aporta (11.5). El lunes se abre a las 40 personas del departamento. El proveedor te escribe: «Todo está listo y es seguro, somos una empresa seria».',
+      'La <strong>app de vacaciones y permisos</strong> está construida: piezas nombradas (11.1), permisos probados (11.3), sitio decidido (11.5) e IA solo donde aporta (11.6). El lunes se abre a las 40 personas del departamento. El proveedor te escribe: «Todo está listo y es seguro, somos una empresa seria».',
       'Tu directora te pide una sola cosa antes del lunes: que puedas firmar que está lista.',
     ],
     preguntas: [

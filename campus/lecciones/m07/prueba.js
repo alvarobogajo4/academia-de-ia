@@ -32,7 +32,7 @@ window.PRUEBAS_V5['07'] = {
     { d: '07.3 · D4', p: '¿Cómo debe llegar el contenido de terceros al modelo según la guía?',
       o: ['Mezclado con las instrucciones', 'En resultados de herramienta, etiquetado y marcado como no fiable', 'En el campo system', 'No puede llegar'], c: 1,
       e: 'Separar datos de instrucciones.' },
-    { d: '11.2 · D5', p: '¿Cómo compruebas que un responsable no ve los datos de otro equipo?',
+    { d: '11.3 · D5', p: '¿Cómo compruebas que un responsable no ve los datos de otro equipo?',
       o: ['Entrando con tu usuario', 'Con un segundo usuario que intenta leer, cambiar y crear datos ajenos, y sin sesión', 'Preguntándoselo a Claude', 'Mirando la pantalla'], c: 1,
       e: 'La seguridad se prueba atacándola.' },
     { d: '07.4 · D5', p: 'El modelo de tu proceso pasa a «obsoleto». ¿Qué haces?',

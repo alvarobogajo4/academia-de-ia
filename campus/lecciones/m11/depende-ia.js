@@ -1,9 +1,9 @@
-// Lección 11.5 · ¿Depende de la IA? — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
+// Lección 11.6 · ¿Depende de la IA? — formato v7 (docs/plan-v7.md; migrada el 2026-11-29).
 // Encargo que recorre la lección: ¿hace falta IA dentro de la app de vacaciones y permisos? (datos ficticios).
-// Lección de método; enlaza con 07.2 (fiabilidad), 07.A2 (coste), 11.2 (datos), 07.1 (evaluación) y 07.4 (retirada de modelos).
+// Lección de método; enlaza con 07.2 (fiabilidad), 07.A2 (coste), 11.3 (datos), 07.1 (evaluación) y 07.4 (retirada de modelos).
 // Fuentes: Claude Docs · Pricing y Model deprecations.
 window.LECCIONES_V5['11-05'] = {
-  id: '11-05', modulo: '11', orden: 5, formato: 7,
+  id: '11-05', modulo: '11', orden: 6, formato: 7,
   titulo: '¿Depende de la IA?',
   subtitulo: 'IA para construir o IA dentro del producto: dos decisiones con costes y riesgos muy distintos',
   minutos: 22, minPractica: 15, dominios: ['D1', 'D5'],
@@ -15,7 +15,7 @@ window.LECCIONES_V5['11-05'] = {
 
   apertura: {
     encargo: [
-      'En la lección 11.2 apuntaste que la <strong>app de vacaciones y permisos</strong> tendría una función con IA: avisar al responsable cuando se solapan demasiadas ausencias en su equipo. Ahora el proveedor te pasa el presupuesto, con una línea nueva: <strong>coste mensual de IA</strong>.',
+      'En la lección 11.3 apuntaste que la <strong>app de vacaciones y permisos</strong> tendría una función con IA: avisar al responsable cuando se solapan demasiadas ausencias en su equipo. Ahora el proveedor te pasa el presupuesto, con una línea nueva: <strong>coste mensual de IA</strong>.',
       'Tu responsable pregunta: «¿Esto necesita IA de verdad?».',
     ],
     preguntas: [
@@ -49,7 +49,7 @@ window.LECCIONES_V5['11-05'] = {
       ] },
       porDentro: [
         'Los modelos se retiran: la documentación de Anthropic publica un calendario de retiradas (lección 07.4). Una app con IA dentro tiene que poder cambiar de modelo y volver a evaluarse; una construida con IA, no.',
-        'Las cinco preguntas tienen su lección: coste (07.A2), fallos (07.2), datos (11.2), calidad (07.1) y retirada de modelos (07.4). Esta lección es el punto en que se juntan.',
+        'Las cinco preguntas tienen su lección: coste (07.A2), fallos (07.2), datos (11.3), calidad (07.1) y retirada de modelos (07.4). Esta lección es el punto en que se juntan.',
       ],
       dilo: {
         termino: 'Dependencia de proveedor', en: 'vendor dependency',
@@ -113,7 +113,7 @@ window.LECCIONES_V5['11-05'] = {
       pregunta: '¿Qué tiene que estar resuelto antes de poner IA dentro de una app?',
       problema: 'Decides que el resumen mensual sí lo redacte la IA. El proveedor pregunta qué pasa si el servicio no responde el día del cierre.',
       idea: [
-        'Con IA dentro, cinco cosas por escrito. El <strong>coste por uso</strong>: tokens por caso × casos al mes (lección 07.A2). El <strong>plan B</strong> si la IA falla: cola, una persona o un resultado parcial. Los <strong>datos que salen</strong>: solo los necesarios y seudonimizados (11.2). Cómo se mide la <strong>calidad</strong>, con casos de prueba (07.1). Y qué <strong>modelo</strong> se usa y cuándo se revisa (07.4).',
+        'Con IA dentro, cinco cosas por escrito. El <strong>coste por uso</strong>: tokens por caso × casos al mes (lección 07.A2). El <strong>plan B</strong> si la IA falla: cola, una persona o un resultado parcial. Los <strong>datos que salen</strong>: solo los necesarios y seudonimizados (11.3). Cómo se mide la <strong>calidad</strong>, con casos de prueba (07.1). Y qué <strong>modelo</strong> se usa y cuándo se revisa (07.4).',
         'Todo cabe en una <strong>ficha de dependencia de IA</strong> de media página. Dirección y TI la necesitan para saber que hay un coste por uso, un proveedor externo y datos que salen de la empresa en cada caso.',
       ],
       porDentro: [

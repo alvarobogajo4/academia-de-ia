@@ -1,476 +1,1741 @@
-// Tema 13.1 · Cómo funciona la web, desde cero — formato de tema v8 (de cero a experto, plan docs/plan-estudios-v9.md; nuevo el 2026-12-09).
-// Módulo 13 · Fundamentos técnicos. Qué pasa al abrir una página (URL, DNS, petición y respuesta HTTP, códigos de estado), HTTPS y
-// cookies, aplicado a leer un error y a decidir si un informe puede estar en una web. Enlaza con 11.1 (arquitectura de una web o app)
-// y con 13.3 (APIs, que usan HTTP). Casos: RR. HH. y datos, finanzas, educación y mercados.
+// Tema 2.1 (módulo 13, id 13-01) · Cómo funciona la web, desde cero — FORMATO v10 (piloto del máster; plan docs/plan-estudios-v9.md y docs/guia-redaccion.md).
+// Cuatro lecciones: quién habla con quién, la dirección (URL y DNS), cuando algo falla (códigos de estado) y HTTPS, cookies y dónde NO publicar datos.
+// Analogía única en todo el tema: restaurante (navegador = tú en la mesa, servidor = cocina, petición = pedido, respuesta = plato, DNS = guía telefónica).
+// Enlaza con 11.1 (arquitectura de una web o app) y con 13.3 (APIs, que usan HTTP). Casos: RR. HH., finanzas, educación y consultoría, con datos ficticios.
 // Fuentes verificadas el 2026-12-09 (documentación oficial MDN Web Docs; RFC 9110 como norma de referencia citada por MDN):
 // - MDN · Overview of HTTP: protocolo cliente-servidor; el navegador (user-agent) siempre inicia la petición; mensajes de petición
 //   (método, ruta, versión, cabeceras, cuerpo opcional) y de respuesta (versión, código, mensaje, cabeceras, cuerpo opcional);
 //   HTTP es sin estado (stateless) pero las cookies permiten sesiones; los proxies hacen caché, filtrado, balanceo, autenticación y registro.
 // - MDN · HTTP response status codes: cinco clases (1xx informativas, 2xx éxito, 3xx redirección, 4xx error del cliente, 5xx error del
-//   servidor); 200 OK; 301 Moved Permanently (URL cambiada de forma permanente, la nueva va en la respuesta); 401 (semánticamente
-//   «no autenticado»); 403 (el servidor conoce la identidad y rechaza); 404 (no encuentra el recurso; a veces se usa en lugar de 403
-//   para ocultar que existe); 429 (demasiadas peticiones en un tiempo dado, límite de tasa); 500 (error genérico del servidor);
-//   503 (no preparado: mantenimiento o sobrecarga; puede llevar la cabecera Retry-After). Definidos por RFC 9110.
-// - MDN · HTTP request methods: GET pide una representación del recurso y solo debe recuperar datos; POST envía una entidad al
-//   recurso y suele provocar un cambio de estado o efectos en el servidor.
-// - MDN · What is a URL: esquema, autoridad (dominio y puerto; 80 para HTTP y 443 para HTTPS por defecto, se omiten), ruta, parámetros
-//   (?clave=valor&clave2=valor2) y ancla (#…), que nunca se envía al servidor.
-// - MDN Glossary · DNS: sistema de nombres jerárquico y descentralizado; su función más conocida es traducir un nombre de dominio a
-//   una dirección IP numérica («DNS lookup»).
-// - MDN · Transport Layer Security: TLS da cifrado, integridad y autenticación; TLS sobre HTTP es HTTPS; el servidor se autentica con
-//   un certificado digital emitido por una autoridad de certificación; protege frente a un intermediario que lee o modifica el tráfico;
-//   TLS 1.3 es el más usado; 1.0 y 1.1 no deben usarse; HSTS y redirección 301 de HTTP a HTTPS.
+//   servidor); 200 OK; 301 Moved Permanently; 401 (semánticamente «no autenticado»); 403 (el servidor conoce la identidad y rechaza);
+//   404 (no encuentra el recurso; a veces se usa en lugar de 403 para ocultar que existe); 429 (demasiadas peticiones, límite de tasa);
+//   500 (error genérico del servidor); 503 (no preparado: mantenimiento o sobrecarga). Definidos por RFC 9110.
+// - MDN · What is a URL: esquema, autoridad (dominio y puerto), ruta, parámetros (?clave=valor&clave2=valor2) y ancla (#…), que no se envía al servidor.
+// - MDN Glossary · DNS: sistema de nombres jerárquico y descentralizado; su función más conocida es traducir un nombre de dominio a una dirección IP.
+// - MDN · Transport Layer Security: TLS da cifrado, integridad y autenticación; TLS sobre HTTP es HTTPS; el servidor se autentica con un
+//   certificado digital emitido por una autoridad de certificación; protege frente a un intermediario que lee o modifica el tráfico.
 // - MDN · Using HTTP cookies: el servidor envía Set-Cookie y el navegador la devuelve en la cabecera Cookie; la sesión suele ser un
-//   identificador de sesión; atributos Secure, HttpOnly y SameSite; el usuario puede ver y editar sus cookies, así que no se guarda
-//   en ellas nada sensible; límite habitual de 4 KB por cookie.
-// Lo que NO se afirma: tiempos concretos de caducidad de certificados ni cifras de cuota de ninguna plataforma.
+//   identificador de sesión; atributos Secure, HttpOnly y SameSite; el usuario puede ver y editar sus cookies, así que no se guarda nada sensible en ellas.
+// - Chrome for Developers · Network features reference / panel Network (https://developer.chrome.com/docs/devtools/network): el panel lista
+//   cada petición con su nombre y su estado (Status). POR CONFIRMAR: nombres exactos de columnas y atajo de teclado en la versión actual.
+// - GitHub · página 404 (https://github.com/404): captura de una página 404 real. POR CONFIRMAR que esa dirección sigue sirviendo la página.
+// Lo que NO se afirma: tiempos de caducidad de certificados, cuotas de ninguna plataforma ni opciones concretas de compartir de un producto.
 window.LECCIONES_V5['13-01'] = {
-  id: '13-01', modulo: '13', orden: 1, formato: 7,
-  titulo: 'Cómo funciona la web, desde cero',
-  subtitulo: 'Qué pasa cuando abres una página, cómo leer una URL y un código de error, y cuándo un informe NO debe estar en una web',
-  minutos: 40, minPractica: 35, dominios: ['D1'],
-  aprender: [
-    ['Ver qué pasa al abrir una página', 'Navegador, servidor, URL, DNS, petición y respuesta, con una comparación de la vida real.'],
-    ['Leer una URL y un código de error', 'Qué dice cada parte de la dirección y qué significan 200, 301, 401, 403, 404, 429 y 500, para saber qué preguntar a TI.'],
-    ['Decidir con criterio', 'Qué cubre HTTPS y qué no, qué guarda una cookie y por qué los datos personales no van a una web pública.'],
+  "id": "13-01",
+  "modulo": "13",
+  "orden": 1,
+  "formato": 10,
+  "etiqueta": "2.1",
+  "revisado": "2026-12-10T22:00:00Z",
+  "titulo": "Cómo funciona la web, desde cero",
+  "subtitulo": "Qué pasa cuando abres una página, cómo leer una dirección y un aviso de error, y cuándo un informe NO debe estar en una web",
+  "minutos": 55,
+  "dominios": [
+    "D1"
   ],
-
-  apertura: {
-    encargo: [
-      'Tu equipo de People Analytics ha preparado un <strong>informe HTML</strong> con la evolución de la plantilla, y un compañero lo ha dejado en una página interna. Esta mañana, tres personas te escriben: una dice que «la web no carga», otra que «sale un error 403» y una tercera, de otro departamento, te propone: «¿lo subimos a una web pública gratuita para que lo vea quien quiera, con el enlace?».',
-      'Tú no has montado nunca una web y no sabes qué es un servidor. Te toca <strong>entender qué pasa entre pulsar un enlace y ver la página</strong>, diagnosticar qué falla con las pistas que da el propio error, saber qué preguntar a TI y decidir si ese informe puede publicarse fuera de la empresa.',
+  "portada": {
+    "podras": [
+      "Explicar con tus palabras qué pasa desde que pulsas un enlace hasta que ves la página.",
+      "Leer una dirección web por partes y saber qué dice cada una.",
+      "Entender un aviso de error de tres cifras y saber a quién le toca arreglarlo.",
+      "Decidir si un informe con datos de personas puede ir a una web y pedirle a Claude que construya la versión segura."
     ],
-    preguntas: [
-      { tipo: 'elegir', diferida: true, p: 'La tercera persona propone subir el informe de plantilla, con una fila por empleado, a una web pública gratuita «solo con enlace». ¿Qué respondes?',
-        o: [
-          ['Que no: «solo con enlace» no es protección, y los datos personales no van a una web pública. Se comparte un resumen agregado o se usa un sitio interno con acceso por identidad', true, 'Quien tenga el enlace puede abrirlo, reenviarlo o ser indexado. Sesiones 2 y 3.'],
-          ['Que sí, porque el candado de HTTPS hace la web segura', false, 'El candado protege el trayecto, no quién puede ver la página. Sesión 2.'],
-          ['Que sí, pero poniendo un nombre de archivo difícil de adivinar', false, 'Un nombre raro no es control de acceso: el enlace se puede reenviar o filtrar. Sesión 3.'],
-        ] },
+    "porque": "Casi todo lo que usa tu empresa hoy se abre en una web: informes, la intranet, paneles de análisis y las páginas que crea Claude. Quien entiende lo básico habla con TI sin perderse, no se asusta ante un error y sabe cuándo un informe no debe salir de la empresa.",
+    "requisitos": [
+      "Ninguno: partes de cero.",
+      "Saber abrir una página web desde un enlace."
     ],
+    "proyecto": "Al terminar tendrás una guía de una página para tu equipo: cómo se diagnostica un error y qué datos pueden publicarse en una web interna. Es la base de las páginas internas que construirás en el bloque de webs."
   },
-
-  sesiones: [
+  "lecciones": [
     {
-      id: 's1', corto: 'Desde cero', minutos: 12,
-      titulo: 'Qué pasa cuando abres una página',
-      pregunta: '¿Quién habla con quién cuando escribes una dirección y pulsas Intro?',
-      problema: 'Te dicen que «la web no carga» y no sabes ni dónde mirar. Antes de diagnosticar nada necesitas el mapa: quién participa y en qué orden.',
-      idea: [
-        'Piensa en un <strong>restaurante</strong>. Tú (el cliente) pides un plato; el camarero lleva el pedido a la cocina; la cocina prepara el plato y el camarero te lo trae. Si no está en la carta, te lo dice. En la web, <strong>tú eres el navegador</strong> (Chrome, Edge, Firefox: el programa que pide las páginas, en inglés <strong>browser</strong> o <strong>user-agent</strong>), la <strong>cocina es el servidor</strong> (un ordenador siempre encendido que guarda las páginas y las entrega) y el <strong>pedido es una petición</strong> (<strong>request</strong>). La respuesta (<strong>response</strong>) es la página que vuelve. Quien empieza la conversación es siempre el navegador.',
-        'Para que el pedido llegue a la cocina correcta hace falta una dirección. La <strong>URL</strong> (<em>Uniform Resource Locator</em>) es esa dirección completa, y el <strong>DNS</strong> (<em>Domain Name System</em>) es la <strong>guía telefónica</strong> que convierte el nombre humano (<code>informes.tuempresa.com</code>) en la dirección numérica del servidor (una <strong>IP</strong>). El idioma en el que se hacen el pedido y la respuesta se llama <strong>HTTP</strong> (<em>HyperText Transfer Protocol</em>, «protocolo de transferencia de hipertexto»). Un <strong>protocolo</strong> es simplemente un acuerdo sobre cómo hablar.',
-      ],
-      visual: { tipo: 'flujo', titulo: 'De pulsar Intro a ver la página', items: [
-        ['Tú', 'Escribes o pulsas una URL en el navegador.'],
-        ['DNS', 'Traduce el nombre del sitio a la dirección IP del servidor.'],
-        ['Navegador', 'Envía una petición HTTP al servidor: «dame esta página».'],
-        ['Servidor', 'Prepara la respuesta: un código de estado y, si todo va bien, el contenido.'],
-        ['Navegador', 'Pinta la página; si faltan imágenes, estilos o datos, pide cada uno con otra petición.'],
-      ] },
-      porDentro: [
-        'Una petición HTTP es un mensaje con tres partes: la <strong>línea de petición</strong> (qué quieres, por ejemplo <code>GET /informes/plantilla.html</code>), las <strong>cabeceras</strong> (datos sobre la petición: qué navegador eres, qué idioma prefieres) y, a veces, un <strong>cuerpo</strong> (datos que envías, como un formulario). La respuesta repite el esquema: línea de estado (<code>200 OK</code>), cabeceras y cuerpo (la página). MDN lo describe así: el navegador siempre inicia la petición, y el servidor puede ser en realidad varios ordenadores que reparten la carga o programas intermedios llamados <strong>proxies</strong> (hacen de caché, de filtro o de registro entre tú y el servidor).',
-        'Una página no es una sola petición: el HTML trae enlaces a imágenes, estilos y scripts, y el navegador pide cada uno aparte. Por eso una web puede «cargar a medias»: la petición principal salió bien y otra, de un recurso suelto, falló. Y HTTP es <strong>sin estado</strong> (<strong>stateless</strong>): cada petición es independiente y el servidor, por sí mismo, no recuerda quién eres. Eso lo arreglan las cookies (sesión 2).',
-      ],
-      dilo: {
-        termino: 'Petición y respuesta HTTP', en: 'HTTP request and response',
-        define: 'El intercambio básico de la web: el navegador pide un recurso con un método y una dirección, y el servidor contesta con un código de estado y, normalmente, el contenido.',
-        equipo: 'La web es un pedido y una respuesta: el navegador pide, el servidor contesta con un código que dice cómo ha ido.',
-        tecnico: 'Mensajes HTTP: request (método, ruta, versión, cabeceras, cuerpo opcional) y response (versión, status, cabeceras, cuerpo opcional); el cliente inicia siempre; protocolo sin estado.',
-        direccion: 'Cada vez que alguien abre un informe en la web hay un servidor que decide si responde y con qué; ahí se controla el acceso.',
-      },
-      comprueba: [
-        { tipo: 'ordenar', p: 'Ordena lo que ocurre al abrir una página.',
-          pasos: [['Escribes la URL en el navegador', 'todo empieza en el navegador'], ['El DNS traduce el nombre a una dirección IP', 'sin IP no se sabe a qué servidor ir'], ['El navegador envía la petición HTTP al servidor', ''], ['El servidor devuelve la respuesta con su código de estado', ''], ['El navegador pinta la página y pide lo que falta', 'una página son varias peticiones']] },
-        { tipo: 'clasificar', p: '¿Quién es cada cosa: navegador, servidor o DNS?',
-          cajas: ['Navegador', 'Servidor', 'DNS'],
-          items: [
-            ['Chrome en tu portátil', 0, 'Es el programa que hace la petición.'],
-            ['El ordenador de TI que guarda el informe y lo entrega', 1, 'Es la «cocina»: tiene la página y responde.'],
-            ['La guía que traduce informes.tuempresa.com a una IP', 2, 'Traduce nombres a direcciones numéricas.'],
-            ['Quien inicia siempre la conversación', 0, 'En HTTP, el cliente (navegador) pide; el servidor responde.'],
-          ] },
-      ],
-      llevate: 'Navegador pide, DNS traduce el nombre, servidor responde con un código y el contenido. Una página son varias peticiones, y HTTP no recuerda nada entre ellas.',
-    },
-    {
-      id: 's2', corto: 'Cómo se usa', minutos: 13,
-      recuerda: { h: 'fuente',
-        p: 'Un compañero te escribe: «me sale un error al abrir el informe». Según 01.1, ¿qué le pides antes de intentar ayudarle?',
-        r: 'Lo real, no la descripción: la URL exacta, el código del error y el texto o la captura de lo que sale. Lo que no le das, lo supone.' },
-      titulo: 'Leer una URL y un código de error',
-      pregunta: '¿Qué te cuentan una dirección y un código de estado sobre lo que ha fallado?',
-      problema: 'Los tres avisos de la mañana («no carga», «403», un enlace sospechoso) tienen pistas en la propia URL y en el código. Hay que aprender a leerlas.',
-      idea: [
-        'Una URL se lee por partes. Toma <code>https://informes.tuempresa.com:443/plantilla/2026.html?mes=11&amp;area=rrhh#resumen</code>. El <strong>esquema</strong> (<code>https</code>) dice el idioma y si va cifrado. El <strong>dominio</strong> (<code>informes.tuempresa.com</code>) dice a qué servidor se pide. El <strong>puerto</strong> (<code>443</code>) es la «puerta» del servidor; se omite cuando es la estándar (80 para HTTP y 443 para HTTPS). La <strong>ruta</strong> (<code>/plantilla/2026.html</code>) dice qué recurso. Los <strong>parámetros</strong> (<code>?mes=11&amp;area=rrhh</code>, pares clave=valor separados por &amp;) son detalles extra. Y el <strong>ancla</strong> (<code>#resumen</code>) apunta a un punto de la página y no se envía al servidor.',
-        'La respuesta trae un <strong>código de estado</strong> de tres cifras, y la primera cifra ya dice quién tiene el problema. <strong>2xx</strong>: todo bien. <strong>3xx</strong>: te mandan a otro sitio. <strong>4xx</strong>: la petición tiene un problema (error del cliente: tú, tu enlace o tus permisos). <strong>5xx</strong>: falla el servidor. Dos métodos bastan por ahora: <strong>GET</strong> pide algo y solo debe leer (abrir una página); <strong>POST</strong> envía datos y suele cambiar algo en el servidor (enviar un formulario).',
-      ],
-      visual: { tipo: 'tabla', titulo: 'Los códigos que verás, y qué preguntar', ancho: 760, cab: ['Código', 'Qué significa', 'Qué mirar o preguntar'], filas: [
-        ['200 OK', 'La petición salió bien.', 'Si «no carga» con 200, el fallo es de la página o de tu navegador, no de la red.'],
-        ['301', 'La dirección cambió de forma permanente; la nueva viene en la respuesta.', 'Actualiza el enlace guardado; no es un error.'],
-        ['401 / 403', '401: no te has identificado. 403: te conocen, pero no tienes permiso.', 'Entra con tu cuenta (401) o pide el acceso al responsable (403).'],
-        ['404', 'El servidor no encuentra ese recurso (o lo oculta, a veces en lugar de un 403).', 'Revisa la ruta, quizá se movió o se borró.'],
-        ['429 / 500 / 503', '429: demasiadas peticiones. 500: fallo interno. 503: no disponible (mantenimiento o sobrecarga).', 'Espera y reintenta (429, 503); 500 y 503 persistentes son de TI.'],
-      ] },
-      porDentro: [
-        '401 y 403 se confunden constantemente. MDN lo explica: aunque el estándar dice «unauthorized», el 401 significa en realidad «no autenticado» (el servidor no sabe quién eres), y el 403 significa que sí lo sabe y te deniega el acceso. Además, un servidor puede responder 404 en lugar de 403 para no revelar que un recurso existe: un 404 en una página interna que «debería estar» puede ser, en realidad, falta de permisos. El 500 es un error genérico de servidor (no sabe qué más decir) y el 503 puede traer una cabecera <code>Retry-After</code> con cuándo reintentar. Los códigos los define el estándar HTTP (RFC 9110).',
-        'Cómo se ve esto en la práctica: en el navegador, la pestaña <strong>Red</strong> (<em>Network</em>) de las herramientas de desarrollo (tecla F12) lista cada petición con su método, URL y código. Si el fallo es de una imagen suelta, verás un 404 solo en esa línea. Si es de toda la página, estará en la primera. Quien no sea técnico puede copiar la URL, el código y la hora, que es justo lo que TI necesita.',
-      ],
-      ejemplo: { tipo: 'resuelto',
-        titulo: 'Los tres avisos de la mañana, diagnosticados',
-        situacion: 'Informe HTML en una página interna de tu empresa. Direcciones y personas inventadas.',
-        decisiones: [
-          ['«La web no carga». ¿Qué pides?', 'La URL exacta, qué ve (pantalla en blanco, mensaje o ruedecita) y si falla a otros. Sin esos datos solo hay suposiciones. Si abre con 200 pero sale en blanco, el fallo es de la página o del navegador, no del servidor.'],
-          ['«Sale un 403». ¿Qué significa y a quién?', 'El servidor sabe quién es, pero no le deja entrar: es de permisos. No se reintenta ni se reinstala nada; se pide acceso al responsable del informe, con la URL y el nombre de usuario.'],
-          ['«Sale un 404 en un enlace antiguo». ¿Qué haces?', 'Compruebas la ruta (¿cambió el nombre del archivo?) y buscas si existe en la nueva. Si es un recurso interno y debería existir, preguntas a TI si es un 404 real o un 403 disfrazado.'],
-          ['«Sale un 500 desde hace una hora». ¿Quién actúa?', 'TI: es un fallo interno del servidor. Tu parte: dar la hora exacta, la URL y qué hacías, para que busquen en los registros del servidor.'],
-        ],
-        resultado: { nombre: 'Mensaje a TI con todo lo necesario', texto: 'Asunto: Error al abrir el informe de plantilla en la página interna\n\nURL: [la dirección completa, incluida la ruta]\nCódigo que aparece: [403 / 404 / 500]\nHora (aproximada) y zona horaria: [ ]\nQué hacía: [abrir desde el enlace de un correo / desde un favorito]\nQuién más lo ve: [solo yo / varios]\nDesde dónde: [red de la oficina / VPN / casa]\nLo he probado en: [navegador] · captura adjunta\n\n¿Puedes decirme si es de permisos (403), de ruta (404) o del servidor (500)?' },
-        clave: 'El código ya dice quién tiene el problema: 4xx, la petición o los permisos; 5xx, el servidor. Con URL, código, hora y captura, TI resuelve en minutos.' },
-      dilo: {
-        termino: 'Código de estado HTTP', en: 'HTTP status code',
-        define: 'Número de tres cifras con el que el servidor resume el resultado de una petición; la primera cifra indica la clase: éxito (2), redirección (3), error del cliente (4) o error del servidor (5).',
-        equipo: 'Si me dices el código del error, ya sé si es un tema de permisos, de enlace o del servidor.',
-        tecnico: 'Status code de la respuesta: 2xx éxito, 3xx redirección, 4xx fallo en la petición (401 sin autenticar, 403 sin autorización, 404 no encontrado, 429 límite de tasa), 5xx fallo de servidor; definidos en RFC 9110.',
-        direccion: 'Un código de error nos orienta en minutos hacia permisos, configuración o caída de servicio, y reduce el tiempo de resolución.',
-      },
-      comprueba: [
-        { tipo: 'clasificar', p: '¿De quién es, a priori, el problema?',
-          cajas: ['Petición o permisos (4xx)', 'Servidor (5xx)', 'No es un error'],
-          items: [
-            ['403 al abrir el informe con tu usuario', 0, 'El servidor te conoce y te deniega: permisos.'],
-            ['500 que sale a todos, desde hace una hora', 1, 'Fallo interno del servidor; lo mira TI.'],
-            ['301 al entrar con la dirección antigua', 2, 'Es una redirección: la dirección cambió y te llevan a la nueva.'],
-            ['429 al lanzar muchas peticiones seguidas', 0, 'Demasiadas peticiones en poco tiempo: límite de tasa; se espera y se reintenta.'],
-          ] },
-        { tipo: 'elegir', p: 'Abres un enlace guardado de hace meses y sale 404. ¿Qué haces primero?',
-          o: [
-            ['Pides a TI que reinicie el servidor', false, 'Un 404 es «no encuentro ese recurso»: no es una caída.'],
-            ['Compruebas la ruta de la URL y buscas si el recurso se movió o cambió de nombre; si debería existir, preguntas si es un 404 real o un acceso sin permiso', true, 'El 404 apunta a la ruta, y a veces oculta un 403.'],
-            ['Borras las cookies del navegador', false, 'Las cookies no arreglan una ruta inexistente.'],
-          ] },
-      ],
-      llevate: 'Una URL se lee por partes: esquema, dominio, puerto, ruta, parámetros y ancla. Y el código ya orienta: 4xx, tu petición o permisos; 5xx, el servidor. Da siempre URL, código, hora y captura.',
-    },
-    {
-      id: 's3', corto: 'Seguridad', minutos: 14,
-      recuerda: { h: 'verificar',
-        p: 'Claude te explica un error de red con mucha seguridad y propone un cambio de configuración. Según 01.5, ¿cómo lo tratas?',
-        r: 'Como una hipótesis: lo compruebas contra el código real de la respuesta y se lo confirmas a TI antes de tocar nada; lo crítico, a fondo.' },
-      titulo: 'HTTPS, cookies y por qué los datos personales no van a una web pública',
-      pregunta: '¿Qué protege el candado, qué guarda una cookie y cuándo no se debe publicar algo?',
-      problema: 'Te proponen subir el informe de plantilla a una web pública «solo con enlace». Para responder con criterio necesitas saber qué hace HTTPS, qué hacen las cookies y qué NO resuelve ninguna de las dos cosas.',
-      idea: [
-        'El <strong>candado</strong> del navegador indica que la conexión usa <strong>HTTPS</strong>: HTTP más <strong>TLS</strong> (<em>Transport Layer Security</em>), una capa de seguridad. TLS da tres cosas: <strong>cifrado</strong> (quien intercepte el trayecto no puede leer lo que viaja), <strong>integridad</strong> (nadie lo cambia sin que se note) y <strong>autenticación</strong> del servidor, mediante un <strong>certificado</strong> digital emitido por una <strong>autoridad de certificación</strong> que liga el nombre del sitio a una clave. Sirve para evitar al «intermediario» que lee o modifica el tráfico. Se llama <strong>cifrado en tránsito</strong>: protege el viaje.',
-        'Pero el candado <strong>no dice que el contenido sea fiable ni que esté bien protegido</strong>. Una web falsa también puede tener HTTPS, y una web pública con HTTPS sigue siendo pública: cualquiera con el enlace puede entrar. Lo que decide quién puede ver una página es el <strong>control de acceso</strong> del servidor (iniciar sesión, permisos), no el candado. Y para recordar quién eres entre petición y petición, el servidor te da una <strong>cookie</strong>: un pequeño dato que el navegador guarda y devuelve en cada petición. Con el login, la cookie suele contener un <strong>identificador de sesión</strong>; quien lo tenga puede actuar como tú.',
-      ],
-      visual: { tipo: 'tabla', titulo: 'Qué protege cada cosa', ancho: 720, cab: ['Pieza', 'Protege', 'No protege'], filas: [
-        ['HTTPS (el candado)', 'El trayecto: cifrado, integridad y servidor auténtico.', 'Quién puede abrir la página; que el contenido sea fiable.'],
-        ['Login y permisos', 'Quién ve qué, decidido por el servidor.', 'El trayecto, si va sin cifrar.'],
-        ['Cookie de sesión', 'Recuerda quién eres entre peticiones.', 'Nada por sí sola: si se roba, otra persona entra como tú.'],
-        ['«Solo con enlace»', 'Nada: el enlace se reenvía o se filtra.', 'No es control de acceso.'],
-      ] },
-      porDentro: [
-        'Las cookies de sesión llevan atributos de seguridad que MDN recomienda: <strong>Secure</strong> (solo viajan por HTTPS), <strong>HttpOnly</strong> (el código de la página no puede leerlas, lo que reduce el robo por scripts maliciosos) y <strong>SameSite</strong> (limita que se envíen desde otros sitios). El usuario puede ver y editar sus cookies, por eso no se guarda en ellas información sensible: solo un identificador opaco, y los datos viven en el servidor. En la UE, además, las cookies de seguimiento tienen reglas de información y consentimiento (RGPD y Directiva ePrivacy, según cita MDN).',
-        'Por qué los <strong>datos personales</strong> no van a una web pública: en cuanto una página es accesible a cualquiera, pierdes el control de quién la ve, la copia o la indexa, y no puedes retirarla de todos los sitios. Para datos de empleados eso es una <strong>brecha de datos</strong> (incidente de seguridad con consecuencias legales y reputacionales). Antes de publicar nada de personas, pregunta: ¿hace falta el detalle por persona?, ¿puede ser un resumen agregado?, ¿hay un sitio interno con inicio de sesión de la empresa? y ¿lo ha aprobado TI y el delegado de protección de datos?',
-      ],
-      recorrido: {
-        titulo: 'De la petición del compañero a una decisión documentada',
-        situacion: 'Empresa ficticia. Informe con una fila por empleado y columnas inventadas. Claude para redactar la respuesta; la decisión es de personas.',
-        pasos: [
-          ['Persona', 'La propuesta',
-            '«¿Lo subimos a una web pública gratuita, solo con enlace, para que lo vea quien quiera?»',
-            'Antes de decir sí o no, se mira qué hay en el informe y quién debe verlo.'],
-          ['Tú', 'Inventario del contenido (qué datos lleva)',
-            'Columnas del informe: id_empleado, departamento, fecha_alta, salario_bruto, baja_si_no, motivo_baja.\nContiene: datos personales y salariales, fila a fila.\nLectores previstos: equipo de People Analytics y dos directores.',
-            'Con una fila por empleado es dato personal: no sale del entorno de la empresa.'],
-          ['Tú', 'El prompt para Claude (explicación y borrador de respuesta)',
-            'Rol: eres un consultor de seguridad de la información que me ayuda a responder a un compañero de otro departamento.\n\nContexto: un compañero propone subir un informe HTML a una web pública gratuita con acceso «solo con enlace». El informe tiene una fila por empleado con salario y motivo de baja (datos ficticios en este ejemplo). Mi empresa usa HTTPS en todo y una intranet con inicio de sesión corporativo.\n\nTarea:\n1. Explícame en lenguaje llano qué protege HTTPS y qué no en este caso.\n2. Dime qué riesgos tiene publicarlo así (quién podría verlo, qué no podríamos retirar).\n3. Propón dos alternativas: una con un resumen agregado y otra con un sitio interno con identidad.\n4. Redacta una respuesta amable de 6 líneas para el compañero.\n\nFormato: secciones numeradas; sin tecnicismos sin explicar.\nLímites: no afirmes nada sobre normativa concreta; marca lo que debe confirmar el delegado de protección de datos y TI.\nVerificación: al final, lista las tres cosas que yo debería comprobar antes de contestar.',
-            'Lleva rol, contexto, tarea numerada, formato, límites y verificación; Claude no decide por la empresa, ayuda a pensarlo.'],
-          ['Claude', 'La salida (resumida)',
-            '1. HTTPS cifra el trayecto, pero no decide quién abre la página: «solo con enlace» equivale a pública para quien tenga el enlace.\n2. Riesgos: cualquiera con el enlace lo ve y lo reenvía; puede quedar indexado o copiado; no se puede retirar de todos los sitios; datos salariales y de bajas de empleados.\n3. Alternativas: (a) un informe agregado por departamento, sin filas individuales, con mínimos de tamaño de grupo; (b) un sitio interno con inicio de sesión corporativo y permisos por rol.\n4. Borrador de respuesta: «Gracias por la idea. Como el informe tiene datos por persona no podemos publicarlo fuera; te preparo una versión resumida y la dejamos en el sitio interno con acceso por equipo.»\nPor comprobar: qué sitio interno está aprobado; qué grupo mínimo se considera anónimo; si el delegado debe revisarlo.',
-            'Ojo de experto: lo que dice de normativa o de herramientas internas lo confirma TI o el delegado; Claude no conoce tu entorno.'],
-          ['Persona', 'La decisión y el registro',
-            'Decisión: no se publica el detalle. Se crea una versión agregada (departamento, mes, plantilla y bajas; sin grupos de menos de 5 personas) y se aloja en el sitio interno con permisos por equipo.\nResponsable: People Analytics. Revisión: delegado de protección de datos y TI.\nRegistro: fecha, quién decidió y por qué.',
-            'Una decisión de este tipo queda anotada: quién decidió, por qué y qué alternativa se eligió.'],
-        ],
-        clave: 'Se mira primero qué hay en el informe, se usa a Claude para explicar y redactar, y se decide con TI y protección de datos. El candado no autoriza a publicar: lo hace el control de acceso y la decisión sobre qué datos salen.',
-      },
-      dilo: {
-        termino: 'Cifrado en tránsito frente a control de acceso', en: 'encryption in transit vs. access control',
-        define: 'El cifrado en tránsito (HTTPS) protege los datos mientras viajan por la red; el control de acceso decide quién puede ver la página. Son cosas distintas: una web pública con HTTPS sigue siendo pública.',
-        equipo: 'El candado protege el camino, no la puerta: quien tenga el enlace entra igual si la página es pública.',
-        tecnico: 'TLS aporta confidencialidad, integridad y autenticación del servidor en el canal; la autorización (login, roles, SSO) se aplica en la aplicación. Una URL secreta no es un control de acceso.',
-        direccion: 'No publicamos datos personales fuera de entornos con acceso por identidad y aprobación de seguridad y protección de datos; compartimos resúmenes agregados cuando basta.',
-      },
-      comprueba: [
-        { tipo: 'detectar', p: 'Propuestas para compartir un informe. ¿Qué línea es un riesgo?',
-          lineas: [
-            'Resumen agregado por departamento (grupos de 5 o más) en el sitio interno con inicio de sesión.',
-            'Informe por empleado en una web pública gratuita «solo con enlace».',
-            'Panel interno con permisos por rol, revisado por TI.',
-            'Enlace del sitio interno compartido solo con quien tenga permiso en su grupo.',
+      "id": "l1",
+      "titulo": "Quién habla con quién",
+      "minutos": 12,
+      "pantallas": [
+        {
+          "tipo": "idea",
+          "titulo": "Un restaurante te explica la web",
+          "texto": [
+            "Piensa en un restaurante. Te sientas a la mesa y pides un plato. El camarero lleva tu pedido a la cocina. En la cocina lo preparan y el camarero te trae el plato. Si el plato no está en la carta, te lo dice. Tú nunca entras en la cocina.",
+            "Abrir una página es lo mismo. El programa con el que abres páginas (Chrome, Edge, Firefox) es <strong>el navegador</strong> (<em>browser</em>): eres tú sentado a la mesa. La cocina es <strong>el servidor</strong> (<em>server</em>): un ordenador siempre encendido que guarda las páginas y las entrega."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "clasificar",
+            "p": "En la analogía del restaurante, ¿quién es cada cosa?",
+            "cajas": [
+              "Navegador (tú en la mesa)",
+              "Servidor (la cocina)"
+            ],
+            "items": [
+              [
+                "Chrome abierto en tu portátil",
+                0,
+                "Es el programa con el que tú pides las páginas: tú en la mesa."
+              ],
+              [
+                "El ordenador de TI, siempre encendido, que guarda el informe",
+                1,
+                "Guarda y entrega las páginas: es la cocina."
+              ],
+              [
+                "Edge o Firefox",
+                0,
+                "Son otros navegadores: otras formas de sentarte a la mesa."
+              ],
+              [
+                "El equipo que entrega la página a quien la pide",
+                1,
+                "Entregar lo que otros piden es trabajo de la cocina."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "El pedido y el plato",
+          "texto": [
+            "Cada vez que pulsas un enlace, tu navegador hace un pedido: una <strong>petición</strong> (<em>request</em>). El servidor te devuelve el plato: la <strong>respuesta</strong> (<em>response</em>), que es la página. Quien empieza siempre es el navegador: la cocina no sirve platos que nadie ha pedido.",
+            "Una página suele ser un menú entero: el texto, cada imagen y cada estilo llegan como platos distintos, cada uno con su pedido. Por eso a veces una página sale a medias: un plato llegó y otro no."
+          ]
+        },
+        {
+          "tipo": "animacion",
+          "titulo": "Un pedido, paso a paso",
+          "nodos": [
+            [
+              "Navegador",
+              "Tú en la mesa"
+            ],
+            [
+              "Servidor",
+              "La cocina"
+            ],
+            [
+              "Archivos del informe",
+              "La despensa"
+            ]
           ],
-          fallo: 1, porque: 'Datos personales detallados en una web pública: el enlace se reenvía o se filtra, y no se puede retirar de todos los sitios.', arreglo: 'Versión agregada en el sitio interno, con acceso por identidad y la aprobación de TI y del delegado de protección de datos.' },
-        { tipo: 'elegir', p: 'Una web tiene candado de HTTPS. ¿Qué puedes asegurar?',
-          o: [
-            ['Que el trayecto está cifrado y que el servidor es el del dominio; no que el contenido sea fiable ni que esté restringido', true, 'Es exactamente lo que cubre TLS: cifrado, integridad y autenticación del servidor.'],
-            ['Que la web es segura y que sus datos están protegidos', false, 'Una web falsa o pública también puede llevar candado.'],
-            ['Que nadie más puede abrir la página', false, 'El acceso lo decide el login y los permisos, no HTTPS.'],
-          ] },
-        { tipo: 'escenario', p: 'Un director quiere ver el informe de bajas desde el móvil, fuera de la oficina.',
-          datos: [
-            ['Contenido', 'Bajas voluntarias por departamento y mes; sin nombres'],
-            ['Lector', 'Un director, con cuenta corporativa'],
-            ['Sistema', 'Intranet con SSO accesible por VPN o con autenticación multifactor'],
-            ['Alternativa propuesta', 'Enviarle el HTML por correo personal'],
+          "pasos": [
+            [
+              0,
+              1,
+              "Petición: «dame el informe de plantilla de personal»",
+              "El navegador siempre empieza: la cocina espera pedidos."
+            ],
+            [
+              1,
+              2,
+              "El servidor busca lo que necesita",
+              "Como la cocina buscando ingredientes: el informe está guardado en algún sitio del servidor."
+            ],
+            [
+              2,
+              1,
+              "Los archivos llegan a la cocina",
+              "Con los ingredientes en la mano, el servidor puede preparar el plato."
+            ],
+            [
+              1,
+              0,
+              "Respuesta: la página, lista para pintar",
+              "El plato vuelve a tu mesa y el navegador lo muestra en pantalla."
+            ]
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "ordenar",
+            "p": "Ordena lo que ocurre al abrir el informe.",
+            "pasos": [
+              [
+                "Pulsas el enlace en el navegador",
+                "Todo empieza en tu mesa."
+              ],
+              [
+                "El navegador envía la petición al servidor",
+                "El pedido sale hacia la cocina."
+              ],
+              [
+                "El servidor prepara lo que hace falta",
+                "Busca los archivos y los junta."
+              ],
+              [
+                "El servidor devuelve la respuesta",
+                "El plato viaja de vuelta."
+              ],
+              [
+                "El navegador muestra la página",
+                "Tú ves el resultado."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "El idioma común",
+          "texto": [
+            "Navegador y servidor necesitan hablar el mismo idioma. En la web es <strong>HTTP</strong> (<em>HyperText Transfer Protocol</em>), un <strong>protocolo</strong>: un acuerdo sobre cómo se hace un pedido y cómo se contesta. Gracias a él, cualquier navegador puede pedir a cualquier servidor.",
+            "HTTP tiene una peculiaridad: es <strong>sin estado</strong> (<em>stateless</em>). Cada pedido es independiente: la cocina no recuerda que hace un minuto ya pediste. Hay un truco para que te recuerde, y lo verás en la lección 4."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "elegir",
+            "p": "Abres el informe de la intranet y la página sale sin imágenes, con el texto bien. ¿Qué es lo más probable?",
+            "o": [
+              [
+                "Que el servidor no existe",
+                false,
+                "Si no existiera, no habría llegado ni el texto."
+              ],
+              [
+                "Que el pedido principal salió bien y el de las imágenes falló",
+                true,
+                "Una página son varios pedidos: unos platos llegan y otros no."
+              ],
+              [
+                "Que el navegador no sabe hablar el idioma de la web",
+                false,
+                "Si no lo hablara, no habría podido pedir nada."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Dónde lo ves cada día en el trabajo",
+          "texto": [
+            "No hace falta montar una web para que esto te afecte. Todo lo que abres con un enlace sigue el mismo camino: un navegador pide y un servidor responde."
           ],
-          o: [
-            ['Que lo abra en la intranet con su cuenta (SSO) a través de la vía aprobada de acceso remoto', true, 'Acceso por identidad, sin sacar el archivo del entorno de la empresa.'],
-            ['Enviarlo a su correo personal para que lo abra donde quiera', false, 'El archivo sale del control de la empresa y no se puede retirar.'],
-            ['Subirlo a una web pública con un nombre de archivo largo', false, 'Un nombre largo no es control de acceso.'],
+          "visual": {
+            "tipo": "tarjetas",
+            "numeros": false,
+            "items": [
+              [
+                "Un informe en la intranet",
+                "Cada vez que lo abres, tu navegador pide y un servidor de tu empresa contesta."
+              ],
+              [
+                "Una página creada con Claude",
+                "Cuando Claude te da una página que se abre con un enlace, alguien la guarda en un servidor y la entrega."
+              ],
+              [
+                "El panel de análisis",
+                "Si lo abres desde el navegador, es la misma conversación con otro servidor."
+              ],
+              [
+                "Una macro de Excel que consulta datos",
+                "La macro hace el papel del navegador: pide a un servidor y recibe una respuesta."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "prompt",
+          "titulo": "Pedir a Claude que te lo cuente con tu caso",
+          "donde": "chat",
+          "situacion": "Quieres entender cómo llega a tu pantalla un informe que usas cada semana. No hace falta pegar ningún dato: basta con describir qué abres y para qué.",
+          "piezas": [
+            [
+              "Explícame como a alguien que empieza de cero, con la analogía de un restaurante: navegador = yo en la mesa, servidor = cocina, petición = pedido, respuesta = plato.",
+              "Fija el nivel y la analogía. Claude usará tus palabras y no las suyas.",
+              "Recibes una explicación técnica con siglas que no conoces."
+            ],
+            [
+              "Mi caso: abro cada lunes el informe de bajas de mi equipo desde la intranet de mi empresa. No te doy datos: solo describo qué abro.",
+              "Sujeta la explicación a algo que haces de verdad y deja claro que no hay datos personales.",
+              "Obtienes un ejemplo genérico, sin relación con tu trabajo, o te tienta a pegar datos."
+            ],
+            [
+              "Cuéntame el recorrido en seis pasos y di en cada uno quién actúa: yo, el navegador o el servidor.",
+              "Te da un orden y un reparto de papeles, que es lo que luego usas para diagnosticar.",
+              "Un párrafo largo y difuso del que no sacas el orden."
+            ],
+            [
+              "Termina con tres preguntas que yo pueda hacerle a TI para comprobar que lo que me cuentas encaja con mi empresa.",
+              "Claude no conoce tu entorno: las preguntas convierten su explicación en algo que se puede contrastar.",
+              "Das por bueno un recorrido que quizá no coincide con cómo está montada tu empresa."
+            ]
           ],
-          experto: 'Que el informe viaje y se abra siempre bajo identidad corporativa; el dato agregado reduce el riesgo, pero no sustituye al control de acceso.' },
-      ],
-      llevate: 'HTTPS protege el trayecto, no la puerta. Una cookie de sesión es una llave: no se comparte. Los datos personales no van a una web pública; se comparte lo agregado y en un entorno con acceso por identidad.',
+          "descartado": [
+            [
+              "«¿Cómo funciona internet?»",
+              "Demasiado amplio: recibes un resumen enciclopédico sin utilidad."
+            ],
+            [
+              "Pegar el informe para que lo explique",
+              "No hace falta: la explicación no depende de los datos y evitas exponer información de personas."
+            ]
+          ],
+          "verifica": [
+            "Cada paso nombra quién actúa y cuadra con el pedido y el plato.",
+            "No aparece ningún término técnico sin explicar.",
+            "Las tres preguntas finales son algo que TI puede responder."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "escenario",
+            "p": "RR. HH. · Un compañero te escribe: «el informe de bajas no carga». ¿Qué haces primero?",
+            "datos": [
+              [
+                "Aviso",
+                "«No carga», sin más datos"
+              ],
+              [
+                "Informe",
+                "Una página interna con el resumen de bajas"
+              ],
+              [
+                "Quién lo ve",
+                "No lo sabes: quizá solo él"
+              ]
+            ],
+            "o": [
+              [
+                "Decirle que reinicie el portátil",
+                false,
+                "Es un remedio al azar: no sabes si el problema está en su mesa o en la cocina."
+              ],
+              [
+                "Avisar a TI de que el servidor está caído",
+                false,
+                "Aún no sabes si es el servidor, la dirección o sus permisos."
+              ],
+              [
+                "Pedirle la dirección exacta, qué ve en pantalla y si le falla a más gente",
+                true,
+                "Con eso sabes si el pedido salió, a qué cocina llegó y qué contestó. Sin datos solo hay suposiciones."
+              ]
+            ],
+            "experto": "Antes de diagnosticar se pide lo real: dirección, lo que se ve y a quién afecta. Es el primer hábito de quien sabe de esto."
+          }
+        }
+      ]
     },
     {
-      id: 's4', corto: 'Con Claude', minutos: 11,
-      titulo: 'Pedir a Claude que te explique un error de red',
-      pregunta: '¿Cómo usas a Claude para entender un error sin enseñarle lo que no debe y sin fiarte a ciegas?',
-      problema: 'Tienes la URL y el código del error y quieres que Claude te ayude a decidir qué hacer y qué decir a TI. Hay que dárselo bien, sin datos sensibles, y comprobar lo que responde.',
-      idea: [
-        'Claude puede <strong>traducir un error a lenguaje llano</strong> y proponer qué comprobar, si le das lo real: la URL (con los datos sensibles ocultos), el código de estado, el mensaje exacto, qué hacías y desde dónde. Con eso puede ordenar las hipótesis (¿permisos?, ¿ruta?, ¿servidor?) y redactar el mensaje a TI. Lo que no puede hacer es <strong>ver tu red ni tu servidor</strong>: sus respuestas son hipótesis que se comprueban.',
-        'Antes de pegar nada, <strong>limpia</strong>: quita contraseñas, claves, identificadores de sesión (cookies), nombres de empleados y direcciones internas que no hagan falta, y sustituye lo sensible por marcadores como <code>[USUARIO]</code> o <code>[DOMINIO_INTERNO]</code>. Nunca pegues el contenido de una cabecera <code>Cookie</code> ni un token: son llaves. Y trabaja con el Claude que tu empresa ha aprobado para los datos que manejas.',
-      ],
-      porDentro: [
-        'Lo que copias de un error para pedir ayuda viaja con él. Las herramientas de desarrollo del navegador muestran las cabeceras de cada petición, y ahí pueden aparecer <strong>cookies de sesión</strong> o <strong>tokens</strong>: quien los tiene puede entrar como tú mientras sigan vigentes. Por eso a Claude se le pasa la dirección sin datos personales, el código de estado y el mensaje de error, nunca las cabeceras completas.',
-        'Un buen diagnóstico separa tres preguntas: ¿llega mi petición al servidor? (si no hay código de estado, el problema está antes: red, DNS o proxy), ¿qué me responde? (el código de estado) y ¿qué significa en este sistema? (eso lo sabe TI). Claude te ayuda con las dos primeras; la tercera se confirma con quien lo administra.',
-      ],
-      ejemplo: { tipo: 'resuelto',
-        titulo: 'Finanzas y mercados: una página de cotizaciones que da 429',
-        situacion: 'Un analista de mercados lanza una macro que consulta cada segundo una página de datos de cotizaciones y empieza a recibir 429. Datos y dominio inventados.',
-        decisiones: [
-          ['¿Qué significa el 429?', 'Que ha enviado demasiadas peticiones en un tiempo dado: el servicio aplica un límite de tasa. No es un fallo del servidor ni de su cuenta.'],
-          ['¿Qué se prueba?', 'Espaciar las peticiones, no repetir el mismo pedido mientras hay error, y mirar si la respuesta indica cuándo reintentar (hay servicios que lo hacen con la cabecera Retry-After).'],
-          ['¿Qué se le pregunta a Claude?', 'Qué indica el código, qué hipótesis hay y cómo reducir la frecuencia, sin darle la clave del servicio.'],
-          ['¿Qué se verifica?', 'Contra la documentación del servicio: su límite real. Claude no lo conoce de memoria y no debe inventarlo.'],
-        ],
-        resultado: { nombre: 'Prompt de diagnóstico con datos protegidos', texto: 'Eres un ingeniero de redes que me ayuda a entender un error. No tengo acceso al servidor.\n\nContexto: mi macro consulta una página de cotizaciones cada segundo. Desde hace diez minutos recibo el código 429.\nURL (sustituida): https://[DOMINIO]/cotizaciones?valor=[TICKER]\nPetición: GET · Código: 429 · Hora: [HH:MM]\nHe quitado claves y cookies; no pegues datos sensibles en tu respuesta.\n\nTarea: (1) explica qué significa el 429 en dos frases; (2) ordena las causas más probables; (3) dime qué cambios puedo probar (frecuencia, reintentos); (4) dime qué debo comprobar en la documentación del servicio.\nFormato: lista numerada; marca como [HIPÓTESIS] lo que no puedas saber.\nVerificación: no inventes límites ni cabeceras del servicio.' },
-        clave: 'Código, URL limpia, qué hacías y pide hipótesis ordenadas y marcadas. Lo que dice sobre el servicio concreto, a la documentación.' },
-      dilo: {
-        termino: 'Límite de tasa', en: 'rate limit',
-        define: 'Tope de peticiones que un servicio acepta en un tiempo dado; al superarlo responde con un 429 «Too Many Requests».',
-        equipo: 'El servicio nos pone un tope de consultas por minuto; si lo pasamos, nos frena con un 429 y hay que espaciarlas.',
-        tecnico: 'Rate limiting: 429 con posible cabecera Retry-After; solución con retroceso exponencial (backoff), caché y peticiones por lotes. Se verá con APIs en 13.3.',
-        direccion: 'Los servicios externos limitan el uso; lo planificamos para que los informes automáticos no se paren.',
-      },
-      comprueba: [
-        { tipo: 'mejorar', p: 'Mejora este mensaje a Claude sobre un error.',
-          original: 'Me da un error al abrir la web del informe, ¿qué hago?',
-          modelo: 'Eres un ingeniero de soporte que me ayuda a entender un error. No ves mi red.\nContexto: al abrir https://[DOMINIO_INTERNO]/informes/plantilla.html desde la red de la oficina sale 403. Hace una semana funcionaba. Soy [ROL], con cuenta corporativa. He quitado cookies, claves y nombres.\nTarea: (1) explica el 403 en dos frases; (2) causas probables ordenadas; (3) qué debo preguntar a TI; (4) un mensaje a TI de 5 líneas.\nFormato: lista numerada; marca como [HIPÓTESIS] lo que no puedas saber.\nLímite: no inventes la configuración de mi empresa.',
-          mira: [
-            'La URL y el código, en lugar de «un error».',
-            'Qué cambió y desde dónde se abre.',
-            'Datos sensibles sustituidos por marcadores.',
-            'Hipótesis marcadas y qué preguntar a TI.',
-          ] },
-      ],
-      llevate: 'Claude explica el error y ordena hipótesis si le das URL limpia, código y contexto; tú proteges lo sensible y compruebas lo que dice con TI o con la documentación.',
+      "id": "l2",
+      "titulo": "La dirección: URL y DNS",
+      "minutos": 14,
+      "pantallas": [
+        {
+          "tipo": "idea",
+          "titulo": "La dirección completa del plato",
+          "texto": [
+            "Para que el pedido llegue a la cocina correcta hace falta una dirección completa. Se llama <strong>URL</strong> (<em>Uniform Resource Locator</em>) y la ves en la barra de arriba de tu navegador.",
+            "Parece un galimatías, pero se lee de izquierda a derecha, como una dirección postal: de lo general a lo concreto. Vamos a trocearla."
+          ]
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Los tres primeros trozos",
+          "texto": [
+            "Una URL tiene cinco trozos. El primero es el <strong>esquema</strong>: el idioma del pedido. Casi siempre es <strong>HTTPS</strong>, la versión protegida de HTTP; la lección 4 explica hasta dónde llega esa protección.",
+            "El segundo es el <strong>dominio</strong>: el nombre de la cocina, como <code>informes.tuempresa.com</code>. El tercero es la <strong>ruta</strong>: qué plato pides dentro de esa cocina, igual que una carpeta y un archivo."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "clasificar",
+            "p": "¿Qué trozo de la dirección es cada fragmento?",
+            "cajas": [
+              "Esquema",
+              "Dominio",
+              "Ruta"
+            ],
+            "items": [
+              [
+                "https",
+                0,
+                "Dice con qué idioma se hace el pedido."
+              ],
+              [
+                "informes.tuempresa.com",
+                1,
+                "Es el nombre de la cocina a la que va el pedido."
+              ],
+              [
+                "/plantilla/resumen",
+                2,
+                "Dice qué plato concreto pides dentro de esa cocina."
+              ],
+              [
+                "rrhh.tuempresa.com",
+                1,
+                "Otro nombre de cocina: cambia el dominio, no la ruta."
+              ],
+              [
+                "/rrhh/organigrama.html",
+                2,
+                "Carpeta y archivo dentro de la cocina: es una ruta."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Los dos últimos trozos, opcionales",
+          "texto": [
+            "Los <strong>parámetros</strong> empiezan con <code>?</code> y son detalles del pedido, como «sin cebolla». Por ejemplo, <code>?anio=2026</code> pide el año 2026. Van en pares nombre=valor, y si hay varios se separan con <code>&amp;</code>.",
+            "El <strong>ancla</strong> empieza con <code>#</code> y señala un punto de la página, como ir directo a un capítulo. Se queda en tu navegador: no viaja a la cocina."
+          ]
+        },
+        {
+          "tipo": "desglose",
+          "titulo": "Una dirección por dentro",
+          "intro": "Dirección inventada, estructura real. Al unir los cinco fragmentos sale la dirección completa.",
+          "partes": [
+            [
+              "https://",
+              "Esquema",
+              "El idioma del pedido: HTTP con protección."
+            ],
+            [
+              "informes.tuempresa.com",
+              "Dominio",
+              "El nombre de la cocina; en una empresa suele llevar su nombre."
+            ],
+            [
+              "/plantilla/resumen",
+              "Ruta",
+              "El plato: la carpeta «plantilla» y la página «resumen»."
+            ],
+            [
+              "?anio=2026",
+              "Parámetros",
+              "Detalle del pedido: año 2026."
+            ],
+            [
+              "#bajas",
+              "Ancla",
+              "Salta a la parte «bajas» de la página; no se envía al servidor."
+            ]
+          ]
+        },
+        {
+          "tipo": "captura",
+          "id": "web-mdn-url",
+          "titulo": "Así lo documenta MDN",
+          "pie": "MDN muestra la misma anatomía de una URL con un ejemplo. Compara sus trozos con los que acabas de ver; la documentación usa nombres en inglés.",
+          "fuente": {
+            "nombre": "MDN · What is a URL?",
+            "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL"
+          },
+          "marcas": [
+            [
+              3.9,
+              66,
+              "Esquema (scheme): http o https. Dice cómo se habla con la cocina; https es la versión cifrada."
+            ],
+            [
+              16.2,
+              66,
+              "Dominio (domain name): el nombre del restaurante. En dos pantallas verás cómo se encuentra su dirección real."
+            ],
+            [
+              37.3,
+              66,
+              "Ruta (path): el plato concreto dentro de la carta."
+            ],
+            [
+              58.5,
+              66,
+              "Parámetros: detalles del pedido, en parejas clave=valor separadas por &."
+            ],
+            [
+              84.2,
+              66,
+              "Ancla (anchor): el sitio de la página al que saltar. Se queda en tu navegador: nunca llega al servidor."
+            ]
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "elegir",
+            "p": "Abres https://informes.tuempresa.com/plantilla/resumen?anio=2026#bajas. ¿Qué parte NO llega a la cocina?",
+            "o": [
+              [
+                "#bajas",
+                true,
+                "El ancla solo sirve para que el navegador salte a un punto de la página."
+              ],
+              [
+                "?anio=2026",
+                false,
+                "Los parámetros sí viajan: son detalles del pedido."
+              ],
+              [
+                "/plantilla/resumen",
+                false,
+                "La ruta sí viaja: es lo que pides."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "La guía telefónica: el DNS",
+          "texto": [
+            "El navegador tiene el nombre de la cocina, pero para llegar necesita su número, igual que en una guía telefónica. Esa guía es el <strong>DNS</strong> (<em>Domain Name System</em>): traduce <code>informes.tuempresa.com</code> en una <strong>dirección IP</strong>, el número con el que se localiza al servidor.",
+            "Sin esa guía tendrías que aprenderte números. Y si la guía falla, el pedido ni sale: la web «no carga» aunque la cocina esté abierta."
+          ]
+        },
+        {
+          "tipo": "animacion",
+          "titulo": "Antes del pedido, la guía",
+          "nodos": [
+            [
+              "Navegador",
+              "Tú en la mesa"
+            ],
+            [
+              "DNS",
+              "La guía telefónica"
+            ],
+            [
+              "Servidor",
+              "La cocina"
+            ]
+          ],
+          "pasos": [
+            [
+              0,
+              1,
+              "¿Qué número tiene informes.tuempresa.com?",
+              "El navegador solo conoce el nombre; necesita el número."
+            ],
+            [
+              1,
+              0,
+              "Es el 203.0.113.25 (número inventado)",
+              "La guía devuelve la dirección IP del servidor."
+            ],
+            [
+              0,
+              2,
+              "Petición al servidor con ese número",
+              "Ahora sí: el pedido va a la cocina."
+            ],
+            [
+              2,
+              0,
+              "Respuesta: la página",
+              "El plato vuelve a tu mesa."
+            ]
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "escenario",
+            "p": "Consultoría · Un cliente te da la dirección de su panel interno. En tu portátil sale «no se encuentra la dirección del servidor»; en el portátil del cliente abre bien.",
+            "datos": [
+              [
+                "Dirección",
+                "https://panel.cliente-ficticio.example/ventas"
+              ],
+              [
+                "En tu portátil",
+                "Mensaje de dirección no encontrada, desde casa"
+              ],
+              [
+                "En el del cliente",
+                "Abre bien, dentro de su oficina"
+              ],
+              [
+                "Dudas",
+                "Nadie ha tocado el panel"
+              ]
+            ],
+            "o": [
+              [
+                "Pedir que reinicien el servidor del panel",
+                false,
+                "En la oficina funciona: el servidor está bien. El fallo es llegar a él."
+              ],
+              [
+                "Probar cinco veces más desde casa hasta que cargue",
+                false,
+                "Si la guía no conoce el nombre, repetir el pedido no lo arregla."
+              ],
+              [
+                "Preguntar a TI del cliente si ese nombre solo se resuelve dentro de su red y si necesitas conexión VPN",
+                true,
+                "Muchos nombres internos solo existen para la guía de dentro de la oficina; fuera, nadie sabe su número."
+              ]
+            ],
+            "experto": "Distingo «no encuentro la cocina» (nombre y guía) de «la cocina responde mal» (la nota con un número). Aquí el fallo está antes del pedido."
+          }
+        }
+      ]
     },
+    {
+      "id": "l3",
+      "titulo": "Cuando algo falla: códigos de estado",
+      "minutos": 15,
+      "pantallas": [
+        {
+          "tipo": "idea",
+          "titulo": "El plato llega con una nota",
+          "texto": [
+            "Cada plato llega con una nota pegada: el <strong>código de estado</strong> (<em>status code</em>). Es un número de tres cifras con el que el servidor resume cómo ha ido el pedido.",
+            "La primera cifra ya dice quién tiene el problema. No hace falta memorizar cientos de códigos: con cuatro familias y ocho códigos te orientas."
+          ],
+          "visual": {
+            "tipo": "tabla",
+            "cab": [
+              "Empieza por",
+              "Significa",
+              "Quién mira"
+            ],
+            "filas": [
+              [
+                "2",
+                "Salió bien",
+                "Nadie"
+              ],
+              [
+                "3",
+                "Te mandan a otra dirección",
+                "Nadie, o tú: actualizar el enlace"
+              ],
+              [
+                "4",
+                "El pedido tiene un problema: dirección o permisos",
+                "Tú o el responsable del informe"
+              ],
+              [
+                "5",
+                "Falla la cocina",
+                "TI"
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "clasificar",
+            "p": "¿Quién tiene, a priori, el problema?",
+            "cajas": [
+              "El pedido o los permisos (4xx)",
+              "La cocina (5xx)",
+              "No es un fallo (2xx o 3xx)"
+            ],
+            "items": [
+              [
+                "Sale 403 al abrir el informe con tu usuario",
+                0,
+                "Empieza por 4: el pedido o tus permisos."
+              ],
+              [
+                "Sale 500 a todo el equipo desde hace una hora",
+                1,
+                "Empieza por 5: falla la cocina y lo mira TI."
+              ],
+              [
+                "Sale 301 al entrar con la dirección antigua",
+                2,
+                "Empieza por 3: te llevan a la dirección nueva."
+              ],
+              [
+                "Sale 200 y ves la página",
+                2,
+                "Empieza por 2: salió bien."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Los que no asustan y los del portero",
+          "texto": [
+            "<code>200</code> es «aquí tienes tu plato». <code>301</code> es una <strong>redirección</strong>: la cocina se ha mudado y tu navegador te lleva solo a la dirección nueva. No es un fallo; solo toca actualizar el enlace que guardaste.",
+            "<code>401</code> y <code>403</code> son los del portero. En el 401 no sabe quién eres y te pide identificarte. En el 403 sí te conoce, pero no tienes permiso para esa mesa."
+          ],
+          "visual": {
+            "tipo": "tabla",
+            "cab": [
+              "Código",
+              "Qué quiere decir",
+              "Qué haces"
+            ],
+            "filas": [
+              [
+                "200",
+                "Salió bien",
+                "Nada; si la página sale rara, mira otro navegador"
+              ],
+              [
+                "301",
+                "Dirección cambiada para siempre",
+                "Guarda la nueva"
+              ],
+              [
+                "401",
+                "No sé quién eres",
+                "Identifícate con tu cuenta"
+              ],
+              [
+                "403",
+                "Te conozco, no puedes pasar",
+                "Pide acceso al responsable"
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "404 y los de la cocina",
+          "texto": [
+            "<code>404</code> es «no encuentro ese plato»: la ruta no existe o se movió. A veces un servidor contesta 404 en vez de 403 para no revelar que el plato existe: un 404 en una página interna que debería estar puede ser un problema de permisos.",
+            "<code>429</code> es «demasiados pedidos seguidos»: un <strong>límite de tasa</strong> (<em>rate limit</em>). <code>500</code> es «algo ha fallado dentro de la cocina», sin más detalle. <code>503</code> es «cocina cerrada un rato», por mantenimiento o exceso de gente."
+          ],
+          "visual": {
+            "tipo": "tabla",
+            "cab": [
+              "Código",
+              "Qué quiere decir",
+              "Qué haces"
+            ],
+            "filas": [
+              [
+                "404",
+                "No encuentro ese plato",
+                "Revisa la ruta; si debería existir, pregunta a TI"
+              ],
+              [
+                "429",
+                "Demasiados pedidos",
+                "Espera y espacia los pedidos"
+              ],
+              [
+                "500",
+                "Fallo dentro de la cocina",
+                "Avisa a TI con dirección, código y hora"
+              ],
+              [
+                "503",
+                "Cocina cerrada un rato",
+                "Espera y reintenta; si dura, a TI"
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "captura",
+          "id": "web-github-404",
+          "titulo": "Un 404 real",
+          "pie": "GitHub enseña su propia página 404: el servidor funciona perfectamente y te dice que ese plato no está en la carta. Muchas webs personalizan esta pantalla, pero el código que recibe el navegador sigue siendo 404.",
+          "fuente": {
+            "nombre": "GitHub · página 404",
+            "url": "https://github.com/esta-pagina-no-existe-academia/informe-plantilla"
+          },
+          "marcas": [
+            [
+              28,
+              27,
+              "El código 404: el servidor funciona y te responde, pero esa dirección no existe… o no quiere decirte que existe."
+            ],
+            [
+              28,
+              48,
+              "El mensaje es para personas; el código, para el navegador. Una página bonita sigue siendo un 404."
+            ],
+            [
+              46,
+              86,
+              "Una buena página de error ofrece salida: buscar o volver al inicio."
+            ]
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "clasificar",
+            "p": "¿Qué haces con cada código?",
+            "cajas": [
+              "Pides acceso al responsable",
+              "Revisas la dirección",
+              "Esperas y reintentas",
+              "Avisas a TI con datos"
+            ],
+            "items": [
+              [
+                "403 al abrir el informe",
+                0,
+                "Te conocen pero no tienes permiso: se pide al responsable del informe."
+              ],
+              [
+                "404 en un enlace guardado hace meses",
+                1,
+                "Quizá la ruta se movió o se borró."
+              ],
+              [
+                "503 un lunes por la mañana",
+                2,
+                "Cocina cerrada un rato: espera y reintenta, sin insistir cada segundo."
+              ],
+              [
+                "500 que no se quita",
+                3,
+                "Falla dentro de la cocina: solo TI puede mirar dentro."
+              ],
+              [
+                "429 al lanzar muchas consultas seguidas",
+                2,
+                "Demasiados pedidos: espacia los pedidos y espera."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "profesional",
+          "titulo": "Cómo lo mira un técnico: la pestaña Red",
+          "texto": [
+            "Cuando un técnico oye «la página no carga», no adivina. Abre las herramientas de desarrollo del navegador (suele bastar la tecla F12) y entra en la pestaña <strong>Red</strong> (<em>Network</em>). Ahí aparece una línea por cada pedido que ha hecho la página, con su nombre y su código.",
+            "Recarga la página con esa pestaña abierta y busca las líneas con códigos 4xx o 5xx. Si falla solo una imagen, verás un 404 en esa línea y no en la principal. Esa línea es justo lo que TI necesita: dirección, código y hora."
+          ],
+          "fuente": {
+            "nombre": "Chrome for Developers · Network",
+            "url": "https://developer.chrome.com/docs/devtools/network",
+            "oficial": true
+          },
+          "aprende": [
+            "Cada línea de la pestaña Red es un pedido; la página principal es solo uno de ellos.",
+            "Una línea con 404 o 500 te dice qué pedido falló, no solo que «algo falla».",
+            "No hace falta ser técnico para copiar la dirección y el código de la línea que falla."
+          ]
+        },
+        {
+          "tipo": "captura",
+          "id": "web-devtools-red",
+          "titulo": "La pestaña Red del navegador",
+          "pie": "Cada fila es un pedido. Busca la columna de estado: ahí está el código de cada uno. Las filas en rojo suelen ser las que han fallado.",
+          "fuente": {
+            "nombre": "Chrome for Developers · Network",
+            "url": "https://developer.chrome.com/docs/devtools/network"
+          },
+          "marcas": [
+            [
+              9,
+              57,
+              "Cada fila es un pedido: para montar una sola página el navegador hizo 5."
+            ],
+            [
+              42.5,
+              57,
+              "Status: el código de estado de cada pedido (200 = bien; 304 = «no ha cambiado, usa tu copia»)."
+            ],
+            [
+              13.5,
+              74.5,
+              "En rojo, el pedido que falló: aquí empieza un diagnóstico."
+            ],
+            [
+              10.5,
+              86,
+              "Resumen: cuántos pedidos, cuánto se ha descargado y cuánto ha tardado."
+            ]
+          ]
+        },
+        {
+          "tipo": "prompt",
+          "titulo": "Diagnosticar un error y saber qué pedir a TI",
+          "donde": "chat",
+          "situacion": "Tienes la dirección, el código y la hora de un error, y quieres que Claude te ayude a entenderlo y a redactar el aviso a TI. Claude no ve tu red: todo lo que diga es una hipótesis.",
+          "piezas": [
+            [
+              "Eres un técnico de soporte web que me ayuda a entender un error. No ves mi red ni el servidor, así que marca como [HIPÓTESIS] lo que no puedas saber.",
+              "Fija el papel y avisa de lo que Claude no puede ver.",
+              "Claude responde con aplomo como si hubiera mirado tu servidor, y te fías de algo inventado."
+            ],
+            [
+              "CONTEXTO:\n- Dirección (lo sensible, sustituido por marcadores): [https://[DOMINIO_INTERNO]/informes/plantilla]\n- Qué hacía: [abrir el informe desde un favorito]\n- Qué ha pasado: código [403] y mensaje exacto «[texto]»\n- Hora y desde dónde: [HH:MM] · [oficina / VPN / casa]\n- Qué ha cambiado: [funcionaba hasta el [día]]\n- A quién más le pasa: [solo a mí / a mi equipo]",
+              "Es lo que un técnico preguntaría primero. Con ello Claude descarta causas.",
+              "Recibes una lista genérica de «posibles causas de un error web», imposible de usar."
+            ],
+            [
+              "TAREA:\n1. Explica el código en dos frases, sin tecnicismos.\n2. Ordena las causas más probables, de más a menos.\n3. Dime qué compruebo yo y qué debe comprobar TI.\n4. Redacta un mensaje a TI de cinco líneas con los datos anteriores.",
+              "Separa entender, priorizar, repartir quién hace qué y comunicar.",
+              "Obtienes solo una explicación y sigues sin saber qué decir a TI."
+            ],
+            [
+              "LÍMITES: no inventes la configuración de mi empresa ni límites de ningún servicio. Si te falta un dato, dime qué pedir.",
+              "Frena las respuestas inventadas sobre un entorno que Claude no conoce.",
+              "Rellena huecos con suposiciones sobre tu empresa, que parecen hechos."
+            ],
+            [
+              "VERIFICACIÓN: al final, dame las tres comprobaciones que haría antes de fiarme de tu diagnóstico.",
+              "Te devuelve un plan para contrastar la respuesta con lo real.",
+              "Te quedas con un texto convincente que no sabes cómo comprobar."
+            ]
+          ],
+          "descartado": [
+            [
+              "Preguntar solo «¿qué es un 403?»",
+              "Recibes la definición de un manual, no un diagnóstico de tu caso."
+            ],
+            [
+              "Pegar la captura entera de las herramientas de desarrollo",
+              "Puede incluir datos de acceso que no hacen falta y que no debes compartir."
+            ],
+            [
+              "Pedirle que «arregle» el error",
+              "Claude no ve tu red ni el servidor: no puede arreglar nada, solo ordenar hipótesis."
+            ]
+          ],
+          "verifica": [
+            "El código que cita Claude coincide con el que ves en pantalla.",
+            "Cada causa viene marcada como hipótesis o con algo que puedes comprobar.",
+            "El mensaje a TI lleva dirección, código, hora y una pregunta concreta.",
+            "No has pegado claves, contraseñas ni nombres de empleados."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "escenario",
+            "p": "Consultoría · Trabajas en la oficina de un cliente. Su panel de informes da 500 a todo el equipo desde hace una hora.",
+            "datos": [
+              [
+                "Código",
+                "500"
+              ],
+              [
+                "Desde cuándo",
+                "Hace una hora, a las 10:15"
+              ],
+              [
+                "Quién lo sufre",
+                "Todo el equipo de análisis"
+              ],
+              [
+                "Propuesta de un compañero",
+                "Reinstalar el navegador en cada portátil"
+              ]
+            ],
+            "o": [
+              [
+                "Reinstalar el navegador en cada portátil",
+                false,
+                "El pedido llega y la cocina falla: el navegador no tiene nada que ver."
+              ],
+              [
+                "Enviar a TI la dirección, el código, la hora y a quién afecta, y esperar su diagnóstico",
+                true,
+                "Un 500 es un fallo dentro de la cocina: solo quien administra el servidor puede mirarlo."
+              ],
+              [
+                "Pedir acceso al responsable del informe",
+                false,
+                "Eso se haría con un 403. Un 500 no es de permisos."
+              ]
+            ],
+            "experto": "Leo la primera cifra antes de actuar: 5 es de la cocina. Mi parte es dar a TI datos para que busque, no probar remedios al azar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "titulo": "HTTPS, cookies y dónde NO publicar datos",
+      "minutos": 14,
+      "pantallas": [
+        {
+          "tipo": "idea",
+          "titulo": "Cómo te reconoce la cocina",
+          "texto": [
+            "Recuerda: la cocina no se acuerda de ti de un pedido a otro. Entonces, ¿cómo sabe la intranet que eres tú sin pedirte la contraseña en cada página? Con una <strong>cookie</strong>: un pequeño dato que el servidor te da y que tu navegador devuelve en cada pedido, como el número de tu mesa.",
+            "Cuando inicias sesión, la cookie suele guardar solo un número: un identificador de <strong>sesión</strong>. Los datos viven en el servidor; en la cookie solo viaja ese número."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "elegir",
+            "p": "Alguien copia el número de mesa (la cookie) de tu sesión abierta en la intranet. ¿Qué puede hacer?",
+            "o": [
+              [
+                "Entrar como si fuera tú mientras esa sesión siga activa",
+                true,
+                "El servidor no sabe quién es: solo ve el número. Por eso la cookie es como una llave y no se comparte."
+              ],
+              [
+                "Nada, porque no conoce tu contraseña",
+                false,
+                "No hace falta la contraseña: el número de mesa ya demuestra que eres tú."
+              ],
+              [
+                "Ver tu contraseña",
+                false,
+                "La cookie no la contiene; pero con ella puede actuar como tú."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Qué hace el candado",
+          "texto": [
+            "El candado de tu navegador indica que el pedido y el plato viajan <strong>cifrados</strong>: convertidos en un texto ilegible para quien los intercepte, como un sobre cerrado en el pasillo. Lo hace una capa llamada <strong>TLS</strong> (<em>Transport Layer Security</em>); HTTPS es HTTP más TLS.",
+            "Además, un certificado demuestra que la cocina es la del nombre que escribiste y no una impostora. En resumen: el candado protege el trayecto entre tu mesa y la cocina."
+          ]
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Lo que el candado NO hace",
+          "texto": [
+            "El candado protege el camino, no la puerta. No decide quién puede sentarse a pedir: eso lo decide el <strong>control de acceso</strong>, es decir, iniciar sesión y tener permisos. Una página pública con candado sigue siendo pública.",
+            "Tampoco dice que el sitio sea de fiar: una web falsa también puede llevar candado. Dice «esta conversación va protegida», no «este sitio es honesto»."
+          ],
+          "visual": {
+            "tipo": "tabla",
+            "cab": [
+              "Pieza",
+              "Protege",
+              "No protege"
+            ],
+            "filas": [
+              [
+                "El candado (HTTPS)",
+                "El trayecto: nadie lo lee por el camino",
+                "Quién puede abrir la página"
+              ],
+              [
+                "Iniciar sesión y permisos",
+                "Quién ve qué",
+                "El trayecto, si va sin proteger"
+              ],
+              [
+                "La cookie de sesión",
+                "Recuerda quién eres",
+                "Nada: si la roban, entran como tú"
+              ],
+              [
+                "«Solo con enlace»",
+                "Nada",
+                "No es control de acceso"
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "elegir",
+            "p": "Una página tiene candado. ¿Qué puedes asegurar?",
+            "o": [
+              [
+                "Que el trayecto va protegido y que la cocina es la del nombre de la dirección; no que el contenido sea fiable ni que esté restringido",
+                true,
+                "Es exactamente lo que cubre TLS con el certificado."
+              ],
+              [
+                "Que la página es segura y sus datos están protegidos",
+                false,
+                "Una web falsa o pública también puede llevar candado."
+              ],
+              [
+                "Que nadie más puede abrir la página",
+                false,
+                "Eso lo decide el control de acceso, no el candado."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Un enlace secreto no es control de acceso",
+          "texto": [
+            "Algunas herramientas permiten compartir «con quien tenga el enlace». Es como dejar la llave de la cocina en la puerta con una nota: quien la encuentre entra. El enlace se reenvía, se copia a un chat o se queda en un historial.",
+            "Si en esa página hay un informe con una fila por empleado, puedes provocar una <strong>brecha de datos</strong>: datos de personas que acaban donde no deben y que no puedes retirar de todos los sitios. Vale para un HTML subido a una web o para una página que te ha creado Claude."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "escenario",
+            "p": "Finanzas · Claude te ha creado una página con las nóminas de cuarenta personas y te dice que puedes compartirla con un enlace. Un compañero de otro departamento te la pide para su reunión.",
+            "datos": [
+              [
+                "Contenido",
+                "Nombre, puesto y salario de cada persona"
+              ],
+              [
+                "Opción de compartir",
+                "Cualquiera con el enlace puede abrirla"
+              ],
+              [
+                "Lector previsto",
+                "Un compañero de otro departamento"
+              ],
+              [
+                "Prisa",
+                "La reunión es en una hora"
+              ]
+            ],
+            "o": [
+              [
+                "Compartir el enlace solo con él por mensaje privado",
+                false,
+                "El enlace se puede reenviar o filtrar: quien lo tenga entra, y no se puede retirar."
+              ],
+              [
+                "Compartirlo y borrar el enlace después de la reunión",
+                false,
+                "Mientras estuvo activo cualquiera pudo copiarlo; borrar no deshace lo que ya se haya visto."
+              ],
+              [
+                "No compartir el detalle: preparar una versión con totales por grupo y publicarla donde haya acceso con identidad, aprobada por TI y protección de datos",
+                true,
+                "Quita la causa del riesgo (datos de personas) y pone el control de acceso donde debe estar."
+              ]
+            ],
+            "experto": "La prisa no cambia la regla: el detalle por persona no sale del entorno controlado. Un resumen sirve casi siempre para la reunión."
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "La alternativa: datos agregados",
+          "texto": [
+            "La salida suele ser publicar <strong>datos agregados</strong>: totales por grupo (departamento y mes), sin una fila por persona. Para que nadie pueda deducir de quién se habla, se fija un <strong>umbral mínimo</strong>: si un grupo tiene menos de, por ejemplo, 5 personas, no se muestra su cifra.",
+            "Y esa versión se aloja en un sitio interno con inicio de sesión de la empresa. Antes de publicar, se pregunta: ¿hace falta el detalle?, ¿quién lo verá?, ¿lo han aprobado TI y la persona responsable de protección de datos? El valor del umbral lo fija tu empresa."
+          ]
+        },
+        {
+          "tipo": "prompt",
+          "titulo": "Construir una página interna con datos agregados",
+          "donde": "agente",
+          "situacion": "Pides a un agente (Claude Code, la versión de Claude que trabaja sobre los archivos de un proyecto; se estudia en el bloque 5) que construya la página interna del informe de plantilla. Parte de un archivo de datos ya agregado y ficticio. Un README es el archivo de instrucciones del proyecto: qué hace, cómo se actualiza y qué no se debe tocar.",
+          "piezas": [
+            [
+              "Eres un desarrollador web cuidadoso. Construye una página interna con el informe mensual de plantilla de mi equipo. Parte de datos/plantilla-agregada.csv (columnas: departamento, mes, plantilla, altas, bajas). Antes de escribir código, enséñame el plan en cinco líneas y espera mi visto bueno.",
+              "Fija el encargo, la entrada exacta y obliga a un plan antes de tocar archivos.",
+              "El agente empieza a construir con supuestos propios, y hay que deshacer lo que salga mal."
+            ],
+            [
+              "STACK: solo HTML, CSS y JavaScript sin frameworks. Nada de recursos externos: ni librerías desde internet, ni fuentes web, ni analítica. La página debe funcionar abriendo el archivo index.html.",
+              "Una página sin recursos externos no envía ningún dato fuera y es fácil de revisar por TI.",
+              "Aparecen librerías cargadas desde internet y piezas que no controlas ni entiendes."
+            ],
+            [
+              "PRIVACIDAD: muestra solo datos agregados. Si un grupo tiene menos de 5 personas, escribe «dato no disponible» en lugar de la cifra. Si el CSV trae columnas que identifiquen a alguien (id, nombre, fecha de nacimiento, salario individual), detente y avísame.",
+              "El umbral mínimo evita deducir personas; la parada a tiempo evita que entren datos que no deben.",
+              "La página sale con un detalle que permite saber de quién se habla."
+            ],
+            [
+              "ACCESIBILIDAD: tabla con cabeceras, textos con contraste suficiente, tamaño de letra relativo y manejable con teclado.",
+              "Hace que la página la pueda usar cualquier persona del equipo.",
+              "Una página bonita pero imposible de leer con lector de pantalla o sin ratón."
+            ],
+            [
+              "ENTREGA: index.html, estilos.css, app.js y un README.md de mantenimiento (qué hace, cómo se actualiza el CSV, quién lo revisa y qué no tocar).",
+              "Quien herede la página en seis meses podrá mantenerla sin llamarte.",
+              "La página funciona hoy y nadie sabe tocarla mañana."
+            ],
+            [
+              "VERIFICACIÓN: abre la página y confirma que la consola del navegador no muestra errores; busca en todos los archivos las columnas prohibidas (nombre, id, salario); prueba con un grupo de menos de 5 y muéstrame el resultado. No instales nada ni salgas de esta carpeta.",
+              "Convierte «creo que está bien» en comprobaciones que puedes repetir.",
+              "Recibes un «ya está» sin pruebas y descubres los fallos delante de tu equipo."
+            ]
+          ],
+          "descartado": [
+            [
+              "«Hazme una página bonita con los datos de la plantilla»",
+              "No dice qué datos, qué stack ni qué límites: el agente decide por ti, incluida la privacidad."
+            ],
+            [
+              "Usar un framework y gráficos desde un servidor externo",
+              "Añade piezas que TI tendría que revisar y envía visitas a terceros."
+            ],
+            [
+              "Pedir que la publique él en una web pública",
+              "La decisión de dónde se publica es de personas, con TI y protección de datos."
+            ]
+          ],
+          "verifica": [
+            "La consola del navegador no muestra errores al abrir la página.",
+            "Una búsqueda de las columnas prohibidas en todos los archivos no devuelve nada.",
+            "Un grupo de menos de 5 personas muestra «dato no disponible».",
+            "El README explica cómo actualizar los datos y qué no se debe tocar.",
+            "Nadie ha publicado nada: lo siguiente es la revisión de TI y protección de datos."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "auditar",
+            "p": "Un compañero escribe este encargo para el agente. Tiene tres fallos de privacidad o de método. Encuéntralos.",
+            "lineas": [
+              "Crea una página con el informe de plantilla: una fila por empleado con nombre, departamento y salario.",
+              "Usa el framework que prefieras y carga los gráficos desde una librería externa en internet.",
+              "Que se vea bien en el móvil y con los colores corporativos.",
+              "Cuando termines, súbela tú a una web pública gratuita y pásame el enlace."
+            ],
+            "fallos": [
+              [
+                0,
+                "Datos personales fila a fila: una página así no debe existir fuera de un entorno controlado.",
+                "Pedir datos agregados con umbral mínimo y sin columnas identificativas."
+              ],
+              [
+                1,
+                "Un framework y recursos externos añaden piezas sin revisar y envían tráfico a terceros.",
+                "Pedir HTML, CSS y JavaScript sin frameworks ni recursos externos."
+              ],
+              [
+                3,
+                "Publicar en una web pública es una decisión de personas, no un paso que se delega.",
+                "El agente entrega los archivos; TI y protección de datos deciden dónde van."
+              ]
+            ]
+          }
+        }
+      ]
+    }
   ],
-
-  taller: {
-    intro: 'Tres escenarios, una auditoría de una publicación de informe y un mensaje a TI que mejorar.',
-    comprueba: [
-      { tipo: 'escenario', p: 'Escenario 1 · Educación. Una academia ficticia quiere que las familias vean las notas desde una página web.',
-        datos: [
-          ['Contenido', 'Notas individuales de menores'],
-          ['Quién accede', 'Cada familia, solo a las de su hijo o hija'],
-          ['Propuesta', 'Una página con la lista de notas y la nota en el parámetro de la URL: /notas?alumno=104'],
-          ['Contexto', 'Los números de alumno son correlativos'],
+  "test": [
+    {
+      "tipo": "ordenar",
+      "p": "Consultoría · Abres el panel de un cliente. Ordena lo que ocurre.",
+      "pasos": [
+        [
+          "Escribes la dirección del panel en el navegador",
+          "Todo empieza en tu mesa."
         ],
-        o: [
-          ['Inicio de sesión por familia y que el servidor compruebe, en cada petición, que el alumno consultado pertenece a esa familia', true, 'El control está en el servidor con la identidad de la sesión, no en el parámetro de la URL.'],
-          ['Dejarlo como está: el candado de HTTPS lo protege', false, 'HTTPS no impide que alguien cambie 104 por 105 y vea otras notas.'],
-          ['Ocultar el parámetro con un nombre más largo', false, 'Un nombre raro no es control de acceso.'],
+        [
+          "El DNS traduce el nombre del dominio a una dirección IP",
+          "Sin número no se sabe a qué cocina ir."
         ],
-        experto: 'Lo que veas lo decide quién eres (sesión), nunca lo que escribes en la URL. Y con menores, los datos personales pasan además por protección de datos antes de publicar.' },
-      { tipo: 'escenario', p: 'Escenario 2 · RR. HH. Tras migrar el portal interno, el enlace del organigrama que todos usaban responde 301.',
-        datos: [
-          ['Antes', 'https://intranet.tuempresa.com/rrhh/organigrama.html'],
-          ['Ahora', 'Responde 301 y la respuesta incluye la nueva dirección'],
-          ['Efecto', 'El navegador te lleva a la nueva dirección, que funciona con 200'],
-          ['Duda', 'Alguien dice que «está roto»'],
+        [
+          "El navegador envía la petición al servidor",
+          "Ahora sí sale el pedido."
         ],
-        o: [
-          ['Es una redirección permanente: no está roto; se actualizan los enlaces guardados a la nueva dirección', true, 'El 301 informa de que la URL cambió y dónde está ahora.'],
-          ['Pedir a TI que arregle el error 301', false, 'Un 301 no es un error: es una redirección.'],
-          ['Borrar las cookies', false, 'No tiene relación con una redirección.'],
+        [
+          "El servidor devuelve la respuesta con su código de estado",
+          "La nota va pegada al plato."
         ],
-        experto: 'Leo la clase del código antes de alarmarme: 3xx es un aviso de movimiento, no un fallo; solo me preocupo si hay bucles de redirección o si el destino da 4xx o 5xx.' },
-      { tipo: 'escenario', p: 'Escenario 3 · Finanzas. Una macro de Excel que descarga un informe de un servicio externo falla cada lunes con 503.',
-        datos: [
-          ['Código', '503, solo los lunes entre las 8:00 y las 9:00'],
-          ['Respuesta', 'Incluye la cabecera Retry-After con 600 segundos'],
-          ['Servicio', 'Externo; tiene un aviso de mantenimiento semanal'],
-          ['Hoy', 'La macro reintenta cada segundo y llena el registro'],
+        [
+          "El navegador pinta la página y pide lo que falta",
+          "Una página son varios pedidos."
+        ]
+      ]
+    },
+    {
+      "tipo": "clasificar",
+      "p": "RR. HH. · ¿Quién es cada cosa?",
+      "cajas": [
+        "Navegador",
+        "Servidor",
+        "DNS"
+      ],
+      "items": [
+        [
+          "Chrome en tu portátil",
+          0,
+          "Es el programa que hace la petición."
         ],
-        o: [
-          ['Reintentar cada segundo hasta que funcione', false, 'Satura el servicio y puede acabar en un 429; ignora el Retry-After.'],
-          ['Respetar el Retry-After, reintentar con espera creciente y limitar el número de intentos, y avisar si no hay respuesta tras ellos', true, 'El 503 es temporal y el servidor dice cuándo volver a intentarlo.'],
-          ['Cambiar el servicio por otro sin mirar nada más', false, 'El problema es temporal y conocido; no hace falta cambiar de proveedor.'],
+        [
+          "El ordenador de TI que guarda el informe y lo entrega",
+          1,
+          "Es la cocina: tiene la página y responde."
         ],
-        experto: 'Un 503 con Retry-After es una instrucción del servidor: la macro la obedece, espacia los intentos, los limita y avisa a una persona si no se resuelve.' },
-      { tipo: 'auditar', p: 'Auditoría · Plan de un compañero para compartir el informe de bajas con un directivo. Hay tres fallos.',
-        lineas: [
-          'Subir el HTML con una fila por empleado a una web pública gratuita «solo con enlace».',
-          'Comprobar que el enlace empieza por https y tiene candado.',
-          'Mandar el enlace por un chat externo para que llegue al móvil del directivo.',
-          'Pedir a TI revisar el acceso y a protección de datos validar el contenido.',
-          'Guardar una nota con quién decidió y qué se publicó.',
+        [
+          "La guía que traduce informes.tuempresa.com a una dirección IP",
+          2,
+          "Traduce nombres a números."
         ],
-        fallos: [
-          [0, 'Datos personales por empleado en una web pública: no se controla quién la ve ni se puede retirar.', 'Una versión agregada en un sitio interno con inicio de sesión.'],
-          [1, 'El candado protege el trayecto, no el acceso; da una falsa sensación de seguridad.', 'Control de acceso por identidad con permisos; HTTPS es solo una condición mínima.'],
-          [2, 'El enlace sale del entorno de la empresa por un canal que no controla nadie.', 'Que el directivo acceda con su cuenta corporativa por la vía aprobada.'],
-        ] },
-      { tipo: 'mejorar', p: 'Mejora este mensaje a TI.',
-        original: 'No me abre el informe, arreglad esto.',
-        modelo: 'Asunto: 403 al abrir el informe de plantilla en la intranet\n\nURL: [la dirección completa]\nCódigo: 403 (captura adjunta)\nHora: [HH:MM, zona horaria]\nQué hago: abrir el enlace desde el correo del [día]\nDesde dónde: red de la oficina\nQué ha cambiado: hace una semana funcionaba\nQuién más lo ve: [solo yo / mi equipo]\n\n¿Podéis decirme si mi usuario ha perdido el permiso o si ha cambiado la ruta?',
-        mira: [
-          'URL y código exactos.',
-          'Hora, entorno y qué ha cambiado.',
-          'Captura y a quién afecta.',
-          'Una pregunta concreta, no una orden.',
-        ] },
+        [
+          "Quien inicia siempre la conversación",
+          0,
+          "En HTTP el navegador pide y el servidor responde."
+        ]
+      ]
+    },
+    {
+      "tipo": "elegir",
+      "p": "Finanzas · Una macro consulta cada segundo una página de cotizaciones y empieza a recibir 429. ¿Qué haces?",
+      "o": [
+        [
+          "Repetir la consulta más rápido hasta que responda",
+          false,
+          "Aumenta el problema: más pedidos hacen más probable el 429."
+        ],
+        [
+          "Espaciar las consultas y comprobar el límite en la documentación del servicio",
+          true,
+          "El 429 es un límite de tasa: demasiados pedidos seguidos. El límite concreto lo dice la documentación."
+        ],
+        [
+          "Pedir a TI que reinicie su servidor",
+          false,
+          "El 429 no es una caída; es el servicio frenándote."
+        ]
+      ]
+    },
+    {
+      "tipo": "escenario",
+      "p": "Educación · Una academia ficticia quiere que las familias vean las notas desde una página web.",
+      "datos": [
+        [
+          "Contenido",
+          "Notas individuales de menores"
+        ],
+        [
+          "Quién accede",
+          "Cada familia, solo a las de su hijo o hija"
+        ],
+        [
+          "Propuesta",
+          "Una página con la dirección /notas?alumno=104"
+        ],
+        [
+          "Contexto",
+          "Los números de alumno son correlativos"
+        ]
+      ],
+      "o": [
+        [
+          "Dejarlo así: el candado de HTTPS lo protege",
+          false,
+          "El candado no impide cambiar 104 por 105 y ver otras notas."
+        ],
+        [
+          "Inicio de sesión por familia y que el servidor compruebe en cada pedido que el alumno pertenece a esa familia",
+          true,
+          "El control está en el servidor con la identidad de la sesión, no en el parámetro de la dirección."
+        ],
+        [
+          "Ocultar el parámetro con un nombre más largo",
+          false,
+          "Un nombre raro no es control de acceso."
+        ]
+      ],
+      "experto": "Lo que ves lo decide quién eres (sesión), nunca lo que escribes en la dirección. Con menores, además, pasa por protección de datos."
+    },
+    {
+      "tipo": "clasificar",
+      "p": "RR. HH. · ¿De quién es, a priori, el problema?",
+      "cajas": [
+        "El pedido o los permisos (4xx)",
+        "La cocina (5xx)",
+        "No es un fallo"
+      ],
+      "items": [
+        [
+          "403 al abrir el informe con tu usuario",
+          0,
+          "Te conocen y te deniegan: permisos."
+        ],
+        [
+          "500 que sale a todos desde hace una hora",
+          1,
+          "Fallo interno del servidor."
+        ],
+        [
+          "301 al entrar con la dirección antigua",
+          2,
+          "Es una redirección: te llevan a la nueva."
+        ],
+        [
+          "429 tras muchas consultas seguidas",
+          0,
+          "Demasiados pedidos en poco tiempo: se espacian."
+        ]
+      ]
+    },
+    {
+      "tipo": "detectar",
+      "p": "Consultoría · Vas a pedir ayuda a Claude con un error. ¿Qué línea del mensaje es un riesgo?",
+      "lineas": [
+        "Código: 403 al abrir [DOMINIO_INTERNO]/informe.",
+        "Hora aproximada: 10:15, desde la oficina.",
+        "Número de sesión copiado de mi navegador: a8f3c9…",
+        "Qué hacía: abrir un favorito."
+      ],
+      "fallo": 2,
+      "porque": "El número de sesión es una llave: quien lo tenga puede entrar como tú.",
+      "arreglo": "Quitarlo y poner [DATO_OMITIDO]; no hace falta para el diagnóstico."
+    },
+    {
+      "tipo": "elegir",
+      "p": "Educación · Una web de un colegio tiene candado. ¿Qué puede asegurar una familia?",
+      "o": [
+        [
+          "Que sus datos están a salvo en el colegio",
+          false,
+          "El candado no dice nada de cómo se guardan los datos."
+        ],
+        [
+          "Que nadie más puede ver las notas de su hijo",
+          false,
+          "Eso lo decide el control de acceso."
+        ],
+        [
+          "Que lo que envía viaja protegido y que está hablando con el sitio del colegio; no que el contenido sea fiable",
+          true,
+          "Eso es lo que cubre TLS: trayecto protegido y servidor auténtico."
+        ]
+      ]
+    },
+    {
+      "tipo": "escenario",
+      "p": "RR. HH. · Tras migrar la intranet, el enlace del organigrama responde 301 y alguien dice que «está roto».",
+      "datos": [
+        [
+          "Antes",
+          "https://intranet.tuempresa.com/rrhh/organigrama.html"
+        ],
+        [
+          "Ahora",
+          "Responde 301 y da la dirección nueva"
+        ],
+        [
+          "Efecto",
+          "El navegador te lleva a la nueva, que da 200"
+        ],
+        [
+          "Duda",
+          "«Está roto»"
+        ]
+      ],
+      "o": [
+        [
+          "Es una redirección permanente: no está roto; se actualizan los enlaces guardados",
+          true,
+          "El 301 avisa de que la dirección cambió y dónde está ahora."
+        ],
+        [
+          "Pedir a TI que arregle el error 301",
+          false,
+          "Un 301 no es un error."
+        ],
+        [
+          "Borrar los datos del navegador",
+          false,
+          "No tiene relación con una redirección."
+        ]
+      ],
+      "experto": "Leo la primera cifra antes de alarmarme: 3 es un aviso de movimiento. Solo me preocupo si hay bucles o si el destino da 4xx o 5xx."
+    },
+    {
+      "tipo": "auditar",
+      "p": "Consultoría · Plan de un compañero para compartir el informe de bajas con un directivo. Hay tres fallos.",
+      "lineas": [
+        "Subir el HTML con una fila por empleado a una web pública gratuita «solo con enlace».",
+        "Comprobar que el enlace empieza por https y que hay candado.",
+        "Mandar el enlace por un chat externo para que llegue al móvil del directivo.",
+        "Pedir a TI revisar el acceso y a protección de datos validar el contenido.",
+        "Guardar una nota con quién decidió y qué se publicó."
+      ],
+      "fallos": [
+        [
+          0,
+          "Datos personales por empleado en una web pública: no se controla quién la ve ni se puede retirar.",
+          "Una versión agregada en un sitio interno con inicio de sesión."
+        ],
+        [
+          1,
+          "El candado protege el trayecto, no el acceso: da una falsa sensación de seguridad.",
+          "Control de acceso por identidad; HTTPS es solo una condición mínima."
+        ],
+        [
+          2,
+          "El enlace sale del entorno de la empresa por un canal que nadie controla.",
+          "Que el directivo acceda con su cuenta corporativa por la vía aprobada."
+        ]
+      ]
+    },
+    {
+      "tipo": "elegir",
+      "p": "Abres https://informes.tuempresa.com/plantilla/resumen?anio=2026#bajas. ¿Qué parte no viaja al servidor?",
+      "o": [
+        [
+          "?anio=2026",
+          false,
+          "Los parámetros viajan con el pedido."
+        ],
+        [
+          "informes.tuempresa.com",
+          false,
+          "El dominio sirve para saber a qué servidor se pide."
+        ],
+        [
+          "#bajas",
+          true,
+          "El ancla solo la usa tu navegador para saltar a un punto de la página."
+        ]
+      ]
+    },
+    {
+      "tipo": "escenario",
+      "p": "Finanzas · Una macro que descarga un informe de un servicio externo falla cada lunes entre las 8:00 y las 9:00 con 503.",
+      "datos": [
+        [
+          "Código",
+          "503, solo los lunes entre las 8:00 y las 9:00"
+        ],
+        [
+          "Respuesta",
+          "Pide esperar 10 minutos antes de volver a intentarlo"
+        ],
+        [
+          "Servicio",
+          "Externo, con mantenimiento semanal"
+        ],
+        [
+          "Hoy",
+          "La macro reintenta cada segundo y llena el registro"
+        ]
+      ],
+      "o": [
+        [
+          "Reintentar cada segundo hasta que funcione",
+          false,
+          "Satura el servicio, puede acabar en un 429 y ignora lo que pide el servidor."
+        ],
+        [
+          "Respetar el tiempo de espera, reintentar con esperas crecientes, limitar los intentos y avisar a una persona si no hay respuesta",
+          true,
+          "El 503 es temporal y el servidor dice cuándo volver a intentarlo."
+        ],
+        [
+          "Cambiar de proveedor sin mirar nada más",
+          false,
+          "El problema es temporal y conocido; no hace falta cambiar."
+        ]
+      ],
+      "experto": "Un 503 con tiempo de espera es una instrucción del servidor: la macro la obedece, espacia y limita los intentos, y avisa a una persona."
+    },
+    {
+      "tipo": "elegir",
+      "p": "Consultoría · Un cliente te dice que su panel muestra 401 y 403 según el día. ¿Qué distinguirías?",
+      "o": [
+        [
+          "401: no sabe quién eres y hay que identificarse. 403: te conoce, pero no tienes permiso",
+          true,
+          "Son dos problemas distintos: identidad frente a permisos."
+        ],
+        [
+          "Son lo mismo: el servidor caído",
+          false,
+          "Ambos son de la familia 4xx, es decir, del pedido, no de la cocina."
+        ],
+        [
+          "401 es la página no encontrada y 403 una redirección",
+          false,
+          "La página no encontrada es 404 y la redirección es 3xx."
+        ]
+      ]
+    }
+  ],
+  "hazlo": {
+    "titulo": "Explica y diagnostica una página de tu trabajo con Claude",
+    "minutos": 20,
+    "enunciado": "Elige una página que uses en tu trabajo (un informe interno, la intranet o un panel). Pide a Claude que explique, con la analogía del restaurante, qué pasa al abrirla y que diagnostique un error real o imaginado. Después contrasta lo que dice con lo que ves en tu navegador y redacta el mensaje a TI.",
+    "prompt": "Eres un profesor de tecnología paciente que habla con alguien que empieza de cero. Usa la analogía del restaurante: navegador = yo en la mesa, servidor = cocina, petición = pedido, respuesta = plato, DNS = guía telefónica.\n\nCONTEXTO:\n- Una página de mi trabajo que uso a menudo: [nombre del informe o herramienta, sin datos personales]\n- Su dirección, con lo sensible sustituido: [https://[DOMINIO_INTERNO]/[RUTA]]\n- Un error que me ha salido o que imagino: [código y mensaje, o «ninguno»]\n\nTAREA:\n1. Trocea la dirección en esquema, dominio, ruta, parámetros y ancla.\n2. Cuéntame, paso a paso, qué ocurre desde que pulso el enlace hasta que veo la página.\n3. Explica el error con su código y di de quién es el problema.\n4. Redacta un mensaje a TI de cinco líneas.\n5. Dime si esta página podría tener datos de personas y qué debería decidir antes de compartirla.\n\nFORMATO: secciones numeradas; cada término técnico con su nombre en inglés entre paréntesis y explicado una sola vez.\nLÍMITES: no inventes cómo está configurada mi empresa; marca como [HIPÓTESIS] lo que no puedas saber.\nVERIFICACIÓN: termina con tres preguntas que debo hacer a TI para confirmarlo.",
+    "donde": "chat",
+    "debeSalir": [
+      "La dirección troceada en sus cinco partes, con una frase por parte.",
+      "El recorrido del pedido en 5-6 pasos, con la analogía del restaurante.",
+      "El código explicado con su familia (2xx a 5xx) y de quién es el problema.",
+      "Un mensaje a TI con dirección, código, hora y una pregunta concreta.",
+      "Una advertencia sobre datos de personas y las tres preguntas finales para TI."
     ],
+    "rubrica": [
+      [
+        "Datos protegidos",
+        "Pega direcciones internas completas, claves o nombres reales.",
+        "Sustituye lo sensible por marcadores.",
+        "Y revisa la respuesta para comprobar que Claude no los repite."
+      ],
+      [
+        "Comprensión",
+        "Copia la respuesta sin entenderla.",
+        "Explica con sus palabras qué hace cada parte de la dirección.",
+        "Y la contrasta con la pestaña Red de su navegador."
+      ],
+      [
+        "Diagnóstico",
+        "Dice «no funciona».",
+        "Lee el código y dice de quién es el problema.",
+        "Y distingue lo comprobado de lo que son hipótesis."
+      ],
+      [
+        "Comunicación a TI",
+        "Mensaje sin datos o sin pregunta.",
+        "Dirección, código y hora.",
+        "Y una pregunta concreta, con captura y a quién afecta."
+      ]
+    ]
   },
-
-  practica: [
-    ['Lee una URL de tu trabajo', 'Coge tres direcciones que uses (el informe, el HRIS, una herramienta de BI) y separa de cada una esquema, dominio, ruta y parámetros. Sin gastar tokens.', 10],
-    ['Mira la pestaña Red', 'Abre una página con F12 > Red, recárgala y localiza la petición principal y su código. Anota cuántas peticiones hace la página.', 10],
-    ['Opcional: diagnostica un error con Claude', 'Con la plantilla del tema, pasa un error real (limpio de datos sensibles) y comprueba cada hipótesis con TI o la documentación.', 15],
+  "profundizar": [
+    {
+      "titulo": "MDN · Overview of HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+      "oficial": true,
+      "minutos": 15,
+      "busca": "El esquema cliente-servidor y las partes de un mensaje de petición y de respuesta."
+    },
+    {
+      "titulo": "MDN · HTTP response status codes",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+      "oficial": true,
+      "minutos": 10,
+      "busca": "Las cinco clases de códigos y la diferencia entre 401 y 403."
+    },
+    {
+      "titulo": "MDN · What is a URL?",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL",
+      "oficial": true,
+      "minutos": 10,
+      "busca": "El dibujo de las partes de una URL y qué es el ancla."
+    },
+    {
+      "titulo": "Chrome for Developers · Network",
+      "url": "https://developer.chrome.com/docs/devtools/network",
+      "oficial": true,
+      "minutos": 15,
+      "busca": "Cómo se ve una petición en la pestaña Network y qué columna enseña el código."
+    },
+    {
+      "titulo": "MDN · Using HTTP cookies",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "oficial": true,
+      "minutos": 15,
+      "busca": "Qué es una cookie de sesión y para qué sirven Secure, HttpOnly y SameSite."
+    }
   ],
-  entregable: {
-    titulo: 'Guía de decisión para compartir un informe y diagnosticar un error',
-    enunciado: 'Elige un informe real de tu área (con datos ficticios o agregados) y prepara una guía de una página: dónde puede publicarse y por qué (o por qué no), cómo se controla quién lo ve, qué código de error verías ante cada fallo habitual y qué mensaje enviarías a TI.',
-    entrega: [
-      'Una descripción del informe: qué datos lleva, si son personales y quién debe verlo.',
-      'La decisión de dónde alojarlo y qué versión compartir (detalle o agregada), con el porqué.',
-      'Tres errores probables (por ejemplo 403, 404 y 500), qué significa cada uno y qué harías.',
-      'El mensaje a TI y el prompt para Claude, con los datos sensibles sustituidos por marcadores.',
+  "glosario": [
+    [
+      "Navegador (browser)",
+      "Programa con el que abres páginas; es quien pide, como tú en la mesa de un restaurante."
     ],
-    rubrica: [
-      ['Datos', 'No distingue datos personales de agregados.', 'Identifica los datos personales y propone una versión agregada o un entorno con acceso.', 'Y fija un tamaño mínimo de grupo y la revisión de protección de datos.'],
-      ['HTTPS y acceso', 'Se apoya en el candado para decidir.', 'Distingue cifrado en tránsito de control de acceso.', 'Y explica cómo se identifica al lector (sesión, permisos) y qué pasa si el enlace se reenvía.'],
-      ['Diagnóstico', 'Dice «no funciona».', 'Lee el código y dice quién tiene el problema.', 'Y pide a TI datos concretos (URL, código, hora, captura) con una pregunta concreta.'],
-      ['Uso de Claude', 'Pega todo sin limpiar.', 'Da URL y código limpios, con marcadores.', 'Y marca hipótesis y verifica con TI o la documentación.'],
+    [
+      "Servidor (server)",
+      "Ordenador siempre encendido que guarda las páginas y las entrega; la cocina."
     ],
-    revisar: 'Actúa como responsable de seguridad de la información y de soporte de una empresa. Evalúa esta guía con la rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<guia>\n[pega aquí tu guía: informe, decisión, tres errores, mensaje a TI y prompt]\n</guia>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita que lo justifique y una mejora concreta.\nDespués: ¿publicarías el informe tal como lo propone? ¿Con qué condición?\nNo rehagas la guía: señala.',
-  },
-
-  errores: [
-    ['Fiarse del candado de HTTPS para decidir si se puede publicar algo.', 'HTTPS protege el trayecto; el acceso lo decide el login y los permisos.'],
-    ['Reenviar un error como «no funciona» sin URL, código ni hora.', 'URL exacta, código, hora, captura y desde dónde.'],
-    ['Pegar a Claude cookies, tokens o nombres reales para que explique un error.', 'Sustituir lo sensible por marcadores; las cookies son llaves.'],
-    ['Confundir 401 con 403, o tomar un 301 por un fallo.', '401: sin identificar. 403: identificado y sin permiso. 3xx: redirección.'],
+    [
+      "Petición (request)",
+      "El pedido que hace el navegador al servidor."
+    ],
+    [
+      "Respuesta (response)",
+      "Lo que devuelve el servidor: un código de estado y, normalmente, la página."
+    ],
+    [
+      "HTTP",
+      "El idioma común con el que navegador y servidor se hacen pedidos y respuestas."
+    ],
+    [
+      "URL",
+      "Dirección completa de algo en la web: esquema, dominio, ruta, parámetros y ancla."
+    ],
+    [
+      "DNS",
+      "La guía telefónica de la web: traduce el nombre de un dominio en una dirección IP."
+    ],
+    [
+      "Código de estado",
+      "Número de tres cifras con el que el servidor resume cómo ha ido el pedido."
+    ],
+    [
+      "Redirección",
+      "Aviso de que la dirección cambió y de dónde está ahora; es un 3xx."
+    ],
+    [
+      "Límite de tasa (rate limit)",
+      "Tope de pedidos que un servicio acepta en un tiempo; al pasarlo responde con un 429."
+    ],
+    [
+      "HTTPS y TLS",
+      "HTTP con una capa que protege el trayecto: los datos no se leen por el camino y la cocina es la auténtica."
+    ],
+    [
+      "Cookie y sesión",
+      "Dato que el servidor da al navegador para recordarte entre pedidos; la sesión es el hilo que te identifica."
+    ],
+    [
+      "Control de acceso",
+      "Lo que decide quién puede ver qué: iniciar sesión y permisos. No es lo mismo que el candado."
+    ],
+    [
+      "Datos agregados y umbral mínimo",
+      "Totales por grupo, sin una fila por persona, y sin mostrar los grupos demasiado pequeños."
+    ]
   ],
-  clave: {
-    frases: [
-      { cuando: 'Alguien te dice que «la web no funciona»', frase: '¿Qué URL, qué código sale, a qué hora y desde dónde?', evita: '«Pues arréglalo».' },
-      { cuando: 'Te proponen publicar datos de personas', frase: 'El candado protege el trayecto, no quién ve la página: ¿hay control de acceso y aprobación?', evita: '«Es https, está seguro».' },
-      { cuando: 'Ves un 4xx o un 5xx', frase: '4xx es la petición o los permisos; 5xx es el servidor.', evita: 'Reiniciar o reinstalar sin mirar el código.' },
-      { cuando: 'Pides ayuda a Claude con un error', frase: 'Te paso la URL limpia y el código; marca como hipótesis lo que no puedas saber.', evita: 'Pegar cookies, claves o nombres reales.' },
+  "repaso": [
+    [
+      "¿Qué pasa, en orden, al abrir una página?",
+      "El navegador toma la dirección, el DNS la traduce a la dirección IP del servidor, el navegador envía la petición, el servidor responde con un código y el contenido, y el navegador lo muestra pidiendo lo que falte."
     ],
-    ejemplos: [
-      ['Me sale un error en la web.', 'Al abrir [URL limpia] sale 403 desde la oficina desde el martes; ¿permisos o ruta?', 'das URL, código y contexto, y la pregunta es concreta.'],
+    [
+      "¿Cuáles son los cinco trozos de una URL?",
+      "Esquema, dominio, ruta, parámetros y ancla; el ancla no se envía al servidor."
     ],
-    rapidos: [
-      { tipo: 'elegir', p: 'La respuesta es un 401. ¿Qué significa en la práctica?',
-        o: [['El servidor no sabe quién eres: hay que identificarte', true, 'MDN: semánticamente significa «no autenticado».'], ['El servidor te conoce pero te deniega el acceso', false, 'Eso es el 403.'], ['La página no existe', false, 'Eso es el 404.']] },
-      { tipo: 'detectar', p: '¿Qué línea de este mensaje a Claude es un riesgo?',
-        lineas: ['Código: 403 al abrir la URL [DOMINIO_INTERNO]/informe.', 'Hora aproximada: 10:15.', 'Cabecera Cookie completa: sesion=a8f3…', 'Qué hacía: abrir un favorito.'],
-        fallo: 2, porque: 'La cookie de sesión es una llave: quien la tenga puede entrar como tú.', arreglo: 'Quitarla y sustituirla por [COOKIE_OMITIDA]; no hace falta para el diagnóstico.' },
+    [
+      "¿Qué dice la primera cifra de un código de estado?",
+      "2 salió bien, 3 te mandan a otra dirección, 4 el problema está en el pedido o en los permisos, 5 falla el servidor."
     ],
-  },
-  chuleta: {
-    titulo: 'Cómo funciona la web, desde cero',
-    puntos: [
-      'Navegador pide, DNS traduce el nombre, servidor responde con un código y el contenido. HTTP no recuerda nada: las cookies hacen la sesión.',
-      '4xx es la petición o los permisos (401 sin identificar, 403 sin permiso, 404 no encontrado, 429 demasiadas); 5xx es el servidor. 3xx es redirección.',
-      'El candado protege el trayecto, no la puerta: los datos personales no van a una web pública, y a Claude se le da la URL limpia, nunca cookies ni claves.',
+    [
+      "¿Qué diferencia hay entre 401 y 403?",
+      "401: el servidor no sabe quién eres y hay que identificarse. 403: te conoce y no tienes permiso."
     ],
-    plantilla: 'Mensaje a TI y a Claude para diagnosticar un error de red',
-  },
-  entrevista: [
-    ['Un usuario dice que una página interna «no funciona». ¿Cómo lo diagnosticas?',
-     'Pido lo mínimo para dejar de suponer: la URL exacta, el código de estado o el mensaje, la hora, desde dónde accede y si afecta a más gente. Con el código sé de quién es el problema: un 403 o un 401 son de identidad y permisos, un 404 de ruta, un 5xx del servidor. Si es 5xx o afecta a muchos, lo escalo a TI con esos datos; si es de permisos, lo canalizo al responsable del informe. Lo que no hago es reiniciar o reinstalar sin mirar el código.',
-     'Método y vocabulario básico de diagnóstico, sin ser técnico de redes.'],
-    ['¿Qué te dice el candado de HTTPS en un navegador y qué no?',
-     'Que el trayecto entre el navegador y el servidor va cifrado, que no se puede alterar sin que se note y que el servidor es el del dominio (por un certificado de una autoridad). No dice que el contenido sea fiable, ni que la página esté restringida, ni que el sitio esté bien protegido: una web pública con HTTPS sigue siendo pública, y una falsa también puede llevar candado.',
-     'Que distingues cifrado en tránsito de control de acceso.'],
-    ['Un compañero quiere subir un informe con datos de empleados a una web pública gratuita. ¿Qué haces?',
-     'Lo paro y lo explico: «solo con enlace» no es control de acceso, no se puede retirar de todos los sitios y son datos personales. Propongo dos alternativas: un resumen agregado, con tamaño mínimo de grupo, y un sitio interno con inicio de sesión corporativo y permisos por rol, validado por TI y protección de datos. Dejo la decisión por escrito, con quién la tomó y por qué.',
-     'Criterio de protección de datos y alternativa constructiva, no solo un «no».'],
-    ['¿Qué es una cookie de sesión y qué riesgo tiene?',
-     'Un pequeño dato que el servidor da al navegador al iniciar sesión, normalmente un identificador, y que el navegador devuelve en cada petición para que el servidor te reconozca, ya que HTTP no guarda estado. Si alguien la copia, puede actuar como tú, así que no se comparte ni se pega en un chat, y se protege con atributos como Secure, HttpOnly y SameSite.',
-     'Que entiendes por qué un identificador de sesión es una credencial.'],
+    [
+      "¿Qué protege el candado y qué no?",
+      "Protege el trayecto y confirma que el servidor es el del nombre; no decide quién puede abrir la página ni garantiza que el contenido sea fiable."
+    ],
+    [
+      "¿Por qué no se sube un informe con datos de empleados a una web pública «solo con enlace»?",
+      "Porque el enlace no es control de acceso: se reenvía y se filtra, no se puede retirar de todos los sitios y son datos personales. Se comparte un resumen agregado en un sitio con acceso por identidad."
+    ]
   ],
-  esencial: {
-    resumen: [
-      'Al abrir una página, el navegador pide (petición HTTP) y el servidor responde con un código de estado y el contenido; el DNS traduce el nombre a la dirección del servidor. HTTP no recuerda nada entre peticiones: las cookies crean la sesión.',
-      'Una URL tiene esquema, dominio, puerto, ruta, parámetros y ancla (que no se envía al servidor). GET pide y solo lee; POST envía datos y suele cambiar algo.',
-      'El primer dígito del código orienta: 2xx bien, 3xx redirección, 4xx petición o permisos (401 sin identificar, 403 sin permiso, 404 no encontrado, 429 demasiadas peticiones), 5xx servidor (500 fallo interno, 503 no disponible).',
-      'HTTPS (TLS) da cifrado, integridad y servidor auténtico: protege el trayecto, no quién puede abrir la página. El acceso lo decide el login y los permisos; «solo con enlace» no es control de acceso.',
-      'Los datos personales no van a una web pública. Con Claude: URL limpia y código, sin cookies, claves ni nombres reales; sus respuestas son hipótesis que se comprueban con TI o la documentación.',
+  "fuentes": [
+    [
+      "MDN · Overview of HTTP",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
     ],
-    tabla: { titulo: 'Qué hacer ante cada código', cab: ['Si ves…', 'Quién tiene el problema', 'Qué haces'], filas: [
-      ['200 y la página sale mal', 'La página o el navegador', 'Prueba otro navegador, mira la pestaña Red y avisa al autor'],
-      ['301', 'Nadie: redirección', 'Actualiza el enlace guardado'],
-      ['401', 'Tú, sin identificarte', 'Inicia sesión con tu cuenta'],
-      ['403', 'Permisos', 'Pide acceso al responsable con URL y usuario'],
-      ['404', 'La ruta, o un acceso ocultado', 'Revisa la ruta; si debería existir, pregunta a TI'],
-      ['429, 500, 503', 'Límite, o servidor', 'Espera y reintenta (429, 503); 500 persistente, a TI'],
-    ] },
-    plantillas: [
-      { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Mensaje a TI y a Claude para diagnosticar un error de red', uso: 'Para entender un error con Claude y preparar el aviso a TI, sin datos sensibles.',
-        texto: 'Eres un ingeniero de soporte que me ayuda a entender un error. No ves mi red ni mi servidor.\n\nCONTEXTO:\n- URL (sin datos sensibles; sustituidos por marcadores): [https://[DOMINIO]/[RUTA]]\n- Método: [GET / POST] · Código: [403 / 404 / 500…] · Mensaje exacto: [texto]\n- Hora y zona horaria: [ ] · Desde dónde: [oficina / VPN / casa]\n- Qué hacía y qué ha cambiado: [ ]\n- Quién más lo ve: [solo yo / varios]\n- He quitado cookies, claves, nombres y direcciones internas que no hacen falta.\n\nTAREA:\n1. Explica el código en dos frases, en lenguaje llano.\n2. Ordena las causas más probables.\n3. Dime qué comprobar yo y qué debe comprobar TI.\n4. Redacta un mensaje a TI de 5 líneas con los datos anteriores.\n\nFORMATO: lista numerada; marca como [HIPÓTESIS] lo que no puedas saber.\nLÍMITES: no inventes la configuración de mi empresa ni límites o cabeceras de ningún servicio; si falta algo, dime qué pedir.\nVERIFICACIÓN: al final, las tres comprobaciones que haría antes de fiarme.' },
-      { tipo: 'Plantilla', secundaria: true, nombre: 'Lista antes de publicar o compartir un informe', uso: 'Antes de subir un informe a una web o enviar un enlace.',
-        texto: '[ ] ¿Lleva datos personales por persona? Si sí, no sale del entorno de la empresa\n[ ] ¿Basta un resumen agregado? Tamaño mínimo de grupo: [ ]\n[ ] ¿Dónde se aloja? Sitio interno con inicio de sesión: [sí / no]\n[ ] ¿Quién puede verlo y cómo se identifica? Permisos por rol: [ ]\n[ ] El enlace no se comparte como única protección («solo con enlace» no vale)\n[ ] HTTPS activo (condición mínima, no suficiente)\n[ ] Revisión de TI y del delegado de protección de datos: [fecha]\n[ ] Quién decidió, cuándo y por qué: [registro]' },
-      { tipo: 'Plantilla', secundaria: true, nombre: 'Aviso a TI por un error de acceso', uso: 'Para dar a TI lo que necesita en el primer mensaje.',
-        texto: 'Asunto: [código] al abrir [nombre del recurso]\n\nURL: [dirección completa]\nCódigo: [ ] (captura adjunta)\nHora y zona horaria: [ ]\nQué hago: [abrir un enlace del correo / un favorito]\nDesde dónde: [oficina / VPN / casa]\nQué ha cambiado: [funcionaba hasta ...]\nQuién más lo ve: [ ]\n\nPregunta: [¿ha cambiado mi permiso, la ruta o el servidor?]' },
+    [
+      "MDN · HTTP response status codes",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
     ],
-  },
-  repaso: [
-    ['¿Qué pasa, en orden, al abrir una página?', 'El navegador toma la URL, el DNS traduce el nombre a la IP del servidor, el navegador envía una petición HTTP, el servidor responde con un código y el contenido, y el navegador lo pinta pidiendo lo que falta.'],
-    ['¿Qué diferencia hay entre 401 y 403?', '401: el servidor no sabe quién eres (no autenticado). 403: te conoce y te deniega el acceso (sin permiso).'],
-    ['¿Qué protege HTTPS y qué no?', 'Protege el trayecto (cifrado, integridad y servidor auténtico); no decide quién puede abrir la página ni garantiza que el contenido sea fiable.'],
-    ['¿Por qué no se sube un informe con datos de empleados a una web pública «solo con enlace»?', 'Porque el enlace no es control de acceso: se reenvía y filtra, no se puede retirar de todos los sitios y son datos personales.'],
-    ['¿Qué datos no pegas nunca a Claude al pedir ayuda con un error?', 'Cookies, tokens y claves (son llaves), y nombres, direcciones internas o datos personales que no hagan falta; los sustituyes por marcadores.'],
-  ],
-  masAlla: [
-    ['Qué cambia en una arquitectura real', 'Una web de verdad suma balanceadores, cachés, bases de datos y una red de distribución de contenido. Cómo se organiza todo eso lo verás en la lección 11.1 (arquitectura de una web o app).'],
-    ['HTTP y las APIs', 'Una API usa exactamente este mismo idioma: peticiones con método y URL y respuestas con código. Por eso los 401, 403, 404 y 429 también aparecen cuando Claude o una macro llaman a una API; lo verás en 13.3.'],
-    ['Versiones de HTTP y de TLS', 'Existen varias versiones de HTTP y de TLS (MDN indica que TLS 1.3 es la más usada y que 1.0 y 1.1 no deben usarse). Para decidir y diagnosticar no hace falta más; si TI habla de «versiones», se lo preguntas.'],
-  ],
-  glosario: [
-    ['Navegador (user-agent)', 'Programa que pide las páginas al servidor y las muestra; siempre inicia la petición.'],
-    ['Servidor', 'Ordenador siempre encendido que guarda las páginas y responde a las peticiones.'],
-    ['URL', 'Dirección completa de un recurso: esquema, dominio, puerto, ruta, parámetros y ancla.'],
-    ['DNS', 'Sistema que traduce un nombre de dominio en la dirección IP del servidor.'],
-    ['Código de estado', 'Número de tres cifras con el que el servidor resume el resultado de la petición.'],
-    ['HTTPS / TLS', 'HTTP con una capa que cifra, comprueba la integridad y autentica al servidor con un certificado.'],
-    ['Cookie', 'Pequeño dato que el servidor da al navegador y este devuelve en cada petición; la de sesión identifica quién eres.'],
-    ['Control de acceso', 'Lo que decide quién puede ver o hacer algo (login y permisos); no es lo mismo que el cifrado.'],
-  ],
-  fuentes: [
-    ['MDN · Overview of HTTP', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview'],
-    ['MDN · HTTP response status codes', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Status'],
-    ['MDN · HTTP request methods', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods'],
-    ['MDN · What is a URL?', 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL'],
-    ['MDN · DNS (glosario)', 'https://developer.mozilla.org/en-US/docs/Glossary/DNS'],
-    ['MDN · Transport Layer Security (TLS)', 'https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security'],
-    ['MDN · Using HTTP cookies', 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies'],
-    ['RFC 9110 · HTTP Semantics', 'https://httpwg.org/specs/rfc9110.html'],
-  ],
+    [
+      "MDN · What is a URL?",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL"
+    ],
+    [
+      "MDN · DNS (glosario)",
+      "https://developer.mozilla.org/en-US/docs/Glossary/DNS"
+    ],
+    [
+      "MDN · Transport Layer Security (TLS)",
+      "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security"
+    ],
+    [
+      "MDN · Using HTTP cookies",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+    ],
+    [
+      "Chrome for Developers · Network",
+      "https://developer.chrome.com/docs/devtools/network"
+    ],
+    [
+      "GitHub · página 404 (captura)",
+      "https://github.com/404"
+    ],
+    [
+      "RFC 9110 · HTTP Semantics",
+      "https://httpwg.org/specs/rfc9110.html"
+    ]
+  ]
 };

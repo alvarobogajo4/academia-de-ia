@@ -129,8 +129,8 @@ window.TEMARIO = [
       'Elegir entre un artefacto de Claude, Power Apps o una web propia para la empresa.',
       'Decidir cuándo poner IA dentro de un producto y auditar seguridad y costes con evidencia.',
     ],
-    lecciones: ['11-01', '11-02', '11-03', '11-04', '11-05', '11-06'],
-    archivos: ['m11/guia.js', 'm11/web.js', 'm11/usuarios.js', 'm11/pagos.js', 'm11/apps-empresa.js', 'm11/depende-ia.js', 'm11/seguridad-costes.js', 'm11/prueba.js'] },
+    lecciones: ['11-01', '11-07', '11-02', '11-03', '11-04', '11-05', '11-06'],
+    archivos: ['m11/guia.js', 'm11/web.js', 'm11/html-css-js.js', 'm11/usuarios.js', 'm11/pagos.js', 'm11/apps-empresa.js', 'm11/depende-ia.js', 'm11/seguridad-costes.js', 'm11/prueba.js'] },
   { id: '12', titulo: 'Proyecto final', lema: 'Tu caso insignia: un asistente de RR. HH. de extremo a extremo, seguro, medido y presentado',
     objetivos: [
       'Elegir un caso con criterio, medir la situación de partida y especificarlo.',
@@ -151,7 +151,7 @@ window.TEMARIO = [
       'Saber dónde se ejecuta cada pieza (tu equipo, el navegador, un servidor o la nube) y dónde quedan los datos.',
     ],
     lecciones: ['13-01', '13-02', '13-03', '13-04', '13-05', '13-06'],
-    archivos: ['m13/guia.js', 'm13/web.js', 'm13/formatos.js', 'm13/api.js', 'm13/sdk.js', 'm13/git.js', 'm13/donde-se-ejecuta.js', 'm13/prueba.js'] },
+    archivos: ['m13/guia.js', 'm13/capturas.js', 'm13/web.js', 'm13/formatos.js', 'm13/api.js', 'm13/sdk.js', 'm13/git.js', 'm13/donde-se-ejecuta.js', 'm13/prueba.js'] },
 ];
 
 // Bloques del máster (v7.1): agrupan los módulos en el orden de estudio de la ruta (RUTA en js/plan.js).

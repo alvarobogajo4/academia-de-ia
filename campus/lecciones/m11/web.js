@@ -111,7 +111,7 @@ window.LECCIONES_V5['11-01'] = {
       ] },
       porDentro: [
         'Nombrar las piezas también descubre preguntas que nadie había hecho: ¿qué pasa con el acceso cuando alguien deja la empresa?, ¿quién hace las copias de seguridad?, ¿dónde están físicamente los datos? Son las que hará TI.',
-        'Para una app solo de la empresa, muchas piezas ya existen y están aprobadas (la cuenta de Microsoft, SharePoint, Power Apps). La lección 11.4 trata de elegir entre ellas y una web propia.',
+        'Para una app solo de la empresa, muchas piezas ya existen y están aprobadas (la cuenta de Microsoft, SharePoint, Power Apps). La lección 11.5 trata de elegir entre ellas y una web propia.',
       ],
       dilo: {
         termino: 'Diagrama de arquitectura', en: 'architecture diagram',
@@ -187,9 +187,9 @@ window.LECCIONES_V5['11-01'] = {
     tabla: { titulo: 'Si la app…', cab: ['Si la app…', 'Necesita'], filas: [
       ['Muestra lo mismo a todos', 'Solo alojamiento (web estática).'],
       ['Guarda datos que cambian', 'Base de datos.'],
-      ['Cada persona ve lo suyo', 'Inicio de sesión y reglas por usuario (lección 11.2).'],
-      ['Cobra', 'Pasarela de pagos (lección 11.3).'],
-      ['Es solo para la empresa', 'Mira primero las herramientas internas (lección 11.4).'],
+      ['Cada persona ve lo suyo', 'Inicio de sesión y reglas por usuario (lección 11.3).'],
+      ['Cobra', 'Pasarela de pagos (lección 11.4).'],
+      ['Es solo para la empresa', 'Mira primero las herramientas internas (lección 11.5).'],
     ] },
     plantillas: [
       { tipo: 'Esquema de prompt', donde: 'chat', nombre: 'Esquema de arquitectura de una idea', uso: 'Para entender qué piezas necesita una app antes de encargarla.',

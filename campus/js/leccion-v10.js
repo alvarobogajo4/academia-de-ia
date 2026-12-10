@@ -1,0 +1,372 @@
+// Vista de tema v10 (docs/plan-estudios-v10.md · formato en docs/guia-redaccion.md).
+// Un tema = Portada → lecciones (pantallas de una en una; para seguir hay que responder) → Test del tema (80 %) → Hazlo tú → Para profundizar.
+// Pantallas: idea, animacion (esquema paso a paso), desglose (anatomía de un texto), captura (imagen real con marcas),
+// prompt (prompt profesional anotado), pregunta (piezas de js/interactivos.js) y profesional («Así lo hacen los profesionales»).
+// Progreso: estado.sesiones 'LID:etapa' (portada no cuenta), nota del test en estado.pruebas['tema-LID'].
+window.VistaLeccionV10 = (function () {
+  const { esc } = window.C;
+  const I = () => window.Interactivos;
+  const E = () => window.Estado;
+  const APROBADO = 80;
+  const posGuardada = {};                               // 'LID:etapa' → pantalla actual (también en sessionStorage)
+  const resultados = {};                                // test en curso: 'LID' → { clave: acierto }
+
+  // ---------- Utilidades ----------
+  const etapas = (L) => [['portada', 'Portada', 3], ...L.lecciones.map((l, i) => [l.id, `Lección ${i + 1}`, l.minutos, l.titulo]),
+    ['test', 'Test', 15, 'Test del tema'], ['practica', 'Hazlo tú', (L.hazlo || {}).minutos || 15, 'Hazlo tú con Claude'], ['cierre', 'Profundizar', 5, 'Para profundizar']];
+  const hecha = (L, e) => E().sesionHecha(L.id, e);
+  const clavePos = (L, e) => `v10:${L.id}:${e}`;
+  const leerPos = (L, e) => { const k = clavePos(L, e); if (posGuardada[k] != null) return posGuardada[k]; try { return +(sessionStorage.getItem(k) || 0); } catch (x) { return 0; } };
+  const fijarPos = (L, e, n) => { const k = clavePos(L, e); posGuardada[k] = n; try { sessionStorage.setItem(k, String(n)); } catch (x) {} };
+  const parrafos = (ps, cls = 'lectura text-[19px] leading-[1.75] text-tinta') => (Array.isArray(ps) ? ps : [ps]).map((p) => `<p class="${cls}">${p}</p>`).join('');
+  const kicker = (t) => `<p class="text-[13px] font-semibold uppercase-no text-accion">${t}</p>`;
+  const h2 = (t) => (t ? `<h2 class="mt-1 text-[30px] font-semibold leading-tight text-navy">${t}</h2>` : '');
+  const insignia = (oficial) => `<span class="print-color inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${oficial ? 'bg-ok/15 text-ok' : 'bg-ojo/15 text-ojo'}">${oficial ? 'Fuente oficial' : 'No oficial'}</span>`;
+  const DONDE = { chat: 'En el chat', agente: 'En un agente (Claude Code)', sistema: 'Instrucciones de sistema', ambos: 'Chat o agente' };
+  const TINTES = ['bg-brillo/30', 'bg-ok/15', 'bg-oro', 'bg-accion/15', 'bg-ojo/15'];
+  // Numeración v9 visible (docs/plan-estudios-v9.md): nivel según el bloque del tema
+  const nivel = (b) => (b <= 4 ? 'I' : b <= 10 ? 'II' : b <= 14 ? 'III' : 'IV');
+  const ruta = (L) => { const b = +String(L.etiqueta || '').split('.')[0]; const M = window.C.modulo(L.modulo); return L.etiqueta ? `Nivel ${nivel(b)} · Bloque ${b} · ${M.titulo}` : `Módulo ${M.id} · ${M.titulo}`; };
+
+  // ---------- Pantallas ----------
+  function visual(V) {
+    if (!V) return '';
+    if (V.tipo === 'tarjetas') return `<div class="mt-6 grid gap-3 sm:grid-cols-${Math.min(V.items.length, 3)}">${V.items.map(([t, d], i) =>
+      `<div class="v10-entra eleva rounded-2xl border border-linea bg-white p-5" style="animation-delay:${0.15 + i * 0.12}s"><p class="font-semibold text-navy">${t}</p><p class="mt-1.5 text-[15px] leading-relaxed text-tinta/80">${d}</p></div>`).join('')}</div>`;
+    if (V.tipo === 'tabla') return `<div class="mt-6 overflow-x-auto rounded-2xl border border-linea bg-white"><table class="w-full text-left text-[15px]">
+      <thead class="bg-suave text-navy"><tr>${V.cab.map((c) => `<th class="px-4 py-3 font-semibold">${c}</th>`).join('')}</tr></thead>
+      <tbody>${V.filas.map((f, i) => `<tr class="v10-entra border-t border-linea" style="animation-delay:${0.1 + i * 0.1}s">${f.map((c) => `<td class="px-4 py-3 align-top leading-relaxed text-tinta">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return '';
+  }
+
+  // Esquema que avanza paso a paso: nodos en fila y, por cada paso, una pista con un punto que viaja de un nodo a otro
+  function animacion(P, k) {
+    const n = P.nodos.length; const cols = `grid-template-columns:repeat(${n},minmax(0,1fr))`;
+    return `${kicker('Míralo paso a paso')}${h2(P.titulo)}
+    <figure class="mt-6 rounded-2xl border border-linea bg-suave/70 p-5 sm:p-7" data-anim="${k}" data-paso="-1">
+      <div class="grid gap-3" style="${cols}">${P.nodos.map(([t, s], i) => `<div data-nodo="${i}" class="nodo v10-aparece rounded-2xl border border-linea bg-white px-3 py-4 text-center transition" style="animation-delay:${i * 0.12}s">
+        <p class="font-semibold text-navy">${t}</p>${s ? `<p class="mt-0.5 text-[13px] text-tenue">${s}</p>` : ''}</div>`).join('')}</div>
+      <div class="mt-5 space-y-3">${P.pasos.map(([de, a, et], j) => { const ini = Math.min(de, a), fin = Math.max(de, a), span = fin - ini + 1;
+        return `<div class="grid" style="${cols}"><div data-pista="${j}" class="pista opacity-0 transition-opacity duration-300" style="grid-column:${ini + 1} / ${fin + 2};padding:0 ${50 / span}%">
+          <p class="mb-1.5 text-center text-[13px] font-medium text-accion"><span class="text-tenue">${j + 1} ·</span> ${et}</p>
+          <div class="relative h-[2px] rounded" style="background:repeating-linear-gradient(90deg,rgb(var(--accion)) 0 8px,transparent 8px 14px)"><span class="punto absolute -top-[5px] h-3 w-3 rounded-full bg-accion shadow" data-rev="${de > a ? 1 : 0}"></span></div></div></div>`; }).join('')}</div>
+      <div class="explica mt-6 min-h-[64px] rounded-xl bg-white px-5 py-4 text-[16px] leading-relaxed text-tinta" aria-live="polite"><span class="text-tenue">Pulsa «Siguiente paso» para ver cómo ocurre, y por qué.</span></div>
+      <div class="mt-4 flex flex-wrap gap-3"><button data-anim-sig class="btn-pri rounded-full px-5 py-2.5 text-sm font-semibold">Siguiente paso →</button>
+        <button data-anim-rep class="hidden rounded-full border border-linea px-5 py-2.5 text-sm font-medium text-tinta hover:border-navy">↺ Ver otra vez</button></div>
+    </figure>`;
+  }
+  function pasoAnim(fig, P, j) {
+    fig.dataset.paso = j;
+    fig.querySelectorAll('.nodo').forEach((nd) => nd.classList.remove('ring-2', 'ring-accion', 'v10-late'));
+    fig.querySelectorAll('.pista').forEach((p, i) => { p.classList.toggle('opacity-0', i > j); p.classList.toggle('opacity-40', i < j); const pt = p.querySelector('.punto'); pt.classList.remove('v10-viaja', 'v10-viaja-inv'); });
+    if (j < 0) { fig.querySelector('.explica').innerHTML = '<span class="text-tenue">Pulsa «Siguiente paso» para ver cómo ocurre, y por qué.</span>'; return; }
+    const [de, a, et, por] = P.pasos[j];
+    [de, a].forEach((i) => fig.querySelector(`[data-nodo="${i}"]`).classList.add('ring-2', 'ring-accion', 'v10-late'));
+    const pt = fig.querySelector(`[data-pista="${j}"] .punto`); void pt.offsetWidth; pt.classList.add(pt.dataset.rev === '1' ? 'v10-viaja-inv' : 'v10-viaja');
+    fig.querySelector('.explica').innerHTML = `<p class="v10-entra text-[13px] font-semibold text-accion">Paso ${j + 1} de ${P.pasos.length} · ${et}</p><p class="v10-entra mt-1">${por}</p>`;
+    const ultimo = j === P.pasos.length - 1;
+    fig.querySelector('[data-anim-sig]').classList.toggle('hidden', ultimo);
+    fig.querySelector('[data-anim-rep]').classList.toggle('hidden', !ultimo);
+  }
+
+  // Anatomía de un texto (URL, código, JSON…): cada trozo se ilumina y se explica
+  function desglose(P, k) {
+    return `${kicker('Anatomía')}${h2(P.titulo)}${P.intro ? parrafos(P.intro, 'lectura mt-3 text-[18px] leading-relaxed text-tinta') : ''}
+    <figure class="mt-6 rounded-2xl border border-linea bg-white p-5" data-desglose="${k}" data-parte="-1">
+      <p class="break-all font-mono text-[17px] leading-[2.2] text-navy">${P.partes.map(([f], i) => `<button data-parte-i="${i}" class="parte rounded-md px-1 py-0.5 transition ${TINTES[i % TINTES.length]} hover:ring-2 hover:ring-accion">${esc(f)}</button>`).join('')}</p>
+      <ol class="partes-vistas mt-5 space-y-2" aria-live="polite"></ol>
+      <button data-parte-sig class="btn-pri mt-4 rounded-full px-5 py-2.5 text-sm font-semibold">Ver la primera parte →</button>
+    </figure>`;
+  }
+  function verParte(fig, P, i) {
+    fig.dataset.parte = Math.max(+fig.dataset.parte, i);
+    fig.querySelectorAll('.parte').forEach((b) => b.classList.toggle('ring-2', +b.dataset.parteI === i));
+    fig.querySelectorAll('.parte').forEach((b) => b.classList.toggle('ring-accion', +b.dataset.parteI === i));
+    const hasta = +fig.dataset.parte;
+    fig.querySelector('.partes-vistas').innerHTML = P.partes.slice(0, hasta + 1).map(([f, nom, ex], j) => `<li class="${j === hasta ? 'v10-entra' : ''} flex gap-3 rounded-xl ${j === i ? 'bg-suave' : ''} px-3 py-2">
+      <code class="shrink-0 rounded px-1.5 py-0.5 font-mono text-[13px] ${TINTES[j % TINTES.length]}">${esc(f)}</code><span class="text-[15px] leading-relaxed"><span class="font-semibold text-navy">${nom}.</span> ${ex}</span></li>`).join('');
+    const b = fig.querySelector('[data-parte-sig]');
+    if (hasta >= P.partes.length - 1) b.classList.add('hidden'); else b.textContent = 'Siguiente parte →';
+  }
+
+  // Captura real con marcas numeradas que se revelan una a una
+  function captura(P, k) {
+    const img = (window.CAPTURAS || {})[P.id]; const marcas = P.marcas || [];
+    return `${kicker('Así se ve de verdad')}${h2(P.titulo)}
+    <figure class="mt-6" data-captura="${k}" data-marca="${marcas.length ? -1 : 0}">
+      ${img ? `<div class="relative overflow-hidden rounded-2xl border border-linea bg-white shadow-sm"><img src="${img.src}" alt="${esc(img.alt || P.titulo || '')}" class="block w-full" width="${img.ancho}" height="${img.alto}" loading="lazy">
+        ${marcas.map(([x, y], i) => `<span data-m="${i}" aria-hidden="true" class="marca-cap print-color absolute grid h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-0 place-items-center rounded-full bg-acento text-[13px] font-semibold text-sobre shadow-lg ring-4 ring-brillo/50 transition-transform duration-300" style="left:${x}%;top:${y}%">${i + 1}</span>`).join('')}</div>`
+        : '<div class="rounded-2xl border border-dashed border-linea px-5 py-10 text-center text-sm text-tenue">Captura en preparación</div>'}
+      ${marcas.length ? `<ol class="marcas-lista mt-4 space-y-2">${marcas.map(([, , t], i) => `<li data-ml="${i}" class="hidden gap-3 text-[15px] leading-relaxed"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-acento text-xs font-semibold text-sobre">${i + 1}</span><span>${t}</span></li>`).join('')}</ol>
+        <button data-marca-sig class="btn-pri mt-4 rounded-full px-5 py-2.5 text-sm font-semibold">Ver la primera marca →</button>` : ''}
+      <figcaption class="mt-3 text-sm text-tenue">${P.pie || ''}${P.fuente ? ` · Fuente: <a href="${P.fuente.url}" target="_blank" rel="noopener" class="text-accion hover:underline">${P.fuente.nombre}</a>` : ''}</figcaption>
+    </figure>`;
+  }
+  function verMarca(fig, total, i) {
+    fig.dataset.marca = i;
+    fig.querySelectorAll('.marca-cap').forEach((m) => { const n = +m.dataset.m; m.classList.toggle('scale-0', n > i); m.classList.toggle('scale-125', n === i); });
+    fig.querySelectorAll('[data-ml]').forEach((li) => { const n = +li.dataset.ml; li.classList.toggle('hidden', n > i); li.classList.toggle('flex', n <= i); li.classList.toggle('font-medium', n === i); });
+    const b = fig.querySelector('[data-marca-sig]'); if (i >= total - 1) b.classList.add('hidden'); else b.textContent = 'Siguiente marca →';
+  }
+
+  // Prompt profesional anotado: cada trozo se abre para ver por qué está y qué pasa sin él
+  const textoPrompt = (P) => P.piezas.map(([t]) => t).join('\n');
+  function prompt(P, k) {
+    return `${kicker('Prompt profesional, pieza a pieza')}${h2(P.titulo)}
+    <p class="mt-2 flex flex-wrap items-center gap-2 text-sm"><span class="rounded-full bg-acento px-3 py-1 font-semibold text-sobre">${DONDE[P.donde] || 'Prompt'}</span><span class="text-tenue">Pulsa cada trozo para ver por qué está ahí.</span></p>
+    ${P.situacion ? `<p class="lectura mt-4 rounded-xl bg-suave px-5 py-4 text-[17px] leading-relaxed text-tinta"><span class="font-sans text-sm font-semibold text-navy">La situación ·</span> ${P.situacion}</p>` : ''}
+    <div class="mt-5 overflow-hidden rounded-2xl border border-linea bg-white" data-prompt="${k}">
+      ${P.piezas.map(([t, por, sin], i) => `<div class="border-b border-linea last:border-0">
+        <button data-pieza-p="${i}" aria-expanded="false" class="group flex w-full gap-4 px-5 py-3.5 text-left hover:bg-suave/60">
+          <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brillo/30 text-xs font-semibold text-navy">${i + 1}</span>
+          <span class="min-w-0 flex-1 whitespace-pre-wrap font-mono text-[13.5px] leading-relaxed text-tinta">${esc(t)}</span>
+          <span class="shrink-0 text-tenue transition group-aria-expanded:rotate-90" aria-hidden="true">›</span></button>
+        <div class="explica-p hidden space-y-2 bg-suave/60 px-5 pb-4 pl-[60px] text-[15px] leading-relaxed">
+          <p><span class="font-semibold text-ok">Por qué está:</span> ${por}</p>${sin ? `<p><span class="font-semibold text-ojo">Si lo quitas:</span> ${sin}</p>` : ''}</div></div>`).join('')}
+    </div>
+    <div class="mt-3 flex flex-wrap gap-3"><button data-prompt-todo class="rounded-full border border-linea px-4 py-2 text-sm font-medium text-tinta hover:border-navy">Explicar todos los trozos</button>
+      <button data-copiar-prompt class="rounded-full border border-acento px-4 py-2 text-sm font-semibold text-acento hover:bg-acento hover:text-sobre">Copiar el prompt completo</button></div>
+    ${(P.descartado || []).length || (P.verifica || []).length ? `<div class="mt-6 grid gap-4 sm:grid-cols-2">
+      ${(P.descartado || []).length ? `<div class="rounded-2xl border border-linea bg-white p-5"><p class="font-semibold text-navy">Lo que descarté</p><ul class="mt-2 space-y-2 text-[15px] leading-relaxed">${P.descartado.map(([a, b]) => `<li><span class="font-medium text-navy">${a}:</span> <span class="text-tinta/80">${b}</span></li>`).join('')}</ul></div>` : ''}
+      ${(P.verifica || []).length ? `<div class="rounded-2xl border border-linea bg-white p-5"><p class="font-semibold text-navy">Cómo compruebo el resultado</p><ul class="mt-2 space-y-2 text-[15px] leading-relaxed">${P.verifica.map((v) => `<li class="flex gap-2"><span class="text-ok">✓</span><span>${v}</span></li>`).join('')}</ul></div>` : ''}</div>` : ''}`;
+  }
+
+  // Así lo hacen los profesionales: caso real con su fuente
+  const profesional = (P) => `${kicker('Así lo hacen los profesionales')}${h2(P.titulo)}
+    <div class="mt-5 rounded-2xl border border-linea bg-white p-6">
+      <div class="flex flex-wrap items-center gap-2">${insignia(P.fuente && P.fuente.oficial)}${P.fuente ? `<a href="${P.fuente.url}" target="_blank" rel="noopener" class="text-sm font-medium text-accion hover:underline">${P.fuente.nombre} ↗</a>` : ''}</div>
+      <div class="mt-4 space-y-3">${parrafos(P.texto, 'lectura text-[18px] leading-relaxed text-tinta')}</div>
+      ${(P.aprende || []).length ? `<div class="mt-5 rounded-xl bg-suave px-5 py-4"><p class="font-semibold text-navy">Qué te llevas</p><ul class="mt-2 space-y-1.5 text-[15px] leading-relaxed">${P.aprende.map((a) => `<li class="flex gap-2"><span class="text-accion">→</span><span>${a}</span></li>`).join('')}</ul></div>` : ''}
+    </div>`;
+
+  function pantallaHtml(P, k) {
+    if (P.tipo === 'idea') return `${kicker('La idea')}${h2(P.titulo)}<div class="mt-4 max-w-[680px] space-y-4">${parrafos(P.texto)}</div>${visual(P.visual)}`;
+    if (P.tipo === 'animacion') return animacion(P, k);
+    if (P.tipo === 'desglose') return desglose(P, k);
+    if (P.tipo === 'captura') return captura(P, k);
+    if (P.tipo === 'prompt') return prompt(P, k);
+    if (P.tipo === 'profesional') return profesional(P);
+    if (P.tipo === 'pregunta') return `${kicker('Compruébalo · responde para seguir')}<div class="mt-3">${I().pintar(P.pieza, k)}</div>`;
+    return '';
+  }
+
+  // ---------- Etapas ----------
+  function portada(L) {
+    const Po = L.portada || {};
+    const revisar = E().porRevisar && E().porRevisar(L.id);
+    return `<section class="v10-entra">
+      ${revisar ? '<p class="mb-6 rounded-xl border border-ojo/40 bg-ojo/10 px-5 py-3 text-[15px] text-tinta"><span class="font-semibold">Por revisar.</span> Completaste la versión anterior de este tema. Lo hemos rehecho: tu historial se guarda, pero vuelve a tu plan hasta que superes el test nuevo.</p>' : ''}
+      <h1 class="text-[44px] font-semibold leading-[1.08] text-navy sm:text-[52px]">${L.titulo}</h1>
+      <p class="lectura mt-4 max-w-[680px] text-[21px] leading-relaxed text-tinta/80">${L.subtitulo || ''}</p>
+      <ul class="mt-6 flex flex-wrap gap-2 text-sm">${[`${L.lecciones.length} lecciones`, `unos ${L.minutos} min`, `Test de ${(L.test || []).length} preguntas · aprobado ${APROBADO} %`, 'Práctica con Claude', 'Recursos para profundizar'].map((t) => `<li class="rounded-full border border-linea bg-white px-3.5 py-1.5 text-tinta">${t}</li>`).join('')}</ul>
+      <div class="mt-9 grid gap-5 lg:grid-cols-5">
+        <div class="rounded-2xl border border-linea bg-white p-6 lg:col-span-3"><p class="font-semibold text-navy">Al terminar podrás</p>
+          <ul class="mt-3 space-y-2.5">${(Po.podras || []).map((t, i) => `<li class="v10-entra flex gap-3 text-[16px] leading-relaxed" style="animation-delay:${0.2 + i * 0.1}s"><span class="mt-0.5 text-accion">›</span><span>${t}</span></li>`).join('')}</ul></div>
+        <div class="banda degradado rounded-2xl p-6 text-white lg:col-span-2"><p class="text-sm font-semibold text-white/70">Por qué importa en una empresa</p><p class="lectura mt-2 text-[18px] leading-relaxed">${Po.porque || ''}</p></div>
+      </div>
+      ${(Po.requisitos || []).length ? `<p class="mt-6 text-[15px] text-tenue"><span class="font-semibold text-navy">Antes de empezar:</span> ${Po.requisitos.join(' · ')}</p>` : ''}
+      ${Po.proyecto ? `<p class="mt-2 text-[15px] text-tenue"><span class="font-semibold text-navy">Para tu proyecto:</span> ${Po.proyecto}</p>` : ''}
+    </section>`;
+  }
+
+  function leccion(L, e, pos) {
+    const lc = L.lecciones.find((x) => x.id === e); const P = lc.pantallas[pos]; const n = lc.pantallas.length;
+    return `<section>
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm text-tenue"><span class="font-semibold text-navy">${lc.titulo}</span> · ${lc.minutos} min</p>
+        <div class="flex items-center gap-1.5" aria-label="Pantalla ${pos + 1} de ${n}">${lc.pantallas.map((Q, i) => `<span class="h-1.5 rounded-full transition-all ${i < pos ? 'w-4 bg-acento' : i === pos ? 'w-8 bg-brillo' : 'w-4 bg-linea'}" title="${Q.tipo}"></span>`).join('')}<span class="ml-2 text-xs text-tenue">${pos + 1}/${n}</span></div>
+      </div>
+      <div class="v10-entra rounded-[22px] border border-linea bg-white/90 p-6 shadow-[0_30px_70px_-45px_rgba(20,27,42,.5)] backdrop-blur sm:p-10" data-pantalla="${pos}">${pantallaHtml(P, `${L.id}:${e}:${pos}`)}</div>
+    </section>`;
+  }
+
+  function test(L, pos) {
+    const T = L.test || []; const res = resultados[L.id] || (resultados[L.id] = {});
+    if (pos >= T.length) return resultadoTest(L, res);
+    return `<section>
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3"><p class="text-sm"><span class="font-semibold text-navy">Test del tema · demuestra que lo sabes</span> <span class="text-tenue">· aprobado con ${APROBADO} %</span></p>
+        <p class="text-sm text-tenue">Pregunta ${pos + 1} de ${T.length}</p></div>
+      <div class="mb-5 h-1.5 overflow-hidden rounded-full bg-linea"><div class="h-full rounded-full bg-acento transition-all duration-500" style="width:${(pos / T.length) * 100}%"></div></div>
+      <div class="v10-entra rounded-[22px] border border-linea bg-white/90 p-6 shadow-[0_30px_70px_-45px_rgba(20,27,42,.5)] sm:p-10">${I().pintar(T[pos], `${L.id}:test:${pos}`)}</div>
+    </section>`;
+  }
+  function resultadoTest(L, res) {
+    const T = L.test; const aciertos = T.filter((_, i) => res[`${L.id}:test:${i}`]).length; const pct = Math.round((aciertos / T.length) * 100); const ok = pct >= APROBADO;
+    const off = 327 * (1 - pct / 100);
+    return `<section class="v10-entra rounded-[22px] border border-linea bg-white/90 p-8 sm:p-10">
+      <div class="flex flex-wrap items-center gap-10">
+        <div class="relative grid h-[180px] w-[180px] shrink-0 place-items-center">
+          ${ok ? `<span aria-hidden="true" class="v10-onda absolute inset-5 rounded-full border-2 border-brillo"></span>${Array.from({ length: 10 }, (_, i) => `<span aria-hidden="true" class="absolute left-[86px] top-[86px] h-2 w-2" style="transform:rotate(${i * 36}deg)"><span class="v10-chispa block h-2 w-2 rounded-full ${i % 2 ? 'bg-brillo' : 'bg-ok'}"></span></span>`).join('')}` : ''}
+          <svg role="img" aria-label="Has acertado ${aciertos} de ${T.length}" width="160" height="160" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgb(var(--linea))" stroke-width="8"/><circle class="v10-anillo" cx="60" cy="60" r="52" fill="none" stroke="rgb(var(${ok ? '--ok' : '--ojo'}))" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="${off}" transform="rotate(-90 60 60)"/></svg>
+          <div class="absolute text-center"><p class="text-4xl font-semibold text-navy">${aciertos}/${T.length}</p><p class="text-sm text-tenue">${pct} %</p></div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold ${ok ? 'text-ok' : 'text-ojo'}">${ok ? '✓ Tema superado' : 'Aún no: necesitas un ' + APROBADO + ' %'}</p>
+          <h2 class="mt-1 text-3xl font-semibold text-navy">${ok ? 'Lo sabes explicar y aplicar' : 'Repasa y vuelve a intentarlo'}</h2>
+          <p class="lectura mt-3 text-[18px] leading-relaxed text-tinta">${ok ? 'El glosario y las preguntas de repaso de este tema pasan a tus Tarjetas, que vuelven a los 2, 7 y 21 días para que no se olviden.' : 'Revisa las lecciones donde fallaste (las respuestas explican cada opción) y repite el test cuando quieras: las preguntas son las mismas, lo que cuenta es entender el porqué.'}</p>
+          <div class="mt-5 flex flex-wrap gap-3"><button data-repetir-test class="rounded-full border border-linea px-5 py-2.5 text-sm font-medium text-tinta hover:border-navy">↺ Repetir el test</button>
+            ${ok ? `<a href="#/leccion/${L.id}/practica" class="btn-pri rounded-full px-5 py-2.5 text-sm font-semibold">Siguiente: Hazlo tú con Claude →</a>` : ''}</div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function practica(L) {
+    const H = L.hazlo || {};
+    return `<section class="v10-entra space-y-6">
+      <div><p class="text-sm font-semibold text-accion">Hazlo tú con Claude · ${H.minutos || 15} min · ${DONDE[H.donde] || 'En el chat'}</p><h2 class="mt-1 text-3xl font-semibold text-navy">${H.titulo || ''}</h2>
+        <div class="mt-3 space-y-3">${parrafos(H.enunciado || '', 'lectura text-[18px] leading-relaxed text-tinta')}</div></div>
+      ${H.prompt ? `<div class="rounded-2xl border border-linea bg-white p-5"><div class="flex items-center justify-between gap-3"><p class="font-semibold text-navy">El prompt para empezar</p><button data-copiar="${esc(H.prompt)}" class="rounded-full border border-acento px-4 py-1.5 text-sm font-semibold text-acento hover:bg-acento hover:text-sobre">Copiar</button></div>
+        <pre class="mt-3 whitespace-pre-wrap rounded-xl bg-suave px-4 py-3 font-mono text-[13.5px] leading-relaxed text-tinta">${esc(H.prompt)}</pre></div>` : ''}
+      ${(H.debeSalir || []).length ? `<div class="rounded-2xl border border-linea bg-white p-5"><p class="font-semibold text-navy">Debe salir (márcalo al comprobarlo)</p><ul class="mt-3 space-y-2">${H.debeSalir.map((d, i) => `<li><label class="flex cursor-pointer gap-3 text-[15px] leading-relaxed"><input type="checkbox" data-check="${i}" ${E().practicaHecha(L.id, 'v10-' + i) ? 'checked' : ''} class="mt-1 h-4 w-4 accent-[rgb(var(--ok))]"><span>${d}</span></label></li>`).join('')}</ul></div>` : ''}
+      ${(H.rubrica || []).length ? `<div class="overflow-x-auto rounded-2xl border border-linea bg-white"><table class="w-full text-left text-[14.5px]"><thead class="bg-suave text-navy"><tr><th class="px-4 py-3">Criterio</th><th class="px-4 py-3">Insuficiente</th><th class="px-4 py-3">Competente</th><th class="px-4 py-3">Experto</th></tr></thead>
+        <tbody>${H.rubrica.map((f) => `<tr class="border-t border-linea">${f.map((c, j) => `<td class="px-4 py-3 align-top leading-relaxed ${j ? 'text-tinta/85' : 'font-medium text-navy'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+    </section>`;
+  }
+
+  function cierre(L) {
+    return `<section class="v10-entra space-y-8">
+      <div><p class="text-sm font-semibold text-accion">Para profundizar</p><h2 class="mt-1 text-3xl font-semibold text-navy">Documentación seleccionada</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">${(L.profundizar || []).map((R) => `<a href="${R.url}" target="_blank" rel="noopener" class="eleva block rounded-2xl border border-linea bg-white p-5 hover:border-navy">
+          <div class="flex items-center justify-between gap-2">${insignia(R.oficial)}<span class="text-xs text-tenue">${R.minutos ? R.minutos + ' min' : ''}</span></div>
+          <p class="mt-3 font-semibold text-navy">${R.titulo} <span aria-hidden="true">↗</span></p><p class="mt-1.5 text-[14.5px] leading-relaxed text-tinta/80"><span class="font-medium">Qué buscar:</span> ${R.busca || ''}</p></a>`).join('')}</div></div>
+      ${(L.glosario || []).length ? `<div><h3 class="text-xl font-semibold text-navy">Tu vocabulario de este tema</h3><dl class="mt-4 grid gap-3 sm:grid-cols-2">${L.glosario.map(([t, d]) => `<div class="rounded-xl border border-linea bg-white px-4 py-3"><dt class="font-semibold text-navy">${t}</dt><dd class="mt-1 text-[14.5px] leading-relaxed text-tinta/85">${d}</dd></div>`).join('')}</dl></div>` : ''}
+      ${(L.repaso || []).length ? `<div><h3 class="text-xl font-semibold text-navy">Repaso rápido</h3><div class="mt-4 space-y-2">${L.repaso.map(([p, r]) => `<details class="rounded-xl border border-linea bg-white px-4 py-3"><summary class="cursor-pointer font-medium text-navy">${p}</summary><p class="mt-2 text-[15px] leading-relaxed text-tinta">${r}</p></details>`).join('')}</div></div>` : ''}
+      ${(L.fuentes || []).length ? `<details class="text-sm text-tenue"><summary class="cursor-pointer">Fuentes verificadas</summary><ul class="mt-2 list-disc space-y-1 pl-5">${L.fuentes.map((f) => `<li>${f}</li>`).join('')}</ul></details>` : ''}
+    </section>`;
+  }
+
+  // ---------- Página del tema ----------
+  function render(L, raiz, etapa) {
+    const Es = etapas(L); const ids = Es.map(([e]) => e);
+    const actual = ids.includes(etapa) ? etapa : 'portada';
+    const idx = ids.indexOf(actual);
+    const esLeccion = L.lecciones.some((l) => l.id === actual);
+    const lc = esLeccion && L.lecciones.find((l) => l.id === actual);
+    let pos = (esLeccion || actual === 'test') ? leerPos(L, actual) : 0;
+    if (esLeccion) pos = Math.min(pos, lc.pantallas.length - 1);
+    if (actual === 'test') { pos = Math.min(pos, L.test.length); if (pos === 0) resultados[L.id] = {}; }
+    const M = window.C.modulo(L.modulo);
+    const B = (window.BLOQUES || []).find((b) => b.modulos.includes(L.modulo));
+    const cuerpo = actual === 'portada' ? portada(L) : esLeccion ? leccion(L, actual, pos) : actual === 'test' ? test(L, pos) : actual === 'practica' ? practica(L) : cierre(L);
+    const P = esLeccion ? lc.pantallas[pos] : null;
+    const necesitaRespuesta = (P && P.tipo === 'pregunta') || (actual === 'test' && pos < L.test.length);
+    const ultima = esLeccion && pos === lc.pantallas.length - 1;
+    const sig = Es[idx + 1];
+    // Palabras del glosario que ya han salido en las lecciones terminadas o en la actual
+    const vistoTxt = L.lecciones.filter((l) => hecha(L, l.id) || l.id === actual).map((l) => JSON.stringify(l.pantallas)).join(' ').toLowerCase();
+    const aprendidas = (L.glosario || []).filter(([t]) => vistoTxt.includes(String(t).toLowerCase().replace(/\s*\(.*\)$/, '')));
+
+    raiz.innerHTML = `
+    <div class="flex gap-10">
+      <main class="min-w-0 max-w-3xl flex-1">
+        <header class="mb-7">
+          <p class="text-sm font-medium text-tenue">${ruta(L)} <span aria-hidden="true">›</span> <span class="text-navy">Tema ${L.etiqueta || window.C.etiqueta(L)}${actual === 'portada' ? '' : ` · ${L.titulo}`}</span></p>
+          <nav aria-label="Etapas del tema" class="no-imprimir mt-5 grid gap-1.5" style="grid-template-columns:repeat(${Es.length},minmax(0,1fr))">${Es.map(([e, t, , largo], i) => {
+            const h = hecha(L, e) || (e === 'portada' && idx > 0); const act = e === actual;
+            return `<a href="#/leccion/${L.id}/${e}" title="${largo || t}" ${act ? 'aria-current="step"' : ''} class="group block"><span class="block h-1.5 overflow-hidden rounded-full bg-linea"><span class="block h-full rounded-full ${h ? 'w-full bg-acento' : act ? 'w-1/2 bg-brillo v10-crece' : 'w-0'}"></span></span>
+              <span class="mt-1.5 block truncate text-[12px] ${act ? 'font-semibold text-navy' : h ? 'text-tinta' : 'text-tenue'} group-hover:text-navy">${h ? '✓ ' : ''}${t}</span></a>`; }).join('')}</nav>
+        </header>
+        <div id="pantalla-v10">${cuerpo}</div>
+        <footer class="no-imprimir mt-8 flex flex-wrap items-center justify-between gap-4">
+          ${(esLeccion && pos > 0) ? '<button data-atras class="rounded-full px-4 py-2.5 text-sm font-medium text-tenue hover:text-navy">← Anterior</button>' : idx > 0 ? `<a href="#/leccion/${L.id}/${Es[idx - 1][0]}" class="rounded-full px-4 py-2.5 text-sm font-medium text-tenue hover:text-navy">← ${Es[idx - 1][1]}</a>` : '<span></span>'}
+          ${actual === 'portada' ? `<a href="#/leccion/${L.id}/${Es[1][0]}" class="btn-pri rounded-full px-7 py-3.5 text-base font-semibold">Empezar la lección 1 <span class="flecha" aria-hidden="true">→</span></a>`
+            : esLeccion ? `<button data-seguir ${necesitaRespuesta ? 'disabled' : ''} class="btn-pri rounded-full px-7 py-3.5 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-40">${ultima ? `Terminar la lección → ${sig[1]}` : 'Continuar →'}</button>`
+            : actual === 'test' && pos < L.test.length ? `<button data-seguir disabled class="btn-pri rounded-full px-7 py-3.5 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-40">${pos === L.test.length - 1 ? 'Ver mi resultado →' : 'Siguiente pregunta →'}</button>`
+            : actual === 'practica' ? `<button data-practica-hecha class="btn-pri rounded-full px-7 py-3.5 text-base font-semibold">${hecha(L, 'practica') ? '✓ Práctica hecha · ir a Profundizar' : 'He hecho la práctica →'}</button>`
+            : actual === 'cierre' ? `<a href="#/modulo/${L.modulo}" class="btn-pri rounded-full px-7 py-3.5 text-base font-semibold">Volver al bloque →</a>` : ''}
+        </footer>
+      </main>
+      <aside class="no-imprimir hidden w-72 shrink-0 xl:block">
+        <div class="sticky top-24 space-y-4">
+          <div class="rounded-2xl border border-linea bg-white/80 p-5 backdrop-blur">
+            <p class="text-xs text-tenue">Tema ${L.etiqueta || ''} · unos ${L.minutos} min</p>
+            <ol class="mt-3 space-y-0.5">${Es.map(([e, t, , largo], i) => { const h = hecha(L, e) || (e === 'portada' && idx > 0); const act = e === actual;
+              return `<li><a href="#/leccion/${L.id}/${e}" class="flex items-start gap-3 rounded-lg px-2 py-2 text-[14px] leading-snug ${act ? 'bg-suave font-medium text-navy' : h ? 'text-tinta' : 'text-tenue'} hover:bg-suave">
+                <span class="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[10px] ${h ? 'border-ok bg-ok text-white' : act ? 'border-navy' : 'border-linea'}">${h ? '✓' : ''}</span><span>${largo || t}</span></a></li>`; }).join('')}</ol>
+          </div>
+          <div class="rounded-2xl border border-linea bg-white/80 p-5 backdrop-blur">
+            <p class="font-semibold text-navy">Tu vocabulario crece</p><p class="text-xs text-tenue">${aprendidas.length} de ${(L.glosario || []).length} palabras de este tema</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">${aprendidas.map(([t], i) => `<span class="rounded-full bg-suave px-2.5 py-1 text-[13px] text-tinta">${t}</span>`).join('')}</div>
+          </div>
+        </div>
+      </aside>
+    </div>`;
+    activar(L, raiz, actual, pos, { esLeccion, lc, ultima, sig });
+  }
+
+  function activar(L, raiz, actual, pos, { esLeccion, lc, ultima, sig }) {
+    I().activar(raiz);
+    const ir = (e) => { location.hash = `#/leccion/${L.id}/${e}`; };
+    const repintar = () => { render(L, raiz, actual); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    const seguir = raiz.querySelector('[data-seguir]');
+    // Una pregunta corregida desbloquea el botón (en el test, además se anota el acierto)
+    raiz.onpieza && raiz.removeEventListener('pieza-corregida', raiz.onpieza);
+    raiz.onpieza = (ev) => {
+      if (actual === 'test' && !(ev.detail.k in (resultados[L.id] || {}))) (resultados[L.id] = resultados[L.id] || {})[ev.detail.k] = ev.detail.ok;
+      if (seguir) seguir.disabled = false;
+    };
+    raiz.addEventListener('pieza-corregida', raiz.onpieza);
+
+    if (seguir) seguir.onclick = () => {
+      if (esLeccion && !ultima) { fijarPos(L, actual, pos + 1); return repintar(); }
+      if (esLeccion && ultima) { E().marcarSesion(L.id, actual, lc.minutos); fijarPos(L, actual, 0); return ir(sig[0]); }
+      if (actual === 'test') {
+        fijarPos(L, 'test', pos + 1);
+        if (pos + 1 >= L.test.length) {
+          const res = resultados[L.id] || {}; const ac = L.test.filter((_, i) => res[`${L.id}:test:${i}`]).length; const pct = Math.round((ac / L.test.length) * 100);
+          E().guardarPrueba(`tema-${L.id}`, pct);
+          if (pct >= APROBADO) { E().marcarSesion(L.id, 'test', 15); if (L.lecciones.every((l) => hecha(L, l.id)) && !E().hecha(L.id)) E().alternarLeccion(L.id, 0); }
+        }
+        return repintar();
+      }
+    };
+    const atras = raiz.querySelector('[data-atras]'); if (atras) atras.onclick = () => { fijarPos(L, actual, pos - 1); repintar(); };
+    const rep = raiz.querySelector('[data-repetir-test]'); if (rep) rep.onclick = () => { resultados[L.id] = {}; fijarPos(L, 'test', 0); repintar(); };
+    const ph = raiz.querySelector('[data-practica-hecha]'); if (ph) ph.onclick = () => { E().marcarSesion(L.id, 'practica', (L.hazlo || {}).minutos || 15); ir('cierre'); };
+    raiz.querySelectorAll('[data-check]').forEach((c) => (c.onchange = () => E().marcarPractica(L.id, 'v10-' + c.dataset.check, c.checked, 0)));
+    raiz.querySelectorAll('[data-copiar]').forEach((b) => (b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copiar); b.textContent = 'Copiado ✓'; }));
+
+    // Piezas propias de la pantalla
+    const P = esLeccion ? lc.pantallas[pos] : null; if (!P) return;
+    const fig = raiz.querySelector('[data-anim]');
+    if (fig) {
+      raiz.querySelector('[data-anim-sig]').onclick = () => pasoAnim(fig, P, +fig.dataset.paso + 1);
+      raiz.querySelector('[data-anim-rep]').onclick = () => { pasoAnim(fig, P, -1); raiz.querySelector('[data-anim-sig]').classList.remove('hidden'); raiz.querySelector('[data-anim-rep]').classList.add('hidden'); setTimeout(() => pasoAnim(fig, P, 0), 250); };
+    }
+    const des = raiz.querySelector('[data-desglose]');
+    if (des) {
+      raiz.querySelector('[data-parte-sig]').onclick = () => verParte(des, P, +des.dataset.parte + 1);
+      des.querySelectorAll('.parte').forEach((b) => (b.onclick = () => verParte(des, P, +b.dataset.parteI)));
+    }
+    const cap = raiz.querySelector('[data-captura]');
+    if (cap && (P.marcas || []).length) raiz.querySelector('[data-marca-sig]').onclick = () => verMarca(cap, P.marcas.length, +cap.dataset.marca + 1);
+    const pr = raiz.querySelector('[data-prompt]');
+    if (pr) {
+      const abrir = (btn, si) => { btn.setAttribute('aria-expanded', si); btn.nextElementSibling.classList.toggle('hidden', !si); if (si) btn.nextElementSibling.classList.add('v10-entra'); };
+      pr.querySelectorAll('[data-pieza-p]').forEach((b) => (b.onclick = () => abrir(b, b.getAttribute('aria-expanded') !== 'true')));
+      raiz.querySelector('[data-prompt-todo]').onclick = () => pr.querySelectorAll('[data-pieza-p]').forEach((b) => abrir(b, true));
+      raiz.querySelector('[data-copiar-prompt]').onclick = (ev) => { navigator.clipboard?.writeText(textoPrompt(P)); ev.target.textContent = 'Copiado ✓'; };
+    }
+  }
+
+  // ---------- Versión para imprimir (manual): todas las pantallas seguidas ----------
+  function cuerpo(L) {
+    return `<h1 class="text-4xl font-semibold text-navy">${L.titulo}</h1>${portada(L)}
+      ${L.lecciones.map((lc) => `<h2 class="mt-10 text-2xl font-semibold text-navy">${lc.titulo}</h2>${lc.pantallas.map((P, i) => `<div class="sin-corte mt-6">${P.tipo === 'pregunta' ? I().pintar(P.pieza, `imp:${L.id}:${lc.id}:${i}`, true) : pantallaHtml(P, `imp:${L.id}:${lc.id}:${i}`)}</div>`).join('')}`).join('')}
+      ${cierre(L)}`;
+  }
+
+  // «Lo esencial» de un tema v10 (panel, Biblioteca, pack .md): se deriva de sus datos, no se copia.
+  // Resumen = «Al terminar podrás»; plantillas = sus prompts profesionales (el primero, principal) y el de «Hazlo tú».
+  function normalizar() {
+    Object.values(window.LECCIONES_V5 || {}).filter((L) => L.formato === 10 && !L.esencial).forEach((L) => {
+      const prompts = L.lecciones.flatMap((lc) => lc.pantallas.filter((P) => P.tipo === 'prompt'));
+      const plantillas = prompts.map((P, i) => ({ tipo: 'Plantilla', donde: P.donde, nombre: P.titulo, uso: P.situacion || '', texto: textoPrompt(P), secundaria: i > 0 }));
+      if (L.hazlo && L.hazlo.prompt) plantillas.push({ tipo: 'Plantilla', donde: L.hazlo.donde || 'chat', nombre: L.hazlo.titulo, uso: 'Práctica del tema', texto: L.hazlo.prompt, secundaria: true });
+      L.esencial = { resumen: (L.portada || {}).podras || [], plantillas };
+    });
+  }
+
+  return { render, cuerpo, etapas, ruta, normalizar };
+})();

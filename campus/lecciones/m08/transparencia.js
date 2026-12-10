@@ -110,7 +110,7 @@ window.LECCIONES_V5['08-06'] = {
     {
       id: 's3', corto: 'Quién decide', minutos: 10,
       recuerda: { h: 'regla',
-        p: "Cada solicitud de información hay que responderla en dos meses. Según 11.5, ¿controlar ese plazo es trabajo de IA o de una regla?",
+        p: "Cada solicitud de información hay que responderla en dos meses. Según 11.6, ¿controlar ese plazo es trabajo de IA o de una regla?",
         r: "De una regla: fecha de entrada más dos meses, con aviso antes del vencimiento. La IA, como mucho, prepara el borrador; la respuesta la revisa y la firma una persona." },
       titulo: 'Dónde no decide la IA',
       pregunta: '¿Quién escribe, revisa y firma cada cosa?',

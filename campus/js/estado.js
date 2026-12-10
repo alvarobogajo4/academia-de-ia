@@ -99,7 +99,8 @@ window.Estado = (function () {
     alCambiar: (f) => { oyentes.add(f); return () => oyentes.delete(f); },
     conectar, olvidar,
     // Lecciones
-    hecha: (id) => !!estado.completadas[id]?.v,
+    hecha: (id) => !!estado.completadas[id]?.v && !api.porRevisar(id),
+    porRevisar: (id) => { const c = estado.completadas[id]; const r = (window.LECCIONES_V5 || {})[id]?.revisado; return !!(c?.v && r && c.t < Date.parse(r)); },
     alternarLeccion(id, minutos) {
       const si = !api.hecha(id);
       estado.completadas[id] = { v: si, t: Date.now() };

@@ -1,6 +1,6 @@
 // Lección 12.2 · Fase 2 del proyecto final — formato v7 (docs/plan-v7.md; migrada el 2026-12-03).
 // Hilo: el asistente de RR. HH. (datos ficticios) pasa de la especificación al diseño, con la seguridad desde el principio.
-// Integra 06.1-06.3, 07.3, 09.2-09.4 y 11.1-11.6.
+// Integra 06.1-06.3, 07.3, 09.2-09.4 y 11.1-11.7.
 window.LECCIONES_V5['12-02'] = {
   id: '12-02', modulo: '12', orden: 2, formato: 7,
   titulo: 'Fase 2 · Diseñar la arquitectura y la seguridad',
@@ -45,7 +45,7 @@ window.LECCIONES_V5['12-02'] = {
       ] },
       porDentro: [
         'P1 y P2 usan herramientas distintas porque resuelven cosas distintas (lección 01.0): P1 crea y cambia archivos, así que es trabajo de agente; P2 se repite solo cada vez que llega un correo, así que es un sistema. Elegir la herramienta por el tipo de trabajo, y no por costumbre, es una decisión que se cuenta en la entrevista.',
-        'Cada paso con IA añade coste, latencia y una forma nueva de fallar. Por eso la ficha de dependencia de la IA (lección 11.5) va en la especificación: para cada paso con IA, por qué una regla no basta y qué pasa si falla.',
+        'Cada paso con IA añade coste, latencia y una forma nueva de fallar. Por eso la ficha de dependencia de la IA (lección 11.6) va en la especificación: para cada paso con IA, por qué una regla no basta y qué pasa si falla.',
       ],
       ejemplo: { tipo: 'antesDespues', items: [
         ['La IA lee la exportación, calcula la rotación, redacta y envía.',

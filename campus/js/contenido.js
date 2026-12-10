@@ -35,6 +35,7 @@ window.Contenido = (function () {
         fallos.push(M.id);
       }
     }
+    window.VistaLeccionV10?.normalizar();   // los temas v10 generan su «Lo esencial» a partir de sus datos
     return fallos;
   }
 

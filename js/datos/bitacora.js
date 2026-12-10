@@ -1228,4 +1228,33 @@ const BITACORA = [
     porque: 'Claude Code es la herramienta con la que construirás todo lo demás, empezando por las webs para clientes.',
     concepto: 'Herramienta propia dominada antes de construir para otros', pilar: null,
   },
+  {
+    fecha: '2026-12-10', titulo: 'Rehacer el campus como máster estudiable: diagnóstico y ahorro',
+    hicimos: [
+      'Diagnóstico: el campus se lee como un artículo (13.1 tiene unas 7.400 palabras y ocho términos nuevos en su primer párrafo), el repaso está escondido y conviven dos numeraciones. Aprobado el temario v10 (v9 con 5 cambios), el progreso anterior pasa a «por revisar» y un motor de lección nuevo con piloto en 13.1.',
+      'Capturas de referencia (Brilliant, Boot.dev, Claude Academy, DeepLearning.AI y Duolingo) en propuestas-diseno/referencias/.',
+      'CLAUDE.md pasa de unas 4.600 a unas 1.100 palabras: los formatos y la arquitectura se trasladan a docs/formato-lecciones.md y docs/arquitectura-campus.md. Nuevos: subagente redactor-tema (Sonnet), guía de redacción de una página y validador herramientas/validar-tema.js.',
+    ],
+    porque: 'Lo que se carga en cada sesión se paga en cada sesión. Una comprobación que hace un script no necesita un agente revisor.',
+    concepto: 'Contexto mínimo y verificación determinista', pilar: null,
+  },
+  {
+    fecha: '2026-12-11', titulo: 'Motor v10 y piloto del tema 2.1',
+    hicimos: [
+      'Motor de tema v10: portada, lecciones pantalla a pantalla (para seguir hay que responder), animaciones paso a paso, anatomía de una URL, capturas reales con marcas, prompts profesionales anotados, test del tema con un 80 % para aprobar, práctica con rúbrica y «Para profundizar». Fondos A (claro) y B (oscuro con aurora).',
+      'El tema 2.1 «Cómo funciona la web» rehecho por el subagente redactor-tema: 4 lecciones, 40 pantallas, 3 prompts profesionales, 12 preguntas de test y 3 capturas de MDN, GitHub y Chrome DevTools. Lo completado antes queda «por revisar».',
+      'Catálogo verificado de repositorios, skills, artículos de ingeniería y casos de Anthropic (docs/recursos-profesionales.md). Probado de punta a punta con Playwright: 0 errores en 11 vistas.',
+    ],
+    porque: 'Un máster se estudia: se responde, se demuestra y se repasa. Y las respuestas correctas siempre en primer lugar enseñan un truco, no el tema: el validador ya lo vigila.',
+    concepto: 'Verificar con pruebas reales, no solo leyendo el código', pilar: null,
+  },
+  {
+    fecha: '2026-12-11', titulo: 'Revisión de diseño con Impeccable y publicación del piloto',
+    hicimos: [
+      'Revisión ligera con Impeccable (detector automático y capturas): un aviso de contraste falso en la barra lateral, los títulos del índice del tema cortados (ahora pasan a dos líneas) y la numeración antigua del menú izquierdo como incoherencia principal.',
+      'Commit y push a main: Cloudflare Pages publica la carcasa con el motor v10; el contenido del módulo 13 se publica desde «Publicar contenido» con la sesión de administrador.',
+    ],
+    porque: 'Una revisión barata a tiempo evita publicar defectos visibles; una revisión completa con varios agentes se reserva para cuando cambia el diseño entero.',
+    concepto: 'Revisar en proporción al riesgo', pilar: null,
+  },
 ];

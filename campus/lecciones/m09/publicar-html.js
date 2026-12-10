@@ -41,7 +41,7 @@ window.LECCIONES_V5['09-05'] = {
       problema: 'La guía no muestra datos de personas en pantalla. Pero no has mirado qué hay en su código.',
       idea: [
         'Un HTML que crea Claude no es un documento: es un <strong>programa que se ejecuta en el navegador</strong> de quien lo abre. Dos preguntas lo cambian todo. <strong>¿Dónde vive?</strong> Un archivo en tu ordenador solo lo ves tú; publicado en un alojamiento web o como enlace compartido, lo abre cualquiera con la dirección. <strong>¿Qué lleva dentro?</strong> Todo lo que está en el HTML (datos incrustados, claves, comentarios) se lee con «ver código fuente», aunque no se vea en pantalla.',
-        'De ahí la regla: <strong>lo que hay en la página es público para quien la abre</strong>. Nada de datos de personas incrustados y nada de claves: si la página necesita datos, los pide a un servicio con control de acceso (lección 11.2); si necesita una API con clave, la llamada va desde un servidor.',
+        'De ahí la regla: <strong>lo que hay en la página es público para quien la abre</strong>. Nada de datos de personas incrustados y nada de claves: si la página necesita datos, los pide a un servicio con control de acceso (lección 11.3); si necesita una API con clave, la llamada va desde un servidor.',
       ],
       visual: { tipo: 'tabla', titulo: 'Dónde vive tu HTML y quién lo ve', ancho: 660, cab: ['Dónde', 'Quién lo ve', '¿Datos de la empresa?'], filas: [
         ['Archivo en tu ordenador', 'Tú (y quien reciba el archivo)', 'Solo si el equipo y el envío están aprobados'],
@@ -125,7 +125,7 @@ window.LECCIONES_V5['09-05'] = {
       ],
       porDentro: [
         'La guía de Microsoft menciona renombrar el archivo a .aspx, pero exige permisos de administración del sitio: es una decisión de TI, no un truco para hacer por tu cuenta.',
-        'La alternativa sin código propio suele ser rehacerla con elementos web nativos de SharePoint o con Power Apps (lección 11.4). Ofrecerla en la solicitud acelera la respuesta.',
+        'La alternativa sin código propio suele ser rehacerla con elementos web nativos de SharePoint o con Power Apps (lección 11.5). Ofrecerla en la solicitud acelera la respuesta.',
       ],
       ejemplo: { tipo: 'resuelto',
         titulo: 'Llevar la guía de bienvenida a la intranet y a Teams',
