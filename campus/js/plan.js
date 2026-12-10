@@ -70,7 +70,7 @@ window.VistaPlan = (function () {
   const seccion = (titulo, sub, cuerpo, id = '') => `<section ${id ? `id="${id}"` : ''} class="space-y-4"><div><h2 class="font-serif text-2xl font-semibold text-navy">${titulo}</h2>${sub ? `<p class="mt-1 text-[15px] text-tenue">${sub}</p>` : ''}</div>${cuerpo}</section>`;
   const fila = (it, hecha) => `<li><a ${it.id ? `href="#/leccion/${it.id}"` : ''} class="flex items-center gap-4 px-5 py-3 ${it.id ? 'hover:bg-suave' : 'opacity-70'}">
       <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-semibold ${hecha ? 'bg-ok text-white' : 'border-2 border-navy text-navy'}">${hecha ? '✓' : it.mid}</span>
-      <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${esc(it.titulo)}</span><span class="block text-sm text-tenue">Módulo ${it.mid}${it.id ? '' : ' · se publicará pronto'}</span></span>
+      <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${esc(it.titulo)}</span><span class="block text-sm text-tenue">${window.C.nombreModulo(it.mid)}${it.id ? '' : ' · se publicará pronto'}</span></span>
       <span class="shrink-0 text-sm text-tenue">${it.min} min</span></a></li>`;
 
   function cabecera(c) {
@@ -98,7 +98,7 @@ window.VistaPlan = (function () {
         const Ls = window.C.leccionesDe(M.id); const h = Ls.filter((L) => E().hecha(L.id)).length; const n = E().prueba(M.id); const P = window.PRUEBAS_V5[M.id];
         const est = dominado(M.id) ? ['Dominado', 'text-ok'] : h ? [`En curso · ${h}/${(M.lecciones || []).length}`, 'text-accion'] : ['Sin empezar', 'text-tenue'];
         return `<div class="flex flex-col rounded-lg border border-linea p-4">
-          <div class="flex items-baseline justify-between gap-2"><span class="font-semibold text-navy">${M.id} · ${M.titulo}</span></div>
+          <div class="flex items-baseline justify-between gap-2"><span class="font-semibold text-navy">${window.C.nombreModulo(M.id)} · ${M.titulo}</span></div>
           <span class="mt-1 text-sm font-semibold ${est[1]}">${est[0]}${n != null ? ` · mejor nota ${n} %` : ''}</span>
           ${P ? `<a href="#/prueba/${M.id}" class="mt-3 self-start rounded-md border border-navy px-3 py-1.5 text-sm font-medium text-navy hover:bg-suave">${n != null ? 'Repetir la prueba' : 'Hacer el diagnóstico'}</a>` : '<span class="mt-3 text-sm text-tenue">Prueba disponible al publicarse</span>'}
         </div>`;
@@ -110,7 +110,7 @@ window.VistaPlan = (function () {
     const cuerpo = pend.length ? `<div class="space-y-4">${pend.map((r) => {
       const [mid, i] = r.k.split(':'); const q = window.PRUEBAS_V5[mid].preguntas[+i];
       return `<div class="rounded-lg border border-linea p-5" data-repaso="${r.k}">
-        <p class="text-sm font-semibold text-tenue">Módulo ${mid}${q.d ? ` · ${q.d}` : ''} · repaso ${r.nivel + 1} de 3</p>
+        <p class="text-sm font-semibold text-tenue">${window.C.nombreModulo(mid)}${q.d ? ` · ${q.d}` : ''} · repaso ${r.nivel + 1} de 3</p>
         <p class="mt-1 text-[16px] font-medium leading-relaxed text-navy">${q.p}</p>
         <div class="mt-3 space-y-2">${q.o.map((o, j) => `<button data-op="${j}" class="block w-full rounded-md border border-linea px-3 py-2 text-left text-[15px] hover:border-navy">${o}</button>`).join('')}</div>
         <p class="explicacion mt-3 hidden text-[15px] leading-relaxed"></p></div>`;

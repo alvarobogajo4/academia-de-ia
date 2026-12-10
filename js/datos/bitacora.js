@@ -1257,4 +1257,13 @@ const BITACORA = [
     porque: 'Una revisión barata a tiempo evita publicar defectos visibles; una revisión completa con varios agentes se reserva para cuando cambia el diseño entero.',
     concepto: 'Revisar en proporción al riesgo', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Navegación con la numeración del máster: niveles y bloques',
+    hicimos: [
+      'El menú lateral, el panel «Temario», la portada, el plan, el progreso y las migas pasan a Nivel I-IV y Bloque N (window.NIVELES y BLOQUES en temario.js). Los módulos que ya siguen el índice v9 se nombran «Bloque N» y sus lecciones «N.orden»; los demás quedan «por rehacer» con su número antiguo debajo.',
+      'Un solo ayudante decide cómo se nombra un módulo (C.nombreModulo en nucleo.js) en vez de repetir la regla en ocho vistas. Comprobado con Playwright: 10 vistas sin errores.',
+    ],
+    porque: 'Dos numeraciones a la vez desorientan. Y una regla de presentación en un único sitio se cambia una vez, no ocho.',
+    concepto: 'Una sola fuente de verdad para lo que se repite', pilar: null,
+  },
 ];

@@ -219,7 +219,7 @@ window.VistaLeccionV7 = (function () {
     <div class="flex gap-12">
       <main class="min-w-0 max-w-3xl flex-1">
         <header class="${actual === 'apertura' ? 'mb-8' : 'mb-6'}">
-          <p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · ${opcional ? `Lección opcional ${L.orden}` : `Lección ${L.orden} de ${hermanas.length}`}</p>
+          <p class="text-sm font-semibold text-accion">${window.C.nombreModulo(L.modulo)} · ${opcional ? `Lección opcional ${L.orden}` : `Lección ${L.orden} de ${hermanas.length}`}</p>
           ${actual === 'apertura' ? `<h1 class="mt-3 font-serif text-5xl text-navy sm:text-6xl">${L.titulo}</h1>
             <p class="lectura mt-4 text-xl leading-relaxed text-tinta/80">${L.subtitulo}</p>
             <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-tenue"><span>${L.sesiones.length} sesiones de unos 10 minutos</span><span>${L.minPractica} min de taller</span>${L.entregable ? '<span>Entregable con rúbrica</span>' : ''}${(L.dominios || []).map((d) => `<span title="${window.DOMINIOS[d]}">Certificación ${d}</span>`).join('')}</p>`

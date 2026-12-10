@@ -169,7 +169,7 @@ window.VistaLeccion = (function () {
   // Contenido del panel "Lo esencial"
   function panelEsencial(L) {
     return `
-      <div><p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · Lección ${window.C.esOpcional(L.id) ? 'opcional ' : ''}${L.orden}</p><p class="font-serif text-2xl font-semibold text-navy">${L.titulo}</p></div>
+      <div><p class="text-sm font-semibold text-accion">${window.C.nombreModulo(L.modulo)} · Lección ${window.C.esOpcional(L.id) ? 'opcional ' : ''}${L.orden}</p><p class="font-serif text-2xl font-semibold text-navy">${L.titulo}</p></div>
       <ul class="space-y-2 text-[15px] leading-relaxed">${L.esencial.resumen.map((r) => `<li class="flex gap-3"><span class="text-navy">—</span><span>${r}</span></li>`).join('')}</ul>
       ${L.esencial.tabla ? `<div><p class="mb-2 font-semibold text-navy">${L.esencial.tabla.titulo}</p>${tabla(L.esencial.tabla.cab, L.esencial.tabla.filas, 0)}</div>` : ''}
       <div class="space-y-3"><p class="font-semibold text-navy">Plantillas</p>${plantillasPlegadas(L)}</div>`;
@@ -188,7 +188,7 @@ window.VistaLeccion = (function () {
     <div class="flex gap-10">
       <main class="min-w-0 flex-1">
         <header class="mb-10 border-b border-linea pb-8">
-          <p class="text-sm font-semibold text-accion">Módulo ${L.modulo} · ${opcional ? `Lección opcional ${L.orden} <span class="font-normal text-tenue">· ampliación: no cuenta para tu avance ni para tu plan</span>` : `Lección ${L.orden} de ${hermanas.length}`}</p>
+          <p class="text-sm font-semibold text-accion">${window.C.nombreModulo(L.modulo)} · ${opcional ? `Lección opcional ${L.orden} <span class="font-normal text-tenue">· ampliación: no cuenta para tu avance ni para tu plan</span>` : `Lección ${L.orden} de ${hermanas.length}`}</p>
           <h1 class="mt-3 font-serif text-5xl text-navy sm:text-7xl">${L.titulo}</h1>
           <p class="lectura mt-4 max-w-2xl text-xl leading-relaxed text-tinta/80">${L.subtitulo}</p>
           <div class="mt-6 flex flex-wrap gap-x-8 gap-y-3">${[[`${L.minutos} min`, 'de lectura'], [`${L.minPractica} min`, 'de práctica'], [L.esencial.plantillas.length, L.esencial.plantillas.length === 1 ? 'plantilla' : 'plantillas'], ...(L.entregable ? [[1, 'entregable con rúbrica']] : [])]

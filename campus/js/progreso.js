@@ -100,7 +100,7 @@ window.VistaProgreso = (function () {
     const ref = (a) => {
       if (a.tipo === 'leccion') { const L = window.LECCIONES_V5[a.ref]; return L ? `${L.modulo}.${L.orden} ${L.titulo}` : a.ref; }
       if (a.tipo === 'practica') { const [id, i] = a.ref.split(':'); const L = window.LECCIONES_V5[id]; return L ? `${L.modulo}.${L.orden} · ${L.practica[+i]?.[0] || ''}` : a.ref; }
-      if (a.tipo === 'prueba') return `Módulo ${a.ref}`;
+      if (a.tipo === 'prueba') return window.C.nombreModulo(a.ref);
       if (a.tipo === 'sesion') { const [id, et] = a.ref.split(':'); const L = window.LECCIONES_V5[id]; const S = L?.sesiones?.find((x) => x.id === et); return L ? `${L.modulo}.${L.orden} · ${S ? S.titulo : et}` : a.ref; }
       return a.ref;
     };
@@ -191,7 +191,7 @@ window.VistaProgreso = (function () {
           <section class="space-y-4 rounded-lg border border-linea p-5">
             <h2 class="font-serif text-2xl font-semibold text-navy">Módulos</h2>
             ${window.TEMARIO.map((M) => { const Ls = window.C.leccionesDe(M.id); const h = Ls.filter((L) => E().hecha(L.id)).length; const t = (M.lecciones || []).length; const n = E().prueba(M.id);
-              return `<div class="space-y-1"><div class="flex justify-between gap-3 text-sm"><span><span class="font-semibold text-tenue">${M.id}</span> ${M.titulo}</span><span class="shrink-0 text-tenue">${Ls.length ? `${h}/${t}${n != null ? ` · prueba ${n} %` : ''}` : 'próximamente'}</span></div>${barra(h, t, h === t && t ? 'bg-ok' : 'bg-navy')}</div>`; }).join('')}
+              return `<div class="space-y-1"><div class="flex justify-between gap-3 text-sm"><span><span class="font-semibold text-tenue">${window.C.numModulo(M.id)}</span> ${M.titulo}</span><span class="shrink-0 text-tenue">${Ls.length ? `${h}/${t}${n != null ? ` · prueba ${n} %` : ''}` : 'próximamente'}</span></div>${barra(h, t, h === t && t ? 'bg-ok' : 'bg-navy')}</div>`; }).join('')}
           </section>
         </div>
 

@@ -87,8 +87,16 @@ window.C = (function () {
   // Lecciones opcionales (ampliación): se cargan y se pueden estudiar, pero no cuentan para el avance ni para el plan
   const opcionalesDe = (mid) => (modulo(mid).opcionales || []).map((x) => leccion(x)).filter(Boolean);
   const esOpcional = (id) => window.TEMARIO.some((m) => (m.opcionales || []).includes(id));
-  // Etiqueta «MM.O» de una lección («01.A1» en las opcionales)
-  const etiqueta = (L) => `${L.modulo}.${L.orden}`;
+  // Bloque v9 de un módulo (window.BLOQUES) y su nombre visible («Bloque 2» o «Proyecto final»)
+  const bloqueDe = (mid) => (window.BLOQUES || []).find((B) => B.modulos.includes(mid));
+  const nombreBloque = (B) => (B ? (isNaN(+B.id) ? B.titulo : `Bloque ${B.id}`) : '');
+  // Cómo se nombra un módulo en pantalla: «Bloque 2» si ya sigue el índice v9; «Módulo 06» si está por rehacer
+  const yaV9 = (B) => B && !B.rehacer && B.modulos.length === 1;
+  const nombreModulo = (mid) => { const B = bloqueDe(mid); return yaV9(B) ? nombreBloque(B) : `Módulo ${mid}`; };
+  const numModulo = (mid) => { const B = bloqueDe(mid); return yaV9(B) ? (isNaN(+B.id) ? '★' : B.id) : mid; };
+  // Etiqueta de una lección: la propia (temas v10), «bloque.orden» si el módulo ya sigue el índice v9, o «MM.O» si está por rehacer
+  const etiqueta = (L) => { if (L.etiqueta) return L.etiqueta; const B = bloqueDe(L.modulo);
+    return B && !B.rehacer && !isNaN(+B.id) && B.modulos.length === 1 ? `${B.id}.${L.orden}` : `${L.modulo}.${L.orden}`; };
 
-  return { $, esc, resaltar, dos, progreso, titulo, caja, tabla, plantilla, descargar, modulo, leccion, leccionesDe, opcionalesDe, esOpcional, etiqueta, SELLOS, sello, superficies };
+  return { $, esc, resaltar, dos, progreso, titulo, caja, tabla, plantilla, descargar, modulo, leccion, leccionesDe, opcionalesDe, esOpcional, etiqueta, bloqueDe, nombreBloque, nombreModulo, numModulo, SELLOS, sello, superficies };
 })();

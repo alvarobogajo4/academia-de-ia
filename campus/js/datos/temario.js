@@ -156,12 +156,28 @@ window.TEMARIO = [
 
 // Bloques del máster (v7.1): agrupan los módulos en el orden de estudio de la ruta (RUTA en js/plan.js).
 // Los pinta la barra lateral, el panel «Temario» y la portada. Los id de módulo no cambian.
+// Numeración v9 visible (docs/plan-estudios-v9.md): niveles → bloques → módulos.
+// id del bloque = número v9 (o 'PF', proyecto final). rehacer: el módulo aún no sigue el índice v9 y conserva su numeración antigua.
+// Los id de módulo y de lección no cambian: el progreso se guarda por id.
+window.NIVELES = [
+  { id: 'I', titulo: 'Usar Claude como un experto' },
+  { id: 'II', titulo: 'Construir con Claude' },
+  { id: 'III', titulo: 'Diseñar sistemas con IA' },
+  { id: 'IV', titulo: 'Dirigir y liderar' },
+];
 window.BLOQUES = [
-  { id: '1', titulo: 'Fundamentos', lema: 'Entender cómo funciona la IA y pedirle bien', modulos: ['01', '13', '02', '03'] },
-  { id: '2', titulo: 'Trabajo real con IA', lema: 'Proyectos grandes y Claude conectado a tus datos', modulos: ['05', '04'] },
-  { id: '3', titulo: 'Agentes y tecnología', lema: 'Delegar con control y entender lo que encargas', modulos: ['06', '10', '11'] },
-  { id: '4', titulo: 'Empresa y producción', lema: 'Automatizar, medir y gobernar en la empresa', modulos: ['09', '07', '08'] },
-  { id: '5', titulo: 'Proyecto final', lema: 'Tu caso insignia de principio a fin', modulos: ['12'] },
+  { id: '1', nivel: 'I', titulo: 'Cómo funciona la IA generativa', lema: 'Cómo funciona por dentro para saber cuándo fiarte', modulos: ['01'] },
+  { id: '2', nivel: 'I', titulo: 'El vocabulario técnico mínimo', lema: 'Lo que el resto del máster da por sabido, desde cero', modulos: ['13'] },
+  { id: '3', nivel: 'I', titulo: 'Claude a fondo', lema: 'Cada pieza de Claude y cuándo usarla', modulos: ['03'] },
+  { id: '4', nivel: 'I', titulo: 'Prompts y contexto', lema: 'Pedir bien a la primera y corregir con precisión', modulos: ['02'] },
+  { id: '5', nivel: 'II', titulo: 'Claude Code', lema: 'De instalarlo a sostener un proyecto grande', modulos: ['05'] },
+  { id: '6', nivel: 'II', titulo: 'Tecnología para consultores', lema: 'Entender lo que encargas', modulos: ['11'], rehacer: true },
+  { id: '10', nivel: 'II', titulo: 'Herramientas e integración', lema: 'Claude conectado a tus datos y herramientas', modulos: ['04'], rehacer: true },
+  { id: '12', nivel: 'III', titulo: 'Agentes y orquestación', lema: 'Delegar con control', modulos: ['06', '10'], rehacer: true },
+  { id: '13', nivel: 'III', titulo: 'Evaluación y producción', lema: 'Medir, vigilar y mantener', modulos: ['07'], rehacer: true },
+  { id: '14', nivel: 'III', titulo: 'Automatización y arquitectura de soluciones', lema: 'Procesos de extremo a extremo en la empresa', modulos: ['09'], rehacer: true },
+  { id: '15', nivel: 'IV', titulo: 'Proyectos, gobierno y negocio', lema: 'Cartera, regulación, adopción y carrera', modulos: ['08'], rehacer: true },
+  { id: 'PF', nivel: 'IV', titulo: 'Proyecto final', lema: 'Tu caso insignia de principio a fin', modulos: ['12'] },
 ];
 
 window.LECCIONES_V5 = window.LECCIONES_V5 || {};

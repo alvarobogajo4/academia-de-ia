@@ -12,6 +12,9 @@ window.App = (function () {
   // ---------- Bloques: módulos en el orden de estudio (window.BLOQUES en js/datos/temario.js) ----------
   const bloques = () => (window.BLOQUES || [{ id: '1', titulo: 'Módulos', lema: '', modulos: window.TEMARIO.map((M) => M.id) }])
     .map((B) => ({ ...B, Ms: B.modulos.map((id) => window.C.modulo(id)).filter(Boolean) }));
+  // Niveles v9 (window.NIVELES) con sus bloques; sin niveles, un solo grupo
+  const niveles = () => { const Bs = bloques(); return window.NIVELES ? window.NIVELES.map((N) => ({ ...N, Bs: Bs.filter((B) => B.nivel === N.id) })).filter((N) => N.Bs.length) : [{ id: '', titulo: '', Bs }]; };
+  const numBloque = (B) => (isNaN(+B.id) ? '★' : B.id);
   // Módulo y lección de la dirección actual (antes se buscaba el número en el texto de la dirección y fallaba: «/02» casaba con «/02-05»)
   function moduloActual(ruta) {
     const [, vista, arg] = ruta.replace(/^#/, '').split('/');
@@ -24,15 +27,15 @@ window.App = (function () {
   // ---------- Barra lateral: bloques → módulos; el módulo actual, desplegado ----------
   function lateral(ruta = location.hash) {
     const mAct = moduloActual(ruta); const lAct = leccionActual(ruta);
-    $('#modulos').innerHTML = bloques().map((B, bi) => `
-      <p class="px-2 pb-1 ${bi ? 'pt-5' : ''} text-[12px] font-semibold text-white/45">Bloque ${B.id} · ${B.titulo}</p>
-      ${B.Ms.map((M) => {
+    $('#modulos').innerHTML = niveles().map((N, ni) => `
+      ${N.id ? `<p class="px-2 pb-1 ${ni ? 'pt-5' : ''} text-[12px] font-semibold text-white/45">Nivel ${N.id} · ${N.titulo}</p>` : ''}
+      ${N.Bs.map((B) => B.Ms.map((M, mi) => {
       const activo = M.id === mAct;
       const [h, t] = avance(M);
       const Ls = window.C.leccionesDe(M.id);
       return `<div>
         <a href="${disponible(M) ? `#/modulo/${M.id}` : '#/'}" ${activo ? 'aria-current="true"' : ''} class="flex items-center gap-3 rounded px-2 py-2 ${activo ? 'bg-white/15 font-semibold text-white' : disponible(M) ? 'text-white/80 hover:bg-white/5 hover:text-white' : 'text-white/40 hover:text-white/60'}">
-          <span class="w-6 text-xs font-semibold ${activo ? 'text-white/85' : 'text-white/50'}">${M.id}</span><span class="flex-1">${M.titulo}</span>
+          <span class="w-6 shrink-0 text-xs font-semibold ${activo ? 'text-white/85' : 'text-white/50'}" title="${window.C.nombreBloque(B)} · ${B.titulo}">${mi ? '' : numBloque(B)}</span><span class="flex-1">${M.titulo}${B.rehacer ? '<span class="mt-0.5 block text-[11px] font-normal text-white/40">por rehacer · módulo ' + M.id + '</span>' : ''}</span>
           ${disponible(M) ? `<span class="text-xs tabular-nums ${activo ? 'text-white/85' : 'text-white/50'}">${h}/${t}</span>` : '<span class="text-[11px] text-white/30">pronto</span>'}</a>
         ${activo && Ls.length ? `<ol class="mb-2 ml-9 space-y-0.5 border-l border-white/15">${Ls.map((L) => `
           <li><a href="#/leccion/${L.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${L.id === lAct ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}">
@@ -43,7 +46,7 @@ window.App = (function () {
           ${window.VistaModulo.tiene(M.id) ? `<li><a href="#/cierre/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/cierre/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◇</span>Cierre del módulo</a></li>` : ''}
           ${window.PRUEBAS_V5[M.id] ? `<li><a href="#/prueba/${M.id}" class="-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[13px] ${ruta.includes('/prueba/') ? 'border-white text-white' : 'border-transparent text-white/60 hover:text-white'}"><span class="text-white/30">◆</span>Prueba del módulo</a></li>` : ''}</ol>` : ''}
       </div>`;
-    }).join('')}`).join('');
+    }).join('')).join('')}`).join('');
     document.querySelectorAll('.enlace-lateral').forEach((a) => a.classList.toggle('bg-white/10', ruta.includes(a.dataset.ruta)));
   }
 
@@ -53,20 +56,20 @@ window.App = (function () {
     const total = window.TEMARIO.reduce((s, M) => s + (M.lecciones || []).length, 0);
     const hechas = window.TEMARIO.reduce((s, M) => s + avance(M)[0], 0);
     $('#temario-cuerpo').innerHTML = `
-      <p class="max-w-2xl text-[15px] text-tenue">${bloques().length} bloques, ${window.TEMARIO.length} módulos y ${total} lecciones, en el orden en que se estudian. Llevas ${hechas} de ${total}.</p>
-      <div class="mt-8 space-y-10">${bloques().map((B) => `
+      <p class="max-w-2xl text-[15px] text-tenue">${niveles().length} niveles, ${bloques().length} bloques y ${total} lecciones, en el orden en que se estudian. Llevas ${hechas} de ${total}. Los bloques marcados «por rehacer» conservan su numeración antigua hasta que los rehagamos.</p>
+      <div class="mt-8 space-y-10">${niveles().map((N) => `${N.id ? `<h3 class="border-b border-linea pb-2 font-serif text-2xl text-navy">Nivel ${N.id} · ${N.titulo}</h3>` : ''}${N.Bs.map((B) => `
         <section class="grid gap-5 lg:grid-cols-[13rem_1fr]">
-          <div><p class="cifra text-4xl text-navy">Bloque ${B.id}</p><p class="mt-1 text-lg font-extrabold text-navy">${B.titulo}</p><p class="mt-1 text-sm text-tenue">${B.lema}</p></div>
+          <div><p class="cifra text-4xl text-navy">${isNaN(+B.id) ? '★' : `Bloque ${B.id}`}</p><p class="mt-1 text-lg font-extrabold text-navy">${B.titulo}</p><p class="mt-1 text-sm text-tenue">${B.lema}</p>${B.rehacer ? '<p class="mt-2 inline-block rounded-full bg-suave px-2.5 py-0.5 text-[12px] font-semibold text-tenue">Por rehacer</p>' : ''}</div>
           <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">${B.Ms.map((M) => {
             const Ls = window.C.leccionesDe(M.id); const [h, t] = avance(M); const act = M.id === mAct;
             return `<div class="rounded-2xl border-2 ${act ? 'border-acento' : 'border-linea'} bg-white p-4">
-              <a href="${disponible(M) ? `#/modulo/${M.id}` : '#/'}" class="flex items-baseline gap-3 hover:text-accion"><span class="cifra text-2xl text-tenue">${M.id}</span><span class="font-extrabold leading-tight text-navy">${M.titulo}</span></a>
+              <a href="${disponible(M) ? `#/modulo/${M.id}` : '#/'}" class="flex items-baseline gap-3 hover:text-accion"><span class="cifra text-2xl text-tenue">${B.rehacer ? M.id : numBloque(B)}</span><span class="font-extrabold leading-tight text-navy">${M.titulo}</span></a>
               <p class="mt-1 text-[13px] tabular-nums text-tenue">${disponible(M) ? `${h} de ${t} lecciones${act ? ' · estás aquí' : ''}` : 'Próximamente'}</p>
               ${Ls.length ? `<ol class="mt-3 space-y-0.5">${Ls.map((L) => `<li><a href="#/leccion/${L.id}" class="flex gap-2 rounded px-1.5 py-1 text-[13.5px] leading-snug ${L.id === lAct ? 'bg-suave font-semibold text-navy' : 'text-tinta hover:bg-suave'}">
                 <span class="w-9 shrink-0 tabular-nums ${progreso.hecha(L.id) ? 'font-semibold text-ok' : 'text-tenue'}">${progreso.hecha(L.id) ? '✓' : window.C.etiqueta(L)}</span><span>${L.titulo}</span></a></li>`).join('')}</ol>` : ''}
             </div>`;
           }).join('')}</div>
-        </section>`).join('')}</div>`;
+        </section>`).join('')}`).join('')}</div>`;
   }
   // ---------- Chuleta «Antes de un prompt» (piloto 2026-11-28) ----------
   // Para tenerla a mano al trabajar: los puntos clave y la plantilla principal de cada lección con campo chuleta.
@@ -155,14 +158,14 @@ window.App = (function () {
       </section>
 
       <section class="mt-12">
-        <h2 class="font-serif text-3xl text-navy">Módulos</h2>
-        <p class="mt-1 text-[15px] text-tenue">${window.TEMARIO.length} módulos en ${bloques().length} bloques, en el orden en que se estudian, y ${total} lecciones (más las opcionales para ampliar).</p>
-        <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-5">${bloques().map((B) => `<div class="eleva rounded-[20px] border border-linea bg-white/85 p-4">
-          <p class="text-[13.5px] text-tenue">${B.id} · ${B.titulo}</p>
-          <ul class="mt-2">${B.Ms.map((M) => {
+        <h2 class="font-serif text-3xl text-navy">El máster por niveles</h2>
+        <p class="mt-1 text-[15px] text-tenue">${niveles().length} niveles y ${bloques().length} bloques, en el orden en que se estudian, con ${total} lecciones (más las opcionales para ampliar).</p>
+        <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">${niveles().map((N) => `<div class="eleva rounded-[20px] border border-linea bg-white/85 p-4">
+          <p class="text-[13.5px] text-tenue">${N.id ? `Nivel ${N.id} · ${N.titulo}` : 'Módulos'}</p>
+          <ul class="mt-2">${N.Bs.flatMap((B) => B.Ms.map((M) => [B, M])).map(([B, M]) => {
             const ok = disponible(M); const [h, t] = avance(M); const act = M.id === modActual;
             return `<li><a href="${ok ? `#/modulo/${M.id}` : '#/'}" class="group flex items-baseline justify-between gap-3 border-b border-linea/70 py-2.5 last:border-0 ${ok ? '' : 'opacity-60'}">
-              <span class="min-w-0"><span class="block text-[17px] font-medium leading-snug ${act ? 'text-accion' : 'text-navy group-hover:text-accion'}">${M.titulo}</span>
+              <span class="min-w-0"><span class="block text-[17px] font-medium leading-snug ${act ? 'text-accion' : 'text-navy group-hover:text-accion'}"><span class="mr-1.5 text-[13px] tabular-nums text-tenue">${numBloque(B)}</span>${M.titulo}</span>
                 ${act ? '<span class="mt-1 inline-block rounded-full bg-acento px-2.5 py-0.5 text-[12px] font-semibold text-sobre">Estás aquí</span>' : ''}</span>
               <span class="shrink-0 text-[13px] tabular-nums ${h && h === t ? 'text-ok' : 'text-tenue'}">${ok ? `${h === t && t ? '✓ ' : ''}${h}/${t}` : 'Pronto'}</span></a></li>`;
           }).join('')}</ul></div>`).join('')}</div>
@@ -190,7 +193,7 @@ window.App = (function () {
     const nota = progreso.prueba(mid);
     raiz.innerHTML = `
       <header class="mb-10 border-b border-linea pb-8">
-        <p class="text-sm font-semibold text-accion">Módulo ${mid}</p>
+        <p class="text-sm font-semibold text-accion">${window.C.nombreModulo(mid)}</p>
         <h1 class="mt-2 font-serif text-4xl font-semibold leading-tight text-navy sm:text-5xl">${M.titulo}</h1>
         <p class="mt-3 max-w-2xl font-serif text-xl text-tenue">${M.lema}</p>
       </header>
@@ -236,7 +239,7 @@ window.App = (function () {
     const P = window.PRUEBAS_V5[mid]; const M = window.C.modulo(mid); const Q = preguntasPrueba(mid);
     raiz.innerHTML = `
       <header class="mb-8 border-b border-linea pb-8">
-        <p class="text-sm font-semibold text-accion">Módulo ${mid} · ${M.titulo}</p>
+        <p class="text-sm font-semibold text-accion">${window.C.nombreModulo(mid)} · ${M.titulo}</p>
         <h1 class="mt-2 font-serif text-4xl font-semibold text-navy">Prueba del módulo</h1>
         <p class="mt-3 font-serif text-xl text-tenue">${Q.length} casos prácticos. Se aprueba con un ${P.aprobado} %. Al corregir verás por qué cada respuesta es la buena.</p>
       </header>
@@ -277,7 +280,7 @@ window.App = (function () {
       ${window.Contenido.local() ? window.C.caja('ojo', 'Modo desarrollo', 'estás viendo los archivos locales (<code>?local</code>). Publicar sube esos mismos archivos.') : ''}
       <ol class="mt-6 divide-y divide-linea rounded-lg border border-linea">${Ms.map((M) => `
         <li class="flex flex-wrap items-center gap-4 px-5 py-4">
-          <span class="font-semibold text-tenue">${M.id}</span>
+          <span class="font-semibold text-tenue">${window.C.numModulo(M.id)}</span>
           <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${M.titulo}</span><span class="block text-sm text-tenue">${M.archivos.length} archivos → ${window.Contenido.ruta(M)}</span></span>
           <span data-res="${M.id}" class="text-sm text-tenue"></span>
           <button data-publicar="${M.id}" class="rounded-md bg-navy px-4 py-2 text-sm font-medium text-white hover:bg-navy2">Publicar</button>
@@ -301,7 +304,7 @@ window.App = (function () {
     let miga = 'Campus';
     if (vista === 'leccion' && window.C.leccion(arg)) {
       const L = window.C.leccion(arg); const M = window.C.modulo(L.modulo);
-      miga = `${L.formato === 10 ? window.VistaLeccionV10.ruta(L) : `Módulo ${M.id} · ${M.titulo}`} <span class="mx-1">/</span> <span class="text-tinta">${L.formato === 10 ? `Tema ${L.etiqueta} · ` : ''}${L.titulo}</span>`;
+      miga = `${L.formato === 10 ? window.VistaLeccionV10.ruta(L) : `${window.C.nombreModulo(M.id)} · ${M.titulo}`} <span class="mx-1">/</span> <span class="text-tinta">${L.formato === 10 ? `Tema ${L.etiqueta} · ` : ''}${L.titulo}</span>`;
       $('#acciones').innerHTML = `<button id="ver-esencial" class="rounded-md bg-navy px-3 py-2 text-sm font-medium text-white hover:bg-navy2">Lo esencial</button>`;
       $('#ver-esencial').onclick = () => { $('#panel-titulo').textContent = 'Lo esencial'; $('#panel-cuerpo').innerHTML = window.VistaLeccion.panelEsencial(L); panel.classList.remove('hidden'); };
       // Las lecciones v7 se repintan al cambiar de etapa; las v6 solo saltan a la sección
@@ -311,8 +314,8 @@ window.App = (function () {
       if (seccion && !L.sesiones && L.formato !== 10) setTimeout(() => document.getElementById(seccion)?.scrollIntoView(), 0);
     } else {
       raiz.dataset.vista = ''; raiz.dataset.etapa = '';
-      if (vista === 'modulo' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { if (window.VistaModulo.tiene(arg)) window.VistaModulo.apertura(arg, raiz); else modulo(arg); miga = `Módulo ${arg} · ${window.C.modulo(arg).titulo}`; }
-      else if (vista === 'cierre' && window.VistaModulo.tiene(arg)) { window.VistaModulo.cierre(arg, raiz); miga = `Módulo ${arg} · Cierre`; }
+      if (vista === 'modulo' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { if (window.VistaModulo.tiene(arg)) window.VistaModulo.apertura(arg, raiz); else modulo(arg); miga = `${window.C.nombreModulo(arg)} · ${window.C.modulo(arg).titulo}`; }
+      else if (vista === 'cierre' && window.VistaModulo.tiene(arg)) { window.VistaModulo.cierre(arg, raiz); miga = `${window.C.nombreModulo(arg)} · Cierre`; }
       else if (vista === 'biblioteca') { window.VistaBiblioteca.render(raiz); miga = 'Biblioteca'; }
       else if (vista === 'progreso') { window.VistaProgreso.render(raiz); miga = 'Mi progreso'; }
       else if (vista === 'plan') { window.VistaPlan.render(raiz); miga = 'Mi plan'; }

@@ -41,7 +41,7 @@ window.VistaTarjetas = (function () {
         <label class="text-tenue">Tarjetas nuevas de
           <select id="origen" class="ml-2 rounded border border-linea px-2 py-1.5 text-tinta">
             <option value="completadas" ${origen === 'completadas' ? 'selected' : ''}>mis lecciones completadas</option>
-            ${mods.map((M) => `<option value="${M.id}" ${origen === M.id ? 'selected' : ''}>módulo ${M.id} · ${esc(M.titulo)}</option>`).join('')}
+            ${mods.map((M) => `<option value="${M.id}" ${origen === M.id ? 'selected' : ''}>${window.C.nombreModulo(M.id)} · ${esc(M.titulo)}</option>`).join('')}
           </select></label>
         <span class="ml-auto text-tenue">Quedan ${cola.length + (actual ? 1 : 0)} en esta sesión · ${vistas} repasadas</span></div>
       ${actual ? `<div class="max-w-2xl rounded-xl border-2 border-navy p-8">

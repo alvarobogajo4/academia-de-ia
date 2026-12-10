@@ -14,7 +14,7 @@ window.VistaModulo = (function () {
   function cabecera(mid, pre, titulo, lema) {
     const B = bloqueDe(mid);
     return `<header class="mb-10 border-b border-linea pb-8">
-      <p class="text-sm font-semibold text-accion">${pre}${B ? ` · Bloque ${B.id} · ${B.titulo}` : ''}</p>
+      <p class="text-sm font-semibold text-accion">${pre}${B ? ` · ${window.C.nombreBloque(B)}${isNaN(+B.id) ? '' : ` · ${B.titulo}`}` : ''}</p>
       <h1 class="mt-2 font-serif text-5xl leading-[1.02] text-navy sm:text-6xl">${titulo}</h1>
       ${lema ? `<p class="lectura mt-4 max-w-2xl text-xl leading-relaxed text-tinta/80">${lema}</p>` : ''}
     </header>`;
@@ -28,7 +28,7 @@ window.VistaModulo = (function () {
     const ents = Ls.filter((L) => L.entregable).length;
     const kDiag = `campus-diagnostico-${mid}`; const previo = guardado.leer(kDiag);
     raiz.innerHTML = `
-      ${cabecera(mid, `Módulo ${mid}`, M.titulo, M.lema)}
+      ${cabecera(mid, window.C.nombreModulo(mid), M.titulo, M.lema)}
       <div class="grid gap-12 lg:grid-cols-[1fr_17rem]">
         <div class="min-w-0 max-w-3xl space-y-12">
           <section class="space-y-5">${sub('Por qué importa este módulo')}${lectura(G.porque)}
@@ -103,7 +103,7 @@ window.VistaModulo = (function () {
     const ents = Ls.filter((L) => L.entregable);
     const proyecto = { id: `proyecto-${mid}`, entregable: G.proyecto };
     raiz.innerHTML = `
-      ${cabecera(mid, `Módulo ${mid} · Cierre`, 'Lo que te llevas del módulo', M.titulo)}
+      ${cabecera(mid, `${window.C.nombreModulo(mid)} · Cierre`, 'Lo que te llevas del módulo', M.titulo)}
       <div class="max-w-3xl space-y-14">
         <section class="space-y-4">${sub('Las ideas del módulo')}
           <div class="banda degradado print-color rounded-3xl bg-navy p-6 text-white"><ol class="space-y-3 text-[16px] leading-relaxed">${S.ideas.map((r, i) => `<li class="flex gap-4"><span class="cifra text-xl text-white/50">${i + 1}</span><span>${r}</span></li>`).join('')}</ol></div>

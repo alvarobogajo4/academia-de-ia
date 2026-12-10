@@ -25,7 +25,7 @@ window.VistaLeccionV10 = (function () {
   const DONDE = { chat: 'En el chat', agente: 'En un agente (Claude Code)', sistema: 'Instrucciones de sistema', ambos: 'Chat o agente' };
   const TINTES = ['bg-brillo/30', 'bg-ok/15', 'bg-oro', 'bg-accion/15', 'bg-ojo/15'];
   // Numeración v9 visible (docs/plan-estudios-v9.md): nivel según el bloque del tema
-  const nivel = (b) => (b <= 4 ? 'I' : b <= 10 ? 'II' : b <= 14 ? 'III' : 'IV');
+  const nivel = (b) => (window.BLOQUES || []).find((B) => B.id === String(b))?.nivel || (b <= 4 ? 'I' : b <= 10 ? 'II' : b <= 14 ? 'III' : 'IV');
   const ruta = (L) => { const b = +String(L.etiqueta || '').split('.')[0]; const M = window.C.modulo(L.modulo); return L.etiqueta ? `Nivel ${nivel(b)} · Bloque ${b} · ${M.titulo}` : `Módulo ${M.id} · ${M.titulo}`; };
 
   // ---------- Pantallas ----------
