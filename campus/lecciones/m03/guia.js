@@ -19,7 +19,7 @@ window.GUIAS_MODULO['03'] = {
       o: ['Subir todos los documentos que tengas', 'Probarlo con diez preguntas de respuesta conocida, tres trampa', 'Nada: se corrige sobre la marcha', 'Darles a todos permiso para editar'], c: 1 },
     { l: '03-04', p: 'Tu skill del informe trimestral solo se activa cuando la nombras. ¿Qué mejoras?',
       o: ['El procedimiento', 'La descripción: qué hace y cuándo usarla', 'El nombre del zip', 'Nada: siempre hay que nombrarla'], c: 1 },
-    { l: '03-05', p: 'Cada presentación sale con un azul distinto. ¿Qué falta?',
+    { l: '03-04', p: 'Cada presentación sale con un azul distinto. ¿Qué falta?',
       o: ['Un modelo mejor', 'Los colores con su código exacto en una skill de marca', 'Pedir «los colores de la empresa» con más énfasis', 'Hacerlas a mano'], c: 1 },
     { l: '03-06', p: 'El comité querrá recalcular la rotación con otros supuestos. ¿Qué Excel pides?',
       o: ['Uno con los resultados finales', 'Uno con Datos, Supuestos, Resumen con fórmulas y Comprobaciones', 'Uno con gráficos', 'Un CSV'], c: 1 },

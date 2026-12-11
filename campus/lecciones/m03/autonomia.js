@@ -21,7 +21,7 @@
 //   administrador desde el centro de administración de Microsoft; «nothing goes out until you click send»; Claude mantiene el contexto entre
 //   apps con los archivos abiertos.
 window.LECCIONES_V5['03-10'] = {
-  id: '03-10', modulo: '03', orden: 10, formato: 7,
+  id: '03-10', modulo: '03', orden: 9, formato: 7,
   titulo: 'Más autonomía: Cowork, Claude in Chrome y Claude en Office',
   subtitulo: 'Cuando Claude deja de contestar y empieza a hacer: tareas de varios pasos, navegar por webs y trabajar dentro de Excel, Word, PowerPoint y Outlook, con la vigilancia que pide cada uno',
   minutos: 42, minPractica: 45, dominios: ['D1', 'D4'],

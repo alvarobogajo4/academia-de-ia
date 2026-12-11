@@ -25,7 +25,7 @@
 // No confirmado y por tanto no afirmado: lo que significa «datos reales aprobados» en tu empresa (lo fija su política interna, no Anthropic),
 // el reparto exacto de menús de Ajustes por plan (varía), y qué es SSO más allá de su definición general (estándar del sector, no de Anthropic).
 window.LECCIONES_V5['03-11'] = {
-  id: '03-11', modulo: '03', orden: 11, formato: 7,
+  id: '03-11', modulo: '03', orden: 10, formato: 7,
   titulo: 'Claude en la empresa: planes, administración, datos y uso responsable',
   subtitulo: 'Qué cambia cuando Claude lo usa una organización: los planes, qué decide la administración y qué decides tú, los límites de uso y cómo redactar una guía de uso responsable de una página',
   minutos: 42, minPractica: 40, dominios: ['D1', 'D4'],

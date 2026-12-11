@@ -43,8 +43,8 @@ window.TEMARIO = [
       'Instalar, revisar y crear skills, también desde GitHub o con un prompt.',
       'Usar Cowork, Claude in Chrome y Claude en Office con supervisión, y saber qué controla la empresa.',
     ],
-    lecciones: ['03-01', '03-03', '03-02', '03-06', '03-07', '03-08', '03-09', '03-04', '03-05', '03-10', '03-11'],
-    archivos: ['m03/guia.js', 'm03/capturas.js', 'm03/donde-va.js', 'm03/proyectos.js', 'm03/memoria.js', 'm03/documentos.js', 'm03/artefactos.js', 'm03/research.js', 'm03/conectores.js', 'm03/skills.js', 'm03/marca.js', 'm03/autonomia.js', 'm03/empresa.js', 'm03/prueba.js', 'm03/casos.js'] },
+    lecciones: ['03-01', '03-03', '03-02', '03-06', '03-07', '03-08', '03-09', '03-04', '03-10', '03-11'],
+    archivos: ['m03/guia.js', 'm03/capturas.js', 'm03/donde-va.js', 'm03/proyectos.js', 'm03/memoria.js', 'm03/documentos.js', 'm03/artefactos.js', 'm03/research.js', 'm03/conectores.js', 'm03/skills.js', 'm03/autonomia.js', 'm03/empresa.js', 'm03/prueba.js', 'm03/casos.js'] },
   { id: '04', titulo: 'Conecta y trabaja con archivos', lema: 'Que Claude trabaje donde están tus datos',
     objetivos: [
       'Conectar servicios con permisos mínimos y aprobación para escribir.',

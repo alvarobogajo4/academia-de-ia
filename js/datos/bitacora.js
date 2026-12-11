@@ -1347,4 +1347,15 @@ const BITACORA = [
     porque: 'Lo que el redactor escribe de memoria suele estar casi bien; el «casi» es justo lo que un cliente detecta. Verificar contra la fuente convierte un texto plausible en uno defendible.',
     concepto: 'Defendible frente a plausible', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Temas 3.7 «Conectores» y 3.8 «Skills» en formato v10; la lección de marca se fusiona en skills',
+    hicimos: [
+      'Tema 3.7: qué es un conector, el directorio, cómo añadir uno, permisos mínimos, qué decide la empresa y un equipo de agentes que lee sin permiso de envío.',
+      'Tema 3.8: qué es una skill, instalarla (ZIP, GitHub o preparada por Claude), revisarla antes de instalar, crear la primera y la skill de marca; diferencia entre skill, subagente y comando.',
+      'La lección 03-05 «La marca en un solo sitio» se fusiona en el 3.8 (FUSIONADAS): quien la había completado conserva el progreso, como «por revisar». El Bloque 3 queda en 10 temas, del 3.1 al 3.10.',
+      'Verificación contra la ayuda oficial: entre roles de empresa gana el más permisivo (no el más estricto); la ayuda sí avisa de instrucciones escondidas en conectores personalizados; las skills de Claude.ai se cargan en Claude Code en un sentido.',
+    ],
+    porque: 'Fusionar sin cambiar los id protege el progreso de quien estudia: el contenido se reorganiza y nadie pierde lo que ya hizo.',
+    concepto: 'Migrar sin romper', pilar: null,
+  },
 ];
