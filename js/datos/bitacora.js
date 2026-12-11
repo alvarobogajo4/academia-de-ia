@@ -1390,4 +1390,15 @@ const BITACORA = [
     porque: 'Las piezas que dependen de otras (el selector busca plantillas por nombre) se rompen en silencio al reorganizar; probar la integración, no solo el tema, lo detecta.',
     concepto: 'Dependencias ocultas', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Bloque 4 completo en formato v10: temas 4.2, 4.3, 4.5 (nuevo) y 4.6',
+    hicimos: [
+      'Tema 4.2 «Ejemplos y razonamiento», 4.3 «Salidas estructuradas y contratos de datos» (con oficina de dos subagentes que comparten un contrato), 4.5 «Prompts de producción» (nuevo: instrucciones de sistema, plantillas, versiones y limpieza) y 4.6 «Diagnosticar y mejorar un prompt» (con casos de prueba y trazas de agente).',
+      'Cuatro subagentes redactores en paralelo; dos se cortaron (límite de uso y bloqueo) y se reanudaron sin perder el encargo.',
+      'Datos verificados en la documentación oficial: el «pensamiento extendido» ya es una función heredada (hoy razonamiento adaptativo con esfuerzo) y el énfasis en mayúsculas solo se documenta para algunos modelos; el texto se ajustó.',
+      'Vídeos con valor: charlas de Anthropic y casos reales de la conferencia AI Engineer, cada uno con para qué sirve mejor.',
+    ],
+    porque: 'Repartir el trabajo entre agentes acelera, pero cada entrega se verifica igual: lo que un redactor sin internet da por cierto se contrasta con la fuente antes de publicarse.',
+    concepto: 'Paralelizar sin perder el control', pilar: null,
+  },
 ];

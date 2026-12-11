@@ -1,348 +1,975 @@
-// Lección 02.4 · Ejemplos, rol y razonamiento — formato v7 (docs/plan-v7.md, 2026-11-27).
-// Encargo que recorre la lección: lanzar el programa de mentoring (comunicados con el tono de la casa y elección de proveedor).
-// Fuentes: Anthropic «Prompting best practices» (ejemplos relevantes, variados y entre etiquetas, de 3 a 5; dar un rol;
-// pedir a Claude que evalúe o genere ejemplos; dejar pensar antes de responder) y documentación de Claude sobre el
-// razonamiento extendido y el esfuerzo. Separar hechos de interpretación es práctica de análisis, no una norma de Anthropic.
+// VERIFICADO 2026-12-11 (web): guía de prompting (3-5 ejemplos relevantes, variados, en <example>; pedir a Claude que los evalúe o genere; rol de una frase;
+// instrucción general mejor que guion rígido con razonamiento); extended thinking es ya «legacy»: los modelos actuales usan pensamiento adaptativo + esfuerzo (texto ajustado);
+// investigación «Reasoning models don't always say what they think» (abr-2025) existe. Minuto 13:07 de Prompting 101 sin ver.
+// Tema 4.2 (módulo 02, id 02-03) · Ejemplos y razonamiento: enseñar con casos y pensar antes de responder — FORMATO 10, rehecho el 2026-12-11 sobre la v7 del 2026-11-27 («Ejemplos, rol y razonamiento»).
+// Cuatro lecciones: (l1) enseñar con ejemplos: qué fijan y cómo se escriben (HÁBITO «ejemplos» nace aquí, en l1; el vídeo Prompting 101 va al final de l1),
+// (l2) cuántos, cuán variados, ejemplos que se copian de más y el rol, (l3) pensar antes de responder: razonamiento paso a paso y pensamiento extendido, cuándo compensa,
+// (l4) ¿y con un agente?: ejemplos y criterios en el encargo o en una skill, razonamiento del agente y cómo revisarlo.
+// Casos (datos ficticios): clasificar comentarios libres de una encuesta de clima (l1, l2) y codificar motivos de baja de entrevistas de salida (l3, l4).
+// Analogía única (continúa la de 4.1): el compañero recién llegado al que, además del encargo, le dejas dos o tres casos ya resueltos y le pides que piense antes de contestar.
+// Usa lo explicado antes: instrucción y sus piezas, etiquetas, criterios de calidad, límites (4.1); agentes y skills (Bloque 3); comprobar cifras (3.4).
+// Vídeos (docs/videos-bloque4.md, ID comprobados con oEmbed el 2026-12-11): ysPbXH0LpIE «Prompting 101» (Anthropic) como pantalla video al final de l1, desde 13:07 (787 s);
+//   T9aRN5JkmL8 «AI prompt engineering: A deep dive» (Anthropic, 2024-09, ~77 min) solo en «Para profundizar», marcado como lectura de criterio opcional y antiguo. Sin otros vídeos.
+// Redactado SIN acceso a internet. Fuentes oficiales (URLs):
+// - Anthropic · Prompting best practices: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+// - Anthropic · Extended thinking: https://platform.claude.com/docs/en/build-with-claude/extended-thinking
+// - Anthropic · Prompt engineering overview: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+// - Anthropic · Reasoning models don't always say what they think: https://www.anthropic.com/research/reasoning-models-dont-say-think
+// - Anthropic · Building effective agents: https://www.anthropic.com/engineering/building-effective-agents
+// POR CONFIRMAR antes de publicar (afirmaciones concretas de producto o citas de Anthropic; no he podido abrir las URLs):
+//  1. La guía de prompting recomienda ejemplos relevantes, variados y delimitados con etiquetas, y cifra «de 3 a 5» (heredado de la v7: confirmar número y redacción actuales).
+//  2. La guía sugiere pedir a Claude que evalúe si los ejemplos son relevantes y variados, o que genere más a partir de los tuyos (heredado de la v7).
+//  3. La guía recomienda dar un rol, incluso de una frase, y que los ejemplos son una señal fuerte que Claude sigue con mucho detalle (parafraseado; confirmar).
+//  4. Extended thinking: Claude puede razonar antes de responder; existe un ajuste para activarlo/regularlo según la aplicación y el modelo; consume más tiempo y uso. El tema NO nombra el ajuste exacto ni sus valores: confirmar cómo se llama hoy en Claude.ai y en la API.
+//  5. La guía indica que con razonamiento activado suele funcionar mejor una instrucción general («piensa a fondo») que un guion rígido de pasos (heredado de la v7: confirmar).
+//  6. Anthropic (investigación sobre razonamiento): el razonamiento escrito por un modelo no siempre refleja todo lo que influyó en su respuesta; el tema lo usa para decir que el razonamiento ayuda a revisar pero no sustituye a comprobar (confirmar el enfoque y la URL).
+//  7. «Building effective agents»: flujos con pasos y comprobaciones frente a agentes que deciden solos (usado solo como idea general en «Para profundizar»).
+//  8. Que una skill (Bloque 3) puede llevar ejemplos y criterios en sus archivos y que un agente los lee al ejecutar (heredado de 3.x; confirmar redacción de ese tema).
+//  9. Que los agentes consumen más uso que un chat corto (heredado de 3.10 y 4.1; confirmar).
+// 10. El método del libro de criterios, el muestreo de 20 casos y el acuerdo con la revisión humana son criterio de trabajo del máster, no una norma de Anthropic.
+// 11. Vídeo Prompting 101: la parte de ejemplos empieza en 13:07 según docs/videos-bloque4.md (leído de capítulos publicados, no visto); sigue vigente con los modelos actuales sin verificar (charla de mayo de 2025).
 window.LECCIONES_V5['02-03'] = {
-  id: '02-03', modulo: '02', orden: 2, formato: 7,
-  titulo: 'Ejemplos, rol y razonamiento',
-  subtitulo: 'Tres palancas para guiar el resultado cuando las instrucciones no bastan, y cómo saber cuál usar',
-  minutos: 30, minPractica: 30, dominios: ['D3'],
-  aprender: [
-    ['Guiar la forma con ejemplos', 'Que Claude imite el tono y la estructura sin copiar el contenido.'],
-    ['Orientar el enfoque con un rol', 'Una frase con puesto, público y criterio, no un adorno.'],
-    ['Ordenar la lógica con razonamiento', 'Hechos antes que conclusiones, y el esfuerzo ajustado a la dificultad.'],
-  ],
-
-  apertura: {
-    encargo: [
-      'Talento lanza en enero un <strong>programa de mentoring</strong> para mandos nuevos. Te encargan dos cosas. La primera, los mensajes de bienvenida a los 24 mentorizados, que deben sonar como los comunicados de la casa. La segunda, una recomendación entre los dos proveedores que han presentado propuesta.',
-      'Las instrucciones ya las sabes escribir. Pero los primeros mensajes suenan a plantilla genérica, y la comparación de proveedores es un resumen de cada uno, sin criterio. Hacen falta otras palancas.',
+  id: '02-03',
+  modulo: '02',
+  orden: 2,
+  formato: 10,
+  etiqueta: '4.2',
+  revisado: '2026-12-11T00:00:00Z',
+  titulo: 'Ejemplos y razonamiento: enseñar con casos y pensar antes de responder',
+  subtitulo: 'Cómo fijar el formato y el criterio con casos resueltos, cuántos poner, cuándo hacer que Claude piense antes de contestar y cómo mantenerlo igual cada mes con un agente',
+  minutos: 58,
+  dominios: ['D3'],
+  portada: {
+    podras: [
+      'Enseñar a Claude un formato y un criterio con dos o tres casos resueltos, en lugar de describirlos con adjetivos.',
+      'Elegir cuántos ejemplos poner y cuán distintos deben ser, y evitar que Claude los copie de más.',
+      'Decidir cuándo compensa pedirle que piense antes de responder y cómo pedirlo sin ensuciar el resultado.',
+      'Dejar a un agente unos criterios por escrito con ejemplos para que clasifique igual cada mes, y revisar su razonamiento.'
     ],
-    preguntas: [
-      { tipo: 'elegir', p: 'Los mensajes de bienvenida no suenan como los de tu empresa. ¿Qué harías?',
-        o: [
-          ['Describir mejor el tono: «cálido, cercano, profesional, con energía»', false, 'Esos adjetivos significan cosas distintas para cada persona. Es difícil describir un tono con palabras.'],
-          ['Pegar dos o tres comunicados reales de la casa y pedir que imite su tono', true, 'El tono se enseña mejor que se describe. Es la primera palanca de la lección: los ejemplos.'],
-          ['Decirle que es el mejor redactor de comunicación interna del mundo', false, 'Un superlativo no le da ninguna información sobre cómo escribís vosotros.'],
-        ] },
+    porque: 'Clasificar comentarios de encuestas o codificar motivos de baja es un trabajo que se repite y que debe dar el mismo resultado hoy y dentro de seis meses. Los ejemplos y el razonamiento son lo que lo hace estable y defendible ante una dirección que pregunta «¿por qué este comentario está en esta categoría?».',
+    requisitos: [
+      'Haber estudiado la anatomía de una instrucción (tema 4.1).',
+      'Saber qué son una skill y un agente (Bloque 3).'
     ],
+    proyecto: 'Dejas en tu biblioteca un banco de ejemplos y unos criterios por escrito para clasificar comentarios y motivos de baja: la pieza que hará que el Copiloto de People Analytics clasifique igual cada mes.'
   },
-
-  sesiones: [
+  lecciones: [
     {
-      id: 's1', corto: 'Ejemplos', minutos: 10,
-      recuerda: { h: 'fuente',
-        p: "Quieres que suene como los textos de tu casa. Según el hábito de 01.1, ¿qué le das: una descripción del estilo o textos reales?",
-        r: "Textos reales. Describir el estilo («cálido y cercano») deja que Claude lo imagine; darle la fuente le enseña cómo es de verdad. Esta sesión convierte esa idea en ejemplos bien elegidos." },
-      titulo: 'Las instrucciones describen; los ejemplos enseñan',
-      pregunta: '¿Cómo consigo que suene como nosotros?',
-      problema: 'Pides «mensajes cálidos y cercanos» y salen correctos, pero con frases que nunca usaríais: «nos complace darte la bienvenida a esta apasionante aventura».',
-      idea: [
-        'Hay cosas que no se describen bien con palabras: un tono, una estructura, un nivel de detalle. Para eso están los <strong>ejemplos</strong>. La guía de Anthropic los señala como una de las formas más fiables de orientar el formato, el tono y la estructura, y recomienda de tres a cinco.',
-        'Tres condiciones para que funcionen. Que sean <strong>relevantes</strong> (del mismo tipo de texto), que sean <strong>variados</strong> (distintos entre sí, para que no copie uno) y que estén <strong>separados</strong> del resto, por ejemplo entre etiquetas &lt;ejemplo&gt;. Y una instrucción que diga qué imitar: «el tono y la extensión, no el contenido».',
-      ],
-      porDentro: [
-        'A esto se le llama <em>few-shot</em> o <em>multishot prompting</em>: el modelo infiere el patrón a partir de unos pocos casos. Lo que aprende es lo que los ejemplos tienen <strong>en común</strong>. Si solo hay un ejemplo, todo es «común», incluidos el contenido y las frases concretas, y tenderá a copiarlo. Con tres variados (uno de Operaciones, otro de Finanzas y otro de Comercial), lo común es el tono y la estructura, que es justo lo que quieres.',
-        'La guía también sugiere un atajo: pedirle a Claude que evalúe si tus ejemplos son relevantes y variados, o que genere más a partir de los tuyos. Revisa siempre que no introduzca patrones que no quieres.',
-      ],
-      ejemplo: { tipo: 'antesDespues', items: [
-        ['Escribe los mensajes de bienvenida al programa de mentoring con un tono cálido.',
-         'Escribe el mensaje de bienvenida al programa de mentoring para cada mentorizado de la lista adjunta.\nImita el tono y la extensión de estos comunicados de la casa, no su contenido:\n<ejemplos>\n<ejemplo>[comunicado real 1, de Operaciones]</ejemplo>\n<ejemplo>[comunicado real 2, de Finanzas]</ejemplo>\n<ejemplo>[comunicado real 3, de Comercial]</ejemplo>\n</ejemplos>',
-         'el tono ya no se describe: se enseña con tres comunicados variados, separados con etiquetas y con la instrucción de qué imitar y qué no.'],
-      ] },
-      dilo: {
-        termino: 'Aprendizaje con pocos ejemplos', en: 'few-shot prompting',
-        define: 'Incluir en la petición unos pocos casos del resultado esperado para que el modelo infiera el patrón (tono, estructura, nivel de detalle) en lugar de describirlo.',
-        equipo: 'Si no sabes describir cómo lo quieres, enséñale dos o tres ejemplos buenos y dile qué copiar.',
-        tecnico: 'Usamos de tres a cinco ejemplos variados, delimitados con etiquetas, e indicamos qué rasgos generalizar para evitar que copie el contenido.',
-        direccion: 'Con un banco de ejemplos propios, todo lo que genera la IA suena a nuestra empresa, no a una plantilla.',
-      },
-      comprueba: [
-        { tipo: 'elegir', p: 'Claude copia casi literalmente el único comunicado que le diste. ¿Cuál es el mejor arreglo?',
-          o: [
-            ['Quitar el ejemplo y describir el tono', false, 'Vuelves al problema inicial: el tono descrito es ambiguo.'],
-            ['Dar dos o tres ejemplos variados y decir qué imitar (el tono, no el contenido)', true, 'Con varios ejemplos distintos, lo común es el tono; y la instrucción deja claro qué copiar.'],
-            ['Pedirle que sea más creativo', false, '«Creativo» no dice qué conservar del ejemplo ni qué cambiar.'],
-          ] },
-      ],
-      llevate: 'Instrucción para el qué, ejemplo para el cómo: de tres a cinco ejemplos variados, entre etiquetas y diciendo qué imitar.',
+      id: 'l1',
+      titulo: 'Enseñar con ejemplos',
+      minutos: 14,
+      pantallas: [
+        {
+          tipo: 'idea',
+          titulo: 'Cuatrocientos comentarios y seis temas',
+          texto: [
+            'La encuesta de clima (ficticia) trae 412 comentarios libres. Dirección quiere saber de qué se habla: carga de trabajo, liderazgo, salario, desarrollo, ambiente o «otros». Le describes los seis temas a Claude y funciona bien con los comentarios claros.',
+            'Falla en los que están entre dos temas: «Mi jefe reparte mal el trabajo» ¿es liderazgo o carga? Esa frontera es tu criterio, y con palabras cuesta explicarla.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'elegir',
+            p: 'Claude clasifica distinto los comentarios que caen entre dos temas. ¿Qué es lo más útil?',
+            o: [
+              ['Enseñarle dos o tres comentarios fronterizos ya clasificados, con el motivo', true, 'Un caso resuelto muestra dónde pones tú la frontera; describirla con adjetivos no.'],
+              ['Pedirle que sea más preciso y riguroso', false, '«Preciso» no dice dónde está tu frontera: Claude seguirá suponiéndola.'],
+              ['Añadir más temas a la lista para que haya menos dudas', false, 'Más categorías multiplican las fronteras; el criterio sigue sin explicarse.']
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Un caso resuelto vale más que un párrafo',
+          texto: [
+            'Al compañero recién llegado le dejas, además del encargo, dos o tres casos ya hechos: «así lo resolvemos aquí». Con Claude pasa igual. Eso se llama enseñar con <strong>pocos ejemplos</strong> (en inglés, <em>few-shot</em>, «pocos disparos»): el comentario, la respuesta correcta y el porqué.',
+            'Hábito: <strong>la instrucción dice qué quieres; los ejemplos, cómo lo quieres</strong>. Si no sabes describir el cómo, enséñalo.'
+          ]
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Qué fijan los ejemplos',
+          texto: [
+            'Un ejemplo bien elegido fija tres cosas que las palabras definen mal. Las dos primeras son las que más rinden en People Analytics.'
+          ],
+          visual: {
+            tipo: 'tarjetas',
+            items: [
+              ['El formato', 'La forma exacta de la respuesta: columnas, etiquetas, longitud. Claude la repite igual en los 412 casos.'],
+              ['El criterio', 'Dónde pones la frontera entre dos temas y qué haces con lo dudoso («otros», «varios»).'],
+              ['El tono', 'Cómo suena el texto. Se aprende mejor viéndolo que leyendo «cálido y cercano».']
+            ]
+          }
+        },
+        {
+          tipo: 'desglose',
+          titulo: 'La instrucción con sus ejemplos',
+          intro: 'Así queda el encargo de clasificar. Al unir los trozos sale el texto completo.',
+          partes: [
+            ['Clasifica cada comentario de la encuesta de clima adjunta en uno de estos temas: carga, liderazgo, salario, desarrollo, ambiente, otros. Es para el informe de dirección.\n\n', 'Tarea y para qué', 'Lo que ya sabes de 4.1: verbo, entregable y quién lo usa.'],
+            ['Así lo hacemos aquí. Imita el formato y el criterio de estos casos, no sus palabras:\n', 'Qué imitar', 'Dice a Claude qué copiar y qué no.'],
+            ['<ejemplo>\nComentario: «Mi jefe reparte mal el trabajo».\nTema: liderazgo. Motivo: el problema es cómo reparte, no cuánto hay.\n</ejemplo>\n', 'Ejemplo 1', 'Fija el formato y una frontera: reparto = liderazgo.'],
+            ['<ejemplo>\nComentario: «No llego a todo y hago horas extra cada semana».\nTema: carga. Motivo: habla de cantidad de trabajo.\n</ejemplo>\n', 'Ejemplo 2', 'El otro lado de la frontera: cantidad = carga.'],
+            ['<ejemplo>\nComentario: «Me gusta venir».\nTema: otros. Motivo: no concreta ningún tema.\n</ejemplo>', 'Ejemplo 3', 'Dice qué hacer con lo vago, para que no lo fuerce a un tema.']
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'clasificar',
+            p: 'Esto es lo que enseña cada línea de los ejemplos. ¿Qué fija cada una?',
+            cajas: ['El formato', 'El criterio', 'El tono'],
+            items: [
+              ['«Tema: liderazgo. Motivo: ...» siempre en dos frases', 0, 'Es la forma de la respuesta.'],
+              ['«Reparto = liderazgo; cantidad = carga»', 1, 'Es dónde está la frontera entre dos temas.'],
+              ['Un comentario vago va a «otros» y no se fuerza', 1, 'Es una regla de decisión ante lo dudoso.'],
+              ['Frases breves, sin adjetivos, como los informes de la casa', 2, 'Es cómo suena el texto.']
+            ]
+          }
+        },
+        {
+          tipo: 'profesional',
+          titulo: 'Así lo hacen los profesionales: ejemplos relevantes, variados y separados',
+          texto: [
+            'La guía de Anthropic recomienda los ejemplos como una de las formas más fiables de orientar el formato, el tono y la estructura. Pide que sean relevantes (del mismo tipo de texto), variados (distintos entre sí) y que estén dentro de etiquetas, para separarlos de la instrucción.',
+            'También sugiere un atajo: pedir a Claude que evalúe si tus ejemplos son relevantes y variados, o que proponga más a partir de los tuyos.'
+          ],
+          fuente: { nombre: 'Anthropic · Prompting best practices', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices', oficial: true },
+          aprende: [
+            'Los ejemplos van en etiquetas, separados de las reglas.',
+            'Relevantes y variados: del mismo tipo de texto, pero distintos entre sí.',
+            'Puedes pedir a Claude que los revise, pero tú decides cuáles valen.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'detectar',
+            p: 'Uno de estos tres ejemplos contradice el criterio «reparto = liderazgo». ¿Cuál?',
+            lineas: [
+              '«Mi jefe reparte mal el trabajo» → liderazgo.',
+              '«No llego a todo y hago horas extra» → carga.',
+              '«El jefe asigna las tareas sin avisar» → carga.',
+              '«Me gusta venir» → otros.'
+            ],
+            fallo: 2,
+            porque: 'Asignar tareas sin avisar es cómo se reparte, igual que el primer ejemplo: debería ser liderazgo. Un ejemplo contradictorio enseña una frontera que no tienes.',
+            arreglo: '«El jefe asigna las tareas sin avisar» → liderazgo.'
+          }
+        },
+        {
+          tipo: 'video',
+          youtube: 'ysPbXH0LpIE',
+          titulo: 'Prompting 101',
+          canal: 'Anthropic',
+          idioma: 'en',
+          oficial: true,
+          desde: 787,
+          porque: 'Empieza en el minuto 13:07, la parte de ejemplos: cómo añaden casos a un prompt real, qué ejemplo eligen y por qué. Es el mejor para ver esta lección en acción; el resto de la charla repasa las piezas de 4.1. Está en inglés y es de mayo de 2025: fíjate en la idea, no en cada detalle.'
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'elegir',
+            p: 'Quieres que Claude dé siempre una tabla con las mismas tres columnas. ¿Qué es más fiable?',
+            o: [
+              ['Describir las columnas en una frase y confiar en que repita la forma', false, 'Puede funcionar, pero cada vez interpreta la frase a su manera.'],
+              ['Escribir «sé consistente» al final de la instrucción', false, '«Consistente» no dice con qué forma: no fija nada.'],
+              ['Poner un ejemplo con las tres columnas rellenas y decir que imite esa forma', true, 'Un caso resuelto fija la forma exacta; la descripción deja margen.']
+            ]
+          }
+        }
+      ]
     },
     {
-      id: 's2', corto: 'Rol', minutos: 8,
-      titulo: 'Un rol útil dice qué hace y para quién, no cuánto sabe',
-      pregunta: '¿Cómo consigo una respuesta con criterio y no genérica?',
-      problema: 'Pides comparar las dos propuestas de proveedor y Claude hace un resumen equilibrado de cada una. Todo es cierto, pero nadie diría con qué quedarse.',
-      idea: [
-        'El <strong>rol</strong> le dice a Claude desde qué puesto responde, para quién y con qué criterio. No es un adorno: cambia qué considera importante. Un responsable de formación que revisa propuestas antes de aprobar presupuesto se fija en el coste por participante, en cómo se medirá el impacto y en el riesgo de que el proveedor no cumpla. Un resumen neutro no se fija en nada.',
-        'Un rol útil cabe en una frase con tres datos: <strong>puesto</strong>, <strong>público</strong> y <strong>criterio</strong>. Sin superlativos: «el mejor experto del mundo con 30 años de experiencia» no le aporta ninguna información.',
-      ],
-      porDentro: [
-        'La guía de Anthropic recomienda asignar un rol, incluso de una sola frase, para centrar el comportamiento y el tono. Funciona porque activa un marco de referencia: qué preguntas hace ese profesional, qué vocabulario usa y qué considera un riesgo.',
-        'El criterio es la parte que más rinde. «Tu criterio principal es que el programa se pueda medir» convierte una comparación neutra en una evaluación con prioridades. Si el rol va a usarse siempre igual (por ejemplo, en todos tus análisis de formación), su sitio son las instrucciones del proyecto, no cada mensaje.',
-      ],
-      ejemplo: { tipo: 'antesDespues', items: [
-        ['Eres el mejor experto mundial en formación con 30 años de experiencia. Compara estas propuestas.',
-         'Actúas como responsable de formación que revisa propuestas antes de aprobar presupuesto. Tu criterio principal es que el impacto del programa se pueda medir a los seis meses.\nCompara las dos propuestas adjuntas para el programa de mentoring.',
-         'el rol dice qué hace (revisar antes de aprobar presupuesto), para qué y con qué criterio (impacto medible), sin superlativos.'],
-      ] },
-      dilo: {
-        termino: 'Asignación de rol', en: 'role prompting',
-        define: 'Indicar al modelo desde qué puesto, para qué público y con qué criterio responde, para centrar el enfoque, el vocabulario y las prioridades.',
-        equipo: 'Dile a Claude qué papel tiene: «responsable de formación que decide presupuesto», no «experto».',
-        tecnico: 'Definimos el rol con puesto, audiencia y criterio de decisión; los superlativos no aportan información y el rol estable va en las instrucciones del sistema.',
-        direccion: 'Le damos a la IA el papel y el criterio de la empresa, para que sus análisis respondan a nuestras prioridades.',
-      },
-      comprueba: [
-        { tipo: 'elegir', p: 'Vas a preparar una conversación difícil con un mando cuyo equipo tiene mucha rotación. ¿Qué rol es más útil?',
-          o: [
-            ['«Eres el mejor experto mundial en RR. HH.»', false, 'No dice qué hace, para quién ni con qué criterio.'],
-            ['«Actúas como HR Business Partner que prepara una conversación difícil con un mando, para que entienda el impacto de su estilo en el equipo.»', true, 'Puesto, situación y criterio: el enfoque queda definido.'],
-            ['«Eres una IA muy inteligente y empática.»', false, 'Adjetivos sin información sobre el encargo.'],
-          ] },
-      ],
-      llevate: 'Rol en una frase: puesto, público y criterio. Si se repite siempre, va a las instrucciones del proyecto.',
+      id: 'l2',
+      titulo: 'Cuántos ejemplos, cuán distintos y cuándo se copian de más',
+      minutos: 14,
+      pantallas: [
+        {
+          tipo: 'idea',
+          titulo: 'Cuántos ejemplos',
+          texto: [
+            'No hay un número mágico. Para empezar, de tres a cinco suele bastar, según la guía de Anthropic. Con uno solo, Claude lo toma como plantilla y lo copia. Con veinte, el mensaje se alarga, cuesta más usarlo y los ejemplos importantes se diluyen.',
+            'Regla práctica: empieza con tres, mira dónde falla y añade un ejemplo <strong>del fallo</strong>, no uno más cualquiera.'
+          ],
+          visual: {
+            tipo: 'tabla',
+            cab: ['Cuántos', 'Qué pasa', 'Qué hacer'],
+            filas: [
+              ['Uno', 'Lo copia casi literal', 'Añade otros distintos'],
+              ['De tres a cinco', 'Capta el patrón', 'Punto de partida'],
+              ['Diez o más', 'Mensaje largo, ejemplos diluidos', 'Quita los repetidos'],
+              ['Cinco casi iguales', 'Cuenta como uno', 'Cambia unos por casos distintos']
+            ]
+          }
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'elegir',
+            p: 'Con tres ejemplos, Claude acierta casi todo salvo los comentarios con dos temas a la vez. ¿Qué haces?',
+            o: [
+              ['Duplicar los tres ejemplos que ya tienes', false, 'Repetir lo mismo no enseña el caso que falla.'],
+              ['Añadir un ejemplo de comentario con dos temas, con la regla de cuál se elige', true, 'El ejemplo nuevo ataca el fallo concreto que has visto.'],
+              ['Pasar a veinte ejemplos para cubrirlo todo', false, 'Más ejemplos sin dirección alargan el mensaje y no resuelven esa frontera.']
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Variados: cubre los casos, no solo los fáciles',
+          texto: [
+            'Un conjunto de ejemplos <strong>variado</strong> (<em>diverse</em>) recorre los tipos de caso: uno claro de cada tema que más usas, uno fronterizo, uno vago que va a «otros» y uno con dos temas a la vez.',
+            'Si todos los ejemplos son casos fáciles, Claude no aprende nada que no supiera. El valor está en los casos difíciles, que son los que tú sabes resolver y él no.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'clasificar',
+            p: 'Cuatro ejemplos candidatos. ¿Qué tipo de caso cubre cada uno?',
+            cajas: ['Caso claro', 'Frontera', 'Vago', 'Dos temas'],
+            items: [
+              ['«El sueldo no sube desde hace tres años»', 0, 'Habla solo de salario: no hay duda.'],
+              ['«Mi jefe reparte mal el trabajo»', 1, 'Puede ser liderazgo o carga: ahí se enseña tu frontera.'],
+              ['«Bien en general»', 2, 'No concreta ningún tema: va a «otros».'],
+              ['«Cobro poco y no veo cómo crecer aquí»', 3, 'Mezcla salario y desarrollo: pide una regla.']
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Ejemplos que se copian de más',
+          texto: [
+            'Claude sigue los ejemplos con mucho detalle, y eso a veces juega en contra. Copia lo que los ejemplos tienen <strong>en común</strong>, también por casualidad: si cuatro de cinco son «carga», tenderá a decir «carga»; si todos son cortos, responderá corto; si todos empiezan igual, empezará igual.',
+            'Tres remedios: repartir los ejemplos entre los temas, variar longitud y estilo, y decir qué se imita: «el formato y el criterio, no las palabras».'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'escenario',
+            p: 'RR. HH. · Tras dar cinco ejemplos, Claude clasifica el 60 % de los 412 comentarios como «carga». En la encuesta real no llega al 25 %.',
+            datos: [
+              ['Ejemplos dados', '5'],
+              ['Ejemplos de «carga»', '4'],
+              ['Resultado de Claude', '60 % «carga»'],
+              ['Esperado', 'Menos del 25 %']
+            ],
+            o: [
+              ['Pedir a Claude que «no se sesgue»', false, 'No sabe de dónde viene el sesgo: está en tus ejemplos, no en su voluntad.'],
+              ['Quitar todos los ejemplos y describir los temas', false, 'Pierdes el criterio que los ejemplos fijaban bien; arregla el desequilibrio, no los quites.'],
+              ['Rehacer el conjunto con ejemplos repartidos entre los seis temas y comprobar de nuevo con 20 comentarios', true, 'La causa es el desequilibrio de los ejemplos; arreglarlo y medir de nuevo lo confirma.']
+            ],
+            experto: 'Si el resultado se parece más a tus ejemplos que a tus datos, el fallo está en los ejemplos. Reparte, varía y vuelve a medir.'
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'El rol: una frase con puesto, público y criterio',
+          texto: [
+            'El <strong>rol</strong> (<em>role</em>) dice desde qué puesto responde Claude, para quién y con qué criterio. «Eres el mejor experto del mundo» no dice nada. «Eres analista de People Analytics, escribes para dirección y priorizas lo que puedan decidir» sí.',
+            'Un rol es corto y estable. Si lo repites en todos tus análisis, su sitio son las instrucciones del proyecto, no cada mensaje.'
+          ]
+        },
+        {
+          tipo: 'prompt',
+          titulo: 'Clasificar comentarios de una encuesta, con rol, ejemplos y criterios',
+          donde: 'chat',
+          situacion: 'Tienes la exportación ficticia de 412 comentarios libres de la encuesta de clima, sin nombres. Quieres clasificarlos por tema para dirección y poder repetirlo el próximo semestre con el mismo criterio.',
+          piezas: [
+            [
+              'Eres analista de People Analytics y escribes para dirección: priorizas lo que se pueda decidir y no inventas lo que el comentario no dice.',
+              'Rol en una frase: puesto, público y criterio.',
+              'Responde como un resumen general que no ayuda a decidir.'
+            ],
+            [
+              'Clasifica cada comentario del archivo adjunto en un solo tema: carga, liderazgo, salario, desarrollo, ambiente u otros.',
+              'Tarea con un verbo, un entregable y la lista cerrada de temas.',
+              'Inventa temas nuevos y no puedes contar cuántos hay de cada uno.'
+            ],
+            [
+              'Criterio: si habla de cuánto trabajo hay, es carga; si habla de cómo se reparte o se dirige, es liderazgo. Si menciona dos temas, elige el principal y anota el otro en «secundario». Si no concreta, «otros».',
+              'Es tu criterio escrito: la frontera, los casos de dos temas y lo vago.',
+              'Claude decide a su manera las fronteras y cada mes lo hace distinto.'
+            ],
+            [
+              'Imita el formato y el criterio de estos casos, no sus palabras:\n<ejemplos>\n<ejemplo>«Mi jefe reparte mal el trabajo» → tema: liderazgo; secundario: ninguno; motivo: habla de cómo reparte, no de cuánto hay.</ejemplo>\n<ejemplo>«Cobro poco y no veo cómo crecer aquí» → tema: salario; secundario: desarrollo; motivo: lo primero que dice es el sueldo.</ejemplo>\n<ejemplo>«Bien en general» → tema: otros; secundario: ninguno; motivo: no concreta.</ejemplo>\n</ejemplos>',
+              'Tres casos variados: una frontera, dos temas y uno vago. Muestran formato y criterio.',
+              'Copia el tono de los comentarios o se inventa el formato de salida.'
+            ],
+            [
+              'Entrega una tabla con cuatro columnas: número del comentario, tema, secundario y motivo en una frase. Después, el recuento por tema.',
+              'Formato que se revisa y se cuenta con Excel en minutos.',
+              'Párrafos largos que no puedes filtrar ni contar.'
+            ],
+            [
+              'Si un comentario puede ser de dos temas y no está claro, márcalo «revisar». Al terminar, dime cuántos has marcado y qué regla echas en falta.',
+              'Convierte lo dudoso en una lista para ti, en vez de decidirlo en silencio.',
+              'Fuerza una categoría y esconde los casos que importan.'
+            ]
+          ],
+          descartado: [
+            ['«Clasifica estos comentarios en temas»', 'Claude elige temas y fronteras por su cuenta: el resultado no es comparable con el semestre anterior.'],
+            ['Pegar cincuenta ejemplos', 'Mensaje larguísimo, ejemplos repetidos y más coste de uso. Tres variados y bien elegidos enseñan más que cincuenta iguales.']
+          ],
+          verifica: [
+            'Cuenta el recuento por tema: la suma debe ser 412.',
+            'Revisa a mano 20 comentarios al azar y mira cuántos clasificarías igual (anota el acuerdo).',
+            'Lee la lista de «revisar» y decide si añades un ejemplo con esa regla.',
+            'Comprueba que no se parece demasiado a tus ejemplos: ¿hay un tema que sale mucho más que en la encuesta real?'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'auditar',
+            p: 'Auditoría · Banco de ejemplos para clasificar comentarios. Hay tres fallos.',
+            lineas: [
+              'Ejemplo 1: «Demasiado trabajo» → carga.',
+              'Ejemplo 2: «Demasiado trabajo, siempre» → carga.',
+              'Ejemplo 3: «Hay mucho trabajo» → carga.',
+              'Ejemplo 4: «Mi jefe no me escucha» → liderazgo.',
+              'Todos los ejemplos tienen menos de cinco palabras.',
+              'Ninguno explica el motivo de la clasificación.'
+            ],
+            fallos: [
+              [1, 'Tres ejemplos casi iguales cuentan como uno: no enseñan nada nuevo.', 'Sustituir dos por casos distintos: una frontera y uno de dos temas.'],
+              [4, 'Todos cortos: Claude tenderá a ver como «claros» solo los comentarios cortos.', 'Incluir ejemplos largos y con detalle.'],
+              [5, 'Sin motivo, Claude copia el resultado pero no el criterio.', 'Añadir una frase de motivo a cada ejemplo.']
+            ]
+          }
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'mejorar',
+            p: 'Reescribe esta petición para que Claude pueda repetirla igual dentro de seis meses. Inventa los datos que necesites, siempre ficticios.',
+            original: 'Mira estos comentarios y dime de qué hablan.',
+            modelo: 'Eres analista de People Analytics y escribes para dirección. Clasifica cada comentario del archivo adjunto en un solo tema: carga, liderazgo, salario, desarrollo, ambiente u otros.\nCriterio: cantidad de trabajo = carga; cómo se reparte o se dirige = liderazgo; si no concreta = otros.\nImita el formato y el criterio de estos casos, no sus palabras:\n<ejemplos>\n<ejemplo>«Mi jefe reparte mal el trabajo» → liderazgo; motivo: cómo reparte.</ejemplo>\n<ejemplo>«No llego a todo» → carga; motivo: cantidad.</ejemplo>\n<ejemplo>«Bien en general» → otros; motivo: no concreta.</ejemplo>\n</ejemplos>\nEntrega una tabla (comentario, tema, motivo) y el recuento por tema. Si dudas entre dos temas, márcalo «revisar».',
+            mira: [
+              'Tiene un rol corto con puesto, público y criterio.',
+              'Fija una lista cerrada de temas y un criterio escrito.',
+              'Los ejemplos son variados, con motivo y dicen qué imitar.',
+              'Fija el formato de salida y qué hacer ante la duda.'
+            ]
+          }
+        }
+      ]
     },
     {
-      id: 's3', corto: 'Razonamiento', minutos: 8,
-      recuerda: { h: 'verificar',
-        p: "Claude mezcla lo que dice el documento con opiniones suyas. ¿Qué técnica de 01.5 te permite separar una cosa de la otra?",
-        r: "Pedir una cita literal del documento para cada afirmación y permitir el «no consta»: lo que no tenga cita es una valoración suya, y así se ve." },
-      titulo: 'Hechos primero, conclusión después',
-      pregunta: '¿Cómo consigo una recomendación que pueda defender?',
-      problema: 'Con el rol, Claude ya recomienda el proveedor B. Pero mezcla datos de la propuesta con valoraciones propias («su metodología es más moderna») y no puedes distinguir qué está en el documento y qué es opinión.',
-      idea: [
-        'Cuando la tarea es un análisis o una decisión, pide un orden: primero los <strong>hechos</strong> (lo que dice el material, con referencia), después la <strong>interpretación</strong> (marcada como tal) y al final la <strong>recomendación</strong> con su motivo principal. Así puedes revisar cada capa por separado.',
-        'Además, en tareas difíciles puedes darle a Claude más margen para razonar antes de responder: el <strong>razonamiento extendido</strong> o un <strong>esfuerzo</strong> más alto, según dónde lo uses. En tareas sencillas (reformular, dar formato), bájalo: responde antes y consume menos.',
-      ],
-      visual: { tipo: 'tarjetas', numeros: false, titulo: 'Qué palanca usar según lo que falla', items: [
-        ['Ejemplos', 'Falla la forma: tono, estructura o extensión.', 'De tres a cinco variados, y qué imitar'],
-        ['Rol', 'Falla el enfoque: respuesta genérica, sin criterio.', 'Puesto, público y criterio'],
-        ['Razonamiento', 'Falla la lógica: concluye sin justificar o salta pasos.', 'Hechos, interpretación y recomendación'],
-      ] },
-      porDentro: [
-        'Un modelo genera el texto en orden. Si escribe la conclusión primero, todo lo que viene después tiende a justificarla. Si escribe primero los hechos, la conclusión se construye sobre ellos. Por eso «hechos antes que conclusiones» no es solo una cuestión de presentación: cambia el resultado.',
-        'Las palancas no se suman. Usar las tres a la vez para todo alarga la petición sin mejorarla. La guía de Anthropic, además, sugiere que con los modelos que razonan suele funcionar mejor una instrucción general («piensa a fondo antes de recomendar») que un guion rígido de pasos.',
-      ],
-      ejemplo: { tipo: 'antesDespues', items: [
-        ['¿Cuál de los dos proveedores es mejor?',
-         'Actúas como responsable de formación que revisa propuestas antes de aprobar presupuesto.\nAnaliza las dos propuestas adjuntas en este orden:\n1. Hechos: coste por participante, duración, formato y cómo miden el impacto, citando la página.\n2. Interpretación: tu valoración, marcada como tal.\n3. Recomendación: A, B o ninguna, con el motivo principal.\nSi falta información para decidir, dilo en lugar de suponerla.',
-         'rol con criterio y tres capas separadas: puedes comprobar los hechos en las propuestas y discutir la interpretación antes de aceptar la recomendación.'],
-      ] },
-      dilo: {
-        termino: 'Cadena de razonamiento', en: 'chain of thought',
-        define: 'Pedir al modelo que desarrolle los pasos de un análisis antes de concluir. Mejora la lógica en tareas complejas y deja visible en qué se apoya la conclusión.',
-        equipo: 'Pídele primero los datos, luego su opinión y al final la recomendación: así ves en qué se basa.',
-        tecnico: 'Forzamos el orden hechos → interpretación → decisión para que la conclusión se condicione a la evidencia, y ajustamos el razonamiento extendido a la dificultad.',
-        direccion: 'Cada recomendación viene con los datos en los que se apoya, separados de la opinión: se puede auditar antes de decidir.',
-      },
-      comprueba: [
-        { tipo: 'clasificar', p: 'Cuatro problemas del programa de mentoring. ¿Qué palanca usas en cada uno?',
-          cajas: ['Ejemplos', 'Rol', 'Razonamiento', 'Bajar el esfuerzo'],
-          items: [
-            ['El plan de sesiones tiene la estructura de otra empresa, no la vuestra.', 0, 'La estructura se enseña con ejemplos propios.'],
-            ['La comparación de proveedores no prioriza nada.', 1, 'Falta desde dónde y con qué criterio se compara.'],
-            ['Recomienda el proveedor B, pero no ves en qué datos se apoya.', 2, 'Hechos primero, conclusión después.'],
-            ['Tarda mucho en pasar a mayúsculas los nombres de una lista.', 3, 'Tarea sencilla: menos razonamiento, más rapidez.'],
-          ] },
-      ],
-      llevate: 'En análisis y decisiones: hechos, interpretación y recomendación, por ese orden. Y el esfuerzo, según la dificultad.',
+      id: 'l3',
+      titulo: 'Pensar antes de responder',
+      minutos: 15,
+      pantallas: [
+        {
+          tipo: 'idea',
+          titulo: 'Un motivo de baja con dos razones',
+          texto: [
+            'Ahora toca codificar los motivos de baja de las entrevistas de salida (ficticias). La <strong>codificación</strong> (<em>coding</em>) es asignar a cada texto un código de una lista cerrada: «salario», «jefe», «desarrollo», «conciliación»…',
+            'Un comentario dice: «Me fui porque cobraba menos que en el mercado, pero sobre todo porque mi jefe nunca contaba conmigo». Si Claude contesta de golpe, elegirá un código sin que veas por qué. Conviene que primero piense.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'elegir',
+            p: '¿En qué tipo de comentario es más probable que un código elegido «de golpe» falle?',
+            o: [
+              ['En «Me voy por el sueldo»', false, 'Un solo motivo y claro: no hace falta pensar mucho.'],
+              ['En uno con varias razones donde hay que decidir cuál pesa más', true, 'Ahí hay que comparar y decidir: contestar de golpe suele quedarse con la primera razón que aparece.'],
+              ['En uno que ya trae el código escrito', false, 'No hay nada que decidir: solo copiar.']
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Razonamiento paso a paso',
+          texto: [
+            'Pedir <strong>razonamiento paso a paso</strong> (en inglés, <em>chain of thought</em>, «cadena de pensamiento») es pedir a Claude que escriba su análisis antes de dar la respuesta. Un modelo escribe de izquierda a derecha: si concluye primero, el resto tiende a justificarlo; si razona primero, la conclusión se apoya en lo escrito.',
+            'Por eso va primero lo que dice el texto, después la valoración y al final el código elegido.'
+          ]
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Pensamiento extendido: dejar que piense más',
+          texto: [
+            'Además de pedirlo en el texto, Claude puede dedicar tiempo a razonar antes de responder. Esa función se llama <strong>pensamiento extendido</strong> (<em>extended thinking</em>). En los modelos actuales Claude decide cuánto razonar según la tarea, y la aplicación o la API ofrecen un ajuste para pedirle más o menos esfuerzo.',
+            'Piensa más, pero tarda más y gasta más uso. Por eso se usa donde hace falta, no en todo.'
+          ]
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Cuándo compensa y cuándo no',
+          texto: [
+            'Compensa cuando la tarea tiene varias razones que comparar, reglas que se pisan o cálculos con varios pasos. No compensa en tareas sencillas, como dar formato a una lista o clasificar un comentario con un solo tema evidente.'
+          ],
+          visual: {
+            tipo: 'tabla',
+            cab: ['Tarea', '¿Razonar?', 'Por qué'],
+            filas: [
+              ['Motivo de baja con dos razones', 'Sí', 'Hay que decidir cuál pesa más'],
+              ['Comparar dos propuestas de proveedor', 'Sí', 'Varios criterios que equilibrar'],
+              ['Pasar nombres a mayúsculas', 'No', 'Es mecánico: solo añade tiempo'],
+              ['Comentario con un solo tema claro', 'No', 'No hay nada que decidir']
+            ]
+          }
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'clasificar',
+            p: '¿Qué tareas piden razonar antes de responder y cuáles no?',
+            cajas: ['Pide razonar', 'No hace falta'],
+            items: [
+              ['Decidir cuál de tres motivos de baja pesó más en una entrevista larga', 0, 'Hay que comparar razones y decidir.'],
+              ['Reformular un aviso de cambio de horario', 1, 'Es una tarea de forma: razonar solo la retrasa.'],
+              ['Cuadrar los totales de bajas por área con la exportación', 0, 'Son varios pasos de cálculo donde un salto da un error.'],
+              ['Ordenar una lista de nombres alfabéticamente', 1, 'Es mecánico y no hay nada que decidir.']
+            ]
+          }
+        },
+        {
+          tipo: 'profesional',
+          titulo: 'Así lo hacen los profesionales: una instrucción general y razonamiento separado',
+          texto: [
+            'La guía de prompting de Anthropic lo dice así: con un modelo que ya razona, suele funcionar mejor una instrucción general («piensa a fondo antes de decidir») que un guion rígido de pasos que tú inventas.',
+            'Y recomiendan separar el razonamiento de la respuesta final, por ejemplo con etiquetas, para quedarte solo con la respuesta cuando haga falta.'
+          ],
+          fuente: { nombre: 'Anthropic · Prompting best practices', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices', oficial: true },
+          aprende: [
+            'Pide «piensa a fondo» y el resultado que quieres, no un guion que desconoces.',
+            'Separa razonamiento y respuesta con etiquetas.',
+            'Úsalo solo cuando la tarea lo merezca: cuesta tiempo y uso.'
+          ]
+        },
+        {
+          tipo: 'prompt',
+          titulo: 'Codificar motivos de baja: razonar primero, codificar después',
+          donde: 'chat',
+          situacion: 'Tienes 60 entrevistas de salida ficticias, sin nombres, con un texto libre cada una. Quieres un código principal por entrevista, con un razonamiento que puedas revisar y una lista de lo que no está claro.',
+          piezas: [
+            [
+              'Eres analista de People Analytics y preparas el informe de rotación para dirección. Tu trabajo es asignar a cada entrevista de salida un código principal y uno secundario de esta lista: salario, jefe, desarrollo, conciliación, ambiente, otro.',
+              'Rol, para qué y lista cerrada de códigos.',
+              'Inventa códigos nuevos y el recuento no se puede comparar con otros meses.'
+            ],
+            [
+              'Criterio: el código principal es la razón que la persona señala como decisiva («sobre todo», «lo que pesó»); si no señala ninguna, la que más veces o con más detalle cuenta.',
+              'Una regla de desempate escrita: evita que Claude se quede con la primera razón que lee.',
+              'Elige según el orden del texto, no por peso.'
+            ],
+            [
+              'Antes de codificar cada entrevista, piensa a fondo y escribe dentro de &lt;razonamiento&gt; qué razones aparecen, cuál es decisiva y por qué. Después, escribe el resultado dentro de &lt;resultado&gt;.',
+              'Pide razonar primero y separa razonamiento y resultado para poder filtrar solo el resultado.',
+              'Responde de golpe o mezcla el razonamiento con la tabla final.'
+            ],
+            [
+              'Dentro de &lt;resultado&gt; una línea por entrevista: número, código principal, secundario, cita literal de menos de 15 palabras que lo justifica.',
+              'La cita permite comprobar cada fila en segundos.',
+              'Códigos sin evidencia, imposibles de verificar.'
+            ],
+            [
+              'Si una entrevista no permite decidir con seguridad, pon «revisar» en el código principal. No deduzcas lo que no dice el texto. Al terminar, dime cuántas has marcado.',
+              'Convierte la duda en una lista para ti y evita deducciones.',
+              'Rellena el hueco con una suposición y no te enteras.'
+            ]
+          ],
+          descartado: [
+            ['«Codifica los motivos de baja de estas entrevistas»', 'Sin lista cerrada ni regla de desempate, cada entrevista se codifica con un criterio distinto y no hay cita que verificar.'],
+            ['Activar el pensamiento extendido para todo y no pedir ni razonamiento ni cita', 'Gastas más y sigues sin poder comprobar nada: el razonamiento ayuda a revisar solo si queda a la vista.']
+          ],
+          verifica: [
+            'Abre cinco entrevistas al azar y comprueba que la cita literal existe en el texto.',
+            'Revisa que el código principal coincide con la razón que la persona señala como decisiva.',
+            'Mira cuántas ha marcado «revisar» y lee dos: ¿tienes que añadir una regla?',
+            'Cuenta los códigos: la suma debe ser el número de entrevistas.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'detectar',
+            p: 'En este encargo de codificar bajas, ¿qué línea hace que Claude responda sin razonar?',
+            lineas: [
+              'Asigna un código principal y uno secundario de la lista cerrada.',
+              'El principal es la razón que la persona señala como decisiva.',
+              'Responde solo con el código, sin explicaciones.',
+              'Si no se puede decidir, escribe «revisar».'
+            ],
+            fallo: 2,
+            porque: 'Pedir «solo el código» corta el razonamiento justo en el caso con varias razones, que es donde más hace falta.',
+            arreglo: '«Piensa primero en &lt;razonamiento&gt; y escribe después el código en &lt;resultado&gt;.»'
+          }
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'escenario',
+            p: 'RR. HH. · Un analista activa el máximo razonamiento para dar formato de fecha a 5.000 filas de una exportación (ficticia). Tarda cuatro veces más.',
+            datos: [
+              ['Tarea', 'Cambiar el formato de fecha'],
+              ['Filas', '5.000'],
+              ['Razonamiento', 'Máximo'],
+              ['Resultado', 'Igual que sin razonar']
+            ],
+            o: [
+              ['Quitarlo para esta tarea y reservarlo para las que comparan razones o tienen varios pasos', true, 'Se ajusta el esfuerzo a la dificultad: aquí no aporta nada.'],
+              ['Dejarlo siempre al máximo: así se asegura la calidad', false, 'Más razonamiento no mejora una tarea mecánica y sí cuesta tiempo y uso.'],
+              ['Pedir a Claude que escriba más pasos intermedios', false, 'Es más razonamiento para una tarea que no lo necesita.']
+            ],
+            experto: 'El razonamiento es un recurso con coste: se gasta donde hay decisiones que comparar, no donde solo hay que transformar.'
+          }
+        }
+      ]
     },
+    {
+      id: 'l4',
+      titulo: 'Con un agente: clasificar igual cada mes',
+      minutos: 15,
+      pantallas: [
+        {
+          tipo: 'idea',
+          titulo: '¿Y con un agente?',
+          texto: [
+            'Cada mes llegan comentarios nuevos y debe clasificarlos un agente que trabaja solo. El riesgo es que clasifique distinto en marzo que en enero: tú no estás para aclarar la frontera. Y un agente no recuerda lo que decidió el mes pasado si no se lo dejas escrito.',
+            'La solución son los ejemplos y los criterios dentro del encargo o de una skill, en un <strong>libro de criterios</strong> (<em>codebook</em>) que el agente lee cada vez, igual que el compañero nuevo lee el manual.'
+          ]
+        },
+        {
+          tipo: 'oficina',
+          titulo: 'Un libro de criterios, un agente, un informe revisable',
+          encargo: 'Encargo mensual: clasificar los comentarios nuevos con el libro de criterios y dejar un informe revisable',
+          jefe: { nombre: 'el agente', hace: 'lee el libro de criterios, clasifica y deja el razonamiento resumido de cada caso dudoso' },
+          equipo: [
+            ['Revisor', 'vuelve a clasificar una muestra sin ver el resultado del primero y compara']
+          ],
+          carpeta: ['criterios/libro.md', 'datos/', 'informes/'],
+          pasos: [
+            ['encargo', 'Tú dejas el encargo con el libro de criterios', 'El libro lleva definiciones, ejemplos y reglas de desempate con fecha.'],
+            ['trabajan', 'El agente clasifica y razona los casos dudosos', 'Razonar solo en lo dudoso ahorra uso y deja a la vista lo que importa.'],
+            ['informes', 'El revisor clasifica una muestra por su cuenta y compara', 'Si dos pasadas independientes discrepan, la regla no está clara.'],
+            ['entrega', 'Tú lees los casos dudosos y el porcentaje de acuerdo', 'Revisas lo que importa, no los 400 casos.']
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'elegir',
+            p: 'En enero, un agente clasifica bien. En marzo, con el mismo encargo corto, clasifica distinto. ¿Cuál es la causa más probable?',
+            o: [
+              ['El encargo no fija ejemplos ni criterios: cada vez los decide el agente', true, 'Sin libro de criterios, cada ejecución vuelve a suponer las fronteras.'],
+              ['El agente se ha cansado', false, 'Un agente no se cansa: lo que cambia es lo que le das en cada ejecución.'],
+              ['Los comentarios de marzo son más largos', false, 'La longitud no cambia la frontera entre temas; la falta de criterio escrito sí.']
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'El libro de criterios: la pieza que hace estable el trabajo',
+          texto: [
+            'El libro de criterios es un documento corto con cuatro cosas: la definición de cada código, de dos a tres ejemplos por código (con los casos fronterizos), las reglas de desempate y la fecha de la versión.',
+            'Si un mes añades una regla, cambias la versión y lo anotas. Así sabes si una variación entre meses viene de los datos o de tu criterio. Este libro puede ir en el encargo o guardarse en una skill, para que lo use el agente cada vez.'
+          ]
+        },
+        {
+          tipo: 'prompt',
+          titulo: 'Encargo mensual a un agente con libro de criterios',
+          donde: 'agente',
+          situacion: 'Cada mes llega una exportación ficticia con comentarios nuevos. El libro de criterios está en criterios/libro.md. Un agente (por ejemplo, en Cowork) clasifica y deja un informe. Nadie envía nada: lo revisa una persona.',
+          piezas: [
+            [
+              'OBJETIVO: clasificar los comentarios de datos/comentarios-[mes].xlsx con el libro criterios/libro.md (versión indicada en su primera línea) para el informe mensual de People Analytics.',
+              'Una frase con fuente, libro y para qué.',
+              'Usa su propio criterio y cada mes sale distinto.'
+            ],
+            [
+              'CÓMO TRABAJAR: lee primero el libro completo. Para cada comentario, aplica las definiciones, los ejemplos y las reglas de desempate. Si no puedes decidir con el libro, marca «revisar»; no inventes un código ni una regla.',
+              'Obliga a usar el libro y define qué hacer ante el hueco.',
+              'Rellena los huecos con suposiciones que nadie ve.'
+            ],
+            [
+              'RAZONAMIENTO: en los casos que marques «revisar» o que tengan dos temas, escribe en dos frases qué razones has visto y qué regla del libro has aplicado. En los claros, no hace falta.',
+              'Razona donde hay decisión y deja el razonamiento a la vista; ahorra uso.',
+              'Razona todo (más coste) o nada (no puedes revisar).'
+            ],
+            [
+              'TERMINADO CUANDO: cada comentario tiene un código, la suma por código coincide con el total de comentarios y has reclasificado por separado una muestra de 20 sin mirar el primer resultado.',
+              'Criterio verificable y una segunda pasada independiente como prueba.',
+              'El agente dice «ya está» y no sabes si es consistente.'
+            ],
+            [
+              'NO HAGAS: no modifiques datos/ ni criterios/libro.md, porque el libro lo aprueba People Analytics. No envíes nada a nadie. Si algo bloquea o no se puede deshacer, para y pregunta.',
+              'Límites con motivo y regla de parada.',
+              'Cambia el libro por su cuenta y rompe la comparación entre meses.'
+            ],
+            [
+              'AL TERMINAR: dime cuántos comentarios has clasificado, cuántos «revisar», el acuerdo entre las dos pasadas (porcentaje) y qué regla del libro echas en falta.',
+              'Tu ventana: dónde mirar y qué mejorar del libro.',
+              'Solo recibes «hecho» y no sabes qué revisar.'
+            ]
+          ],
+          descartado: [
+            ['«Clasifica los comentarios de este mes como siempre»', 'El agente no sabe cuál es «siempre»: no recuerda otros meses ni tu criterio.'],
+            ['Dejar que el agente modifique el libro cuando vea un caso nuevo', 'Cambiaría tu criterio sin avisarte y los meses dejarían de ser comparables. El libro lo cambia una persona.']
+          ],
+          verifica: [
+            'Comprueba que el libro no ha cambiado (versión y fecha).',
+            'Lee los casos «revisar» y decide si añades un ejemplo al libro.',
+            'Mira el acuerdo entre las dos pasadas: si baja mes a mes, la regla está floja.',
+            'Revisa tú 10 comentarios claros al azar y comprueba que el código es el que pondrías.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'detectar',
+            p: 'En este encargo mensual al agente, ¿qué línea rompe la estabilidad entre meses?',
+            lineas: [
+              'Aplica las definiciones y los ejemplos del libro de criterios.',
+              'Si un comentario no encaja en ningún código, crea el código que mejor lo describa.',
+              'Si no puedes decidir con el libro, marca «revisar».',
+              'No modifiques el libro de criterios.'
+            ],
+            fallo: 1,
+            porque: 'Si el agente crea códigos cada mes, los recuentos de un mes no se pueden comparar con los de otro.',
+            arreglo: '«Si no encaja en ningún código, usa «otros» y márcalo «revisar».»'
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Revisar el razonamiento del agente',
+          texto: [
+            'El razonamiento que escribe el agente ayuda a revisar, pero no es una prueba. Anthropic ha publicado investigación en la que el razonamiento escrito no siempre refleja todo lo que influyó en la respuesta. Por eso no basta leerlo con buena fe.',
+            'Tres formas de revisarlo: leer los casos dudosos, comprobar una muestra con tu propia clasificación y comparar dos pasadas independientes. Si el acuerdo cae, la regla del libro es floja.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'ordenar',
+            p: 'Ordena la revisión mensual del informe del agente, de lo más barato a lo más caro.',
+            pasos: [
+              ['Comprobar que la suma por código coincide con el total', 'Es un cálculo de un minuto y detecta pérdidas de filas.'],
+              ['Leer el porcentaje de acuerdo entre las dos pasadas', 'Un número que dice si el libro es estable.'],
+              ['Leer los casos «revisar» y su razonamiento', 'Es la parte donde tu criterio aporta más.'],
+              ['Reclasificar tú a mano una muestra de 20 al azar', 'Es lo más lento, pero es la única comprobación que no depende del agente.']
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Cuánto cuesta y cuándo compensa',
+          texto: [
+            'Un agente que clasifica y razona gasta más uso que un chat corto y exige tu supervisión. Compensa cuando el trabajo se repite y el criterio ya está escrito. Si todavía ajustas el criterio, haz las primeras pasadas en el chat, afina los ejemplos y solo entonces pásalo al agente.',
+            'Regla práctica: si no puedes explicar en una frase la regla de desempate, aún no tienes libro de criterios.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'escenario',
+            p: 'RR. HH. · Un equipo quiere un agente que clasifique cada mes 3.000 comentarios y envíe el resultado directamente a los mandos.',
+            datos: [
+              ['Frecuencia', 'Mensual'],
+              ['Libro de criterios', 'Sin escribir'],
+              ['Revisión humana', 'Ninguna'],
+              ['Acción final', 'Envío a los mandos']
+            ],
+            o: [
+              ['Lanzarlo ya: al ser mensual, se corrige el mes siguiente', false, 'Un envío a los mandos no se recoge y sin libro de criterios cada mes clasificará distinto.'],
+              ['Descartar el agente: 3.000 comentarios se hacen mejor a mano', false, 'Un trabajo repetido y delimitado es donde más compensa un agente, con libro y revisión.'],
+              ['Escribir primero el libro con ejemplos, probarlo en el chat con una muestra y que el agente deje un borrador que una persona revise y envíe', true, 'Primero el criterio y la comprobación; lo que sale hacia fuera lo decide una persona.']
+            ],
+            experto: 'Primero el criterio escrito, después la automatización, y lo que sale hacia fuera lo aprueba una persona.'
+          }
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'auditar',
+            p: 'Auditoría · Libro de criterios del agente. Hay tres fallos.',
+            lineas: [
+              'Versión 2, fecha 2026-12-01.',
+              'Carga: cuando el comentario habla de trabajo.',
+              'Liderazgo: cuando habla del jefe.',
+              'Sin ejemplos: el agente ya sabe lo que es cada tema.',
+              'Si dudas, elige el que te parezca mejor.',
+              'Los cambios los hace el agente cuando lo vea necesario.'
+            ],
+            fallos: [
+              [1, 'Las definiciones son tan amplias que «mi jefe reparte mal el trabajo» cabe en las dos.', 'Definir la frontera: cantidad = carga; cómo se reparte o se dirige = liderazgo.'],
+              [3, 'Sin ejemplos, el libro no fija los casos fronterizos y cada mes puede ser distinto.', 'Añadir dos o tres ejemplos por código, con el motivo.'],
+              [4, 'Dejar el desempate al criterio del agente rompe la estabilidad.', 'Escribir una regla de desempate y «revisar» si no basta.']
+            ]
+          }
+        }
+      ]
+    }
   ],
-
-  taller: {
-    intro: 'Primero, un rol para arreglar. Después, tus casos reales.',
-    comprueba: [
-      { tipo: 'mejorar', p: 'Reescribe esta petición con un rol útil y el orden hechos, interpretación y recomendación.',
-        original: 'Eres un experto en formación. Dime si este plan de formación está bien.',
-        modelo: 'Actúas como responsable de formación que revisa planes antes de aprobar presupuesto. Tu criterio principal es que el plan cubra a los colectivos con más rotación.\nRevisa el plan adjunto:\n1. Hechos: coste, horas y colectivos cubiertos, con la página de donde sale cada dato.\n2. Valoración, marcada como tal.\n3. Decisión: aprobar, aprobar con cambios o rechazar, con el motivo principal.',
-        mira: [
-          'El rol tiene puesto, situación y criterio, sin superlativos.',
-          'Separa hechos y valoración.',
-          'Los hechos llevan referencia al documento.',
-          'Termina con una decisión entre opciones cerradas.',
-        ] },
-    ],
-  },
-
-  practica: [
-    ['Crea tu banco de ejemplos', 'Reúne tres ejemplos buenos de un documento que repites (ofertas, comunicados, informes), anonimízalos y guárdalos para reutilizarlos.', 10],
-    ['Prueba con y sin rol', 'Haz la misma petición dos veces, sin rol y con un rol de una frase. Compara qué cambia en el enfoque.', 5],
-    ['Separa hechos e interpretación', 'Pide un análisis de un documento tuyo con hechos y valoración separados. Comprueba que los hechos están en el documento.', 5],
+  test: [
+    {
+      tipo: 'elegir',
+      p: 'Quieres que Claude escriba siempre las respuestas con la misma estructura de cuatro campos. ¿Qué haces?',
+      o: [
+        ['Pedir que sea «consistente» y «ordenado»', false, 'Son adjetivos: no fijan ninguna estructura concreta.'],
+        ['Dar dos o tres ejemplos con los cuatro campos rellenos y decir que imite la forma', true, 'Un caso resuelto fija la estructura exacta; la descripción deja margen.'],
+        ['Subir el nivel de razonamiento al máximo', false, 'El razonamiento ordena la lógica; la forma de salida se fija con ejemplos.']
+      ]
+    },
+    {
+      tipo: 'clasificar',
+      p: '¿Qué fija cada una de estas líneas en un conjunto de ejemplos?',
+      cajas: ['El formato', 'El criterio', 'El tono'],
+      items: [
+        ['Siempre «Tema», «Secundario» y «Motivo», en ese orden', 0, 'Es la forma de la respuesta.'],
+        ['Lo vago va a «otros» y no se fuerza', 1, 'Es una regla de decisión ante la duda.'],
+        ['Frases cortas, sin adjetivos, como el informe de dirección', 2, 'Es cómo suena el texto.']
+      ]
+    },
+    {
+      tipo: 'detectar',
+      p: 'Un conjunto de ejemplos sesga el resultado. ¿Qué línea es el problema?',
+      lineas: [
+        'Cuatro ejemplos de seis son del tema «carga».',
+        'Cada ejemplo lleva su motivo en una frase.',
+        'Hay un ejemplo fronterizo y uno vago.',
+        'Se dice qué imitar: el formato y el criterio, no las palabras.'
+      ],
+      fallo: 0,
+      porque: 'Claude copia lo que los ejemplos tienen en común: con mayoría de «carga», tenderá a decir «carga».',
+      arreglo: 'Repartir los ejemplos entre los temas, con uno de cada tipo de caso.'
+    },
+    {
+      tipo: 'elegir',
+      p: 'Con tres ejemplos acierta casi todo, pero falla los comentarios con dos temas. ¿Qué haces primero?',
+      o: [
+        ['Añadir diez ejemplos más de cualquier tipo', false, 'Sin dirección, alargan el mensaje y no atacan el fallo.'],
+        ['Quitar los ejemplos y describir las reglas', false, 'Pierdes lo que ya funcionaba.'],
+        ['Añadir un ejemplo de dos temas con la regla de cuál se elige', true, 'Se ataca el fallo concreto con un caso del tipo que falla.']
+      ]
+    },
+    {
+      tipo: 'escenario',
+      p: 'RR. HH. · Claude clasifica el 55 % de los comentarios como «ambiente». En tus datos reales ronda el 20 %.',
+      datos: [
+        ['Ejemplos dados', '5'],
+        ['De «ambiente»', '4'],
+        ['Resultado', '55 % «ambiente»'],
+        ['Esperado', 'Cerca del 20 %']
+      ],
+      o: [
+        ['Repartir los ejemplos entre los temas, variar su longitud y volver a medir con una muestra', true, 'La causa probable está en los ejemplos; se corrige y se mide de nuevo.'],
+        ['Es normal: la IA tiende a exagerar el ambiente', false, 'No hay evidencia de eso; el patrón coincide con el desequilibrio de tus ejemplos.'],
+        ['Pedir que «sea objetivo»', false, '«Objetivo» no dice nada sobre un desequilibrio que está en los ejemplos.']
+      ],
+      experto: 'Si el resultado se parece a tus ejemplos más que a tus datos, el fallo está en los ejemplos: reparte, varía y mide.'
+    },
+    {
+      tipo: 'elegir',
+      p: '¿Qué rol es más útil para analizar la rotación de un área?',
+      o: [
+        ['«Eres el mejor analista de datos del mundo»', false, 'Un superlativo no da información.'],
+        ['«Eres una IA muy inteligente y detallista»', false, 'Adjetivos que no dicen para quién ni con qué criterio.'],
+        ['«Eres analista de People Analytics, escribes para dirección y priorizas lo que se pueda decidir»', true, 'Puesto, público y criterio en una frase.']
+      ]
+    },
+    {
+      tipo: 'ordenar',
+      p: 'Ordena la respuesta de Claude cuando razonas un motivo de baja con dos razones.',
+      pasos: [
+        ['Qué razones aparecen en el texto, con cita', 'Primero lo que dice el texto, para que lo demás se apoye en ello.'],
+        ['Cuál es la decisiva y por qué', 'La valoración, con la regla de desempate.'],
+        ['El código principal y el secundario', 'La conclusión viene al final, apoyada en lo anterior.'],
+        ['Los casos que quedan en «revisar»', 'Al final, lo que no se pudo decidir.']
+      ]
+    },
+    {
+      tipo: 'clasificar',
+      p: '¿Qué tareas piden razonar antes de responder?',
+      cajas: ['Pide razonar', 'No hace falta'],
+      items: [
+        ['Decidir cuál de tres razones pesó más en una baja', 0, 'Hay que comparar y decidir.'],
+        ['Pasar fechas de un formato a otro', 1, 'Es mecánico.'],
+        ['Cuadrar totales por área con varios pasos de cálculo', 0, 'Un salto en un paso arrastra el error.'],
+        ['Dar formato de tabla a una lista', 1, 'Es una tarea de forma.']
+      ]
+    },
+    {
+      tipo: 'detectar',
+      p: 'En una petición, ¿qué línea impide que Claude razone un caso con varias razones?',
+      lineas: [
+        'Elige un código principal y uno secundario.',
+        'El principal es la razón que la persona señala como decisiva.',
+        'Responde solo con el código, sin ninguna explicación.',
+        'Si no puedes decidir, escribe «revisar».'
+      ],
+      fallo: 2,
+      porque: 'Sin explicación, Claude no razona y no puedes revisar el porqué de cada código.',
+      arreglo: '«Escribe primero en &lt;razonamiento&gt; qué razones ves y después el código en &lt;resultado&gt;.»'
+    },
+    {
+      tipo: 'elegir',
+      p: 'Un agente clasifica distinto cada mes con el mismo encargo corto. ¿Cuál es la solución más estable?',
+      o: [
+        ['Un libro de criterios con definiciones, ejemplos y reglas de desempate, con versión', true, 'El agente aplica cada mes el mismo criterio escrito y sabes qué versión usó.'],
+        ['Repetir el encargo hasta que salga igual', false, 'Sigue sin existir un criterio escrito: el parecido sería casualidad.'],
+        ['Pedirle que recuerde lo que hizo el mes pasado', false, 'No conserva memoria de otras ejecuciones si no se lo dejas escrito.']
+      ]
+    },
+    {
+      tipo: 'ordenar',
+      p: 'Ordena la revisión del informe del agente de lo más barato a lo más caro.',
+      pasos: [
+        ['Comprobar que la suma por código coincide con el total', 'Un cálculo de un minuto que detecta filas perdidas.'],
+        ['Mirar el porcentaje de acuerdo entre dos pasadas', 'Un número que dice si el libro es estable.'],
+        ['Leer los casos «revisar» con su razonamiento', 'Aquí tu criterio aporta más.'],
+        ['Reclasificar tú una muestra de 20 al azar', 'Lo más lento, pero la única comprobación independiente del agente.']
+      ]
+    },
+    {
+      tipo: 'auditar',
+      p: 'Auditoría · Encargo mensual a un agente para clasificar comentarios. Hay tres fallos.',
+      lineas: [
+        'Clasifica los comentarios de este mes como siempre.',
+        'Usa el libro de criterios versión 3.',
+        'Si algo no encaja, crea una categoría nueva.',
+        'Razona todos los casos al máximo.',
+        'Terminado cuando la suma por código coincide con el total.',
+        'No envíes nada a nadie.'
+      ],
+      fallos: [
+        [0, '«Como siempre» no existe para un agente que no recuerda otros meses.', 'Nombrar el archivo del mes y el libro de criterios.'],
+        [2, 'Las categorías nuevas hacen que los meses no se puedan comparar.', 'Usar «otros» y marcar «revisar».'],
+        [3, 'Razonar todo al máximo gasta mucho para casos claros.', 'Razonar solo los casos dudosos o con dos temas.']
+      ]
+    }
   ],
-  entregable: {
-    titulo: 'Tu banco de ejemplos y tu rol de trabajo',
-    enunciado: 'Prepara un recurso reutilizable para un tipo de documento que produces a menudo (comunicados, ofertas, informes): tres ejemplos anonimizados, el rol que usarías y una petición que los combine. Revísalo con el prompt de abajo.',
-    entrega: [
-      'Tres ejemplos anonimizados y por qué los has elegido (en qué se diferencian).',
-      'El rol en una frase, con puesto, público y criterio.',
-      'Una petición que use ejemplos y rol, con la instrucción de qué imitar.',
+  hazlo: {
+    titulo: 'Tu banco de ejemplos y libro de criterios',
+    minutos: 45,
+    enunciado: 'Elige un trabajo de clasificación que repitas (comentarios de encuesta, motivos de baja, tipos de consulta de empleados). Con 20 textos ficticios o seudonimizados, escribe un libro de criterios corto (definiciones, tres a cinco ejemplos variados con motivo, una regla de desempate y la regla de «revisar»). Clasifica 20 textos con Claude en el chat, revisa tú los resultados y pega después todo en el prompt para que Claude revise tu libro con la rúbrica, sin reescribirlo.',
+    prompt: 'Actúa como un compañero recién llegado que va a aplicar mi libro de criterios sin poder preguntarme nada. Evalúalo con esta rúbrica y no lo reescribas: señala.\n\nRÚBRICA: 1) Definiciones: ¿cada código se distingue de los demás? 2) Ejemplos: ¿son variados (claro, frontera, vago, dos temas) y llevan motivo? 3) Desempate: ¿hay una regla escrita para dos temas y para lo dudoso? 4) Sesgo: ¿algún código domina los ejemplos? 5) Razonamiento: ¿dice cuándo razonar y cómo dejarlo a la vista? 6) Revisión: ¿se puede comprobar con una muestra y un porcentaje de acuerdo?\n\nFORMATO: una tabla con criterio, nivel (insuficiente, competente o experto), cita literal de mi libro y una mejora concreta. Después, una lista de los casos en los que tendría que suponer algo.\nLÍMITES: usa solo lo que te pego; si falta algo, pregúntamelo.\n\nMI LIBRO Y MIS RESULTADOS: [pega aquí el libro, los 20 textos clasificados y tus correcciones]',
+    donde: 'chat',
+    debeSalir: [
+      'Un libro de criterios con definiciones, entre tres y cinco ejemplos variados con motivo, una regla de desempate y la regla de «revisar».',
+      'La clasificación de 20 textos con tu corrección y el porcentaje de acuerdo.',
+      'La lista de casos en los que Claude tendría que suponer algo y lo que añadiste tras leerla.',
+      'Una frase sobre cuándo pedirías razonamiento y cuándo no en este trabajo.'
     ],
     rubrica: [
-      ['Ejemplos', 'Uno solo, o tres casi iguales.', 'Tres, variados y separados con etiquetas.', 'Y explica qué rasgo común debe imitar y cuál no.'],
-      ['Rol', 'Superlativos o adjetivos.', 'Puesto, público y criterio.', 'Y decide si el rol va en la petición o en las instrucciones del proyecto.'],
-      ['Datos', 'Ejemplos con datos reales de personas.', 'Ejemplos anonimizados.', 'Y sin rasgos que permitan identificar a nadie (cargo único, área pequeña).'],
-    ],
-    revisar: 'Actúa como experto en redactar peticiones para IA. Evalúa mi banco de ejemplos y mi rol con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<recurso>\n[pega aquí los ejemplos, el rol y la petición]\n</recurso>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita que lo justifique y una mejora concreta.\nAl final, dime qué patrón no deseado podría copiar Claude de mis ejemplos.',
-  },
-
-  errores: [
-    ['Dar un solo ejemplo.', 'De tres a cinco, distintos entre sí, y decir qué imitar.'],
-    ['Rol de adorno («el mejor experto del mundo»).', 'Puesto, público y criterio en una frase.'],
-    ['Pedir la conclusión sin los hechos.', 'Hechos con referencia, interpretación marcada y recomendación al final.'],
-    ['Usar las tres palancas para todo.', 'Diagnostica qué falla (forma, enfoque o lógica) y usa la que toca.'],
-  ],
-  // Lo clave en 2 minutos y chuleta del botón «Antes de un prompt» (2026-11-29)
-  clave: {
-    "frases": [
-      {
-        "cuando": "Quieres un tono o una estructura concretos",
-        "frase": "«Te paso tres ejemplos en &lt;ejemplos&gt;. Imita el tono y la estructura, no el contenido.»",
-        "evita": "Que copie los ejemplos o ignore el estilo."
-      },
-      {
-        "cuando": "La respuesta sale genérica",
-        "frase": "«Eres [puesto], escribes para [público] y priorizas [criterio].»",
-        "evita": "Roles de adorno como «el mejor experto del mundo»."
-      },
-      {
-        "cuando": "Pides un análisis o una decisión",
-        "frase": "«Primero los hechos con su fuente, después tu interpretación y al final la recomendación.»",
-        "evita": "Conclusiones sin justificar."
-      },
-      {
-        "cuando": "Das ejemplos",
-        "frase": "De tres a cinco, distintos entre sí.",
-        "evita": "Que tome un solo ejemplo como plantilla."
-      },
-      {
-        "cuando": "No sabes qué palanca usar",
-        "frase": "Forma: ejemplos. Enfoque: rol. Lógica: razonamiento.",
-        "evita": "Usar las tres para todo."
-      }
-    ],
-    "ejemplos": [
       [
-        "Eres el mejor experto del mundo en comunicación. Escribe el anuncio.",
-        "Eres responsable de comunicación interna y escribes para mandos intermedios con poco tiempo: prioriza qué cambia para ellos y qué tienen que hacer.",
-        "puesto, público y criterio en una frase."
+        'Definiciones y desempate',
+        'Definiciones amplias que se solapan y sin regla para dos temas.',
+        'Cada código se distingue y hay una regla para dos temas.',
+        'Y la regla de desempate resuelve los casos de tu muestra sin dudas.'
       ],
       [
-        "¿Deberíamos abrir una segunda oficina?",
-        "Con los datos adjuntos: 1) los hechos con su fuente; 2) tu interpretación, marcada como tal; 3) una recomendación y qué la haría cambiar.",
-        "los hechos van antes que las conclusiones."
+        'Ejemplos',
+        'Uno solo, o varios casi iguales.',
+        'De tres a cinco, variados (claro, frontera, vago) y con motivo.',
+        'Y repartidos entre códigos, para que ninguno domine.'
+      ],
+      [
+        'Qué se imita',
+        'No dice qué copiar; Claude copia las palabras.',
+        'Dice «el formato y el criterio, no las palabras».',
+        'Y has comprobado que no copia el tono ni el tamaño de los ejemplos.'
+      ],
+      [
+        'Razonamiento',
+        'Pide «solo el código» o razona todo siempre.',
+        'Pide razonar los casos dudosos y separa razonamiento y resultado.',
+        'Y razona solo donde compensa, con la cita que lo justifica.'
+      ],
+      [
+        'Revisión',
+        'Fías en lo que dice Claude.',
+        'Compruebas la suma y revisas 20 casos a mano.',
+        'Y mides el acuerdo entre dos pasadas y lo comparas mes a mes.'
+      ],
+      [
+        'Visión de agente',
+        'El libro no está pensado para dejarlo escrito.',
+        'Podría ir en el encargo o en una skill, con versión y fecha.',
+        'Y define qué no puede cambiar el agente sin que lo apruebe una persona.'
       ]
-    ],
-    "rapidos": [
-      {
-        "tipo": "elegir",
-        "p": "El contenido es bueno, pero el tono no es el vuestro. ¿Qué palanca usas?",
-        "o": [
-          [
-            "Un rol",
-            false,
-            "El rol cambia el enfoque más que la forma."
-          ],
-          [
-            "Ejemplos variados y qué imitar",
-            true,
-            "La forma se enseña con ejemplos."
-          ],
-          [
-            "Más razonamiento",
-            false,
-            "El razonamiento ordena la lógica, no el tono."
-          ]
-        ]
-      },
-      {
-        "tipo": "elegir",
-        "p": "Claude copia casi literalmente tus ejemplos. ¿Qué haces?",
-        "o": [
-          [
-            "Quitar los ejemplos",
-            false,
-            "Perderías la forma que buscabas."
-          ],
-          [
-            "Ejemplos más variados y «el tono, no el contenido»",
-            true,
-            "Variedad y decir qué imitar."
-          ],
-          [
-            "Dejar un solo ejemplo",
-            false,
-            "Con uno solo lo copiará todavía más."
-          ]
-        ]
-      },
-      {
-        "tipo": "detectar",
-        "p": "Una línea no aporta nada al resultado. ¿Cuál?",
-        "lineas": [
-          "Eres el mejor analista del mundo.",
-          "Escribes para el comité de dirección.",
-          "Prioriza el impacto en costes.",
-          "Primero los hechos, después la recomendación."
-        ],
-        "fallo": 0,
-        "porque": "El superlativo no le dice qué hacer ni para quién.",
-        "arreglo": "«Eres analista financiero y escribes para el comité de dirección.»"
-      }
     ]
   },
-  chuleta: {
-    "titulo": "Ejemplos, rol y razonamiento",
-    "puntos": [
-      "Ejemplos para la forma, rol para el enfoque, razonamiento para la lógica.",
-      "De tres a cinco ejemplos variados, entre etiquetas, diciendo qué imitar.",
-      "En análisis: hechos, interpretación y recomendación, por ese orden."
-    ],
-    "plantilla": "Petición con ejemplos"
-  },
-  esencial: {
-    resumen: [
-      'Ejemplos para la forma, rol para el enfoque, razonamiento para la lógica.',
-      'De tres a cinco ejemplos relevantes y variados, entre etiquetas, diciendo qué imitar.',
-      'Rol en una frase: puesto, público y criterio; sin superlativos.',
-      'En análisis, hechos antes que conclusiones; y el esfuerzo, ajustado a la dificultad.',
-    ],
-    tabla: { titulo: 'Qué palanca usar', cab: ['Si falla…', 'Usa'], filas: [
-      ['El tono o la estructura', 'Ejemplos variados y qué imitar'],
-      ['Copia los ejemplos casi literalmente', 'Ejemplos más variados y «el tono, no el contenido»'],
-      ['El enfoque: respuesta genérica', 'Rol con puesto, público y criterio'],
-      ['La lógica: concluye sin justificar', 'Hechos, interpretación y recomendación; o más esfuerzo'],
-      ['Tarda o razona de más en algo sencillo', 'Menos esfuerzo o un modelo más ligero'],
-      ['Necesitas el mismo estilo siempre', 'Ejemplos y rol en un proyecto o una skill (módulo 03)'],
-    ] },
-    plantillas: [
-      { tipo: 'Esquema de prompt', donde: 'ambos', nombre: 'Petición con ejemplos', uso: 'Cuando el tono o la estructura importan más que describirlos.',
-        texto: '[Tarea].\nImita [el tono / la estructura / la extensión] de estos ejemplos, no su contenido:\n<ejemplos>\n<ejemplo>[ejemplo 1]</ejemplo>\n<ejemplo>[ejemplo 2, distinto del primero]</ejemplo>\n<ejemplo>[ejemplo 3]</ejemplo>\n</ejemplos>' },
-      { tipo: 'Plantilla', donde: 'ambos', secundaria: true, nombre: 'Rol útil en una frase', uso: 'Al principio de la petición o en las instrucciones del proyecto.',
-        texto: 'Actúas como [puesto] que [qué hace y para quién], y tu criterio principal es [qué valoras al decidir].' },
-      { tipo: 'Plantilla', donde: 'ambos', secundaria: true, nombre: 'Hechos antes que conclusiones', uso: 'Análisis, revisiones y decisiones.',
-        texto: 'Analiza [material] en este orden:\n1. Hechos: lo que dice el material, con la referencia de dónde sale.\n2. Interpretación: tu valoración, marcada como tal.\n3. Recomendación: [opciones posibles], con el motivo principal.\nSi falta información para decidir, dilo en lugar de suponerla.' },
-    ],
-  },
-  repaso: [
-    ['La respuesta tiene buen contenido pero el tono no es el vuestro. ¿Qué palanca usas?', 'Ejemplos: de tres a cinco reales y variados, diciendo que imite el tono y no el contenido.'],
-    ['¿Por qué un solo ejemplo tiende a copiarse?', 'Porque el modelo imita lo que los ejemplos tienen en común; con uno solo, todo es común, incluido el contenido.'],
-    ['¿Qué tres datos debe tener un rol útil?', 'Puesto, público y criterio: qué hace, para quién y qué valora al decidir.'],
-    ['¿Por qué pedir los hechos antes que la conclusión?', 'Porque el modelo genera en orden: si concluye primero, el resto tiende a justificarlo; con los hechos primero, la conclusión se apoya en ellos.'],
-  ],
-  masAlla: [
-    ['Ejemplos de razonamiento', 'Además de ejemplos del resultado, puedes dar ejemplos del proceso: un caso resuelto con el problema, el método y la respuesta. Sirve para análisis que repites con el mismo método.'],
-    ['Pedir que verifique, con medida', 'Pedir que revise su propio trabajo ayuda en cálculos y código. Una comprobación concreta («comprueba que los totales cuadran») vale más que «revísalo todo varias veces».'],
-    ['Del ejemplo a la skill', 'Cuando un banco de ejemplos y un rol funcionan, guárdalos en un proyecto o en una skill (módulo 03): así todo el equipo produce con el mismo estilo sin pegar los ejemplos cada vez.'],
+  profundizar: [
+    {
+      titulo: 'Anthropic · Prompting best practices',
+      url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices',
+      oficial: true,
+      minutos: 25,
+      busca: 'Las secciones sobre ejemplos (relevantes, variados, entre etiquetas), roles y razonamiento antes de responder.'
+    },
+    {
+      titulo: 'Anthropic · Extended thinking',
+      url: 'https://platform.claude.com/docs/en/build-with-claude/extended-thinking',
+      oficial: true,
+      minutos: 20,
+      busca: 'Cómo se activa el pensamiento extendido hoy, qué cuesta y en qué tareas compensa.'
+    },
+    {
+      titulo: 'Anthropic · Prompt engineering overview',
+      url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview',
+      oficial: true,
+      minutos: 10,
+      busca: 'El mapa de técnicas y cuándo conviene mejorar la instrucción antes de probar otras soluciones.'
+    },
+    {
+      titulo: 'Anthropic · Reasoning models don\'t always say what they think',
+      url: 'https://www.anthropic.com/research/reasoning-models-dont-say-think',
+      oficial: true,
+      minutos: 15,
+      busca: 'Por qué el razonamiento escrito de un modelo ayuda a revisar pero no sustituye a comprobar el resultado.'
+    },
+    {
+      titulo: 'Prompting 101 | Code w/ Claude (Anthropic)',
+      youtube: 'ysPbXH0LpIE',
+      desde: 787,
+      oficial: true,
+      minutos: 12,
+      busca: 'Para la técnica práctica: cómo se añaden ejemplos a un prompt real (desde 13:07) y los recordatorios finales (15:55). Es el que ya has visto en la lección 1; vuelve aquí para la parte práctica.'
+    },
+    {
+      titulo: 'AI prompt engineering: A deep dive (Anthropic, mesa redonda de 2024)',
+      youtube: 'T9aRN5JkmL8',
+      oficial: true,
+      minutos: 77,
+      busca: 'Para el criterio y el porqué: expertos de Anthropic hablan de qué hace bueno a un prompt, de si el razonamiento paso a paso es «real» y de cuánto importan los detalles. Es de septiembre de 2024 y largo: lectura de criterio opcional, no pieza principal, y algunas funciones han cambiado desde entonces.'
+    }
   ],
   glosario: [
-    ['Ejemplos (few-shot)', 'Casos del resultado esperado que se incluyen en la petición para guiar forma y tono.'],
-    ['Rol', 'Frase que indica desde qué puesto, para quién y con qué criterio responde Claude.'],
-    ['Cadena de razonamiento', 'Desarrollar los pasos de un análisis antes de concluir.'],
-    ['Esfuerzo', 'Ajuste de cuánto razona Claude antes de responder: más esfuerzo, más calidad en tareas difíciles y más consumo.'],
+    ['Ejemplos (few-shot)', 'Casos resueltos que se incluyen en la instrucción para fijar el formato y el criterio: el comentario, la respuesta correcta y el porqué.'],
+    ['Formato', 'La forma exacta de la respuesta: columnas, etiquetas, longitud. Un ejemplo la fija mejor que una descripción.'],
+    ['Criterio', 'Dónde pones la frontera entre dos opciones y qué haces con lo dudoso.'],
+    ['Variados (diverse)', 'Ejemplos distintos entre sí: un caso claro, una frontera, uno vago y uno con dos temas.'],
+    ['Rol (role)', 'Una frase que dice desde qué puesto, para quién y con qué criterio responde Claude.'],
+    ['Codificar (coding)', 'Asignar a cada texto un código de una lista cerrada, por ejemplo el motivo principal de una baja.'],
+    ['Razonamiento paso a paso (chain of thought)', 'Pedir a Claude que escriba su análisis antes de responder, para que la conclusión se apoye en lo escrito.'],
+    ['Pensamiento extendido (extended thinking)', 'Función que permite que Claude dedique más tiempo a razonar antes de responder. Cuesta más tiempo y uso.'],
+    ['Libro de criterios (codebook)', 'Documento corto con definiciones, ejemplos, reglas de desempate y versión, para clasificar igual cada vez.'],
+    ['Acuerdo entre pasadas', 'Porcentaje de casos en los que dos clasificaciones independientes dan el mismo código: mide si el criterio es estable.']
+  ],
+  repaso: [
+    ['¿Qué dice el hábito «Enseña con ejemplos»?', 'La instrucción dice qué quieres; los ejemplos, cómo lo quieres: de tres a cinco, variados, diciendo qué imitar.'],
+    ['¿Qué fija un ejemplo mejor que una descripción?', 'El formato de la respuesta y el criterio ante los casos fronterizos (y el tono).'],
+    ['¿Por qué un solo ejemplo se copia?', 'Claude copia lo que los ejemplos tienen en común; con uno solo, todo es común, incluso las palabras.'],
+    ['¿Qué haces si Claude falla un tipo de caso?', 'Añades un ejemplo de ese caso con la regla; no más ejemplos sin dirección.'],
+    ['¿Qué pasa si cuatro de cinco ejemplos son del mismo tema?', 'Claude tiende a clasificar todo en ese tema: reparte los ejemplos.'],
+    ['¿Qué tres datos tiene un buen rol?', 'Puesto, público y criterio, sin superlativos.'],
+    ['¿Cuándo compensa pedir razonamiento?', 'Cuando hay varias razones que comparar, reglas que se pisan o varios pasos de cálculo; no en tareas mecánicas.'],
+    ['¿Qué pones en un encargo mensual para que el agente clasifique igual?', 'Un libro de criterios con definiciones, ejemplos, reglas de desempate y versión, y una segunda pasada para comprobarlo.']
   ],
   fuentes: [
     ['Anthropic · Prompting best practices', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices'],
     ['Anthropic · Extended thinking', 'https://platform.claude.com/docs/en/build-with-claude/extended-thinking'],
-  ],
+    ['Anthropic · Prompt engineering overview', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview'],
+    ['Anthropic · Reasoning models don\'t always say what they think', 'https://www.anthropic.com/research/reasoning-models-dont-say-think'],
+    ['Anthropic · Building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents']
+  ]
 };
