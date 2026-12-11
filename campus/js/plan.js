@@ -41,7 +41,7 @@ window.VistaPlan = (function () {
     const orden = [...RUTA, ...window.TEMARIO.map((M) => M.id).filter((id) => !RUTA.includes(id))];
     return orden.map((id) => window.C.modulo(id)).filter(Boolean).flatMap((M) => (M.lecciones || []).map((x) => {
       const L = window.C.leccion(x);
-      return L ? { mid: M.id, id: L.id, titulo: L.titulo, min: L.minutos + L.minPractica, L }
+      return L ? { mid: M.id, id: L.id, titulo: L.titulo, min: L.minutos + (L.minPractica || 0), L }
         : { mid: M.id, id: null, titulo: x, min: MIN_SIN_PUBLICAR, L: null };
     }));
   }

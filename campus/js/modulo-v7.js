@@ -24,7 +24,7 @@ window.VistaModulo = (function () {
   function apertura(mid, raiz) {
     const M = window.C.modulo(mid); const G = window.GUIAS_MODULO[mid]; const Ls = window.C.leccionesDe(mid);
     const Os = window.C.opcionalesDe(mid); const P = window.PRUEBAS_V5[mid]; const nota = progreso.prueba(mid);
-    const minutos = Ls.reduce((s, L) => s + L.minutos + L.minPractica, 0);
+    const minutos = Ls.reduce((s, L) => s + L.minutos + (L.minPractica || 0), 0);
     const ents = Ls.filter((L) => L.entregable).length;
     const kDiag = `campus-diagnostico-${mid}`; const previo = guardado.leer(kDiag);
     raiz.innerHTML = `
@@ -65,7 +65,7 @@ window.VistaModulo = (function () {
         <ol class="divide-y divide-linea rounded-xl border border-linea bg-white">${Ls.map((L) => `
           <li><a href="#/leccion/${L.id}" class="flex items-center gap-4 px-5 py-4 hover:bg-suave">
             <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full ${progreso.hecha(L.id) ? 'bg-ok text-white' : 'border-2 border-navy text-navy'} text-sm font-semibold">${progreso.hecha(L.id) ? '✓' : L.orden}</span>
-            <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${L.titulo}</span><span class="block text-sm text-tenue">${L.sesiones ? `${L.sesiones.length} sesiones · ` : ''}${L.entregable ? 'entregable · ' : ''}${L.minutos + L.minPractica} min</span></span>
+            <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${L.titulo}</span><span class="block text-sm text-tenue">${L.sesiones ? `${L.sesiones.length} sesiones · ` : ''}${L.entregable ? 'entregable · ' : ''}${L.minutos + (L.minPractica || 0)} min</span></span>
             <span data-ritmo="${L.id}" class="shrink-0 text-sm"></span></a></li>`).join('')}
           <li><a href="#/cierre/${mid}" class="flex items-center gap-4 px-5 py-4 hover:bg-suave"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-suave text-sm font-semibold text-navy">C</span>
             <span class="flex-1"><span class="block font-medium text-navy">Cierre del módulo</span><span class="block text-sm text-tenue">Síntesis, vocabulario y proyecto del módulo</span></span></a></li>

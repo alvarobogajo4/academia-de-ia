@@ -1411,4 +1411,16 @@ const BITACORA = [
     porque: 'Un subagente investigador con criterios escritos encuentra mejores vídeos que una búsqueda rápida, y dejar el catálogo por escrito evita repetir la búsqueda en cada tema.',
     concepto: 'Investigar una vez, reutilizar muchas', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Bloque 12, segunda tanda: 12.4 Hablarle a un agente, 12.5 Continuar el trabajo y 12.6 Ordenar lo que producen',
+    hicimos: [
+      '12.4 compara la misma petición para un chat, un proyecto y un agente, y enseña el encargo completo, el ciclo de trabajo y cómo pedir mejoras sin romper nada (absorbe 10-05 y 10-02).',
+      '12.5 enseña a seguir, retomar o empezar de cero, a continuar con un subagente que ya terminó y a dejar notas de relevo (absorbe 10-06 «Cuando el agente se atasca»).',
+      '12.6 (nuevo): carpetas, nombres, borradores frente a entregables y reglas de la carpeta en CLAUDE.md.',
+      'Las lecciones del antiguo módulo 10 pasan al Bloque 12; tres lecciones fusionadas en FUSIONADAS, el selector y la entrevista apuntan a los temas nuevos.',
+      'Arreglado un fallo visible: la página del módulo mostraba «NaN h» porque los temas v10 no tienen minutos de práctica.',
+    ],
+    porque: 'Reorganizar sin romper el progreso exige mover por id, no por archivo: los id se conservan, lo fusionado se registra y se prueba que el avance antiguo aparece «por revisar».',
+    concepto: 'Migraciones que conservan el progreso', pilar: null,
+  },
 ];

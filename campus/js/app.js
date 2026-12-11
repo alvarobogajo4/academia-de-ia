@@ -125,7 +125,7 @@ window.App = (function () {
         <svg class="anillos" viewBox="0 0 720 720" aria-hidden="true"><circle cx="360" cy="360" r="350"/><circle cx="360" cy="360" r="280"/><circle cx="360" cy="360" r="210"/><circle cx="360" cy="360" r="140"/></svg>
         <div class="relative grid items-end gap-9 xl:grid-cols-[1.4fr_1fr]">
           <div>
-            <p class="entra text-[14.5px] text-white/75">${fecha.charAt(0).toUpperCase() + fecha.slice(1)}${sig ? ` / Lección ${window.C.etiqueta(sig)} / ${sig.minutos + sig.minPractica} min${sig.entregable ? ' / entregable para tu portafolio' : ''}` : ''}</p>
+            <p class="entra text-[14.5px] text-white/75">${fecha.charAt(0).toUpperCase() + fecha.slice(1)}${sig ? ` / Lección ${window.C.etiqueta(sig)} / ${sig.minutos + (sig.minPractica || 0)} min${sig.entregable ? ' / entregable para tu portafolio' : ''}` : ''}</p>
             ${sig ? `<h1 class="entra e2 titular mt-4 text-[44px] sm:text-[72px]">Hoy toca: ${esc(sig.titulo.charAt(0).toLowerCase() + sig.titulo.slice(1))}</h1>
             <p class="entra e3 lectura mt-5 max-w-xl text-[19px] leading-relaxed text-white/85">${esc(sig.subtitulo || '')}</p>
             <div class="entra e4 mt-8 flex flex-wrap items-center gap-3">
@@ -206,7 +206,7 @@ window.App = (function () {
               <li><a href="#/leccion/${L.id}" class="flex items-center gap-4 px-5 py-4 hover:bg-suave">
                 <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full ${progreso.hecha(L.id) ? 'bg-ok text-white' : 'border-2 border-navy text-navy'} text-sm font-semibold">${progreso.hecha(L.id) ? '✓' : L.orden}</span>
                 <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${L.titulo}</span><span class="block text-sm text-tenue">${L.subtitulo}</span></span>
-                <span class="hidden shrink-0 text-sm text-tenue sm:block">${L.minutos + L.minPractica} min</span></a></li>`).join('')}
+                <span class="hidden shrink-0 text-sm text-tenue sm:block">${L.minutos + (L.minPractica || 0)} min</span></a></li>`).join('')}
               ${P ? `<li><a href="#/prueba/${mid}" class="flex items-center gap-4 px-5 py-4 hover:bg-suave"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full ${nota >= P.aprobado ? 'bg-ok text-white' : 'bg-navy text-white'} text-sm">◆</span>
                 <span class="flex-1"><span class="block font-medium text-navy">Prueba final</span><span class="block text-sm text-tenue">${preguntasPrueba(mid).length} preguntas · se aprueba con ${P.aprobado} %${nota != null ? ` · tu mejor nota: ${nota} %` : ''}</span></span></a></li>` : ''}
             </ol></section>
@@ -215,7 +215,7 @@ window.App = (function () {
               <li><a href="#/leccion/${L.id}" class="flex items-center gap-4 px-5 py-4 hover:bg-suave">
                 <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full ${progreso.hecha(L.id) ? 'bg-ok text-white' : 'border border-dashed border-tenue text-tenue'} text-xs font-semibold">${progreso.hecha(L.id) ? '✓' : L.orden}</span>
                 <span class="min-w-0 flex-1"><span class="block font-medium text-navy">${L.titulo}</span><span class="block text-sm text-tenue">${L.subtitulo}</span></span>
-                <span class="hidden shrink-0 text-sm text-tenue sm:block">${L.minutos + L.minPractica} min</span></a></li>`).join('')}
+                <span class="hidden shrink-0 text-sm text-tenue sm:block">${L.minutos + (L.minPractica || 0)} min</span></a></li>`).join('')}
             </ol></section>` : ''}
         </div>
         <aside class="space-y-3">

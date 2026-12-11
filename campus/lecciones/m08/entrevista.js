@@ -21,7 +21,7 @@ window.ENTREVISTA = [
     r: 'En un flujo, el código fija los pasos; en un agente, el modelo decide sus pasos y herramientas. No usaría un agente si los pasos se conocen de antemano o si necesito resultados idénticos cada vez: un flujo es más barato, rápido y predecible.' },
   { t: 'Agentes', l: '10-03', p: 'Si no programas, ¿cómo sabes que lo que ha hecho un agente está bien?',
     r: 'Reviso resultados y riesgos, no código: exijo evidencia (pruebas ejecutadas, capturas, cifras cuadradas), pregunto qué ha cambiado, qué podría romperse, qué datos toca y qué no ha comprobado, y pido una segunda revisión independiente. Además, lo uso yo como lo usaría un usuario.' },
-  { t: 'Agentes', l: '10-05', p: '¿Cómo encargarías un proyecto con IA desde cero?',
+  { t: 'Agentes', l: '10-01', p: '¿Cómo encargarías un proyecto con IA desde cero?',
     r: 'Idea en una frase, entrevista hasta tener una especificación con criterios de aceptación comprobables, construcción por fases con evidencia y commit en cada una, y aceptación criterio a criterio. Desde la especificación incluyo seguridad, datos personales y quién lo mantendrá.' },
   { t: 'Automatización', l: '09-03', p: 'Describe un proceso de RR. HH. automatizado con IA de principio a fin.',
     r: 'El buzón de consultas: llega un correo, un prompt devuelve categoría, urgencia y borrador en JSON, el flujo valida la salida y manda lo sensible o dudoso a una persona, el técnico aprueba el borrador en Teams, se envía y se registra cada caso. Lo mido en tiempo por consulta y porcentaje de borradores aprobados sin cambios.' },

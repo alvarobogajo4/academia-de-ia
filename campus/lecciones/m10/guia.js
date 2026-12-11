@@ -13,15 +13,15 @@ window.GUIAS_MODULO['10'] = {
   diagnostico: [
     { l: '10-01', p: 'Tienes tres cambios que hacer en una herramienta que ya funciona. ¿Cómo los pides?',
       o: ['Los tres en un mensaje', 'Un cambio por ciclo: pedir, plan, actuar, comprobar y guardar', 'Los tres saltando permisos', 'Uno al día'], c: 1 },
-    { l: '10-02', p: 'El equipo dice que el panel «no se entiende». ¿Qué le pides al agente?',
+    { l: '10-01', p: 'El equipo dice que el panel «no se entiende». ¿Qué le pides al agente?',
       o: ['«Hazlo más profesional»', 'Una parte concreta, con captura, el resultado que quieres y lo que no se toca', '«Rediséñalo entero»', 'Que pregunte al equipo'], c: 1 },
     { l: '10-03', p: 'El agente dice «hecho, todo funciona». ¿Qué haces?',
       o: ['Aceptarlo', 'Pedir evidencia, hacer cuatro preguntas y una segunda mirada', 'Leer el código', 'Pedir que lo repita'], c: 1 },
     { l: '10-04', p: 'Llevas dos correcciones fallidas sobre lo mismo. ¿Qué haces?',
       o: ['Una tercera, más clara', '/clear y una petición nueva con lo aprendido', '/compact y seguir', 'Cambiar de modelo'], c: 1 },
-    { l: '10-05', p: 'Te encargan una herramienta nueva para el equipo. ¿Qué haces primero?',
+    { l: '10-01', p: 'Te encargan una herramienta nueva para el equipo. ¿Qué haces primero?',
       o: ['Pedir que la construya', 'Que Claude te entreviste hasta escribir SPEC.md con criterios de aceptación', 'Buscar una parecida', 'Diseñar las pantallas'], c: 1 },
-    { l: '10-06', p: 'El agente vuelve a tocar un archivo que le dijiste que no tocara. ¿Qué haces?',
+    { l: '10-04', p: 'El agente vuelve a tocar un archivo que le dijiste que no tocara. ¿Qué haces?',
       o: ['Decírselo en mayúsculas', 'Un candado: permiso deny o hook', 'Cambiar de sesión', 'Nada'], c: 1 },
   ],
   sintesis: {

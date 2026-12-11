@@ -8,7 +8,7 @@ window.VistaManual = (function () {
     const Ls = window.C.leccionesDe(mid);
     const P = window.PRUEBAS_V5[mid];
     const glosario = Ls.flatMap((L) => L.glosario || []).sort((a, b) => a[0].localeCompare(b[0], 'es'));
-    const minutos = Ls.reduce((s, L) => s + L.minutos + L.minPractica, 0);
+    const minutos = Ls.reduce((s, L) => s + L.minutos + (L.minPractica || 0), 0);
     const hoy = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long' });
 
     raiz.innerHTML = `
@@ -40,7 +40,7 @@ window.VistaManual = (function () {
           <ol class="divide-y divide-linea border-y border-linea">${Ls.map((L) => `
             <li class="flex items-baseline gap-4 py-3"><span class="font-semibold text-tenue">${mid}.${L.orden}</span>
             <span class="flex-1"><span class="font-medium text-navy">${L.titulo}</span><span class="block text-sm text-tenue">${L.subtitulo}</span></span>
-            <span class="text-sm text-tenue">${L.minutos + L.minPractica} min</span></li>`).join('')}
+            <span class="text-sm text-tenue">${L.minutos + (L.minPractica || 0)} min</span></li>`).join('')}
             <li class="flex gap-4 py-3"><span class="font-semibold text-tenue">—</span><span class="flex-1 font-medium text-navy">Autoevaluación, soluciones y glosario</span></li>
           </ol>
         </div>

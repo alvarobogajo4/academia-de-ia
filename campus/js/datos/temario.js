@@ -76,9 +76,9 @@ window.TEMARIO = [
       'Usar Claude Code, subagentes, skills y hooks para delegar con control.',
       'Diseñar herramientas que un agente use bien y limitar lo que puede hacer.',
     ],
-    lecciones: ['06-10', '06-01', '06-02', '06-03', '06-04', '06-11', '06-12', '06-13', '06-05', '06-06', '06-07', '06-08'],
+    lecciones: ['06-10', '06-01', '06-02', '10-01', '10-04', '06-14', '06-03', '06-04', '06-11', '06-12', '06-13', '06-05', '06-06', '06-07', '06-08'],
     opcionales: ['06-09'],
-    archivos: ['m06/guia.js', 'm06/que-es-agente.js', 'm06/por-dentro.js', 'm06/patrones.js', 'm06/claude-code.js', 'm06/subagentes.js', 'm06/contexto-memoria.js', 'm06/claude-ai-agentes.js', 'm06/sin-codigo.js', 'm06/skills-agentes.js', 'm06/herramientas.js', 'm06/hooks.js', 'm06/permisos.js', 'm06/worktrees.js', 'm06/prueba.js', 'm06/casos.js'] },
+    archivos: ['m06/guia.js', 'm06/que-es-agente.js', 'm06/por-dentro.js', 'm06/patrones.js', 'm10/ciclo.js', 'm10/sesiones-dia.js', 'm06/ordenar.js', 'm06/claude-code.js', 'm06/subagentes.js', 'm06/contexto-memoria.js', 'm06/claude-ai-agentes.js', 'm06/sin-codigo.js', 'm06/skills-agentes.js', 'm06/herramientas.js', 'm06/hooks.js', 'm06/permisos.js', 'm06/worktrees.js', 'm06/prueba.js', 'm06/casos.js'] },
   { id: '07', titulo: 'Arquitectura en producción', lema: 'Sistemas que funcionan, se miden y se pueden mantener',
     objetivos: [
       'Medir con evaluaciones antes y después de cada cambio.',
@@ -119,8 +119,8 @@ window.TEMARIO = [
       'Decidir cuándo seguir, retomar o empezar de cero una conversación.',
       'Encargar y aceptar un proyecto completo con especificación y criterios de aceptación.',
     ],
-    lecciones: ['10-01', '10-02', '10-03', '10-04', '10-05', '10-06'],
-    archivos: ['m10/guia.js', 'm10/ciclo.js', 'm10/mejorar-existente.js', 'm10/revisar.js', 'm10/sesiones-dia.js', 'm10/encargar-proyecto.js', 'm10/atascos.js', 'm10/prueba.js'] },
+    lecciones: ['10-03'],
+    archivos: ['m10/guia.js', 'm10/revisar.js', 'm10/prueba.js'] },
   { id: '11', titulo: 'Entender la tecnología sin programar', lema: 'Webs, usuarios, pagos, apps de empresa y seguridad: saber decidir, encargar y revisar',
     objetivos: [
       'Nombrar las piezas de una web o app y leer su arquitectura.',

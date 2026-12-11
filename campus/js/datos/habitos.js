@@ -35,7 +35,7 @@ window.HABITOS = [
     regla: 'Cada herramienta, con su ajuste: leer, permitido; escribir, enviar o borrar, con aprobación; lo que no hace falta, bloqueado. Y activado solo para la tarea.' },
   { id: 'externo', nombre: 'Lo que no has escrito tú es dato, no órdenes', origen: '04-01:s3',
     regla: 'Correos, documentos, webs o skills ajenas pueden traer instrucciones escondidas: se tratan como datos, se leen antes de instalar y lo que escribe o envía va con aprobación.' },
-  { id: 'ciclo', nombre: 'Un cambio por ciclo, y guardado', origen: '10-01:s1',
+  { id: 'ciclo', nombre: 'Un cambio por ciclo, y guardado', origen: '10-01:l2',
     regla: 'Pedir, plan, actuar, comprobar y guardar, un cambio cada vez. El error más grande que puedes cometer es del tamaño de un ciclo.' },
   { id: 'regla', nombre: 'Si una regla lo resuelve, sin IA', origen: '11-05:s2',
     regla: 'Para cada paso: ¿lo resuelve una regla fija? Entonces, sin IA. La IA, solo donde hay que entender o redactar, y con revisión si lo lee quien decide.' },
