@@ -150,8 +150,8 @@ window.TEMARIO = [
       'Usar lo básico de Git y GitHub y revisar un repositorio antes de instalar algo de él.',
       'Saber dónde se ejecuta cada pieza (tu equipo, el navegador, un servidor o la nube) y dónde quedan los datos.',
     ],
-    lecciones: ['13-01', '13-02', '13-03', '13-04', '13-05', '13-06'],
-    archivos: ['m13/guia.js', 'm13/capturas.js', 'm13/web.js', 'm13/formatos.js', 'm13/api.js', 'm13/sdk.js', 'm13/git.js', 'm13/donde-se-ejecuta.js', 'm13/prueba.js'] },
+    lecciones: ['13-01', '13-02', '13-03', '13-04', '13-05', '13-06', '13-07'],
+    archivos: ['m13/guia.js', 'm13/capturas.js', 'm13/web.js', 'm13/formatos.js', 'm13/api.js', 'm13/sdk.js', 'm13/git.js', 'm13/donde-se-ejecuta.js', 'm13/anatomia-proyecto.js', 'm13/prueba.js'] },
 ];
 
 // Bloques del máster (v7.1): agrupan los módulos en el orden de estudio de la ruta (RUTA en js/plan.js).

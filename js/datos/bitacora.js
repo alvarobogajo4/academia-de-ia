@@ -1296,4 +1296,14 @@ const BITACORA = [
     porque: 'Un validador que da falsas alarmas acaba ignorándose; uno preciso se respeta. Y una pieza que no avisa al motor rompe la lección sin que nadie lo vea hasta que un alumno se atasca.',
     concepto: 'Afinar las comprobaciones automáticas', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Tema 2.7 «Anatomía de un proyecto» y pruebas de navegador sin el MCP',
+    hicimos: [
+      'Tema 2.7 en formato v10: carpetas, README, CLAUDE.md, settings.json y subagentes explicados sobre esta misma academia. Enlaces oficiales comprobados (200) y vídeo verificado sobre cómo se crea un subagente.',
+      'El conector Playwright (MCP) no arrancaba: usamos Playwright como librería con un script propio (.playwright-mcp/probar-temas.js). Recorre cada tema entero, hace el test y devuelve errores de consola.',
+      'Recorridos los 7 temas del Bloque 2: todas las pantallas pintan, ninguna queda bloqueada, test 12/12 y consola sin errores.',
+    ],
+    porque: 'Una herramienta caída no debe parar la verificación: si conoces lo que hay debajo (aquí, la librería Playwright), montas el plan B en minutos.',
+    concepto: 'Plan B de verificación', pilar: null,
+  },
 ];
