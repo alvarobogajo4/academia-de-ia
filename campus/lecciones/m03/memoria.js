@@ -17,7 +17,7 @@
 //   Claude Code: /memory, autoMemoryEnabled, CLAUDE_CODE_DISABLE_AUTO_MEMORY=1, memoria automática activa por defecto y cargada al empezar cada sesión;
 //   el artículo de harnesses recomienda un archivo de progreso (claude-progress.txt) que el agente lee al empezar. La «nota de relevo» es práctica propia.
 // Sin volver a comprobar: búsqueda en chats solo en planes de pago; importación de memoria experimental; nombres exactos de la captura.
-// Vídeo: sin pantalla de vídeo; docs/videos-recomendados.md no tiene ningún ID verificado sobre la memoria de Claude.
+// Vídeos: según docs/videos-bloques2-3.md (propuesta aprobada, aplicada el 2026-12-11; IDs comprobados con oEmbed).
 // Captura: solo 'claude-menu-mas' (menú +, con el interruptor de Memoria); no hay capturas de Ajustes › Tu Claude (pendiente de pedir a Claude).
 window.LECCIONES_V5['03-02'] = {
   id: '03-02',
@@ -479,6 +479,16 @@ window.LECCIONES_V5['03-02'] = {
           ]
         },
         {
+          tipo: 'video',
+          youtube: 'Xu7aGFqo8sA',
+          desde: 2399,
+          titulo: 'Curso Gratis: Claude para todos (2027)',
+          canal: 'EDteam',
+          idioma: 'es',
+          oficial: false,
+          porque: 'Empieza en el minuto 39:59: EDteam enseña en pantalla dónde se escriben las preferencias y las instrucciones en la Claude de hoy. Mientras lo ves, piensa en qué sitio pondrías cada regla de esta lección. Es un curso de una hora: quédate con ese tramo.'
+        },
+        {
           tipo: 'pregunta',
           pieza: {
             tipo: 'escenario',
@@ -891,6 +901,26 @@ window.LECCIONES_V5['03-02'] = {
       oficial: true,
       minutos: 20,
       busca: 'Cómo dejar el estado del trabajo en archivos para que cada sesión nueva retome el hilo de la anterior.'
+    },
+    {
+      titulo: 'What does AI actually know about you? (Claude, oficial, en inglés)',
+      youtube: 'ANDl5Tkru7g',
+      oficial: true,
+      minutos: 5,
+      busca: 'Desde el minuto 1:48, qué guarda la memoria de Claude; en el 3:33, hábitos para mantener el control. Es la explicación oficial, en inglés, de qué recuerda Claude; el vídeo de la lección enseña dónde se escriben las preferencias y las instrucciones.'
+    },
+    {
+      titulo: 'Claude Ahora Recuerda Todo lo que le Cuentas (pero hay algo que NUNCA Guardará) (Claridad Artificial, en castellano)',
+      youtube: 'QcwjJTE8BqU',
+      oficial: false,
+      minutos: 24,
+      busca: 'Dónde está la memoria nueva, cómo ver, editar y borrar lo que guarda. Sirve para recorrer los ajustes con calma, en castellano. Tiene un tramo patrocinado: sáltatelo.'
+    },
+    {
+      titulo: 'Claude Code: Curso completo desde cero en 3 horas (2026) (MoureDev, en castellano)',
+      youtube: 'TCq7eZ9Lhc8',
+      oficial: false,
+      busca: 'Desde el minuto 1:31:38, la memoria automática de un agente y las reglas por proyecto. Va con la lección 4: cómo un agente retoma el trabajo al día siguiente.'
     }
   ],
   glosario: [

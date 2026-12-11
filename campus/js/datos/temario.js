@@ -76,9 +76,8 @@ window.TEMARIO = [
       'Usar Claude Code, subagentes, skills y hooks para delegar con control.',
       'Diseñar herramientas que un agente use bien y limitar lo que puede hacer.',
     ],
-    lecciones: ['06-10', '06-01', '06-02', '10-01', '10-04', '06-14', '06-04', '06-15', '06-16', '06-11', '06-12', '06-13', '06-05', '06-06', '06-07', '06-08'],
-    opcionales: ['06-09'],
-    archivos: ['m06/guia.js', 'm06/que-es-agente.js', 'm06/por-dentro.js', 'm06/patrones.js', 'm10/ciclo.js', 'm10/sesiones-dia.js', 'm06/ordenar.js', 'm06/subagentes.js', 'm06/ver-subagentes.js', 'm06/ahorrar-tokens.js', 'm06/contexto-memoria.js', 'm06/claude-ai-agentes.js', 'm06/sin-codigo.js', 'm06/skills-agentes.js', 'm06/herramientas.js', 'm06/hooks.js', 'm06/permisos.js', 'm06/worktrees.js', 'm06/prueba.js', 'm06/casos.js'] },
+    lecciones: ['06-10', '06-01', '06-02', '10-01', '10-04', '06-14', '06-04', '06-15', '06-16', '06-09', '06-05', '06-17', '06-11', '06-12', '06-13', '06-06', '06-08'],
+    archivos: ['m06/guia.js', 'm06/que-es-agente.js', 'm06/por-dentro.js', 'm06/patrones.js', 'm10/ciclo.js', 'm10/sesiones-dia.js', 'm06/ordenar.js', 'm06/subagentes.js', 'm06/ver-subagentes.js', 'm06/ahorrar-tokens.js', 'm06/agent-sdk.js', 'm06/contexto-memoria.js', 'm06/claude-ai-agentes.js', 'm06/sin-codigo.js', 'm06/skills-agentes.js', 'm06/herramientas.js', 'm06/permisos.js', 'm06/worktrees.js', 'm06/prueba.js', 'm06/casos.js'] },
   { id: '07', titulo: 'Arquitectura en producción', lema: 'Sistemas que funcionan, se miden y se pueden mantener',
     objetivos: [
       'Medir con evaluaciones antes y después de cada cambio.',

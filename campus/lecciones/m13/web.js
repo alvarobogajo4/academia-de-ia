@@ -484,12 +484,12 @@ window.LECCIONES_V5['13-01'] = {
         },
         {
           "tipo": "video",
-          "youtube": "d2bhSW-iJpI",
-          "titulo": "Una URL y el protocolo HTTP, explicados fácil",
-          "canal": "Julián López",
+          "youtube": "VROImVct7YA",
+          "titulo": "¿Qué es y para qué sirve el protocolo HTTP?",
+          "canal": "EDteam",
           "idioma": "es",
           "oficial": false,
-          "porque": "cómo una dirección se convierte en un pedido al servidor y cómo vuelve la respuesta. Compáralo con la analogía del restaurante."
+          "porque": "cómo el navegador hace un pedido al servidor y cómo vuelve la respuesta, con dibujos. Es la explicación de un canal de referencia en castellano; compárala con la analogía del restaurante."
         },
         {
           "tipo": "idea",
@@ -1632,9 +1632,9 @@ window.LECCIONES_V5['13-01'] = {
       "oficial": false
     },
     {
-      "youtube": "-PyzPnHcMow",
-      "titulo": "Vídeo · HTTP y HTTPS desde cero (CiberFox)",
-      "busca": "Qué añade la «S» de HTTPS, con esquemas paso a paso.",
+      "youtube": "60606AHuq8c",
+      "titulo": "Vídeo · ¿Qué es y cómo funciona HTTPS? (EDteam)",
+      "busca": "Desde el minuto 4:05, qué añade la «S» de HTTPS; en el 6:40, cómo comprobar que una web la usa. Va con la lección 4; el vídeo de la lección 2 explica el pedido y la respuesta.",
       "oficial": false
     }
   ],

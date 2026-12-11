@@ -1488,12 +1488,6 @@ window.LECCIONES_V5['13-02'] = {
       "titulo": "Vídeo · Markdown en español, fácil y rápido (Emowe)",
       "busca": "La sintaxis básica de Markdown, el formato en el que Claude te escribe.",
       "oficial": false
-    },
-    {
-      "youtube": "GJArVf-Jiy4",
-      "titulo": "Vídeo · CSV, XML y JSON: estructuras de datos (Duhnnae)",
-      "busca": "Los mismos datos en tres formatos, uno al lado del otro.",
-      "oficial": false
     }
   ],
   "glosario": [

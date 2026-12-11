@@ -4,7 +4,7 @@
 // Analogía única: un compañero nuevo al que dejas una carpeta sobre la mesa; puede leerla o trabajar con ella (abrir el Excel, hacer cuentas y devolverte otro documento).
 // Usa lo explicado antes: CSV y JSON (2.2), subagentes y CLAUDE.md (2.7), mapa chat / proyecto / agente (3.1) y contexto y proyectos (3.2).
 // HÁBITOS: este tema es el origen de los hábitos «verificar» y «datos» si js/datos/habitos.js apunta a '03-06:s2' y '03-06:s4' → actualizar a '03-06:l2', '03-06:l3' y '03-06:l4'.
-// Vídeo: sin pantalla `video`: docs/videos-recomendados.md no tiene ningún ID verificado sobre archivos de Claude. En «Para profundizar» van dos vídeos oficiales de Anthropic sobre agentes (LP5OCa20Zpg y uhJJgc-0iTQ).
+// Vídeos: según docs/videos-bloques2-3.md (propuesta aprobada, aplicada el 2026-12-11; IDs comprobados con oEmbed).
 // Fuentes oficiales (verificadas por última vez el 2026-12-09 en la versión anterior; esta redacción se hizo SIN acceso a internet y no las ha vuelto a abrir):
 // - Claude Help Center · What kinds of documents can I upload to Claude? https://support.claude.com/en/articles/8241126-what-kinds-of-documents-can-i-upload-to-claude-ai
 // - Claude Help Center · Create and edit files with Claude https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
@@ -941,18 +941,18 @@ window.LECCIONES_V5['03-06'] = {
       busca: 'Las técnicas básicas (permitir «no lo sé», citas literales, verificar) y la aclaración de que reducen los errores pero no los eliminan.'
     },
     {
-      titulo: 'Anthropic · Tips for building AI agents (vídeo)',
-      youtube: 'LP5OCa20Zpg',
-      oficial: true,
-      minutos: 15,
-      busca: 'Cuándo un agente compensa frente a un flujo más simple y por qué empezar con lo mínimo (en inglés; vídeo no visto entero, revisar antes de usar).'
+      titulo: 'Claude for Excel: Auditoría de datos paso a paso (Caso real) (Emmanuel Romero, en castellano)',
+      youtube: 'WAoFRklR5YA',
+      oficial: false,
+      minutos: 16,
+      busca: 'Desde el minuto 4:11, un caso real: auditar un informe de ventas con errores escondidos usando tres instrucciones. Es lo más cercano a «defender cada cifra»; usa el complemento de Excel, no el chat, pero el método es el mismo.'
     },
     {
-      titulo: 'Anthropic · Building more effective AI agents (vídeo)',
-      youtube: 'uhJJgc-0iTQ',
-      oficial: true,
-      minutos: 15,
-      busca: 'Cómo se reparte el trabajo entre varios agentes, relacionado con el equipo de la pantalla de oficina (en inglés; vídeo no visto entero).'
+      titulo: 'Claude para análisis de datos de punta a punta | Clase completa soyhenry (Henry, en castellano)',
+      youtube: 'tW0LkbBrRP0',
+      oficial: false,
+      minutos: 61,
+      busca: 'Una clase en directo: limpiar, explorar y convertir un conjunto de datos en un informe con Claude, de principio a fin. Es larga: sirve para ver el proceso completo, mientras que el vídeo anterior se centra en revisar cifras.'
     }
   ],
   glosario: [

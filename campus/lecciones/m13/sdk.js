@@ -896,7 +896,7 @@ window.LECCIONES_V5['13-04'] = {
           "tipo": "idea",
           "titulo": "Un segundo SDK con nombre parecido",
           "texto": [
-            "Existe otro con nombre parecido: el <strong>Agent SDK</strong> (<code>claude-agent-sdk</code>). Te da el motor de Claude Code, el agente que trabaja en tu terminal, como librería para montar tus propios agentes que trabajan solos. Se estudia en el bloque 8.",
+            "Existe otro con nombre parecido: el <strong>Agent SDK</strong> (<code>claude-agent-sdk</code>). Te da el motor de Claude Code, el agente que trabaja en tu terminal, como librería para montar tus propios agentes que trabajan solos. Se estudia en el tema 12.12.",
             "Hoy basta con distinguirlos por el nombre del paquete: <code>anthropic</code> hace llamadas desde tu programa; <code>claude-agent-sdk</code> monta agentes."
           ]
         },
@@ -1645,15 +1645,15 @@ window.LECCIONES_V5['13-04'] = {
       "busca": "Cómo pide permiso antes de ejecutar comandos y cómo se acotan sus permisos."
     },
     {
-      "youtube": "zHDIl9GwEC8",
-      "titulo": "Vídeo · Frameworks frente a librerías (Emprinnos)",
-      "busca": "Quién llama a quién: la diferencia entre usar una librería y trabajar dentro de un framework.",
+      "youtube": "A-iKX8Shge4",
+      "titulo": "Vídeo · Framework vs Librería - La mejor explicación en español (EDteam)",
+      "busca": "Quién llama a quién: la diferencia entre usar una librería y trabajar dentro de un framework, con ejemplos. El vídeo de la lección explica el SDK en dos minutos; este amplía las librerías.",
       "oficial": false
     },
     {
-      "youtube": "QAoyyeuLTb4",
-      "titulo": "Vídeo · API, SDK & Library explained in 5 minutes (Code With Hooria, en inglés)",
-      "busca": "Las tres palabras comparadas en cinco minutos (en inglés).",
+      "youtube": "pSiPhHBw9yo",
+      "titulo": "Vídeo · Por qué y cómo crear Ambientes Virtuales de Python usando venv y conda (Codigo Maquina)",
+      "busca": "Opcional. Mira solo la parte de venv: por qué cada proyecto tiene su propio entorno virtual para instalar paquetes sin romper otros. Va con la idea de instalar sin riesgos.",
       "oficial": false
     }
   ],

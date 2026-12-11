@@ -459,6 +459,15 @@ window.LECCIONES_V5['13-05'] = {
           }
         },
         {
+          "tipo": "video",
+          "youtube": "DinilgacaWs",
+          "titulo": "¿Qué es Git y GitHub? - Repositorios, ramas y mucho más",
+          "canal": "Platzi",
+          "idioma": "es",
+          "oficial": false,
+          "porque": "la diferencia entre Git, el cuaderno de fotos de tu carpeta, y GitHub, el archivo compartido, en dos minutos y medio. Es para fijar la idea; en «Para profundizar» tienes una explicación más larga y un curso para practicar."
+        },
+        {
           "tipo": "pregunta",
           "pieza": {
             "tipo": "escenario",
@@ -1436,9 +1445,9 @@ window.LECCIONES_V5['13-05'] = {
       "oficial": false
     },
     {
-      "youtube": "mBYSUUnMt9M",
-      "titulo": "Vídeo · Aprende Git y GitHub, curso desde cero (freeCodeCamp Español)",
-      "busca": "Curso largo de un canal educativo reconocido: ve solo la parte que necesites.",
+      "youtube": "jGehuhFhtnE",
+      "titulo": "Vídeo · ¿Qué es Git y cómo funciona? - La mejor explicación en español (EDteam)",
+      "busca": "Cómo guarda Git las versiones por dentro, en unos 20 minutos y sin hacer un curso entero. Es el paso intermedio: el vídeo de la lección da la idea en dos minutos y el curso de MoureDev sirve para practicar.",
       "oficial": false
     }
   ],

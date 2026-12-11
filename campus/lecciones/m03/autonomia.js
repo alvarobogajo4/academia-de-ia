@@ -1,3 +1,4 @@
+// ACTUALIZADO 2026-12-11 (ayuda oficial y claude.com/changelog): Cowork y chat unificados en una sola Claude (Pro/Max/Ultra; Team y Enterprise si se activa); desde el 6-oct-2026 las tareas nuevas de Cowork en Pro/Max/Ultra corren en la nube; el panel de Chrome abre una sesión de Cowork.
 // Tema 3.9 (módulo 03, id 03-10) · Más autonomía: Cowork, Claude in Chrome y Claude en Office — FORMATO 10, rehecho el 2026-12-11 sobre la versión v7/v8 del 2026-12-09.
 // Cuatro lecciones: la escalera de autonomía y sus riesgos; Cowork (Claude en tu ordenador); Claude in Chrome y Claude en Office; y hablar con un agente (encargo, continuar, ordenar la carpeta, qué controla la empresa).
 // Caso conductor: el dossier mensual del comité de personas y la carpeta de exportaciones (todo con datos ficticios y agregados, sin personas concretas).
@@ -5,7 +6,7 @@
 // Usa lo explicado antes: conectores, herramientas, permiso mínimo e inyección de instrucciones (3.6 y 3.7), contexto (3.2), mapa chat / proyecto / agente (3.1), subagentes y oficina (2.7), comprobar cifras (3.4).
 // Hilo de agentes: Cowork y Chrome SON agentes; la lección 4 enseña a hablarles (objetivo, límites, criterio de «hecho»), a continuar una tarea larga con un archivo de estado y a ordenar lo que dejan en la carpeta (pantalla «oficina», esquema didáctico).
 // Capturas: solo ids existentes en m03/capturas.js: claude-conectores (marca de Claude in Chrome) y claude-menu-lateral (Programadas).
-// Vídeo: pantalla `video` con IivxYYkJ2DI (IBM Technology, NO oficial, de docs/videos-recomendados.md sección B), tras explicar autonomía y agente. En «Para profundizar»: LP5OCa20Zpg (Anthropic, oficial).
+// Vídeos: según docs/videos-bloques2-3.md (propuesta aprobada, aplicada el 2026-12-11; IDs comprobados con oEmbed).
 // Fuentes oficiales (esta redacción se hizo SIN acceso a internet; las ayudas se leyeron el 2026-12-09 en la versión anterior y no se han vuelto a abrir):
 // - Claude Help Center · Use Claude Cowork safely https://support.claude.com/en/articles/13364135-use-claude-cowork-safely
 // - Claude Help Center · Use Claude in Chrome safely https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely
@@ -170,12 +171,13 @@ window.LECCIONES_V5['03-10'] = {
         },
         {
           tipo: 'video',
-          youtube: 'IivxYYkJ2DI',
-          titulo: 'AI Agents and AI Assistants: A Contrast in Function',
-          canal: 'IBM Technology',
-          idioma: 'en',
+          youtube: 'Xu7aGFqo8sA',
+          desde: 1386,
+          titulo: 'Curso Gratis: Claude para todos (2027)',
+          canal: 'EDteam',
+          idioma: 'es',
           oficial: false,
-          porque: 'Mira la diferencia entre un asistente que contesta y un agente que actúa: es la subida de peldaño de esta lección (en inglés; de terceros, no oficial; vídeo no visto entero, revisar antes de publicar).'
+          porque: 'Empieza en el minuto 23:06: EDteam recorre dónde se usa Claude hoy (web, escritorio, móvil, navegador y Office), que son los peldaños de esta lección. Sigue hasta el 28:10 para ver qué trabaja en la nube y qué en tu equipo. Está en castellano y al día, con Cowork ya unido al chat.'
         },
         {
           tipo: 'pregunta',
@@ -208,7 +210,7 @@ window.LECCIONES_V5['03-10'] = {
           titulo: 'Qué es Cowork',
           texto: [
             '<strong>Cowork</strong> es el modo de Claude para tareas de varios pasos: le describes un resultado («prepara el dossier con los archivos de esta carpeta») y trabaja hasta dejarlo, con tus archivos, el navegador y otras aplicaciones.',
-            'Cowork trabaja en la nube, pero para llegar a los archivos de tu ordenador necesita la <strong>app de escritorio</strong> (<em>desktop app</em>) de Claude abierta y una carpeta que tú le conectes. Lo que no conectas, no lo ve.'
+            'Desde finales de 2026, Cowork y el chat son una sola Claude: entras por el mismo sitio y Claude pasa de contestar a trabajar cuando la tarea lo pide. Al abrir el panel lateral de Claude in Chrome también empieza una sesión de Cowork.', 'Cowork trabaja en la nube, pero para llegar a los archivos de tu ordenador necesita la <strong>app de escritorio</strong> (<em>desktop app</em>) de Claude abierta y una carpeta que tú le conectes. Lo que no conectas, no lo ve.'
           ]
         },
         {
@@ -940,11 +942,25 @@ window.LECCIONES_V5['03-10'] = {
       busca: 'Qué hace cada complemento, en qué sistemas y planes está disponible y cómo lo despliega la administración (compáralo con tu empresa).'
     },
     {
-      titulo: 'Anthropic · Tips for building AI agents (vídeo)',
-      youtube: 'LP5OCa20Zpg',
+      titulo: 'Puse a Prueba a Claude para Excel y esto fue lo que Pasó (EXCELeINFO, en castellano)',
+      youtube: 'TKwyyp3Iag0',
+      oficial: false,
+      minutos: 18,
+      busca: 'Un especialista en Excel prueba el complemento en cuatro niveles (limpieza de datos, análisis, modelo financiero y cuadro de mando) y lo compara con Copilot. Desde el minuto 0:59, cómo se activa. Es para ver Claude en Office con criterio de experto, no como promoción.'
+    },
+    {
+      titulo: 'Claude en Chrome: deja de resumir y empieza a automatizar de verdad (Fazt, en castellano)',
+      youtube: '24jWxU7hztk',
+      oficial: false,
+      minutos: 15,
+      busca: 'Usos reales de Claude in Chrome: desde el minuto 1:49, leer páginas con tu sesión abierta; en el 2:30, cómo activarlo; en el 10:40, sus límites. Mira hasta el 3:19 y el tramo de límites: el resto usa otra herramienta.'
+    },
+    {
+      titulo: 'Getting started with Claude Cowork (Claude, oficial, en inglés)',
+      youtube: 'Lbml7IuGJYw',
       oficial: true,
-      minutos: 10,
-      busca: 'Consejos del equipo de Anthropic sobre agentes: empieza simple y define bien la tarea (en inglés; vídeo no visto entero, revisar antes de publicar).'
+      minutos: 4,
+      busca: 'El tutorial oficial, en inglés: Claude edita tus archivos y trabaja en tus aplicaciones. Es de mayo de 2026, antes de que Cowork se uniera al chat: algunas pantallas han cambiado. Sirve para ver Cowork trabajando; los dos vídeos anteriores, para Office y Chrome.'
     }
   ],
   glosario: [

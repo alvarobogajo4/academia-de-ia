@@ -1597,6 +1597,18 @@ window.LECCIONES_V5['13-06'] = {
       "oficial": true,
       "minutos": 10,
       "busca": "La definición de nube y los tres modelos de servicio."
+    },
+    {
+      "youtube": "Xu7aGFqo8sA",
+      "titulo": "Vídeo · Curso Gratis: Claude para todos (2027) (EDteam)",
+      "busca": "Desde el minuto 28:10: qué parte de Claude trabaja en la nube y qué parte en tu equipo. Aplica la idea de este tema a Claude; el vídeo de la lección explica qué es un servidor en general.",
+      "oficial": false
+    },
+    {
+      "youtube": "yihrbcnK5-Y",
+      "titulo": "Vídeo · Hosting vs VPS vs Cloud (nube) (EDteam)",
+      "busca": "Opcional: los tipos de «servidor de otro» que puedes ver en una propuesta de TI y en qué se diferencian. Útil si tienes que leer una oferta de alojamiento.",
+      "oficial": false
     }
   ],
   "glosario": [

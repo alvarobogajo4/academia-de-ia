@@ -80,7 +80,7 @@ window.CV_ROLES = {
         'Gobierno de agentes: subagentes con herramientas mínimas y modelo elegido por coste, hooks para las reglas críticas y actas de revisión de cambios.',
         'Diseño y construcción, con Claude Code, de una academia web de IA aplicada a RR. HH. (proyecto personal): acceso por invitación, datos por usuario protegidos con reglas en la base de datos y [n] lecciones con entregables.',
       ],
-      portafolio: ['09-02', '07-02', '06-04', '06-07', '10-03'],
+      portafolio: ['09-02', '07-02', '06-04', '06-05', '10-03'],
     },
     E: {
       titular: 'Data & AI Consulting | Economía, People Analytics y automatización con IA | Del proceso al caso de negocio',

@@ -1,3 +1,4 @@
+// ACTUALIZADO 2026-12-11 (ayuda oficial y claude.com/changelog): Proyectos nuevos en beta en Team y Enterprise (30-nov-2026): hilos en paralelo con las instrucciones del proyecto; los proyectos existentes se mantienen.
 // Tema 3.2 (módulo 03, id 03-03) · Proyectos: conocimiento, instrucciones y cuándo compensan — FORMATO 10, rehecho el 2026-12-11 sobre la versión v8 del 2026-12-09.
 // Cuatro lecciones: qué es un proyecto, qué subir (y qué no), escribir instrucciones y probarlas, y cuándo compensa (y cuándo pasar a un agente).
 // Caso conductor: el proyecto del informe mensual de rotación de un equipo de People Analytics (datos ficticios; la rotación se define aquí como ejemplo, no como norma).
@@ -13,7 +14,7 @@
 // - Anthropic · Building effective agents https://www.anthropic.com/engineering/building-effective-agents (empezar por la solución más simple)
 // - Claude Code · Memory https://code.claude.com/docs/en/memory (ya usada en 2.7)
 // Por confirmar: los nombres de botones de las capturas («Nuevo proyecto», «Contexto», «Coordinador del proyecto (Beta)») pueden haber cambiado.
-// Vídeo: sin pantalla de vídeo; docs/videos-recomendados.md no tiene ningún ID verificado sobre proyectos de Claude.
+// Vídeos: según docs/videos-bloques2-3.md (propuesta aprobada, aplicada el 2026-12-11; IDs comprobados con oEmbed).
 window.LECCIONES_V5['03-03'] = {
   id: '03-03',
   modulo: '03',
@@ -261,7 +262,7 @@ window.LECCIONES_V5['03-03'] = {
           tipo: 'profesional',
           titulo: 'Así lo hacen los profesionales: un proyecto es un servicio',
           texto: [
-            'La ayuda oficial de Claude describe un proyecto como un espacio con su propio historial, sus instrucciones y su conocimiento, que en los planes de equipo y empresa se comparte con permisos de ver o de editar (los proyectos de la nueva versión beta, de momento, no se comparten). Un equipo serio reparte esos permisos con cuidado: muchas personas usan el proyecto y solo una o dos lo editan.',
+            'La ayuda oficial de Claude describe un proyecto como un espacio con su propio historial, sus instrucciones y su conocimiento, que en los planes de equipo y empresa se comparte con permisos de ver o de editar (los proyectos de la nueva versión beta, de momento, no se comparten). Esa nueva versión, en beta en los planes Team y Enterprise desde noviembre de 2026, organiza el trabajo en varios hilos en paralelo que arrancan todos con las mismas instrucciones del proyecto. Un equipo serio reparte esos permisos con cuidado: muchas personas usan el proyecto y solo una o dos lo editan.',
             'Y nombran a quien lo mantiene. Sin un responsable que cambie el documento cuando cambie la definición, en seis meses el proyecto responderá con reglas viejas y nadie sabrá por qué.'
           ],
           fuente: { nombre: 'Claude Help Center · What are projects?', url: 'https://support.claude.com/en/articles/9517075-what-are-projects', oficial: true },
@@ -270,6 +271,15 @@ window.LECCIONES_V5['03-03'] = {
             'Quien mantiene los documentos es parte del proyecto, igual que los documentos.',
             'Cada cambio de política es un cambio de conocimiento: se sustituye el archivo, no se acumulan versiones.'
           ]
+        },
+        {
+          tipo: 'video',
+          youtube: 'LU8muMtofY4',
+          titulo: '¿Qué son los Proyectos en Claude?',
+          canal: 'Datademia',
+          idioma: 'es',
+          oficial: false,
+          porque: 'Un repaso corto en castellano de lo que has visto: cuándo merece la pena un proyecto (0:40), el conocimiento (1:55), qué pasa con muchos documentos (2:18) y cómo se comparte (2:39). Es para fijar la idea; en «Para profundizar» tienes el tutorial oficial, en inglés.'
         },
         {
           tipo: 'pregunta',
@@ -930,6 +940,20 @@ window.LECCIONES_V5['03-03'] = {
       oficial: true,
       minutos: 15,
       busca: 'Cómo se escribe CLAUDE.md, la contrapartida en un agente de las instrucciones de un proyecto.'
+    },
+    {
+      titulo: 'Getting started with projects in Claude.ai (Anthropic, en inglés)',
+      youtube: 'GJ5jTgcbRHA',
+      oficial: true,
+      minutos: 7,
+      busca: 'El tutorial oficial, en inglés: crear un proyecto, subir el conocimiento, escribir las instrucciones y compartirlo con el equipo. Es de diciembre de 2025: las pantallas pueden haber cambiado. El vídeo de la lección es más corto y en castellano; este enseña los pasos en pantalla.'
+    },
+    {
+      titulo: 'Ya puedes crear tus propios agentes en Claude (EDteam, en castellano)',
+      youtube: 'JOEql_mXK4A',
+      oficial: false,
+      minutos: 24,
+      busca: 'Desde el minuto 10:39, los proyectos nuevos de Claude (2026): un proyecto que reparte el trabajo en varios hilos, como un pequeño agente. Va con la lección 4, «cuándo pasar a un agente».'
     }
   ],
   glosario: [

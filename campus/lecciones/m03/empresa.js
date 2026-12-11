@@ -262,6 +262,16 @@ window.LECCIONES_V5['03-11'] = {
           ]
         },
         {
+          tipo: 'video',
+          youtube: 'ANDl5Tkru7g',
+          desde: 139,
+          titulo: 'What does AI actually know about you?',
+          canal: 'Claude (Anthropic)',
+          idioma: 'en',
+          oficial: true,
+          porque: 'Empieza en el minuto 2:19: el equipo de formación de Anthropic explica qué guarda la empresa que da el servicio y, en el 2:48, cuándo se usan tus conversaciones para entrenar el modelo. Está en inglés: no hay uno en castellano con la misma calidad. En «Para profundizar» tienes otro oficial sobre la retención.'
+        },
+        {
           tipo: 'pregunta',
           pieza: {
             tipo: 'clasificar',
@@ -956,6 +966,13 @@ window.LECCIONES_V5['03-11'] = {
       oficial: true,
       minutos: 5,
       busca: 'Qué incluye cada plan hoy. Los precios cambian: anota siempre la fecha de consulta.'
+    },
+    {
+      titulo: 'How data retention works when using Claude (Claude, oficial, en inglés)',
+      youtube: 'PQGxYvkMobQ',
+      oficial: true,
+      minutos: 3,
+      busca: 'Por qué se guardan durante un tiempo las conversaciones para vigilar la seguridad, quién puede leerlas y qué cambia en Enterprise. Está en inglés. Contrasta cada plazo con la ayuda oficial del día antes de citarlo; el vídeo de la lección explica a dónde van tus datos.'
     }
   ],
   glosario: [

@@ -1,10 +1,11 @@
+// ACTUALIZADO 2026-12-11 (ayuda oficial y claude.com/changelog): tipos nuevos: Docs, Slides y Design (todos los planes), Data (paneles; Pro y superiores), Sheets y Whiteboards (beta, Pro y superiores), Motion (beta, Team/Enterprise); Explore (beta, 9-dic-2026).
 // Tema 3.5 (módulo 03, id 03-07) · Artefactos: qué son, qué pueden hacer y cuándo usarlos — FORMATO 10, rehecho el 2026-12-11 sobre la versión v8 del 2026-12-09.
 // Cuatro lecciones: qué es un artefacto y cuándo elegirlo frente al chat o al archivo (3.4); pedirlo e iterarlo (calculadora de vacaciones ficticia);
 // compartirlo y qué datos no entran nunca (panel de rotación ficticio); artefactos con IA dentro, cuándo se quedan cortos y «¿Y con un agente?».
 // Casos: calculadora de vacaciones, panel de rotación y guía de bienvenida interactiva (todo ficticio, sin nombres reales ni exportaciones).
 // Analogía única: la receta dicha por teléfono (el chat) frente a la receta impresa en una hoja que se queda sobre la mesa (el artefacto).
 // Usa lo explicado antes: web, HTML y navegador (Bloque 2), git (2.5), subagentes y CLAUDE.md (2.7), mapa chat / proyecto / agente (3.1), contexto y proyectos (3.2), archivos y carpetas entradas/borradores/entregables (3.4).
-// Vídeo: sin pantalla `video`: docs/videos-recomendados.md no tiene ningún ID verificado sobre artefactos. En «Para profundizar» van dos vídeos oficiales de Anthropic (LP5OCa20Zpg y iF9iV4xponk), ya listados allí.
+// Vídeos: según docs/videos-bloques2-3.md (propuesta aprobada, aplicada el 2026-12-11; IDs comprobados con oEmbed).
 // Capturas: solo `claude-artefactos` (existe en m03/capturas.js). Las marcas se heredan de la versión anterior (misma captura).
 // Fuentes oficiales (verificadas por última vez el 2026-12-09 en la versión anterior; esta redacción se hizo SIN acceso a internet y no las ha vuelto a abrir):
 // - Claude Help Center · What are artifacts and how do I use them? https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them
@@ -73,7 +74,7 @@ window.LECCIONES_V5['03-07'] = {
           tipo: 'idea',
           titulo: 'Cinco cosas que puede ser',
           texto: [
-            'Un artefacto no es un tipo de archivo, sino una forma de entregar. Puede ser un documento, una página web, un panel, un diagrama o una pequeña aplicación. Los nombres exactos de los tipos y los planes que los incluyen cambian: mira qué te ofrece tu cuenta.'
+            'Un artefacto no es un tipo de archivo, sino una forma de entregar. Puede ser un documento, una página web, un panel, un diagrama o una pequeña aplicación. Desde finales de 2026 Claude ofrece tipos con nombre propio: documentos, presentaciones y diseños en todos los planes; paneles de datos en los de pago; y hojas de cálculo y pizarras en beta. Los planes que incluyen cada uno cambian: mira qué te ofrece tu cuenta.'
           ],
           visual: {
             tipo: 'tarjetas',
@@ -165,6 +166,15 @@ window.LECCIONES_V5['03-07'] = {
               ['Cifras reales, permisos por persona y años de vida', 'Otra herramienta', 'Lo verás en la última lección.']
             ]
           }
+        },
+        {
+          tipo: 'video',
+          youtube: 'evPK4BoN_d8',
+          titulo: '¿Qué son los Artefactos en Claude?',
+          canal: 'Datademia',
+          idioma: 'es',
+          oficial: false,
+          porque: 'La idea en cuatro minutos y en castellano: qué es un artefacto (0:08) y cómo se crea uno (1:14). Es anterior a los artefactos nuevos de noviembre de 2026, así que algunas pantallas han cambiado; en «Para profundizar» tienes uno al día.'
         },
         {
           tipo: 'pregunta',
@@ -912,18 +922,18 @@ window.LECCIONES_V5['03-07'] = {
       busca: 'Qué puede activar o desactivar la administración de tu organización: compartir hacia fuera, conectores y retención de datos.'
     },
     {
-      titulo: 'Anthropic · Tips for building AI agents (vídeo)',
-      youtube: 'LP5OCa20Zpg',
-      oficial: true,
-      minutos: 15,
-      busca: 'Cuándo un agente compensa frente a algo más simple y por qué empezar con lo mínimo (en inglés; vídeo no visto entero, revisar antes de usar).'
+      titulo: 'Claude lanzó su propio office. ¿Adiós Microsoft? (EDteam, en castellano)',
+      youtube: '5w9SS8DMr1Y',
+      oficial: false,
+      minutos: 21,
+      busca: 'Los artefactos nuevos de noviembre de 2026 (documentos, presentaciones, hojas de cálculo, pizarra y datos) y qué plan hace falta para cada uno. Es lo que hay hoy; el vídeo de la lección 1 da la idea básica.'
     },
     {
-      titulo: 'Anthropic · The future of agentic coding with Claude Code (vídeo)',
-      youtube: 'iF9iV4xponk',
+      titulo: 'Collaborate on artifacts in Claude (Claude, oficial, en inglés)',
+      youtube: 'kJA3fQnntpY',
       oficial: true,
-      minutos: 15,
-      busca: 'Cómo trabaja un agente de código sobre un proyecto, el paso natural cuando un artefacto se queda corto (en inglés; vídeo no visto entero, revisar antes de usar).'
+      minutos: 3,
+      busca: 'Cómo compartir un artefacto con permisos de lector, comentarista o editor, y pedir a Claude que aplique los comentarios. Va con la lección 3, «compartirlo con cabeza».'
     }
   ],
   glosario: [

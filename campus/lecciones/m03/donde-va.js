@@ -16,7 +16,7 @@
 // - Nombres de menú de las capturas (Nuevo, Buscar, Proyectos, Artefactos, Programadas, Plugins, Investigación, Memoria): salen de las capturas del 2026-12-09; la pantalla puede variar según plan y versión.
 // - Menús exactos de la memoria y de los conectores: no se describen aquí (temas 3.3 y 3.7).
 // Capturas: ids claude-menu-lateral y claude-menu-mas de campus/lecciones/m03/capturas.js (tomadas el 2026-12-09, sin nombre, correo ni historial).
-// Vídeo: D7_ipDqhtwk (charla de Barry Zhang sobre cuándo usar agentes; canal AI Engineer, no oficial). Según docs/videos-recomendados.md no se ha visto entero: revisar antes de publicar.
+// Vídeos: según docs/videos-bloques2-3.md (propuesta aprobada, aplicada el 2026-12-11; IDs comprobados con oEmbed).
 // En profundizar: IivxYYkJ2DI (IBM, no oficial) y LP5OCa20Zpg (Anthropic, oficial), de la misma lista.
 window.LECCIONES_V5['03-01'] = {
   id: '03-01',
@@ -459,12 +459,13 @@ window.LECCIONES_V5['03-01'] = {
         },
         {
           tipo: 'video',
-          youtube: 'D7_ipDqhtwk',
-          titulo: 'How We Build Effective Agents: Barry Zhang, Anthropic',
-          canal: 'AI Engineer',
-          idioma: 'en',
+          youtube: 'JOEql_mXK4A',
+          desde: 185,
+          titulo: 'Ya puedes crear tus propios agentes en Claude',
+          canal: 'EDteam',
+          idioma: 'es',
           oficial: false,
-          porque: 'cuándo usar un agente y cuándo no, y por qué conviene empezar por lo más sencillo. Fíjate en los criterios que da y compáralos con los de la tabla anterior.'
+          porque: 'Empieza en el minuto 3:05: EDteam recorre los cuatro niveles de Claude tal como son hoy, del más sencillo al más autónomo. Compáralos con los criterios de la tabla anterior. Es el mapa actual en castellano; en «Para profundizar» tienes el criterio de experto de Anthropic.'
         },
         {
           tipo: 'profesional',
@@ -936,18 +937,18 @@ window.LECCIONES_V5['03-01'] = {
       busca: 'Cómo se define un subagente, qué herramientas puede usar y cómo devuelve su resultado.'
     },
     {
-      titulo: 'Tips for building AI agents (Anthropic)',
-      youtube: 'LP5OCa20Zpg',
-      oficial: true,
-      minutos: 10,
-      busca: 'Consejos del equipo de Anthropic para construir agentes; fíjate en cómo insisten en empezar sencillo.'
+      titulo: 'Todos los conceptos de Claude Cowork explicados (para gente normal) (Pablo Tapias, en castellano)',
+      youtube: '5RvkayO1nk4',
+      oficial: false,
+      minutos: 30,
+      busca: 'Un glosario visual de las piezas de Claude, de la más simple a la más avanzada, con un capítulo por concepto (carpeta, memoria, proyectos, skills, conectores, subagentes). Sirve para repasar el mapa; es anterior a la unión de Cowork y el chat (septiembre de 2026), así que algunas pantallas han cambiado.'
     },
     {
-      titulo: 'AI Agents and AI Assistants: A Contrast in Function (IBM Technology)',
-      youtube: 'IivxYYkJ2DI',
+      titulo: 'How We Build Effective Agents: Barry Zhang, Anthropic (AI Engineer, en inglés)',
+      youtube: 'D7_ipDqhtwk',
       oficial: false,
-      minutos: 10,
-      busca: 'La diferencia entre un asistente (tú diriges cada paso) y un agente (actúa hacia un objetivo).'
+      minutos: 15,
+      busca: 'Un ingeniero de Anthropic explica, en inglés, cuándo hace falta un agente y cuándo no, y por qué conviene empezar por lo más sencillo. Es el criterio de experto; el vídeo de la lección da el mapa de Claude hoy.'
     }
   ],
   glosario: [

@@ -29,7 +29,7 @@
 // 14. Una skill funciona dentro y fuera de un proyecto; Claude puede combinar varias skills en una misma tarea (p. ej. PowerPoint de Anthropic + skill de marca propia).
 // 15. En Claude Code, una skill también se puede lanzar por su nombre con barra, y un subagente puede llevar skills asignadas (campo en su definición).
 // 16. La pantalla del tema 3.8 en la web no tiene captura de «Customize › Skills»: solo se usa 'claude-menu-plugins' (ya existente en capturas.js).
-// 17. Vídeo NUjUd-DrTTg (Zazmic Inc, en inglés, no oficial): se eligió por el título en docs/videos-recomendados.md; no se ha visto entero. 58TdFe67pHY (es) idem. Minutos de «Para profundizar» estimados.
+// 17. Vídeos: según docs/videos-bloques2-3.md (propuesta aprobada, aplicada el 2026-12-11; IDs comprobados con oEmbed).
 // VERIFICADO el 2026-12-11 (ayudas 12512180, 12512198, 13119606 y la visión general de la API): Customize › Skills o Plugins › Add › Upload plugin;
 //   requiere «Code execution and file creation»; ZIP con la carpeta de la skill en la raíz; errores típicos; name 64 y description 200 (Help Center),
 //   1.024 en la API; reglas de nombre (minúsculas, números, guiones, sin «anthropic»/«claude») solo en la API; divulgación progresiva en tres niveles;
@@ -661,12 +661,13 @@ window.LECCIONES_V5['03-04'] = {
         },
         {
           tipo: 'video',
-          youtube: 'NUjUd-DrTTg',
-          titulo: 'Skills vs MCP vs Subagents: How Claude\'s Agentic Stack Works',
-          canal: 'Zazmic Inc',
-          idioma: 'en',
+          youtube: 'fNx77UK1G80',
+          desde: 72,
+          titulo: 'Deja de crear agentes de IA: esto recomiendan los ingenieros de Claude',
+          canal: 'Migue Baena IA',
+          idioma: 'es',
           oficial: false,
-          porque: 'Compara las skills con los subagentes y con los conectores del tema 3.7 (que en el vídeo llaman MCP). Fíjate en cuándo conviene cada pieza y en qué gasta cada una (de un tercero, en inglés; no oficial).'
+          porque: 'Empieza en el minuto 1:12: qué es una skill; en el 3:58 crea la primera sin programar; en el 12:35 aprovecha las que ya existen y en el 17:28 comprueba si ayuda. Es el mejor para entender y crear tu primera skill en castellano; en «Para profundizar» tienes cómo escribirla bien y la fuente oficial.'
         },
         {
           tipo: 'pregunta',
@@ -920,6 +921,27 @@ window.LECCIONES_V5['03-04'] = {
       oficial: false,
       minutos: 15,
       busca: 'Un ejemplo de cómo un equipo de agentes y subagentes puede crear skills; úsalo como idea, con tu criterio.'
+    },
+    {
+      titulo: 'Claude Skills desde CERO *le enseño a ser yo* (Marta Arroyo, en castellano)',
+      youtube: 'pRvzOHK5Nxs',
+      oficial: false,
+      minutos: 14,
+      busca: 'Cómo se escribe y se revisa una skill por dentro: el SKILL.md y su cabecera (2:41), el truco de la descripción (3:38) y cómo carga Claude cada parte (6:28). Acaba con una skill de estilo propio, como la de marca. Es para escribirla bien y revisar una ajena; el vídeo de la lección, para crear la primera.'
+    },
+    {
+      titulo: 'What are skills? (Claude, oficial, en inglés)',
+      youtube: 'bjdBVZa66oU',
+      oficial: true,
+      minutos: 3,
+      busca: 'La definición oficial de una skill en tres minutos, en inglés. Útil para comprobar que lo aprendido coincide con la fuente.'
+    },
+    {
+      titulo: 'Don\'t Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic (AI Engineer, en inglés)',
+      youtube: 'CEvIs9y1uog',
+      oficial: false,
+      minutos: 16,
+      busca: 'La charla original de los ingenieros de Anthropic, en inglés: por qué empaquetar procedimientos en skills en vez de crear un agente nuevo para cada tarea. Es el porqué de experto; el vídeo de la lección la resume en castellano.'
     }
   ],
   glosario: [

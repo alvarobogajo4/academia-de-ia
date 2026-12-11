@@ -1434,4 +1434,15 @@ const BITACORA = [
     porque: 'La documentación de herramientas que cambian cada mes caduca rápido: por eso cada dato se contrasta el día que se publica y se anota la versión.',
     concepto: 'Verificar contra la versión actual', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Vídeos de los Bloques 2 y 3 renovados, novedades de Claude en el Bloque 3 y temas 12.10-12.12',
+    hicimos: [
+      'Vídeos de los Bloques 2 y 3 sustituidos según la revisión aprobada: 21 de 30 en castellano (EDteam, MoureDev, Platzi, Datademia, Fazt); fuera un anuncio de 37 s, un vídeo de 18 s y otros flojos.',
+      'Novedades de finales de 2026 añadidas tras verificarlas: página única Plugins (3.7), tipos nuevos de artefacto (3.5), Cowork y chat en una sola Claude (3.9) y Proyectos nuevos en beta para Team y Enterprise (3.2).',
+      '12.10 Equipos de agentes (la mini oficina completa, worktrees y agent teams), 12.11 Skills, hooks y comandos (absorbe 06-07 Hooks) y 12.12 Claude Agent SDK.',
+      'Corregido tras verificar: en el Agent SDK, allowed_tools autoriza pero no restringe; el solo lectura exige disallowed_tools.',
+    ],
+    porque: 'Un dato que parece obvio (una lista de herramientas «permitidas») puede significar otra cosa en la documentación: verificar evita enseñar una configuración insegura.',
+    concepto: 'Leer la letra pequeña de la seguridad', pilar: null,
+  },
 ];

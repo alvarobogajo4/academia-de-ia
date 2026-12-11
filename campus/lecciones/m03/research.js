@@ -4,7 +4,7 @@
 // Analogía única: un compañero muy leído que lleva meses en una biblioteca; la búsqueda web le da un ordenador con internet y Research le encarga una investigación entera.
 // Usa lo explicado antes: URL (2.1), subagentes y CLAUDE.md (2.7), mapa chat / proyecto / agente (3.1), contexto (3.2) y la comprobación de cifras con tres pruebas (3.4).
 // HÁBITOS: si js/datos/habitos.js apunta a '03-08:s2' o '03-08:s3' → actualizar a '03-08:l2' y '03-08:l3' (no revisado en esta redacción).
-// Vídeo: pantalla `video` con uhJJgc-0iTQ (oficial, canal Anthropic, de docs/videos-recomendados.md, sección B), tras explicar la oficina de agentes. En «Para profundizar»: LP5OCa20Zpg (oficial) y os5Qxk9tfr0 (de terceros, NO oficial).
+// Vídeos: según docs/videos-bloques2-3.md (propuesta aprobada, aplicada el 2026-12-11; IDs comprobados con oEmbed).
 // Fuentes oficiales (esta redacción se hizo SIN acceso a internet; las tres primeras se verificaron el 2026-12-09 en la versión anterior y no se han vuelto a abrir):
 // - Claude Help Center · Use research on Claude https://support.claude.com/en/articles/11088861-use-research-on-claude
 // - Claude Help Center · Enable and use web search https://support.claude.com/en/articles/10684626-enable-and-use-web-search
@@ -727,11 +727,12 @@ window.LECCIONES_V5['03-08'] = {
         {
           tipo: 'video',
           youtube: 'uhJJgc-0iTQ',
+          desde: 570,
           titulo: 'Building more effective AI agents',
           canal: 'Anthropic',
           idioma: 'en',
           oficial: true,
-          porque: 'Mira cómo Anthropic reparte el trabajo entre varios agentes y compáralo con la oficina de Research: el agente principal, los subagentes en paralelo y el papel de cada uno (en inglés; vídeo no visto entero, revisar antes de publicar).'
+          porque: 'Mira cómo Anthropic reparte el trabajo entre varios agentes y compáralo con la oficina de Research: el agente principal, los subagentes en paralelo y el papel de cada uno (en inglés).'
         },
         {
           tipo: 'pregunta',
@@ -984,18 +985,11 @@ window.LECCIONES_V5['03-08'] = {
       busca: 'Las técnicas básicas (permitir «no lo sé», citas literales, verificar) y la aclaración de que reducen los errores pero no los eliminan.'
     },
     {
-      titulo: 'Anthropic · Tips for building AI agents (vídeo)',
-      youtube: 'LP5OCa20Zpg',
+      titulo: 'Getting started with research in Claude.ai (Anthropic, oficial, en inglés)',
+      youtube: 'R-KJgjIrh24',
       oficial: true,
-      minutos: 15,
-      busca: 'Cuándo un agente compensa frente a un flujo más simple (en inglés; vídeo no visto entero, revisar antes de usar).'
-    },
-    {
-      titulo: 'Discover AI · Anthropic\'s Secret: How we Build Multi-Agent AI (vídeo, NO oficial)',
-      youtube: 'os5Qxk9tfr0',
-      oficial: false,
-      minutos: 15,
-      busca: 'Resumen de un tercero sobre el sistema multiagente de investigación de Anthropic (en inglés; contrástalo con el artículo original).'
+      minutos: 3,
+      busca: 'El tutorial oficial, en inglés: cómo pedir una investigación, cómo trabaja Claude con varias fuentes y para qué casos sirve. Es el «cómo se usa»; el vídeo de la lección explica cómo se reparte el trabajo por dentro.'
     }
   ],
   glosario: [

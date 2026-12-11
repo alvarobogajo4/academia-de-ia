@@ -14,7 +14,7 @@
 // - GitHub Docs · Ignoring files: .gitignore y por qué no afecta a lo que Git ya rastrea (ya usado en 2.5).
 // Skills y hooks: se explican a nivel de idea (una skill = instrucciones que Claude carga cuando la tarea lo pide; un hook = orden que se ejecuta en un momento fijo).
 // Su detalle técnico se verá en los módulos de Claude Code. La carpeta .claude/hooks/ es convención de esta academia, no norma de Claude Code.
-// Vídeo: sin pantalla de vídeo porque no hay ningún ID verificado para este tema en docs/videos-recomendados.md (no se ha consultado en esta redacción).
+// Vídeos: según docs/videos-bloques2-3.md (propuesta aprobada, aplicada el 2026-12-11; IDs comprobados con oEmbed).
 window.LECCIONES_V5['13-07'] = {
   id: '13-07',
   modulo: '13',
@@ -614,12 +614,13 @@ window.LECCIONES_V5['13-07'] = {
         },
         {
           tipo: 'video',
-          youtube: 'Phr7vBx9yFQ',
-          titulo: 'Claude Code Tutorial #8 - Subagents',
-          canal: 'Net Ninja',
-          idioma: 'en',
+          youtube: 'TCq7eZ9Lhc8',
+          desde: 9225,
+          titulo: 'Claude Code: Curso completo desde cero en 3 horas (2026)',
+          canal: 'MoureDev by Brais Moure',
+          idioma: 'es',
           oficial: false,
-          porque: 'cómo se crea un subagente paso a paso: su archivo, su descripción y las herramientas que se le permiten. Fíjate en que cada subagente trabaja aparte y devuelve solo un resumen.'
+          porque: 'Empieza en el minuto 2:33:45: Brais Moure crea subagentes en pantalla real y muestra cómo los coordina un agente orquestador. Fíjate en que cada subagente trabaja aparte y devuelve solo un resumen. Es un curso de 3 horas: quédate con ese tramo de unos 12 minutos.'
         },
         {
           tipo: 'prompt',
@@ -960,6 +961,24 @@ window.LECCIONES_V5['13-07'] = {
       oficial: true,
       minutos: 10,
       busca: 'Cómo se escribe un .gitignore y por qué no afecta a lo que Git ya guarda.'
+    },
+    {
+      titulo: 'The CLAUDE.md file (Claude, oficial, en inglés)',
+      youtube: 'O0FGCxkHM-U',
+      oficial: true,
+      busca: 'Qué es el CLAUDE.md, explicado por Anthropic en 3 minutos, en inglés. Es la fuente original; si lo prefieres en castellano, el curso de MoureDev de la lección lo trata desde el minuto 1:16:51.'
+    },
+    {
+      titulo: 'He creado un equipo de Agentes de IA (y así puedes hacerlo tú) (MoureDev, en castellano)',
+      youtube: '0hsbPBLgMKQ',
+      oficial: false,
+      busca: 'Desde el minuto 11:17, por qué un subagente no ve tu conversación; desde el 1:20:54, cuándo no compensa usar subagentes. El vídeo de la lección enseña a crearlos; este da el criterio de cuándo usarlos.'
+    },
+    {
+      titulo: 'Claude Code Tutorial #8 - Subagents (Net Ninja, en inglés)',
+      youtube: 'Phr7vBx9yFQ',
+      oficial: false,
+      busca: 'Tutorial corto, en inglés, de cómo se crea un subagente: su archivo, su descripción y las herramientas que se le permiten. Sirve como segunda explicación más breve que el curso de MoureDev.'
     }
   ],
   glosario: [

@@ -1677,15 +1677,9 @@ window.LECCIONES_V5['13-03'] = {
       "busca": "Cómo se estructura un mensaje de petición y de respuesta, base de toda API web."
     },
     {
-      "youtube": "VP3PN7giX_o",
-      "titulo": "Vídeo · Una API explicada con un mesero digital (AFLOW)",
-      "busca": "La analogía del camarero, la misma que usa este tema.",
-      "oficial": false
-    },
-    {
-      "youtube": "NJ5JBLkQdGw",
-      "titulo": "Vídeo · What is an API? Explained in 5 minutes (Thetips4you, en inglés)",
-      "busca": "Repaso en inglés con ejemplos de uso real (activa los subtítulos).",
+      "youtube": "UCtgEmFs-7M",
+      "titulo": "Vídeo · Claude API: completo GRATIS | Curso Anthropic (Explicado + Certificación) (Píldoras de programación)",
+      "busca": "Mira solo el comienzo: cómo se consigue la clave y cómo se hace la primera petición a la API de Anthropic. El vídeo de EDteam de la lección explica qué es una API; este la enseña funcionando. Es un curso de casi 7 horas: el resto sirve para el bloque de la API.",
       "oficial": false
     }
   ],

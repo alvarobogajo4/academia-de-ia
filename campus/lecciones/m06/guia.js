@@ -31,7 +31,7 @@ window.GUIAS_MODULO['06'] = {
       o: ['Mantener las cuatro copias', 'Una skill en un solo sitio, que se carga cuando hace falta', 'Un hook', 'Un subagente por proyecto'], c: 1 },
     { l: '06-06', p: 'Una herramienta devuelve 4.000 filas con DNI. ¿Qué cambias?',
       o: ['El prompt', 'Filtros, paginación y no devolver datos personales que la tarea no necesita', 'El modelo', 'Nada'], c: 1 },
-    { l: '06-07', p: 'Una regla no puede fallar ni una vez. ¿Dónde va?',
+    { l: '06-05', p: 'Una regla no puede fallar ni una vez. ¿Dónde va?',
       o: ['En CLAUDE.md, en mayúsculas', 'En un hook (y un permiso deny)', 'En una skill', 'En el mensaje'], c: 1 },
     { l: '06-08', p: 'Tienes deny Read(./datos/**) y allow Read(./datos/trabajo/**). ¿Puede leer datos/trabajo/?',
       o: ['Sí, el allow es más concreto', 'No: el deny gana siempre', 'Depende del modo', 'Solo con sandbox'], c: 1 },

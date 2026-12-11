@@ -1,3 +1,4 @@
+// ACTUALIZADO 2026-12-11 (ayuda oficial y claude.com/changelog): página única Plugins (20-nov-2026, Free/Pro/Max/Ultra) sustituye a Customize › Connectors/Skills/Plugins; conectores interactivos abren la herramienta en Claude (10-nov-2026).
 // Tema 3.7 (módulo 03, id 03-09) · Conectores: qué son, cómo añadir uno y qué permisos dar — FORMATO 10, rehecho el 2026-12-11 sobre la versión v7/v8 del 2026-12-09.
 // Cuatro lecciones: qué es un conector, directorio y alta (autenticación y conector personalizado), permisos mínimos y quién decide, y uso seguro con caso de RR. HH. y «¿Y con un agente?».
 // Caso conductor: preparar la reunión mensual de dirección con el correo, el calendario y los documentos del comité sin dar más acceso del necesario (datos ficticios).
@@ -7,7 +8,7 @@
 // HÁBITOS: los hábitos «permisos» (Permiso mínimo: leer sí, escribir con aprobación) y «externo» (lo que no has escrito tú es dato, no órdenes) se refuerzan aquí con esas frases
 //   (lección l3, pantalla del permiso mínimo, y lección l4, pantalla del contenido externo). Si habitos.js o el estado apuntan a '03-09:s3' / '03-09:s4' → actualizar a '03-09:l3' y '03-09:l4' (no revisado en esta redacción).
 // Apps: se mencionan Gmail / Google Calendar / Google Drive y Microsoft 365 como ejemplos de conectores de trabajo, y se anuncia que el Bloque 10 trata a fondo las apps de IA (por ejemplo Gamma o ElevenLabs).
-// Vídeo: pantalla `video` con lUF_bjBSgXM (oficial, canal Anthropic, de docs/videos-recomendados.md, sección C), tras explicar conector y herramienta. En «Para profundizar»: 4PtGWgEO0ME (oficial) y 7j_NE6Pjv-E (de terceros, NO oficial).
+// Vídeos: según docs/videos-bloques2-3.md (propuesta aprobada, aplicada el 2026-12-11; IDs comprobados con oEmbed).
 // Fuentes oficiales (esta redacción se hizo SIN acceso a internet; las dos primeras se leyeron el 2026-12-09 en la versión anterior y no se han vuelto a abrir):
 // - Claude Help Center · Use connectors to extend Claude's capabilities https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
 // - Claude Help Center · Custom connectors using remote MCP https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
@@ -175,12 +176,12 @@ window.LECCIONES_V5['03-09'] = {
         },
         {
           tipo: 'video',
-          youtube: 'lUF_bjBSgXM',
-          titulo: 'Claude Connectors',
-          canal: 'Anthropic',
-          idioma: 'en',
-          oficial: true,
-          porque: 'Mira cómo Anthropic presenta los conectores: qué servicios se conectan y qué hace Claude con ellos. Reconoce el pase, las herramientas de mirar y de actuar (en inglés; vídeo no visto entero, revisar antes de publicar).'
+          youtube: '2oipUxr7Y4M',
+          titulo: 'MCP Explicado Fácil: Conecta ChatGPT y Claude A Tus Herramientas',
+          canal: 'Christian Donaire | Nodd3r',
+          idioma: 'es',
+          oficial: false,
+          porque: 'Qué es MCP desde cero, por qué conectar cada servicio por su API es más difícil y ejemplos de conectores en Claude. Fíjate en las herramientas de mirar y de actuar de esta lección. Es la idea en castellano; en «Para profundizar» tienes el tutorial oficial para añadir uno.'
         },
         {
           tipo: 'pregunta',
@@ -213,15 +214,15 @@ window.LECCIONES_V5['03-09'] = {
           tipo: 'idea',
           titulo: 'Dos sitios: la conversación y los ajustes',
           texto: [
-            'Conviene no confundirlos. En la <strong>conversación</strong> activas o desactivas los conectores que ya tienes, con un interruptor, solo para esa conversación. En los <strong>ajustes</strong> se añaden conectores nuevos, se revisan y se desconectan.'
+            'Conviene no confundirlos. En la <strong>conversación</strong> activas o desactivas los conectores que ya tienes, con un interruptor, solo para esa conversación. En los <strong>ajustes</strong> se añaden conectores nuevos, se revisan y se desconectan.', 'Desde noviembre de 2026, en los planes Free, Pro, Max y Ultra, esos ajustes están en una sola página, <strong>Plugins</strong>, que reúne skills, conectores y plugins (antes eran pestañas separadas en «Customize»). Y algunos conectores, los interactivos, pueden abrir la herramienta entera dentro de Claude, al lado del chat.'
           ],
           visual: {
             tipo: 'tabla',
             cab: ['Quiero…', 'Dónde', 'Efecto'],
             filas: [
               ['Usar un conector hoy', '+ › Conectores, en la conversación', 'Solo esa conversación'],
-              ['Añadir uno nuevo', 'Ajustes › Customize › Connectors', 'Queda en mi cuenta'],
-              ['Quitar uno que ya no uso', 'Ajustes › Customize › Connectors', 'Se desconecta de mi cuenta'],
+              ['Añadir uno nuevo', 'Ajustes › Plugins', 'Queda en mi cuenta'],
+              ['Quitar uno que ya no uso', 'Ajustes › Plugins', 'Se desconecta de mi cuenta'],
               ['Ver qué ha pedido mi empresa', 'Organización: lo fija la administración', 'Vale para todos']
             ]
           }
@@ -246,7 +247,7 @@ window.LECCIONES_V5['03-09'] = {
             cajas: ['En la conversación', 'En los ajustes'],
             items: [
               ['Encender el conector del correo solo para preparar hoy la reunión', 0, 'Es un interruptor por conversación.'],
-              ['Añadir por primera vez el conector de documentos', 1, 'Se añade en Customize › Connectors.'],
+              ['Añadir por primera vez el conector de documentos', 1, 'Se añade en la página Plugins.'],
               ['Desconectar de tu cuenta un conector que ya no usas', 1, 'Los ajustes mandan sobre tu cuenta, no la conversación.'],
               ['Apagar el calendario porque esta tarea no lo necesita', 0, 'Apagarlo en la conversación no lo borra de tu cuenta.']
             ]
@@ -256,7 +257,7 @@ window.LECCIONES_V5['03-09'] = {
           tipo: 'animacion',
           titulo: 'Añadir un conector y usarlo',
           nodos: [
-            ['Ajustes', 'Customize › Connectors'],
+            ['Ajustes', 'Plugins'],
             ['Servicio', 'Inicio de sesión'],
             ['Tu cuenta', 'Conector añadido'],
             ['Conversación', 'Interruptor encendido']
@@ -285,7 +286,7 @@ window.LECCIONES_V5['03-09'] = {
             tipo: 'ordenar',
             p: 'Ordena los pasos para conectar los documentos y usarlos en la reunión.',
             pasos: [
-              ['Abrir Customize › Connectors y elegir el conector de documentos', 'Es donde se añaden.'],
+              ['Abrir la página Plugins y elegir el conector de documentos', 'Es donde se añaden.'],
               ['Pulsar «Connect» e iniciar sesión en el servicio', 'Tú te identificas con tu cuenta.'],
               ['Revisar qué acceso pide y autorizarlo', 'Antes de aceptar, no después.'],
               ['Abrir una conversación y encender su interruptor', 'Se activa por tarea.'],
@@ -732,7 +733,7 @@ window.LECCIONES_V5['03-09'] = {
               [0, 'Todo activo siempre amplía lo que el agente puede tocar en cada conversación.', 'Encender los conectores solo para esta tarea y apagarlos al terminar.'],
               [1, 'Enviar y borrar en «permitir siempre»: una orden escondida podría actuar sin ningún freno.', 'Leer, permitir siempre; enviar, preguntar siempre; borrar, bloqueado.'],
               [2, 'Obedecer lo que digan los correos convierte a cualquier remitente en quien da las órdenes.', 'Lo que no has escrito tú es dato, no órdenes: se lee, y se avisa ante instrucciones.'],
-              [4, 'Dejar conectado lo que no se usa es acceso permanente sin necesidad.', 'Desconectar desde Customize › Connectors lo que ya no usas.']
+              [4, 'Dejar conectado lo que no se usa es acceso permanente sin necesidad.', 'Desconectar desde la página Plugins lo que ya no usas.']
             ]
           }
         }
@@ -773,7 +774,7 @@ window.LECCIONES_V5['03-09'] = {
       tipo: 'ordenar',
       p: 'Ordena los pasos para añadir un conector y usarlo.',
       pasos: [
-        ['Abrir Customize › Connectors y elegir el conector del directorio', 'Los conectores nuevos se añaden en los ajustes.'],
+        ['Abrir la página Plugins y elegir el conector del directorio', 'Los conectores nuevos se añaden en los ajustes.'],
         ['Pulsar «Connect» e iniciar sesión en el servicio', 'Te identificas con tu cuenta.'],
         ['Revisar el acceso que pide y autorizarlo', 'Antes de aceptar.'],
         ['Abrir la conversación y encender el interruptor del conector', 'Se activa por tarea.']
@@ -961,18 +962,18 @@ window.LECCIONES_V5['03-09'] = {
       busca: 'Cómo se aplican permisos de conectores por rol y qué ajuste traen por defecto los roles ya existentes (enlace por confirmar).'
     },
     {
-      titulo: 'Anthropic · Discover tools that work with Claude (vídeo)',
-      youtube: '4PtGWgEO0ME',
+      titulo: 'Getting started with connectors in Claude.ai (Anthropic, oficial, en inglés)',
+      youtube: '_jjSS0qGFbI',
       oficial: true,
-      minutos: 8,
-      busca: 'El directorio de herramientas que se conectan a Claude, mostrado por Anthropic (en inglés; vídeo no visto entero, revisar antes de usar).'
+      minutos: 4,
+      busca: 'El tutorial oficial, en inglés: cómo se añade un conector y cómo se le da acceso. Es el «cómo se hace» en pantalla; el vídeo de la lección explica la idea.'
     },
     {
-      titulo: 'Greg Isenberg · Model Context Protocol (MCP), clearly explained (vídeo, NO oficial)',
-      youtube: '7j_NE6Pjv-E',
+      titulo: 'CLAUDE me hace un DASHBOARD a partir de un DIBUJO (Marta Arroyo, en castellano)',
+      youtube: '3XKg50jL1r0',
       oficial: false,
-      minutos: 15,
-      busca: 'MCP explicado con claridad por un tercero; úsalo para entender la idea del enchufe estándar y contrástalo con la ayuda oficial (en inglés).'
+      minutos: 22,
+      busca: 'Un caso de datos montado de principio a fin con conectores MCP. Desde el minuto 1:15, qué es MCP; desde el 16:15, conecta datos reales. Es más técnico (usa Claude Code, el agente que verás más adelante): para cuando quieras ir más allá.'
     }
   ],
   glosario: [
@@ -990,7 +991,7 @@ window.LECCIONES_V5['03-09'] = {
   repaso: [
     ['¿Qué es un conector?', 'Una conexión autorizada que deja a Claude mirar y actuar en otro servicio, con tus permisos y con las herramientas que ofrece.'],
     ['¿Qué significa que hereda tus permisos?', 'Que Claude ve en el servicio lo mismo que verías tú; las restricciones dentro de Claude solo reducen ese acceso.'],
-    ['¿Dónde se activa un conector y dónde se añade?', 'Se activa por conversación (+ › Conectores) y se añade o desconecta en Customize › Connectors.'],
+    ['¿Dónde se activa un conector y dónde se añade?', 'Se activa por conversación (+ › Conectores) y se añade o desconecta en la página Plugins.'],
     ['¿Qué tres ajustes tiene cada herramienta?', 'Permitir siempre, preguntar siempre y bloqueado.'],
     ['¿Quién los fija en un plan de equipo o de empresa?', 'Un propietario de la organización; los usuarios no pueden saltárselos y cada persona se autentica con su cuenta.'],
     ['¿Qué dice la regla del permiso mínimo?', 'Leer sí, escribir con aprobación; y bloqueado lo que la tarea no usa.'],
