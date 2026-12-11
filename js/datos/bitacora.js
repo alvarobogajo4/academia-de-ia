@@ -1358,4 +1358,15 @@ const BITACORA = [
     porque: 'Fusionar sin cambiar los id protege el progreso de quien estudia: el contenido se reorganiza y nadie pierde lo que ya hizo.',
     concepto: 'Migrar sin romper', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Bloque 3 completo en formato v10: temas 3.9 «Más autonomía» y 3.10 «Claude en la empresa»',
+    hicimos: [
+      'Tema 3.9: la escalera de autonomía (Cowork, Claude in Chrome y Claude en Office), cómo supervisarlos y cómo hablar a un agente: encargo con límites y criterio de «hecho», y un archivo de estado para continuar tareas largas.',
+      'Tema 3.10: planes, roles, qué pasa con tus datos (entrenamiento, retención, exportación), uso responsable con datos de personas, consumo y cómo proponer un caso de uso; con agentes, la gobernanza crece con la autonomía.',
+      'Verificación contra la ayuda oficial: Office lo despliega la administración (no se cita AppSource para usuarios), Cowork corre en la nube, existe el plan Ultra y en Enterprise el asiento no incluye el uso. Se quitó una referencia a un tema que aún no existía.',
+      'Los 10 temas del Bloque 3 se recorrieron en el navegador: test 12/12 y consola sin errores.',
+    ],
+    porque: 'Un bloque terminado es un bloque comprobado de punta a punta: contenido, datos, navegación y progreso del alumno.',
+    concepto: 'Definición de «hecho»', pilar: null,
+  },
 ];
