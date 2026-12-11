@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta C mejorada · Sala de control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* C2 · Sala de control mejorada.
+     Fondo marino liso; una sola pieza memorable: la planta de la oficina, que se recorre paso a paso.
+     Ámbar = trabajo en marcha; verde = comprobado; coral = algo se detuvo. */
+  :root {
+    --fondo:#0C1424; --superficie:#121D33; --elevada:#182540; --tinta:#E9EDF5; --suave:#B9C3D6; --gris:#8693AD;
+    --linea:#24314C; --ambar:#F2B544; --verde:#5FD0A0; --coral:#F07F67; --azul:#86A6FF;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fondo); color: var(--tinta); font-family: 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; padding: 16px 40px; border-bottom: 1px solid var(--linea); font-size: 14px; color: var(--gris); }
+  header b { color: var(--tinta); font-weight: 700; }
+  .tramos { display: flex; gap: 6px; justify-self: center; }
+  .tramos span { width: 64px; height: 4px; border-radius: 2px; background: var(--linea); }
+  .tramos span.hecho { background: var(--suave); } .tramos span.actual { background: var(--ambar); }
+  main { max-width: 1180px; margin: 0 auto; padding: 40px 40px 56px; }
+  .pantalla { display: none; } .pantalla.visible { display: grid; }
+  .escena { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
+  .ruta { font-size: 13.5px; color: var(--gris); margin-bottom: 14px; }
+  h1 { font-family: 'Spectral', Georgia, serif; font-weight: 500; font-size: 42px; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 22px; }
+  p { font-size: 17px; line-height: 1.7; color: var(--suave); margin-bottom: 16px; max-width: 56ch; }
+  p strong { color: var(--tinta); font-weight: 600; }
+  .termino { margin-top: 26px; padding: 16px 18px; border-radius: 12px; background: var(--superficie); border: 1px solid var(--linea); font-size: 14.5px; line-height: 1.55; color: var(--suave); }
+  .termino b { color: var(--tinta); }
+  .acciones { display: flex; gap: 12px; margin-top: 30px; }
+  button { font: inherit; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 10px; cursor: pointer; border: 1px solid var(--linea); background: transparent; color: var(--tinta); }
+  button.principal { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+  /* La planta */
+  .planta { background: var(--superficie); border: 1px solid var(--linea); border-radius: 16px; overflow: hidden; }
+  .planta-cab { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--linea); font-size: 13.5px; color: var(--gris); }
+  .planta-cab b { color: var(--tinta); font-weight: 600; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: 'Manrope', sans-serif; }
+  .suelo { fill: #101A2E; } .baldosa { stroke: #16223A; stroke-width: 1; }
+  .muro { fill: none; stroke: #3A4A6A; stroke-width: 5; stroke-linecap: round; }
+  .cristal { fill: none; stroke: #5A6F98; stroke-width: 2; stroke-dasharray: 2 4; }
+  .mesa { fill: #22304E; stroke: #33436A; stroke-width: 1.5; }
+  .pantallita { fill: #2E3E63; transition: fill .4s; }
+  .silla { fill: #1A2642; }
+  .halo { fill: var(--ambar); opacity: 0; transition: opacity .5s; }
+  .puesto.trabaja .halo { opacity: .14; } .puesto.trabaja .pantallita { fill: var(--ambar); }
+  .puesto.ok .halo { fill: var(--verde); opacity: .12; } .puesto.ok .pantallita { fill: var(--verde); }
+  .nombre { font-size: 13px; font-weight: 700; fill: var(--tinta); }
+  .tarea { font-size: 11.5px; fill: var(--gris); }
+  .puerta { stroke: var(--gris); stroke-width: 4; stroke-linecap: round; transition: stroke .4s; }
+  .puerta.abierta { stroke: var(--verde); } .puerta.cerrada { stroke: var(--coral); }
+  .doc { transition: transform 1s cubic-bezier(.6,.05,.3,1); }
+  .camino { fill: none; stroke: #3A4A6A; stroke-width: 1.5; stroke-dasharray: 3 7; }
+  .pie-planta { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 16px 20px; border-top: 1px solid var(--linea); }
+  .pie-planta .texto b { display: block; font-size: 14px; margin-bottom: 3px; }
+  .pie-planta .texto span { font-size: 14px; color: var(--suave); line-height: 1.5; }
+  .pie-planta .botones { display: flex; gap: 8px; }
+  .pie-planta button { padding: 9px 14px; font-size: 14px; }
+
+  /* Pantalla de pregunta */
+  .pregunta { grid-template-columns: minmax(0, 720px); justify-content: center; }
+  .tarjeta { background: var(--superficie); border: 1px solid var(--linea); border-radius: 16px; padding: 32px; }
+  .tarjeta h2 { font-family: 'Spectral', Georgia, serif; font-weight: 500; font-size: 28px; line-height: 1.25; margin-bottom: 8px; }
+  .tarjeta .contexto { font-size: 15px; color: var(--gris); margin-bottom: 22px; }
+  .opcion { display: flex; gap: 14px; align-items: flex-start; width: 100%; text-align: left; padding: 16px 18px; margin-bottom: 10px; border-radius: 12px; background: var(--elevada); border: 1px solid var(--linea); font-weight: 500; line-height: 1.5; color: var(--tinta); }
+  .opcion .letra { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--linea); color: var(--suave); }
+  .opcion.bien { border-color: var(--verde); } .opcion.bien .letra { background: var(--verde); color: var(--fondo); }
+  .opcion.mal { border-color: var(--coral); opacity: .8; } .opcion.mal .letra { background: var(--coral); color: var(--fondo); }
+  .explica { display: none; margin-top: 14px; padding: 16px 18px; border-radius: 12px; border: 1px solid rgba(95, 208, 160, .45); background: rgba(95, 208, 160, .08); color: var(--suave); line-height: 1.6; font-size: 15px; }
+  .explica.ver { display: block; } .explica b { color: var(--tinta); }
+  @media (max-width: 900px) { .escena { grid-template-columns: 1fr; gap: 32px; } .pie-planta { grid-template-columns: 1fr; } header { grid-template-columns: 1fr auto; } .tramos { display: none; } h1 { font-size: 34px; } }
+  @media (prefers-reduced-motion: reduce) { .doc, .halo, .pantallita, .puerta { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <b>Academia de IA</b>
+  <div class="tramos" aria-label="Avance del tema"><span class="hecho"></span><span class="actual"></span><span></span><span></span><span></span><span></span></div>
+  <span>Tema 12.3 · La mini oficina</span>
+</header>
+<main>
+  <!-- Pantalla 1: idea + planta -->
+  <section class="pantalla escena visible" id="p1">
+    <div>
+      <div class="ruta">Lección 1 · La oficina, uno detrás de otro</div>
+      <h1>La cadena: cada mesa trabaja con lo que entrega la anterior</h1>
+      <p>El informe mensual de rotación siempre sigue el mismo orden: extraer las cifras, calcular las tasas y escribir el resumen. Cuando el orden no cambia, <strong>nadie tiene que decidir qué viene después</strong>.</p>
+      <p>Entre dos mesas hay una puerta que comprueba el trabajo. Recorre la planta paso a paso y mira qué pasa cuando las cifras no cuadran.</p>
+      <div class="termino"><b>Encadenar</b> (<em>prompt chaining</em>): dividir un trabajo en pasos fijos, en los que cada uno usa lo que entrega el anterior.</div>
+      <div class="acciones"><button>Anterior</button><button class="principal" data-ir="p2">Continuar</button></div>
+    </div>
+
+    <figure class="planta">
+      <div class="planta-cab"><b>Planta de la oficina</b><span id="contador">Paso 1 de 5</span></div>
+      <svg viewBox="0 0 600 380" role="img" aria-labelledby="desc-planta">
+        <desc id="desc-planta">Plano de una oficina: el despacho de la jefa arriba y tres puestos en fila abajo, con una puerta entre el primero y el segundo. Un documento pasa de un puesto al siguiente.</desc>
+        <rect class="suelo" x="0" y="0" width="600" height="380"/>
+        <g id="baldosas"></g>
+        <!-- muros exteriores y despacho acristalado -->
+        <path class="muro" d="M14 14 H586 V366 H14 Z"/>
+        <path class="cristal" d="M190 14 V112 H410 V14"/>
+        <!-- despacho de la jefa -->
+        <g class="puesto" id="jefa">
+          <rect class="halo" x="196" y="20" width="208" height="86" rx="8"/>
+          <rect class="silla" x="286" y="26" width="28" height="12" rx="5"/>
+          <rect class="mesa" x="246" y="38" width="108" height="36" rx="5"/>
+          <rect class="pantallita" x="286" y="44" width="28" height="6" rx="2"/>
+          <circle cx="300" cy="32" r="9" fill="#E7BF97"/><path d="M287 46 q13 -10 26 0 v6 h-26z" fill="#F2B544"/>
+          <text class="nombre" x="300" y="94" text-anchor="middle">La jefa</text>
+        </g>
+        <!-- camino del documento -->
+        <path class="camino" d="M110 262 H490"/>
+        <!-- tres puestos -->
+        <g class="puesto" id="m1">
+          <rect class="halo" x="34" y="160" width="152" height="186" rx="10"/>
+          <rect class="silla" x="96" y="186" width="28" height="12" rx="5"/>
+          <rect class="mesa" x="56" y="210" width="108" height="40" rx="5"/>
+          <rect class="pantallita" x="96" y="216" width="28" height="6" rx="2"/>
+          <circle cx="110" cy="192" r="9" fill="#E7BF97"/><path d="M97 206 q13 -10 26 0 v6 h-26z" fill="#86A6FF"/>
+          <text class="nombre" x="110" y="300" text-anchor="middle">Extractor</text>
+          <text class="tarea" x="110" y="318" text-anchor="middle">saca las cifras</text>
+        </g>
+        <line class="puerta" id="puerta" x1="198" y1="236" x2="198" y2="290"/>
+        <text class="tarea" x="198" y="226" text-anchor="middle">puerta</text>
+        <g class="puesto" id="m2">
+          <rect class="halo" x="224" y="160" width="152" height="186" rx="10"/>
+          <rect class="silla" x="286" y="186" width="28" height="12" rx="5"/>
+          <rect class="mesa" x="246" y="210" width="108" height="40" rx="5"/>
+          <rect class="pantallita" x="286" y="216" width="28" height="6" rx="2"/>
+          <circle cx="300" cy="192" r="9" fill="#A8775A"/><path d="M287 206 q13 -10 26 0 v6 h-26z" fill="#5FD0A0"/>
+          <text class="nombre" x="300" y="300" text-anchor="middle">Analista</text>
+          <text class="tarea" x="300" y="318" text-anchor="middle">calcula las tasas</text>
+        </g>
+        <g class="puesto" id="m3">
+          <rect class="halo" x="414" y="160" width="152" height="186" rx="10"/>
+          <rect class="silla" x="476" y="186" width="28" height="12" rx="5"/>
+          <rect class="mesa" x="436" y="210" width="108" height="40" rx="5"/>
+          <rect class="pantallita" x="476" y="216" width="28" height="6" rx="2"/>
+          <circle cx="490" cy="192" r="9" fill="#EFCBA8"/><path d="M477 206 q13 -10 26 0 v6 h-26z" fill="#F07F67"/>
+          <text class="nombre" x="490" y="300" text-anchor="middle">Redactor</text>
+          <text class="tarea" x="490" y="318" text-anchor="middle">escribe el resumen</text>
+        </g>
+        <!-- el documento -->
+        <g class="doc" id="doc">
+          <rect x="98" y="250" width="24" height="28" rx="3" fill="#E9EDF5"/>
+          <path d="M103 258 H117 M103 263 H117 M103 268 H112" stroke="#0C1424" stroke-width="1.6"/>
+        </g>
+      </svg>
+      <figcaption class="pie-planta">
+        <div class="texto" aria-live="polite"><b id="paso-titulo">El encargo llega al extractor</b><span id="paso-texto">La jefa no decide nada más: el orden ya está escrito en la cadena.</span></div>
+        <div class="botones"><button id="atras" disabled>Atrás</button><button class="principal" id="adelante">Siguiente paso</button></div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Pantalla 2: pregunta -->
+  <section class="pantalla pregunta" id="p2">
+    <div class="tarjeta">
+      <div class="ruta">Comprueba lo aprendido · 1 de 3</div>
+      <h2>El extractor entrega 412 bajas y la exportación tenía 418. ¿Qué hace una buena cadena?</h2>
+      <p class="contexto">Informe mensual de rotación, datos ficticios.</p>
+      <button class="opcion" data-ok="0"><span class="letra">A</span>Sigue adelante: el analista ya corregirá la diferencia al calcular.</button>
+      <button class="opcion" data-ok="1"><span class="letra">B</span>La puerta detiene la cadena y avisa antes de calcular nada.</button>
+      <button class="opcion" data-ok="0"><span class="letra">C</span>El redactor menciona la diferencia en una nota al pie del resumen.</button>
+      <div class="explica" id="explica"><b>Eso es.</b> Una puerta entre pasos sirve para que un error no viaje hasta el final. Si el recuento no cuadra, es más barato parar aquí que corregir un resumen ya enviado a dirección.</div>
+      <div class="acciones"><button data-ir="p1">Volver a la planta</button><button class="principal">Continuar</button></div>
+    </div>
+  </section>
+</main>
+<script>
+  // Baldosas del suelo (rejilla sutil de 40 px)
+  const b = document.getElementById('baldosas');
+  for (let x = 54; x < 586; x += 40) b.insertAdjacentHTML('beforeend', `<line class="baldosa" x1="${x}" y1="14" x2="${x}" y2="366"/>`);
+  for (let y = 54; y < 366; y += 40) b.insertAdjacentHTML('beforeend', `<line class="baldosa" x1="14" y1="${y}" x2="586" y2="${y}"/>`);
+
+  // Pasos de la planta: [quién trabaja, quién ya terminó, posición del documento, estado de la puerta, título, texto]
+  const PASOS = [
+    ['m1', [], 0, '', 'El encargo llega al extractor', 'La jefa no decide nada más: el orden ya está escrito en la cadena.'],
+    ['', ['m1'], 88, 'cerrada', 'La puerta comprueba el recuento', '412 bajas extraídas frente a 418 en la exportación: no cuadra y la cadena se detiene aquí.'],
+    ['m1', [], 0, '', 'El extractor corrige', 'Faltaban seis bajas de un centro. Repite la extracción con la exportación completa.'],
+    ['m2', ['m1'], 190, 'abierta', 'La puerta se abre y trabaja la analista', '418 de 418: el recuento cuadra y las cifras pasan a la siguiente mesa.'],
+    ['m3', ['m1', 'm2'], 380, 'abierta', 'El redactor escribe el resumen', 'Cada mesa usó lo que entregó la anterior. El resumen llega a dirección con cifras comprobadas.'],
+  ];
+  let i = 0;
+  const pinta = () => {
+    const [activo, hechos, x, puerta, t, txt] = PASOS[i];
+    for (const id of ['m1', 'm2', 'm3']) { const g = document.getElementById(id); g.classList.toggle('trabaja', id === activo); g.classList.toggle('ok', hechos.includes(id)); }
+    document.getElementById('doc').style.transform = `translateX(${x}px)`;
+    const p = document.getElementById('puerta'); p.classList.toggle('abierta', puerta === 'abierta'); p.classList.toggle('cerrada', puerta === 'cerrada');
+    document.getElementById('paso-titulo').textContent = t; document.getElementById('paso-texto').textContent = txt;
+    document.getElementById('contador').textContent = `Paso ${i + 1} de ${PASOS.length}`;
+    document.getElementById('atras').disabled = i === 0;
+    const ad = document.getElementById('adelante'); ad.textContent = i === PASOS.length - 1 ? 'Ver otra vez' : 'Siguiente paso';
+  };
+  document.getElementById('adelante').onclick = () => { i = i === PASOS.length - 1 ? 0 : i + 1; pinta(); };
+  document.getElementById('atras').onclick = () => { if (i > 0) { i--; pinta(); } };
+  pinta();
+
+  // Cambio de pantalla y respuesta de la pregunta
+  document.querySelectorAll('[data-ir]').forEach((el) => el.onclick = () => {
+    document.querySelectorAll('.pantalla').forEach((s) => s.classList.toggle('visible', s.id === el.dataset.ir));
+  });
+  document.querySelectorAll('.opcion').forEach((el) => el.onclick = () => {
+    el.classList.add(el.dataset.ok === '1' ? 'bien' : 'mal');
+    if (el.dataset.ok === '1') document.getElementById('explica').classList.add('ver');
+  });
+</script>
+</body>
+</html>

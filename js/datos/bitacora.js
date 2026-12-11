@@ -1445,4 +1445,15 @@ const BITACORA = [
     porque: 'Un dato que parece obvio (una lista de herramientas «permitidas») puede significar otra cosa en la documentación: verificar evita enseñar una configuración insegura.',
     concepto: 'Leer la letra pequeña de la seguridad', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Diseño «Sala de control» en todo el campus y vídeos dentro de un recuadro',
+    hicimos: [
+      'Fondo nuevo: liso y azul marino, con un solo haz de luz ámbar; fuera los puntitos, los anillos y la aurora. Oscuro por defecto y claro como opción.',
+      'Títulos en Spectral y texto en Manrope; ámbar para lo que está en marcha y verde para lo comprobado.',
+      'Vídeos como un vídeo normal: reproductor incrustado (sin cookies) en un recuadro, «Por qué este vídeo» debajo y al lado la lista «Vídeos de este tema», que cambia el vídeo sin salir de la lección.',
+      'Prototipos y referencias (Linear, Raycast, Brilliant y el método del artículo de Lorena Bordonaba) en propuestas-diseno/v11.',
+    ],
+    porque: 'Cambiar el motor y los tokens de diseño, y no cada tema, aplica el diseño a todo lo publicado de una vez: es más barato, más coherente y no toca el contenido.',
+    concepto: 'Diseño por sistema, no pantalla a pantalla', pilar: null,
+  },
 ];

@@ -389,16 +389,16 @@ window.App = (function () {
 (function () {
   const b = document.getElementById('tema');
   if (!b) return;
-  const orden = ['auto', 'claro', 'oscuro'];
+  const orden = ['oscuro', 'claro']; // «Sala de control» (2026-12-11): oscuro por defecto, claro como opción
   // En el móvil solo el símbolo, para que quepa la barra superior
-  const texto = { auto: ['◐', 'Automático'], claro: ['☀', 'Claro'], oscuro: ['☾', 'Oscuro'] };
-  let t = 'auto';
-  try { t = localStorage.getItem('campus-tema') || 'auto'; } catch (e) {}
+  const texto = { claro: ['☀', 'Claro'], oscuro: ['☾', 'Oscuro'] };
+  let t = 'oscuro';
+  try { t = localStorage.getItem('campus-tema') === 'claro' ? 'claro' : 'oscuro'; } catch (e) {}
   const pintar = () => {
-    const [ic, nom] = texto[t] || texto.auto;
+    const [ic, nom] = texto[t];
     b.innerHTML = `<span aria-hidden="true">${ic}</span><span class="hidden sm:inline"> ${nom}</span>`;
-    b.setAttribute('aria-label', `Tema: ${t === 'auto' ? 'automático' : t}. Pulsa para cambiarlo`);
-    if (t === 'auto') delete document.documentElement.dataset.tema; else document.documentElement.dataset.tema = t;
+    b.setAttribute('aria-label', `Tema: ${t}. Pulsa para cambiarlo`);
+    document.documentElement.dataset.tema = t;
   };
   b.onclick = () => { t = orden[(orden.indexOf(t) + 1) % orden.length]; try { localStorage.setItem('campus-tema', t); } catch (e) {} pintar(); };
   pintar();

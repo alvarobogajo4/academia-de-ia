@@ -20,7 +20,7 @@ window.VistaLeccionV10 = (function () {
   const fijarPos = (L, e, n) => { const k = clavePos(L, e); posGuardada[k] = n; try { sessionStorage.setItem(k, String(n)); } catch (x) {} };
   const parrafos = (ps, cls = 'lectura text-[19px] leading-[1.75] text-tinta') => (Array.isArray(ps) ? ps : [ps]).map((p) => `<p class="${cls}">${p}</p>`).join('');
   const kicker = (t) => `<p class="text-[13px] font-semibold uppercase-no text-accion">${t}</p>`;
-  const h2 = (t) => (t ? `<h2 class="mt-1 text-[30px] font-semibold leading-tight text-navy">${t}</h2>` : '');
+  const h2 = (t) => (t ? `<h2 class="mt-1 font-serif text-[32px] font-medium leading-[1.15] text-navy">${t}</h2>` : '');
   const insignia = (oficial) => `<span class="print-color inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${oficial ? 'bg-ok/15 text-ok' : 'bg-ojo/15 text-ojo'}">${oficial ? 'Fuente oficial' : 'No oficial'}</span>`;
   const DONDE = { chat: 'En el chat', agente: 'En un agente (Claude Code)', sistema: 'Instrucciones de sistema', ambos: 'Chat o agente' };
   const TINTES = ['bg-brillo/30', 'bg-ok/15', 'bg-oro', 'bg-accion/15', 'bg-ojo/15'];
@@ -199,19 +199,32 @@ window.VistaLeccionV10 = (function () {
       ${(P.aprende || []).length ? `<div class="mt-5 rounded-xl bg-suave px-5 py-4"><p class="font-semibold text-navy">Qué te llevas</p><ul class="mt-2 space-y-1.5 text-[15px] leading-relaxed">${P.aprende.map((a) => `<li class="flex gap-2"><span class="text-accion">→</span><span>${a}</span></li>`).join('')}</ul></div>` : ''}
     </div>`;
 
-  // Vídeo de YouTube: miniatura y, solo al pulsar, el reproductor sin cookies (privacidad y carga rápida).
+  // Vídeo de YouTube en su recuadro (2026-12-11): reproductor incrustado sin cookies, «por qué este vídeo» debajo
+  // y, al lado, la lista de vídeos del tema (este + los de «Para profundizar»); pulsar uno lo cambia en el mismo reproductor.
   // Campos: youtube (id), titulo, canal, minutos, idioma ('es'/'en'), oficial, porque (qué mirar), desde (segundos, opcional)
   const urlYT = (V) => `https://www.youtube.com/watch?v=${V.youtube}${V.desde ? `&t=${V.desde}s` : ''}`;
+  const embedYT = (id, desde, auto) => `https://www.youtube-nocookie.com/embed/${id}?rel=0&start=${desde || 0}${auto ? '&autoplay=1' : ''}`;
+  let L_ACTUAL = null; // el tema que se está pintando (lo fija render)
+  const hms = (seg) => { const h = Math.floor(seg / 3600), m = Math.floor(seg / 60) % 60, s = seg % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
   function video(V, k) {
+    const otros = ((L_ACTUAL && L_ACTUAL.profundizar) || []).filter((R) => R.youtube && R.youtube !== V.youtube);
+    const lista = [Object.assign({ principal: true }, V), ...otros];
+    const item = (R, i) => `<li><button data-yt-lista="${R.youtube}" data-desde="${R.desde || 0}" data-url="${esc(urlYT(R))}" aria-pressed="${i === 0}" class="yt-item grid w-full grid-cols-[104px_1fr] gap-3 rounded-xl border border-linea bg-white p-2 text-left text-[12.5px] leading-snug text-tenue hover:border-navy">
+        <img src="https://i.ytimg.com/vi/${R.youtube}/mqdefault.jpg" alt="" loading="lazy" class="aspect-video w-[104px] rounded-md object-cover">
+        <span><span class="block text-[13px] font-semibold text-navy">${R.titulo}</span>${R.canal || (R.oficial ? 'Fuente oficial' : '')}${R.idioma ? ` · ${R.idioma === 'en' ? 'inglés' : 'castellano'}` : ''}
+        <span class="mt-0.5 block text-brillo">${R.principal ? (R.desde ? `Desde ${hms(R.desde)} · el principal` : 'El principal') : (R.oficial ? 'Oficial · para profundizar' : 'Para profundizar')}</span></span></button></li>`;
     return `${kicker('Míralo en vídeo')}${h2(V.titulo)}
-    ${V.porque ? `<p class="lectura mt-3 max-w-[680px] text-[18px] leading-relaxed text-tinta"><span class="font-semibold text-navy">Qué mirar:</span> ${V.porque}</p>` : ''}
-    <figure class="mt-5" data-video="${k}">
-      <button data-yt="${V.youtube}" data-desde="${V.desde || 0}" class="group relative block aspect-video w-full overflow-hidden rounded-2xl border border-linea bg-navy no-imprimir" aria-label="Reproducir el vídeo: ${esc(V.titulo)}">
-        <img src="https://i.ytimg.com/vi/${V.youtube}/hqdefault.jpg" alt="" loading="lazy" class="h-full w-full object-cover opacity-80 transition group-hover:opacity-100">
-        <span class="absolute inset-0 grid place-items-center"><span class="grid h-16 w-16 place-items-center rounded-full bg-white/95 text-2xl text-navy shadow-lg transition group-hover:scale-110">▶</span></span>
-      </button>
-      <figcaption class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-tenue">${insignia(V.oficial)}<span>${V.canal || ''}</span>${V.minutos ? `<span>· ${V.minutos} min</span>` : ''}${V.idioma ? `<span>· ${V.idioma === 'en' ? 'en inglés (activa los subtítulos en español)' : 'en español'}</span>` : ''}
-        <a href="${urlYT(V)}" target="_blank" rel="noopener" class="ml-auto font-medium text-accion hover:underline">Abrir en YouTube ↗</a></figcaption>
+    <figure class="mt-5 grid overflow-hidden rounded-2xl border border-linea bg-fondo lg:grid-cols-[minmax(0,1fr)_300px]" data-video="${k}">
+      <div class="min-w-0">
+        <div class="relative aspect-video bg-black"><iframe data-yt-player src="${embedYT(V.youtube, V.desde)}" title="${esc(V.titulo)}" loading="lazy" class="absolute inset-0 h-full w-full" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        ${V.porque ? `<p class="border-t border-linea px-5 py-4 text-[15px] leading-relaxed text-tinta"><span class="font-semibold text-navy">Por qué este vídeo.</span> ${V.porque}</p>` : ''}
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 pb-4 text-[13px] text-tenue ${V.porque ? '' : 'pt-4'}">${insignia(V.oficial)}<span>${V.canal || ''}</span>${V.minutos ? `<span>· ${V.minutos} min</span>` : ''}${V.idioma ? `<span>· ${V.idioma === 'en' ? 'en inglés (activa los subtítulos en español)' : 'en castellano'}</span>` : ''}</p>
+      </div>
+      <aside class="flex flex-col gap-3 border-t border-linea p-4 lg:border-l lg:border-t-0 no-imprimir">
+        <p class="text-[13.5px] font-semibold text-navy">Vídeos de este tema</p>
+        <ul class="grid gap-2">${lista.map(item).join('')}</ul>
+        <a data-yt-abrir href="${urlYT(V)}" target="_blank" rel="noopener" class="mt-auto text-[13.5px] font-medium text-accion hover:underline">Abrir en YouTube ↗</a>
+      </aside>
     </figure>`;
   }
   function pantallaHtml(P, k) {
@@ -316,6 +329,7 @@ window.VistaLeccionV10 = (function () {
 
   // ---------- Página del tema ----------
   function render(L, raiz, etapa) {
+    L_ACTUAL = L;
     const Es = etapas(L); const ids = Es.map(([e]) => e);
     const actual = ids.includes(etapa) ? etapa : 'portada';
     const idx = ids.indexOf(actual);
@@ -425,11 +439,11 @@ window.VistaLeccionV10 = (function () {
     }
     const cap = raiz.querySelector('[data-captura]');
     if (cap && (P.marcas || []).length) raiz.querySelector('[data-marca-sig]').onclick = () => verMarca(cap, P.marcas.length, +cap.dataset.marca + 1);
-    raiz.querySelectorAll('[data-yt]').forEach((b) => (b.onclick = () => {
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&start=${b.dataset.desde}`;
-      f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-      f.className = 'aspect-video w-full rounded-2xl border border-linea'; b.replaceWith(f);
+    raiz.querySelectorAll('[data-yt-lista]').forEach((b) => (b.onclick = () => {
+      const fig = b.closest('[data-video]'), fr = fig.querySelector('[data-yt-player]');
+      fr.src = embedYT(b.dataset.ytLista, b.dataset.desde, true); fr.title = b.querySelector('.font-semibold').textContent;
+      fig.querySelector('[data-yt-abrir]').href = b.dataset.url;
+      fig.querySelectorAll('[data-yt-lista]').forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
     }));
     const pr = raiz.querySelector('[data-prompt]');
     if (pr) {
