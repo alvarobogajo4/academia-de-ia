@@ -1316,4 +1316,14 @@ const BITACORA = [
     porque: 'Una imagen fija que se repite en todo el bloque ayuda a reconocer lo que se ve en los vídeos: quién reparte, quién trabaja aparte y qué vuelve. Y hacerla pieza del motor, no un dibujo suelto, permite reutilizarla sin copiar código.',
     concepto: 'Componente reutilizable', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Bloque 3 en formato v10: temas 3.1 «El mapa de Claude» y 3.2 «Proyectos»',
+    hicimos: [
+      'Temas 3.1 y 3.2 reescritos en formato v10 por dos subagentes en paralelo; la mini oficina aparece en el escalón «agente» del mapa y al decidir cuándo pasar de proyecto a agente.',
+      'Enlaces oficiales comprobados (200). Los hábitos que nacían en sesiones v7 apuntan ahora a la lección v10 equivalente (sin cambiar su id).',
+      'Error encontrado en la prueba: una fecha «revisado» posterior a la hora actual dejaba el tema recién hecho como «por revisar». Corregido.',
+    ],
+    porque: 'Repartir dos temas independientes entre dos subagentes ahorra tiempo sin mezclar contextos; la revisión final (enlaces, navegador, fechas) sigue siendo del responsable.',
+    concepto: 'Paralelizar y revisar', pilar: null,
+  },
 ];
