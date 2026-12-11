@@ -31,9 +31,9 @@ window.TEMARIO = [
       'Diagnosticar un resultado que no encaja y pedir el cambio con precisión.',
       'Pedir análisis de datos de personas con cifras verificables y sin exponer a nadie.',
     ],
-    lecciones: ['02-01', '02-05', '02-02', '02-03', '02-04'],   // orden de estudio (los id no cambian para conservar el progreso)
+    lecciones: ['02-01', '02-03', '02-04', '02-08', '02-05'],   // orden de estudio (los id no cambian para conservar el progreso)
     // Archivos que se empaquetan en m02.js y se publican en el almacén privado (no se sirven en abierto)
-    archivos: ['m02/guia.js', 'm02/piezas.js', 'm02/esquemas.js', 'm02/ejemplos.js', 'm02/estructuradas.js', 'm02/corregir.js', 'm02/prueba.js', 'm02/casos.js'] },
+    archivos: ['m02/guia.js', 'm02/piezas.js', 'm02/ejemplos.js', 'm02/estructuradas.js', 'm02/contexto.js', 'm02/corregir.js', 'm02/prueba.js', 'm02/casos.js'] },
   { id: '03', titulo: 'Claude a fondo', lema: 'Cada pieza de Claude, de cero a experto: proyectos, memoria, archivos, artefactos, Research, conectores, skills y Claude en la empresa',
     objetivos: [
       'Elegir la pieza de Claude adecuada para cada trabajo: chat, proyecto, artefacto, Research, conector, skill o modo autónomo.',

@@ -4,7 +4,7 @@
 // pedir a Claude que evalúe o genere ejemplos; dejar pensar antes de responder) y documentación de Claude sobre el
 // razonamiento extendido y el esfuerzo. Separar hechos de interpretación es práctica de análisis, no una norma de Anthropic.
 window.LECCIONES_V5['02-03'] = {
-  id: '02-03', modulo: '02', orden: 4, formato: 7,
+  id: '02-03', modulo: '02', orden: 2, formato: 7,
   titulo: 'Ejemplos, rol y razonamiento',
   subtitulo: 'Tres palancas para guiar el resultado cuando las instrucciones no bastan, y cómo saber cuál usar',
   minutos: 30, minPractica: 30, dominios: ['D3'],

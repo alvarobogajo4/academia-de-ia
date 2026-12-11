@@ -1379,4 +1379,15 @@ const BITACORA = [
     porque: 'Separar quien escribe de quien busca vídeos permite aplicar a cada tarea su propio criterio, y el redactor no rellena con lo primero que encuentra.',
     concepto: 'Un criterio escrito, aplicado por todos', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Temas 4.1 «Anatomía de una instrucción» y 4.4 «Ingeniería de contexto» en formato v10, con vídeos de calidad',
+    hicimos: [
+      'Tema 4.1: las piezas de una instrucción profesional, esquemas reutilizables (absorbe «Esquemas de prompt») e instrucciones a un agente.',
+      'Tema 4.4 (nuevo): qué ve el modelo, el orden, cuándo compactar o empezar de cero y cómo dar contexto a un agente y continuar su trabajo.',
+      'Primeros vídeos elegidos con el criterio nuevo: charlas de Anthropic (Prompting 101, Prompting for Agents) y de la conferencia AI Engineer, dos por tema y cada uno con para qué sirve mejor.',
+      'El selector de prompts apuntaba a una lección fusionada: ahora apunta a las plantillas del 4.1 y muestra la numeración nueva.',
+    ],
+    porque: 'Las piezas que dependen de otras (el selector busca plantillas por nombre) se rompen en silencio al reorganizar; probar la integración, no solo el tema, lo detecta.',
+    concepto: 'Dependencias ocultas', pilar: null,
+  },
 ];

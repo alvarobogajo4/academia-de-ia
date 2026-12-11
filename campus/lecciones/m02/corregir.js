@@ -4,7 +4,7 @@
 // el lenguaje demasiado enfático puede hacer que Opus 4.5 y 4.6 apliquen una regla de más, según la guía; verbos de acción
 // para que un modelo actúe en lugar de sugerir) y «Building effective agents» (patrón evaluador-optimizador).
 window.LECCIONES_V5['02-05'] = {
-  id: '02-05', modulo: '02', orden: 2, formato: 7,
+  id: '02-05', modulo: '02', orden: 6, formato: 7,
   titulo: 'Cuando no te gusta el resultado',
   subtitulo: 'Diagnostica qué ha fallado, pide el cambio con precisión y decide cuándo empezar de cero',
   minutos: 28, minPractica: 30, dominios: ['D3'],

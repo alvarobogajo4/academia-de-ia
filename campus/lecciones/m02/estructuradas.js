@@ -4,7 +4,7 @@
 // «Structured outputs» (la API ajusta la respuesta a un esquema JSON) y AI Act, anexo III, punto 4
 // (sistemas para la selección de personas: alto riesgo).
 window.LECCIONES_V5['02-04'] = {
-  id: '02-04', modulo: '02', orden: 5, formato: 7,
+  id: '02-04', modulo: '02', orden: 3, formato: 7,
   titulo: 'Salidas estructuradas',
   subtitulo: 'Tablas, CSV y JSON con forma fija, para reutilizar el resultado sin retocarlo y sin errores invisibles',
   minutos: 28, minPractica: 35, dominios: ['D3', 'D5'],

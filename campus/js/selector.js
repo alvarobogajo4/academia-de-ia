@@ -22,7 +22,7 @@ window.VistaSelector = (function () {
   // [lección, nombre de la plantilla, por qué esta]
   const R = {
     chat: {
-      empezar: { peq: ['02-02', 'Esquema corto', 'Para una petición simple bastan tarea, contexto mínimo y formato.'], grande: ['02-02', 'Esquema por secciones', 'Una petición con varias partes se ordena por secciones para que no se pierda nada.'] },
+      empezar: { peq: ['02-01', 'Resumen de rotación para dirección, con las siete piezas', 'Para una petición simple bastan tarea, contexto mínimo y formato.'], grande: ['02-01', 'Revisar un borrador contra una política, con etiquetas', 'Una petición con varias partes se ordena por secciones para que no se pierda nada.'] },
       continuar: { peq: ['01-00', 'Siguiente paso en la misma conversación', 'En la misma conversación no repitas el contexto: pide el siguiente paso.'], grande: ['01-03', 'Resumen para el relevo', 'Si la conversación anterior era larga, empieza otra con su resumen: rinde mejor que seguir.'] },
       mejorar: { peq: ['01-00', 'Siguiente paso en la misma conversación', 'Di qué mantener y qué cambiar, sin repetir lo anterior.'], grande: ['02-05', 'Autocrítica con criterios', 'Para mejorar algo grande, primero que lo evalúe con tus criterios y después que lo cambie.'] },
       corregir: { peq: ['02-05', 'Corrección precisa', 'Señala qué está mal, dónde y cómo debería ser.'], grande: ['02-05', 'Empezar de nuevo sin perder lo hecho', 'Tras dos correcciones sin éxito, una petición nueva con lo aprendido funciona mejor.'] },
@@ -63,7 +63,7 @@ window.VistaSelector = (function () {
     if (!p) return `<div class="rounded-lg bg-suave p-5 text-[15px]">La plantilla «${esc(nombre)}» está en la lección ${id}, que aún no está cargada en tu campus. Publica su módulo o vuelve a entrar.</div>`;
     return `<div class="space-y-4">
       ${window.C.caja('consejo', 'Por qué esta', porque)}
-      ${plantilla(p, { origen: `Lección ${L.modulo}.${L.orden} · ${esc(L.titulo)}` })}
+      ${plantilla(p, { origen: `Tema ${window.C.etiqueta(L)} · ${esc(L.titulo)}` })}
       <p class="text-[15px]"><a href="#/leccion/${id}" class="font-medium text-accion underline">Ver la lección donde se explica</a> · Rellena los [huecos] y, si dudas, vuelve aquí.</p></div>`;
   }
 

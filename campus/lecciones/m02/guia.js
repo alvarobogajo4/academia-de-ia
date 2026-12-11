@@ -16,7 +16,7 @@ window.GUIAS_MODULO['02'] = {
       o: ['El formato', 'El contexto: para quién es y qué decisión apoya', 'Un rol de experto', 'Más ejemplos'], c: 1 },
     { l: '02-05', p: 'Llevas tres rondas y Claude repite el mismo error. ¿Qué haces?',
       o: ['Repetir la corrección en mayúsculas', 'Resumir lo acordado, abrir una conversación nueva y llevar la pieza que faltaba a la petición inicial', 'Cambiar de modelo', 'Aceptarlo y corregirlo a mano'], c: 1 },
-    { l: '02-02', p: 'Te piden «un análisis de la encuesta de clima con un plan de acción por área». ¿Cómo lo planteas?',
+    { l: '02-01', p: 'Te piden «un análisis de la encuesta de clima con un plan de acción por área». ¿Cómo lo planteas?',
       o: ['Un prompt por secciones muy completo', 'Una cadena: explorar, planificar, validar y ejecutar, revisando cada paso', 'Un esquema corto para no confundir', 'Pedírselo a un agente sin más'], c: 1 },
     { l: '02-03', p: 'Claude imita casi literalmente el único ejemplo que le diste. ¿Cuál es el mejor arreglo?',
       o: ['Quitar el ejemplo', 'Dos o tres ejemplos variados y decir qué imitar', 'Pedir que sea creativo', 'Subir el esfuerzo'], c: 1 },

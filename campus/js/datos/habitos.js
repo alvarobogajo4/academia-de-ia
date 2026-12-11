@@ -13,7 +13,7 @@ window.HABITOS = [
     regla: 'Permite el «no lo sé» y pide citas. Lo crítico, a fondo y contra la fuente; las cifras, con código y cuadradas; el resto, por encima.' },
   { id: 'terminado', nombre: 'Delega con criterio de terminado', origen: '01-00:s3',
     regla: 'Cuanto menos estés en el bucle, más lleva el encargo: terminado cuando, qué no tocar, plan antes de actuar e informe final.' },
-  { id: 'piezas', nombre: 'Las cinco piezas, sobre todo el para qué', origen: '02-01:s2',
+  { id: 'piezas', nombre: 'Las cinco piezas, sobre todo el para qué', origen: '02-01:l1',
     regla: 'Contexto, tarea, formato, material y límites. Del contexto, lo que más rinde es para qué se usará y quién lo lee.' },
   { id: 'corregir', nombre: 'Diagnostica antes de corregir', origen: '02-05:s2',
     regla: 'Un mal resultado suele ser información que faltaba. Cambia [qué] en [dónde]; mantén [lo que estaba bien]; porque [motivo].' },
