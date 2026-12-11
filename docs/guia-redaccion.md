@@ -50,6 +50,7 @@ window.LECCIONES_V5['13-01'] = {
 PANTALLA (campo `tipo`):
 - `idea`: `{ tipo, titulo, texto: ['párrafo ≤ 90 palabras', …máx. 2], visual?: { tipo: 'tarjetas'|'tabla', … } }` · visual tarjetas `{ tipo:'tarjetas', items: [[título, texto]] }`, tabla `{ tipo:'tabla', cab: [..], filas: [[..]] }` (≤ 4 filas).
 - `animacion`: esquema que avanza paso a paso. `{ tipo, titulo, nodos: [[nombre, subtítulo]], pasos: [[de, a, etiqueta, porqué]] }` · `de`/`a` = índice del nodo (2-5 nodos); cada paso dibuja una flecha y explica por qué ocurre.
+- `oficina`: la mini oficina de agentes (hilo visual del Bloque 12 y de las pantallas «¿Y con un agente?»). `{ tipo, titulo, encargo?, jefe?: { nombre, hace }, equipo: [[nombre, tarea]] (1-4 subagentes), carpeta?: ['informes/', …], pasos: [[fase, etiqueta, porqué]] }` · fases: encargo, reparte, trabajan, informes, entrega (pueden repetirse u omitirse).
 - `desglose`: anatomía de un texto (URL, código, JSON, mensaje). `{ tipo, titulo, intro, partes: [[fragmento, nombre, explicación]] }` · al unir los fragmentos sale el texto completo.
 - `captura`: `{ tipo, id, titulo, pie, fuente: { nombre, url }, marcas: [[x %, y %, texto]] }` · la imagen la pone Claude en m13/capturas.js con ese id.
 - `prompt`: prompt profesional anotado. `{ tipo, titulo, donde: 'chat'|'agente'|'sistema', situacion, piezas: [[texto del trozo, por qué está, qué pasa sin él]], descartado: [[alternativa, por qué no]], verifica: ['cómo compruebo el resultado'] }` · el prompt completo = los trozos unidos con salto de línea.

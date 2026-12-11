@@ -69,6 +69,66 @@ window.VistaLeccionV10 = (function () {
     fig.querySelector('[data-anim-rep]').classList.toggle('hidden', !ultimo);
   }
 
+  // La mini oficina: el agente orquestador (jefe) reparte, los subagentes trabajan cada uno en su mesa (su contexto)
+  // y solo vuelve un informe. Fases de cada paso: encargo, reparte, trabajan, informes, entrega.
+  const OFI_COLOR = ['#4c6ef5', '#2f9e44', '#e8590c', '#ae3ec9'], OFI_PIEL = ['#e8b88a', '#a86f4c', '#f1c9a5', '#c98f62'];
+  function persona(color, piel) {
+    return `<div class="mx-auto flex flex-col items-center" aria-hidden="true"><span class="block h-5 w-5 rounded-full" style="background:${piel}"></span><span class="mt-0.5 block h-5 w-7 rounded-t-xl" style="background:${color}"></span><span class="block h-2 w-16 rounded bg-linea"></span></div>`;
+  }
+  function oficina(P, k) {
+    const eq = P.equipo, J = P.jefe || {};
+    if (String(k).startsWith('imp:')) return `${kicker('La mini oficina')}${h2(P.titulo)}<ol class="mt-4 space-y-2 text-[16px] leading-relaxed">${P.pasos.map(([, et, por], j) => `<li><strong>${j + 1}. ${et}.</strong> ${por}</li>`).join('')}</ol>`;
+    const caja = 'rounded-2xl border bg-white px-3 py-3 text-center transition';
+    return `${kicker('Míralo paso a paso · la mini oficina')}${h2(P.titulo)}
+    <figure class="mt-6 rounded-2xl border border-linea bg-suave/70 p-4 sm:p-6" data-oficina="${k}" data-paso="-1">
+      <div class="escena relative">
+        <div class="grid items-start gap-2 sm:gap-3" style="grid-template-columns:auto minmax(0,1fr) auto">
+          <div data-sitio="tu" class="${caja} border-linea w-16 px-1 sm:w-24">${persona('#6b6f7a', '#e8b88a')}<p class="mt-1.5 text-[12px] font-semibold text-navy">Tú</p></div>
+          <div data-sitio="jefe" class="${caja} border-navy w-full max-w-[240px] justify-self-center">
+            <p class="text-[11px] font-bold uppercase tracking-wide text-navy"><span class="hidden sm:inline">Agente </span>orquestador</p><p class="mb-2 text-[12px] text-tenue">${J.nombre || 'la jefa'}</p>
+            ${persona('rgb(var(--navy))', '#c98f62')}<p class="mt-1.5 text-[12px] text-tenue">${J.hace || 'reparte, revisa y entrega'}</p></div>
+          <div data-sitio="carpeta" class="${caja} border-linea w-[88px] px-1 sm:w-32"><p class="text-[12px] font-bold text-navy">Carpeta</p>
+            ${(P.carpeta || ['informes/', 'borradores/', 'entregable.md']).map((c) => `<p class="break-all font-mono text-[10px] text-tenue sm:text-[11px]">${c}</p>`).join('')}</div>
+        </div>
+        <div class="mt-14 grid gap-3" style="grid-template-columns:repeat(${eq.length},minmax(0,1fr))">${eq.map(([nom, tarea], i) => `
+          <div data-sitio="m${i}" class="${caja} border-dashed border-linea"><p class="mb-2 text-[11px] font-bold uppercase tracking-wide" style="color:${OFI_COLOR[i % 4]}"><span class="hidden sm:inline">Subagente · </span>${nom}</p>
+            <div class="trabaja mb-1 flex h-2 justify-center gap-1 opacity-0 transition-opacity">${[0, 1, 2].map((d) => `<span class="ofi-punto h-1.5 w-1.5 rounded-full" style="background:${OFI_COLOR[i % 4]};animation-delay:${d * 0.2}s"></span>`).join('')}</div>
+            ${persona(OFI_COLOR[i % 4], OFI_PIEL[i % 4])}<p class="mt-1.5 text-[12px] text-tinta">${tarea}</p><p class="text-[11px] text-tenue">su propio contexto</p></div>`).join('')}</div>
+        ${[['enc', 'rgb(var(--navy))', P.encargo || 'Encargo'], ...eq.map((_, i) => [`n${i}`, OFI_COLOR[i % 4], 'nota']), ...eq.map((_, i) => [`i${i}`, OFI_COLOR[i % 4], 'informe']), ['fin', 'rgb(var(--navy))', 'Resultado']].map(([id, c, t]) =>
+          `<span data-papel="${id}" class="papel pointer-events-none absolute z-10 rounded border-[1.5px] bg-white px-1.5 py-0.5 text-[10px] font-bold uppercase opacity-0" style="border-color:${c};color:${c};transform:translate(-50%,-50%)">${t}</span>`).join('')}
+      </div>
+      <div class="explica mt-6 min-h-[64px] rounded-xl bg-white px-5 py-4 text-[16px] leading-relaxed text-tinta" aria-live="polite"><span class="text-tenue">Pulsa «Siguiente paso» para ver cómo trabaja la oficina.</span></div>
+      <div class="mt-4 flex flex-wrap gap-3"><button data-ofi-sig class="btn-pri rounded-full px-5 py-2.5 text-sm font-semibold">Siguiente paso →</button>
+        <button data-ofi-rep class="hidden rounded-full border border-linea px-5 py-2.5 text-sm font-medium text-tinta hover:border-navy">↺ Ver otra vez</button></div>
+    </figure>`;
+  }
+  function pasoOficina(fig, P, j) {
+    const esc = fig.querySelector('.escena'), n = P.equipo.length;
+    const sitio = (s) => { const r = esc.getBoundingClientRect(), e = fig.querySelector(`[data-sitio="${s}"]`).getBoundingClientRect(); return { x: e.left - r.left + e.width / 2, y: e.top - r.top, alto: e.height }; };
+    // Coloca un papel en un punto; con «viaja», primero en el origen y después se desliza al destino
+    const papel = (id, de, a) => { const p = fig.querySelector(`[data-papel="${id}"]`); p.classList.remove('ofi-mueve'); p.style.left = de.x + 'px'; p.style.top = de.y + 'px'; p.style.opacity = 1;
+      if (a) { void p.offsetWidth; p.classList.add('ofi-mueve'); p.style.left = a.x + 'px'; p.style.top = a.y + 'px'; } };
+    fig.dataset.paso = j;
+    fig.querySelectorAll('.papel').forEach((p) => { p.classList.remove('ofi-mueve'); p.style.opacity = 0; });
+    fig.querySelectorAll('[data-sitio]').forEach((s) => s.classList.remove('ring-2', 'ring-accion', 'v10-late'));
+    fig.querySelectorAll('.trabaja').forEach((t) => t.classList.add('opacity-0'));
+    if (j < 0) { fig.querySelector('.explica').innerHTML = '<span class="text-tenue">Pulsa «Siguiente paso» para ver cómo trabaja la oficina.</span>'; return; }
+    const [fase, et, por] = P.pasos[j];
+    const brilla = (...ss) => ss.forEach((s) => fig.querySelector(`[data-sitio="${s}"]`).classList.add('ring-2', 'ring-accion', 'v10-late'));
+    const mesas = [...Array(n).keys()];
+    const jefe = sitio('jefe'), bajoJefe = { x: jefe.x, y: jefe.y + jefe.alto + 18 };
+    const sobreMesa = (i) => { const m = sitio('m' + i); return { x: m.x, y: m.y - 16 }; };
+    if (fase === 'encargo') { const tu = sitio('tu'); papel('enc', { x: tu.x, y: tu.y + tu.alto + 14 }, bajoJefe); brilla('tu', 'jefe'); }
+    if (fase === 'reparte') { mesas.forEach((i) => papel('n' + i, bajoJefe, sobreMesa(i))); brilla('jefe'); }
+    if (fase === 'trabajan') { fig.querySelectorAll('.trabaja').forEach((t) => t.classList.remove('opacity-0')); brilla(...mesas.map((i) => 'm' + i)); }
+    if (fase === 'informes') { mesas.forEach((i) => papel('i' + i, sobreMesa(i), { x: jefe.x + (i - (n - 1) / 2) * 62, y: bajoJefe.y })); brilla('jefe'); }
+    if (fase === 'entrega') { const c = sitio('carpeta'); papel('fin', bajoJefe, { x: c.x, y: c.y + c.alto + 14 }); brilla('carpeta'); }
+    fig.querySelector('.explica').innerHTML = `<p class="v10-entra text-[13px] font-semibold text-accion">Paso ${j + 1} de ${P.pasos.length} · ${et}</p><p class="v10-entra mt-1">${por}</p>`;
+    const ultimo = j === P.pasos.length - 1;
+    fig.querySelector('[data-ofi-sig]').classList.toggle('hidden', ultimo);
+    fig.querySelector('[data-ofi-rep]').classList.toggle('hidden', !ultimo);
+  }
+
   // Anatomía de un texto (URL, código, JSON…): cada trozo se ilumina y se explica
   function desglose(P, k) {
     return `${kicker('Anatomía')}${h2(P.titulo)}${P.intro ? parrafos(P.intro, 'lectura mt-3 text-[18px] leading-relaxed text-tinta') : ''}
@@ -158,6 +218,7 @@ window.VistaLeccionV10 = (function () {
     if (P.tipo === 'video') return video(P, k);
     if (P.tipo === 'idea') return `${kicker('La idea')}${h2(P.titulo)}<div class="mt-4 max-w-[680px] space-y-4">${parrafos(P.texto)}</div>${visual(P.visual)}`;
     if (P.tipo === 'animacion') return animacion(P, k);
+    if (P.tipo === 'oficina') return oficina(P, k);
     if (P.tipo === 'desglose') return desglose(P, k);
     if (P.tipo === 'captura') return captura(P, k);
     if (P.tipo === 'prompt') return prompt(P, k);
@@ -350,6 +411,12 @@ window.VistaLeccionV10 = (function () {
     if (fig) {
       raiz.querySelector('[data-anim-sig]').onclick = () => pasoAnim(fig, P, +fig.dataset.paso + 1);
       raiz.querySelector('[data-anim-rep]').onclick = () => { pasoAnim(fig, P, -1); raiz.querySelector('[data-anim-sig]').classList.remove('hidden'); raiz.querySelector('[data-anim-rep]').classList.add('hidden'); setTimeout(() => pasoAnim(fig, P, 0), 250); };
+    }
+    const ofi = raiz.querySelector('[data-oficina]');
+    if (ofi) {
+      const sig = raiz.querySelector('[data-ofi-sig]'), rep = raiz.querySelector('[data-ofi-rep]');
+      sig.onclick = () => pasoOficina(ofi, P, +ofi.dataset.paso + 1);
+      rep.onclick = () => { pasoOficina(ofi, P, -1); sig.classList.remove('hidden'); rep.classList.add('hidden'); setTimeout(() => pasoOficina(ofi, P, 0), 250); };
     }
     const des = raiz.querySelector('[data-desglose]');
     if (des) {

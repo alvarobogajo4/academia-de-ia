@@ -60,7 +60,7 @@ for (const l of lecciones) {
 // ¿Aparece el término como palabra completa? (evita que «rama» case dentro de «programa»)
 function usado(txt, t) { return new RegExp(`(^|[^\\p{L}\\p{N}])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu').test(txt); }
 function validarV10(l) {
-  const EXPLICA = ['idea', 'animacion', 'desglose', 'captura', 'prompt', 'profesional', 'video'];
+  const EXPLICA = ['idea', 'animacion', 'desglose', 'captura', 'prompt', 'profesional', 'video', 'oficina'];
   const CAMPOS = ['portada', 'lecciones', 'test', 'hazlo', 'profundizar', 'glosario', 'repaso', 'fuentes'];
   CAMPOS.forEach((c) => { if (!l[c]) aviso('tema', `falta el campo «${c}»`); });
   let leido = JSON.stringify(l.portada || {});
@@ -81,6 +81,7 @@ function validarV10(l) {
         nuevos.forEach((t) => { if (usado(texto(leido), t)) aviso(`${donde} párrafo ${j + 1}`, `«${t}» ya se usó antes de explicarse`); yaDefinidos.add(t); });
       });
       if (P.tipo === 'prompt' && (!P.piezas || P.piezas.length < 3)) aviso(donde, 'un prompt profesional necesita al menos 3 piezas anotadas');
+      if (P.tipo === 'oficina') { const F = ['encargo', 'reparte', 'trabajan', 'informes', 'entrega']; if (!(P.equipo || []).length || P.equipo.length > 4) aviso(donde, 'oficina: el equipo debe tener de 1 a 4 subagentes'); (P.pasos || []).forEach(([f]) => { if (!F.includes(f)) aviso(donde, `oficina: fase desconocida «${f}»`); }); }
       if (P.tipo === 'animacion') (P.pasos || []).forEach(([de, a]) => { if (!P.nodos[de] || !P.nodos[a]) aviso(donde, `paso con nodo inexistente (${de} → ${a})`); });
       if (P.tipo === 'video' && (!/^[\w-]{11}$/.test(P.youtube || '') || !P.porque)) aviso(donde, 'vídeo sin id de YouTube válido (11 caracteres) o sin «porque» (qué mirar)');
       if (P.tipo === 'desglose' && (!P.partes || P.partes.length < 2)) aviso(donde, 'desglose con menos de 2 partes');

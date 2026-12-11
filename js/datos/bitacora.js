@@ -1306,4 +1306,14 @@ const BITACORA = [
     porque: 'Una herramienta caída no debe parar la verificación: si conoces lo que hay debajo (aquí, la librería Playwright), montas el plan B en minutos.',
     concepto: 'Plan B de verificación', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'La mini oficina de agentes: nueva pantalla del motor v10',
+    hicimos: [
+      'Aprobadas las ampliaciones del Bloque 12 (agentes, 19 temas: hablarles, continuar su trabajo, ordenar lo que producen y optimizarlos) y del Bloque 10 (apps de IA conectables).',
+      'Nueva pantalla «oficina»: el agente orquestador como jefa, los subagentes en sus mesas (cada una, su contexto) y una carpeta ordenada. Reutilizable: cada tema pone su equipo, su encargo y sus pasos. Primera aparición en el tema 2.7.',
+      'Probada en tema claro, oscuro y móvil (en el móvil la carpeta tapaba a la jefa: corregido). El validador comprueba equipo y fases.',
+    ],
+    porque: 'Una imagen fija que se repite en todo el bloque ayuda a reconocer lo que se ve en los vídeos: quién reparte, quién trabaja aparte y qué vuelve. Y hacerla pieza del motor, no un dibujo suelto, permite reutilizarla sin copiar código.',
+    concepto: 'Componente reutilizable', pilar: null,
+  },
 ];

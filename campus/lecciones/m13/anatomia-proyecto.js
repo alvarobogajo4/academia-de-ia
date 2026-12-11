@@ -598,6 +598,21 @@ window.LECCIONES_V5['13-07'] = {
           }
         },
         {
+          tipo: 'oficina',
+          titulo: 'La mini oficina: cómo se reparten el trabajo un agente y sus subagentes',
+          encargo: 'Encargo',
+          jefe: { nombre: 'la jefa del equipo', hace: 'reparte, revisa y entrega' },
+          equipo: [['Revisor', 'revisa la exportación'], ['Analista', 'calcula las bajas'], ['Redactor', 'escribe el borrador']],
+          carpeta: ['informes/', 'borradores/', 'entregable.md'],
+          pasos: [
+            ['encargo', 'Le das el encargo al agente principal', 'Le pides a Claude Code el informe mensual de bajas, con datos ficticios. Hace de jefa de equipo: en los vídeos lo verás llamado «agente orquestador», el que coordina. Como a una persona, le dices el objetivo, el contexto y qué significa «hecho».'],
+            ['reparte', 'La jefa reparte notas', 'No lo hace todo ella: divide el trabajo y entrega a cada subagente una nota con su parte. Cada nota debe bastar por sí sola, porque el subagente no ha oído tu conversación.'],
+            ['trabajan', 'Cada uno trabaja en su mesa', 'Cada subagente trabaja en su propio espacio, con sus instrucciones y sus herramientas. Lo que lee uno no llena la memoria de la jefa: por eso no se mezclan las tareas y se ahorra trabajo.'],
+            ['informes', 'Vuelve solo un informe corto', 'Al terminar, cada subagente devuelve un resumen. La jefa no ve todo lo que hicieron, solo el informe: por eso, en la nota, se le dice qué debe incluir.'],
+            ['entrega', 'Revisar, entregar y ordenar', 'La jefa une los informes y guarda el resultado en la carpeta acordada: borradores a un lado, entregable a otro. Tú revisas al final: la responsabilidad sigue siendo tuya.']
+          ]
+        },
+        {
           tipo: 'video',
           youtube: 'Phr7vBx9yFQ',
           titulo: 'Claude Code Tutorial #8 - Subagents',

@@ -150,9 +150,10 @@
   .v10-anillo { animation: v10-anillo-k 1.3s .2s cubic-bezier(.2,.8,.2,1) both; } @keyframes v10-anillo-k { from { stroke-dashoffset: 327; } }
   .v10-onda { animation: v10-onda-k 1.6s .5s ease-out 2 both; } @keyframes v10-onda-k { from { transform: scale(.6); opacity: .7; } to { transform: scale(2); opacity: 0; } }
   .v10-chispa { animation: v10-chispa-k 1s 1.2s ease-out both; } @keyframes v10-chispa-k { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-92px); opacity: 0; } }
+  .ofi-mueve { transition: left .9s cubic-bezier(.5,0,.2,1), top .9s cubic-bezier(.5,0,.2,1); } .ofi-punto { animation: ofi-punto-k 1s ease-in-out infinite; } @keyframes ofi-punto-k { 50% { opacity: .2; } }
   @keyframes v10-gira { to { transform: rotate(360deg); } } @keyframes v10-deriva { 50% { transform: translate(50px, -40px) scale(1.1); } }
   #pantalla-v10 [data-pieza] .respuesta:not(.hidden) { animation: v10-entra-k .4s ease-out both; }
-  @media (prefers-reduced-motion: reduce) { .v10-entra, .v10-aparece, .v10-crece, .v10-viaja, .v10-viaja-inv, .v10-late, .v10-anillo, .v10-onda, .v10-chispa, #ambiente * { animation: none !important; } .v10-onda, .v10-chispa { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .v10-entra, .v10-aparece, .v10-crece, .v10-viaja, .v10-viaja-inv, .v10-late, .v10-anillo, .v10-onda, .v10-chispa, #ambiente *, .ofi-punto { animation: none !important; } .ofi-mueve { transition: none !important; } .v10-onda, .v10-chispa { display: none; } }
   @media print { #ambiente { display: none !important; } }
 </style>
 </head>
