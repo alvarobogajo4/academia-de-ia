@@ -178,6 +178,7 @@ window.Interactivos = (function () {
       }
       // Mejorar: comparar el borrador propio con la versión del experto
       if (e.target.closest('[data-revelar]')) {
+        avisar(true); // «Mejorar» es de autoevaluación: comparar con el experto cuenta como respondida (desbloquea «Continuar»)
         mostrar(`<p class="text-sm font-semibold text-ok">Versión del experto</p><pre class="copiable rounded-lg bg-suave px-4 py-3 font-mono text-[13px] leading-relaxed text-tinta">${esc(P.modelo)}</pre>
           <p class="pt-1 font-semibold text-navy">Comprueba si tu versión…</p><ul class="space-y-1.5">${P.mira.map((m, i) => `<li><label class="flex cursor-pointer gap-3"><input type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-[#1E7A4C]" aria-label="Criterio ${i + 1}"><span>${m}</span></label></li>`).join('')}</ul>`);
       }

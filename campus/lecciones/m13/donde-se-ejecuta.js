@@ -1,405 +1,1670 @@
-// Tema 13.6 · Dónde se ejecuta cada cosa: tu equipo, el navegador, un servidor o la nube — formato de tema v8 (de cero a experto, plan docs/plan-estudios-v9.md; nuevo el 2026-12-09).
-// Casos: RR. HH. (panel de rotación), finanzas (informe de cartera), educación y mercados. Nivel «desde cero»: sin dar nada por sabido.
+// Tema 2.6 (módulo 13, id 13-06) · Dónde se ejecuta cada cosa: tu equipo, el navegador, un servidor o la nube — FORMATO v10 (rehecho el 2026-12-11; plan docs/plan-estudios-v9.md y docs/guia-redaccion.md).
+// Cuatro lecciones: los cuatro sitios, dónde corre cada pieza de Claude, qué sale de tu equipo (datos de personas) y cómo decidir dónde poner una herramienta interna.
+// Analogía única: la cocina (tu equipo = cocinar en casa; navegador = tu mesa; servidor de la empresa = el comedor con cocina propia; nube = pedir a un proveedor que cocina por ti).
+// Casos: RR. HH. (panel de rotación), finanzas (informe de cartera), educación y consultoría, con datos ficticios. Enlaza con 2.1 (navegador, servidor), 2.2 (formatos), 2.3 (API), 2.4 (script, SDK) y 2.5 (Git y GitHub).
 // Fuentes verificadas el 2026-12-09:
 // - NIST SP 800-145 (csrc.nist.gov/pubs/sp/800/145/final): la nube es un modelo de acceso por red, a demanda, a un conjunto compartido de recursos
-//   configurables (redes, servidores, almacenamiento, aplicaciones y servicios) que se aprovisionan y liberan con poco esfuerzo; cinco características
-//   esenciales, tres modelos de servicio (SaaS, PaaS, IaaS) y cuatro de despliegue. Las definiciones de los tres modelos son las del propio documento
-//   (el resumen de la web solo los nombra; la redacción de cada uno se explica con palabras sencillas).
+//   configurables (redes, servidores, almacenamiento, aplicaciones y servicios) que se aprovisionan y liberan con poco esfuerzo; tres modelos de servicio (SaaS, PaaS, IaaS).
 // - Claude Code · Data usage (code.claude.com/docs/en/data-usage): «Claude Code runs locally»; para hablar con el modelo envía por la red los prompts del
 //   usuario y las salidas del modelo (TLS 1.2+); conservación en planes comerciales (Team, Enterprise y API): 30 días estándar y cero retención para
 //   cuentas cualificadas de Claude for Enterprise (no incluida en el plan estándar); las transcripciones de sesión se guardan en local en
 //   ~/.claude/projects/ durante 30 días por defecto; las sesiones en la nube (cloud sessions) corren en máquinas virtuales gestionadas por Anthropic.
 // - Claude Code · Security (code.claude.com/docs/en/security): modo manual con permisos de solo lectura al inicio; pide permiso para leer o escribir
-//   fuera de la carpeta de trabajo; las sesiones en la nube usan una máquina virtual aislada de Anthropic; Remote Control: la ejecución y el acceso a
-//   archivos se quedan en local.
-// - Claude Platform Docs · Code execution tool (platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool): ejecuta Bash y Python en un
-//   contenedor aislado; el contenedor no tiene acceso a internet; cada petición usa un contenedor nuevo salvo que se reutilice; datos del contenedor
-//   retenidos hasta 30 días (no elegible para cero retención de datos).
+//   fuera de la carpeta de trabajo; las sesiones en la nube usan una máquina virtual aislada de Anthropic.
+// - Claude Platform Docs · Code execution tool (platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool): contenedor aislado sin acceso a internet;
+//   datos del contenedor retenidos hasta 30 días (no elegible para cero retención de datos).
 // - Claude Help Center · Artifacts (support.claude.com/en/articles/9487310): cuando un artefacto llama a Claude, «la app se ejecuta en la infraestructura
 //   de Anthropic» y cada persona entra con su cuenta; puede guardar datos entre sesiones (personales o compartidos; 100 MB y 25.000 documentos por defecto);
-//   conviene comprobar si usa almacenamiento compartido antes de escribir algo sensible. NO se afirma que corra en el navegador ni que esté aislado porque
-//   esa página no lo dice (comprobar si se necesita citarlo).
-// - Microsoft Learn · Power Automate (learn.microsoft.com/en-us/power-automate/flow-types y overview-cloud): tres tipos de flujos (en la nube, de escritorio
-//   y acciones generativas en vista previa); los flujos en la nube se disparan por un evento, por un botón o por una programación y usan conectores para
-//   unir servicios; los flujos de escritorio automatizan tareas en la web o en el escritorio; los entornos separan el trabajo en desarrollo del que está listo.
+//   conviene comprobar si usa almacenamiento compartido antes de escribir algo sensible. NO se afirma que el artefacto «corra en el navegador» (esa página no lo dice):
+//   solo que se ve en el navegador; por eso el tema no lo afirma.
+// - MDN · Overview of HTTP (developer.mozilla.org/en-US/docs/Web/HTTP/Overview): modelo cliente-servidor; el navegador inicia siempre la petición.
+// Managed Agents (referencia oficial de la API, consultada el 2026-12-11): beta; Anthropic ejecuta el bucle del agente y aloja su espacio de trabajo
+//   por sesión. En el tema se nombran en una frase, sin cifras ni plazos. Enlaces de «Para profundizar» comprobados (200) el 2026-12-11.
+// Vídeo (oEmbed verificado el 2026-12-11, docs/videos-recomendados.md): canal de AWS, marcado como no oficial para este máster.
 window.LECCIONES_V5['13-06'] = {
-  id: '13-06', modulo: '13', orden: 6, formato: 7,
-  titulo: 'Dónde se ejecuta cada cosa: tu equipo, el navegador, un servidor o la nube',
-  subtitulo: 'Saber dónde corre cada pieza y dónde quedan los datos es lo primero que te preguntará seguridad, y lo que separa «tengo un script» de «tengo una solución»',
-  minutos: 40, minPractica: 35, dominios: ['D1', 'D5'],
-  aprender: [
-    ['Distinguir los lugares', 'Tu equipo, el navegador, un servidor, la nube y un contenedor: qué es cada uno y dónde quedan los datos.'],
-    ['Ver dónde corre cada herramienta', 'Claude.ai, un artefacto, la ejecución de código, Claude Code, la API y Power Automate: qué corre en tu equipo y qué en la nube.'],
-    ['Dibujar y defender el esquema', 'Las preguntas de seguridad por cada lugar, latencia y coste, qué cambia con datos personales y el esquema «dónde está cada cosa».'],
+  "id": "13-06",
+  "modulo": "13",
+  "orden": 6,
+  "formato": 10,
+  "etiqueta": "2.6",
+  "revisado": "2026-12-10T23:30:00Z",
+  "titulo": "Dónde se ejecuta cada cosa: tu equipo, el navegador, un servidor o la nube",
+  "subtitulo": "Saber dónde corre cada pieza y a quién llegan los datos es lo primero que te preguntará seguridad, y lo que separa «tengo un script» de «tengo una solución»",
+  "minutos": 55,
+  "dominios": [
+    "D1",
+    "D5"
   ],
-
-  apertura: {
-    encargo: [
-      'Una <strong>HRBP</strong> (la persona de RR. HH. que acompaña a un área de negocio) ve que cada mes alguien pega la exportación de rotación en un Excel, lo limpia y lo manda por correo. Quiere <strong>un panel que se actualice solo</strong>. Te lo pide con tres palabras: «¿Dónde vive esto?».',
-      'No sabes aún qué contestar: ¿en tu ordenador?, ¿en el correo?, ¿en Power BI?, ¿en algún sitio de Claude?, ¿en un servidor de TI? Y seguridad querrá saber dónde acaban los datos de las personas. Te toca aprender a responder: «cada pieza vive aquí, y los datos quedan allí».',
+  "portada": {
+    "podras": [
+      "Decir en qué sitio corre cada pieza: tu equipo, el navegador, un servidor de tu empresa o los ordenadores de un proveedor en internet.",
+      "Explicar dónde corre cada parte de Claude y qué datos salen de tu equipo en cada caso.",
+      "Preparar las preguntas para TI y protección de datos antes de llevar una herramienta a la intranet.",
+      "Elegir dónde poner una herramienta interna comparando coste, mantenimiento y riesgo."
     ],
-    preguntas: [
-      { tipo: 'elegir', diferida: true, p: 'La HRBP pregunta «¿dónde vive esto?». ¿Cuál es la mejor respuesta?',
-        o: [
-          ['«En la nube», y ya está', false, 'La nube no es un lugar único: hay que decir qué pieza y qué proveedor. Sesiones 1 y 3.'],
-          ['«Depende» y cambiar de tema', false, 'No decide nada. La respuesta útil es un esquema. Sesión 3.'],
-          ['Un esquema: la exportación vive aquí, el script corre allí, el informe se publica en tal sitio, y los datos personales quedan en tal lugar y por tanto tiempo', true, 'Es lo que seguridad necesita para aprobar. Sesión 3.'],
-        ] },
+    "porque": "Cuando una herramienta toca datos de personas, lo primero que preguntan seguridad y TI es dónde corre cada pieza y a quién llegan los datos. Quien lo sabe contestar con un esquema consigue permisos; quien solo dice «está en internet» se queda esperando.",
+    "requisitos": [
+      "Los temas 2.1 a 2.5 (navegador y servidor, formatos, API, script y SDK, Git y GitHub).",
+      "Ningún conocimiento previo de redes ni de seguridad."
     ],
+    "proyecto": "Al terminar tendrás el esquema «dónde está cada cosa» de una herramienta de RR. HH. y la lista de preguntas para TI. Es la base para presentar con seguridad cualquier pieza del Copiloto de People Analytics."
   },
-
-  sesiones: [
+  "lecciones": [
     {
-      id: 's1', corto: 'Desde cero', minutos: 12,
-      titulo: 'Cocinar en casa, en un restaurante o pedir a domicilio',
-      pregunta: '¿Qué significa que algo «se ejecuta» en un sitio, y qué sitios hay?',
-      problema: 'Antes de contestar a la HRBP necesitas el vocabulario: tu equipo, el navegador, el servidor, la nube y el contenedor, y qué pasa con los datos en cada uno.',
-      idea: [
-        'Un programa «se ejecuta» en el ordenador que hace el trabajo de verdad. Piensa en la comida. <strong>Cocinar en casa</strong>: tú pones los ingredientes, el fogón y el tiempo; si te vas, nadie cocina. Es <strong>ejecutar en local</strong>: en tu ordenador. <strong>La cocina de un restaurante</strong>: un equipo que no ves cocina por ti cuando se lo pides. Es un <strong>servidor</strong> (un ordenador que está siempre encendido y atiende peticiones de otros). <strong>Pedir a domicilio</strong>: la cocina es de otro, la usas solo cuando la necesitas y pagas por lo que usas. Es la <strong>nube</strong> (<em>cloud</em>).',
-        'Hay dos lugares más. El <strong>navegador</strong> (Chrome, Edge) también ejecuta programas: los de una página web, en una pestaña, con permisos limitados. Y un <strong>contenedor</strong> (<em>container</em>) es una caja aislada donde se ejecuta un programa sin tocar el resto del ordenador: como cocinar en una cabina cerrada que se tira al terminar. Para los datos vale la misma regla: <strong>están donde se guardan</strong>, no donde los miras. Un Excel en tu escritorio está en tu equipo; un Excel en SharePoint, en la nube de Microsoft aunque lo veas en tu pantalla.',
-      ],
-      visual: { tipo: 'tarjetas', numeros: false, items: [
-        ['Tu equipo (local)', 'Cocinar en casa. Se ejecuta en tu ordenador. Los datos están en tu disco, salvo lo que tú mandes fuera.'],
-        ['El navegador', 'La mesa de tu pestaña: ejecuta el código de una página web con permisos limitados. Lo que ves puede venir de otro sitio.'],
-        ['Un servidor', 'La cocina del restaurante: un ordenador siempre encendido que atiende peticiones. Puede ser de tu empresa o alquilado.'],
-        ['La nube', 'Pedir a domicilio: servidores de otro que alquilas y usas cuando hace falta. Los datos están en el centro de datos del proveedor.'],
-        ['Un contenedor', 'Una cabina cerrada: una caja aislada para ejecutar un programa. Puede estar en tu equipo o en la nube.'],
-      ] },
-      porDentro: [
-        'La definición de referencia de nube la da el <strong>NIST</strong> (el instituto de estándares de EE. UU.) en su documento SP 800-145: un modelo para acceder, por red y a demanda, a un conjunto compartido de recursos configurables (servidores, almacenamiento, aplicaciones) que se activan y liberan con poco esfuerzo. Y distingue tres niveles de servicio que conviene saber decir: <strong>SaaS</strong> (<em>Software as a Service</em>), usas una aplicación ya hecha, como Claude.ai o Power BI Service; <strong>PaaS</strong> (<em>Platform as a Service</em>), el proveedor da la plataforma y tú pones tu programa, como una plataforma de automatización; <strong>IaaS</strong> (<em>Infrastructure as a Service</em>), alquilas ordenadores, almacenamiento y redes y tú instalas lo que quieras.',
-        'Cuanto más abajo (de SaaS a IaaS), más control tienes y más responsabilidad: en SaaS el proveedor mantiene casi todo; en IaaS, las actualizaciones y la seguridad del sistema son tuyas. Que algo esté «en la nube» no dice si es de tu empresa o de un tercero, ni en qué país: hay que preguntarlo.',
-      ],
-      dilo: {
-        termino: 'La nube', en: 'cloud computing',
-        define: 'Uso, por red y a demanda, de servidores y servicios que son de un proveedor y se alquilan según el uso, en lugar de tener y mantener tus propios ordenadores.',
-        equipo: 'Está en la nube: o sea, en servidores de un proveedor; ahora toca decir cuál, en qué región y quién puede acceder.',
-        tecnico: 'Modelo de servicio SaaS, PaaS o IaaS (NIST SP 800-145) con la región y el proveedor concretos, y el reparto de responsabilidades de cada nivel.',
-        direccion: 'No compramos ni mantenemos equipos: usamos los de un proveedor con contrato, y sabemos dónde están nuestros datos.',
-      },
-      comprueba: [
-        { tipo: 'clasificar', p: '¿Dónde se ejecuta o dónde están los datos en cada caso?',
-          cajas: ['Tu equipo', 'La nube'],
-          items: [
-            ['Un script de Python que ejecutas en tu portátil sobre un CSV de tu disco', 0, 'Se ejecuta en local y los datos están en tu disco.'],
-            ['Un Excel guardado en SharePoint que abres desde Teams', 1, 'Lo ves en tu pantalla, pero el archivo está en la nube de Microsoft.'],
-            ['Una conversación en Claude.ai', 1, 'El modelo y la conversación están en servidores de Anthropic.'],
-            ['Un documento de Word guardado en el escritorio sin sincronizar', 0, 'Está solo en tu disco.'],
-          ] },
-      ],
-      llevate: 'Local = tu ordenador; servidor = un ordenador siempre encendido que atiende peticiones; nube = servidores de otro que alquilas (SaaS, PaaS o IaaS según cuánto te dan hecho); contenedor = una caja aislada. Los datos están donde se guardan, no donde los miras.',
+      "id": "l1",
+      "titulo": "Los cuatro sitios",
+      "minutos": 13,
+      "pantallas": [
+        {
+          "tipo": "idea",
+          "titulo": "Cuatro cocinas posibles",
+          "texto": [
+            "En 2.1 viste que el navegador pide y el servidor sirve. Ahora la pregunta es otra: ¿en qué ordenador se hace el trabajo? Decimos que algo <strong>se ejecuta</strong> (<em>runs</em>) en el sitio donde funciona de verdad el programa.",
+            "Hay cuatro sitios posibles: tu equipo, el navegador, un servidor de tu empresa y la <strong>nube</strong> (<em>cloud</em>), que son ordenadores de un proveedor que alquilas por internet. Cada uno es una cocina distinta. Entre ellos no cambia la comida, sino quién cocina y quién ve los ingredientes."
+          ],
+          "visual": {
+            "tipo": "tarjetas",
+            "numeros": false,
+            "items": [
+              [
+                "Tu equipo",
+                "Cocinar en casa: el trabajo ocurre en tu ordenador."
+              ],
+              [
+                "El navegador",
+                "Tu mesa: el código de una página se ejecuta en tu pestaña."
+              ],
+              [
+                "Un servidor de tu empresa",
+                "El comedor con cocina propia: lo mantiene TI."
+              ],
+              [
+                "La nube de un proveedor",
+                "Pedir a un proveedor que cocine por ti: alquilas su cocina."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "clasificar",
+            "p": "¿En qué sitio se ejecuta cada cosa?",
+            "cajas": [
+              "Tu equipo",
+              "El navegador",
+              "Servidor de tu empresa",
+              "Nube de un proveedor"
+            ],
+            "items": [
+              [
+                "Un script de Python que lanzas sobre un CSV de tu disco",
+                0,
+                "El trabajo ocurre en tu ordenador: es cocinar en casa."
+              ],
+              [
+                "El gráfico que se dibuja en tu pestaña al abrir un informe",
+                1,
+                "El código de la página se ejecuta en tu navegador."
+              ],
+              [
+                "El cálculo mensual que TI deja programado en su máquina de la oficina",
+                2,
+                "Es un servidor que mantiene tu empresa."
+              ],
+              [
+                "Una IA a la que llamas por internet y que alquila un proveedor",
+                3,
+                "Es la cocina de un proveedor, que usas por red."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Tu equipo y tu navegador",
+          "texto": [
+            "Cuando lanzas un script o abres un Excel de tu disco, el trabajo ocurre en <em>tu equipo</em>, que en informática se llama <strong>local</strong> (<em>local</em>). Los datos no salen de tu disco salvo que tú los mandes fuera. A cambio, el mantenimiento es tuyo: si el portátil se pierde, se pierde el trabajo.",
+            "El navegador también ejecuta cosas: el código de una página corre dentro de tu pestaña, con permisos limitados. Lo que ves puede venir de otro sitio, pero lo que hace la página en tu pantalla ocurre en tu ordenador."
+          ]
+        },
+        {
+          "tipo": "idea",
+          "titulo": "El servidor de tu empresa y la nube",
+          "texto": [
+            "Un servidor de tu empresa es un ordenador siempre encendido que mantiene TI. La nube es lo mismo en casa de un proveedor: alquilas su cocina y pagas por uso, sin ver el ordenador. Ojo: «en la nube» no dice de quién es ni dónde está.",
+            "Cuanto más te dan hecho, menos trabajas y menos controlas. Alquilar un servidor vacío te obliga a mantenerlo; usar una aplicación ya hecha, no."
+          ],
+          "visual": {
+            "tipo": "tabla",
+            "cab": [
+              "Sitio",
+              "Quién lo mantiene",
+              "Dónde están los datos"
+            ],
+            "filas": [
+              [
+                "Tu equipo",
+                "Tú",
+                "En tu disco"
+              ],
+              [
+                "Navegador",
+                "Quien hizo la página",
+                "Donde esté la página; en tu pantalla solo se ven"
+              ],
+              [
+                "Servidor de tu empresa",
+                "TI",
+                "En tu empresa"
+              ],
+              [
+                "Nube de un proveedor",
+                "El proveedor y tú, según el contrato",
+                "En su centro de datos: pregunta cuál"
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "animacion",
+          "titulo": "Abrir un informe de RR. HH., paso a paso",
+          "nodos": [
+            [
+              "Tu navegador",
+              "Tu mesa"
+            ],
+            [
+              "Servidor de tu empresa",
+              "El comedor"
+            ],
+            [
+              "Nube de un proveedor",
+              "El catering"
+            ]
+          ],
+          "pasos": [
+            [
+              0,
+              1,
+              "Petición: «dame el informe de rotación»",
+              "El navegador siempre empieza, como viste en 2.1."
+            ],
+            [
+              1,
+              2,
+              "El servidor pide a un servicio de la nube las cifras agregadas",
+              "Parte del trabajo se encarga fuera, a un proveedor."
+            ],
+            [
+              2,
+              1,
+              "La nube devuelve las cifras",
+              "Los datos viajan ahora de vuelta al servidor."
+            ],
+            [
+              1,
+              0,
+              "Respuesta: la página, y el navegador la pinta",
+              "En tu pantalla se ve el informe; los datos están en el servidor y en la nube, no en tu disco."
+            ]
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "elegir",
+            "p": "Abres desde tu pantalla un Excel guardado en SharePoint. ¿Dónde están los datos?",
+            "o": [
+              [
+                "En tu equipo, porque lo ves en tu pantalla",
+                false,
+                "Lo que ves no es lo que se guarda: tu pantalla solo lo enseña."
+              ],
+              [
+                "En la nube de tu proveedor de oficina, aunque lo veas en tu pantalla",
+                true,
+                "Los datos están donde se guardan, no donde los miras."
+              ],
+              [
+                "En ningún sitio hasta que lo descargas",
+                false,
+                "El archivo existe y se guarda en servidores aunque no lo descargues."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Los datos están donde se guardan",
+          "texto": [
+            "Esta es la regla que más te servirá: <em>los datos están donde se guardan</em>, no donde los miras ni donde se ejecuta el programa. Un script local puede leer un archivo de la nube; un informe en tu pantalla puede salir de un servidor lejano.",
+            "Por eso, ante cualquier herramienta, haces dos preguntas separadas: ¿dónde corre el programa? y ¿dónde quedan los datos? Casi todos los errores de seguridad nacen de mezclarlas."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "detectar",
+            "p": "Un compañero dibuja el mapa de una herramienta. ¿Qué línea mezcla dónde corre el programa con dónde están los datos?",
+            "lineas": [
+              "El informe lo calcula un servidor de TI cada lunes.",
+              "El archivo con las bajas está en una carpeta compartida de la empresa.",
+              "Los datos están en mi equipo porque veo el informe en mi pantalla.",
+              "La página dibuja el gráfico en la pestaña del navegador."
+            ],
+            "fallo": 2,
+            "porque": "Ver algo en pantalla no dice dónde se guarda: el informe puede venir de un servidor.",
+            "arreglo": "Separar las dos preguntas: el programa corre en el navegador y los datos están en el servidor."
+          }
+        },
+        {
+          "tipo": "video",
+          "youtube": "tK3fWxEiCsE",
+          "titulo": "¿Qué es un servidor, en realidad?",
+          "canal": "AWS Developers LATAM",
+          "idioma": "es",
+          "oficial": false,
+          "porque": "que un servidor es un ordenador como el tuyo, pensado para estar siempre encendido y atender a otros. Piensa en cuál de los cuatro sitios de esta lección sería cada ejemplo."
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "escenario",
+            "p": "Finanzas · Un analista ficticio quiere que su informe de cartera se actualice cada mañana sin que él lo lance. Hoy lo hace con un script en su portátil.",
+            "datos": [
+              [
+                "Hoy",
+                "Script en el portátil, lanzado a mano"
+              ],
+              [
+                "Quiere",
+                "Que corra cada mañana aunque el portátil esté apagado"
+              ],
+              [
+                "Datos",
+                "Cifras agregadas de la cartera, sin clientes"
+              ],
+              [
+                "Dudas",
+                "No sabe qué sitio elegir"
+              ]
+            ],
+            "o": [
+              [
+                "Dejar el portátil encendido por la noche",
+                false,
+                "Depende de un equipo personal que se apaga, se pierde o se va con la persona."
+              ],
+              [
+                "Pedir a TI que lo ejecute en un servidor de la empresa o en un servicio en la nube aprobado",
+                true,
+                "Un proceso que se repite necesita un sitio siempre encendido y con responsable."
+              ],
+              [
+                "Subirlo a la cuenta personal de un proveedor gratuito",
+                false,
+                "Saca datos de la empresa a un sitio sin contrato ni responsable."
+              ]
+            ],
+            "experto": "Lo que se repite solo no vive en un portátil: va a un sitio siempre encendido, con cuenta de servicio y un responsable."
+          }
+        }
+      ]
     },
     {
-      id: 's2', corto: 'Cómo se usa', minutos: 12,
-      recuerda: { h: 'donde',
-        p: 'Según 01.0, antes de pedirle algo a Claude hay que decidir dónde va lo que escribes. ¿Qué dos preguntas te ayudan a decidirlo?',
-        r: 'Cuánto vale la pena que persista y quién lo va a leer: no es lo mismo una duda puntual en el chat que una instrucción para un agente.' },
-      titulo: 'Dónde corre cada cosa cuando usas Claude y Power Automate',
-      pregunta: '¿Qué corre en tu equipo y qué en la nube en cada herramienta que usas?',
-      problema: 'La HRBP quiere ver el panel con Claude y Power Automate de por medio. Antes de proponer nada, tienes que saber dónde corre cada una de las herramientas que ya usas.',
-      idea: [
-        'Sin entrar en detalles de cada producto, hay una regla simple: <strong>el modelo de Claude siempre corre en la nube de Anthropic</strong>. Lo que cambia es <strong>dónde corre lo demás</strong>. En <strong>Claude.ai y Claude Enterprise</strong>, la conversación y el modelo están en la nube de Anthropic. En <strong>Claude Code</strong>, el programa corre en tu ordenador y lee tus archivos allí, pero para pensar envía a la nube lo que necesita (tus mensajes y el contexto que reúna). Con la <strong>API</strong> (la puerta para que tu propio programa hable con el modelo), tu programa corre donde tú lo pongas, y el modelo, en la nube.',
-        'La <strong>ejecución de código de Claude</strong> corre en un contenedor aislado de Anthropic, sin acceso a internet. Un <strong>artefacto</strong> es una pequeña aplicación o página que Claude crea; cuando llama a Claude, esa parte corre en la infraestructura de Anthropic y cada persona entra con su cuenta. Y <strong>Power Automate</strong> es un servicio de Microsoft: sus flujos en la nube corren en la nube de Microsoft y se disparan por un evento, un botón o una hora; los flujos de escritorio automatizan tareas en tu ordenador.',
-      ],
-      visual: { tipo: 'tabla', titulo: 'Dónde corre cada herramienta', ancho: 760, cab: ['Herramienta', 'Qué corre en tu equipo', 'Qué corre en la nube'], filas: [
-        ['Claude.ai / Claude Enterprise', 'Solo la pantalla (navegador o app)', 'Modelo y conversaciones, en Anthropic'],
-        ['Claude Code', 'El programa, tus archivos y los comandos que apruebas', 'El modelo; llega lo que se envía como contexto'],
-        ['Ejecución de código de Claude', 'Nada: tú subes y descargas archivos', 'Contenedor aislado de Anthropic'],
-        ['API (tu programa)', 'Tu programa, donde lo ejecutes', 'El modelo, en Anthropic'],
-      ] },
-      porDentro: [
-        'Claude Code merece un matiz porque se malinterpreta: <strong>corre en local</strong>, pero eso no significa que nada salga de tu equipo. Para obtener respuesta, envía por la red tus mensajes y el contexto que reúne (por ejemplo, el contenido de los archivos que lee); la documentación lo llama datos de prompts y salidas del modelo, cifrados en tránsito. En los planes comerciales (Team, Enterprise y API), Anthropic indica una conservación estándar de 30 días y no entrena con ese contenido salvo que la empresa lo ofrezca; hay una opción de cero retención para cuentas cualificadas de Enterprise, que no viene en el plan estándar. En tu disco, Claude Code guarda también las transcripciones de sesión en local, 30 días por defecto.',
-        'Dos precisiones más. La ejecución de código por API usa contenedores sin internet y los datos del contenedor se conservan hasta 30 días; la documentación indica que no es elegible para cero retención. Y Power Automate no es una sola cosa: un flujo en la nube corre en Microsoft; uno de escritorio, en un equipo con el agente instalado. <strong>Los nombres, las regiones y los plazos cambian</strong>: comprueba siempre la página oficial y la configuración de tu empresa, y apunta la fecha.',
-      ],
-      ejemplo: { tipo: 'resuelto',
-        titulo: 'Dónde corre cada pieza de un informe mensual de cartera',
-        situacion: 'Un analista de mercados ficticio prepara cada mes el informe de una cartera con datos de ejemplo. Quiere saber dónde corre cada paso antes de pedir permiso a TI.',
-        decisiones: [
-          ['¿Dónde está la exportación?', 'En una carpeta de la empresa en la nube (SharePoint u OneDrive): archivo CSV, solo lectura.'],
-          ['¿Dónde se calcula?', 'Un script de Python en su portátil, que lee el CSV sincronizado y escribe un Excel de resultados. Se ejecuta en local.'],
-          ['¿Dónde se redacta el comentario?', 'En Claude Enterprise: pega solo las cifras agregadas, nunca las posiciones por cliente. Corre en la nube de Anthropic.'],
-          ['¿Dónde se publica?', 'Un flujo en la nube de Power Automate guarda el informe en SharePoint y avisa al equipo. Corre en la nube de Microsoft.'],
-        ],
-        resultado: { nombre: 'Mapa del informe de cartera', donde: 'ambos',
-          texto: 'Exportación (CSV) → SharePoint de la empresa (nube de Microsoft)\nCálculo → script de Python en el portátil (local)\nComentario → Claude Enterprise, solo cifras agregadas (nube de Anthropic)\nPublicación → flujo en la nube de Power Automate + SharePoint (nube de Microsoft)\nDatos con cliente: nunca salen de SharePoint ni llegan a Claude.' },
-        clave: 'Cada paso tiene su lugar y su regla de datos. Lo que sale a la nube de un proveedor se decide, no se supone.' },
-      dilo: {
-        termino: 'Contexto enviado', en: 'prompt data / context sent to the model',
-        define: 'El texto, los archivos y los resultados de herramientas que tu programa o tu conversación mandan al modelo para que conteste; es lo que viaja a la nube aunque el programa corra en local.',
-        equipo: 'Aunque Claude Code corra en tu ordenador, lo que lee y escribes en el chat viaja a la nube para que el modelo conteste.',
-        tecnico: 'Los datos que entran en el contexto del modelo salen del equipo por TLS; el límite se controla con permisos de lectura, carpetas de trabajo y la política de retención del plan.',
-        direccion: 'Sabemos qué información sale de nuestros equipos al usar IA y bajo qué condiciones contractuales se trata.',
-      },
-      comprueba: [
-        { tipo: 'elegir', p: 'Un compañero dice: «Claude Code corre en mi portátil, así que mis archivos no salen de él». ¿Qué le contestas?',
-          o: [
-            ['Es correcto: si corre en local, nada sale', false, 'El programa es local, pero lo que lee y se incluye en el contexto se envía a la nube para que el modelo conteste.'],
-            ['El programa corre en tu equipo, pero lo que lee y escribes viaja a la nube de Anthropic como contexto; por eso se limita la carpeta y se evitan datos que no hacen falta', true, 'Es lo que dice la documentación: el programa es local, el modelo no.'],
-            ['Solo viaja si usas el chat de Claude.ai', false, 'Claude Code también envía los mensajes y el contexto al modelo.'],
-          ] },
-      ],
-      llevate: 'El modelo de Claude siempre está en la nube de Anthropic. Lo que cambia es dónde corre lo demás: en Claude Code, en tu equipo (pero envía contexto); en la ejecución de código, en un contenedor de Anthropic; en Power Automate, en la nube de Microsoft.',
+      "id": "l2",
+      "titulo": "Dónde corre cada pieza de Claude",
+      "minutos": 14,
+      "pantallas": [
+        {
+          "tipo": "idea",
+          "titulo": "El modelo siempre piensa en la nube",
+          "texto": [
+            "Hay una regla que no cambia: el <strong>modelo</strong> de Claude, el programa que «piensa» y escribe las respuestas, corre en la nube de Anthropic. Nunca en tu equipo. Lo que cambia entre herramientas es dónde corre todo lo demás.",
+            "En <strong>claude.ai</strong> todo está en la nube: tu navegador solo enseña la pantalla y la conversación vive en los servidores de Anthropic. Por eso lo que escribes allí sale de tu equipo."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "clasificar",
+            "p": "¿Dónde está cada cosa cuando usas claude.ai?",
+            "cajas": [
+              "Tu equipo",
+              "La nube de Anthropic"
+            ],
+            "items": [
+              [
+                "La pantalla de la conversación que ves",
+                0,
+                "Es solo la pantalla de tu navegador."
+              ],
+              [
+                "El modelo que redacta la respuesta",
+                1,
+                "El modelo corre siempre en la nube de Anthropic."
+              ],
+              [
+                "Un script de Python tuyo",
+                0,
+                "Corre donde tú lo lances: en tu equipo."
+              ],
+              [
+                "La conversación guardada",
+                1,
+                "Vive en los servidores de Anthropic."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Un artefacto",
+          "texto": [
+            "Un <strong>artefacto</strong> (<em>artifact</em>) es una pequeña página o aplicación que Claude crea y te enseña al lado del chat. La ves en tu navegador. Cuando esa página llama a Claude, esa parte corre en la infraestructura de Anthropic y cada persona entra con su cuenta.",
+            "Un artefacto puede guardar datos entre sesiones, personales o compartidos. Antes de escribir algo sensible, comprueba si usa almacenamiento compartido: ahí lo verían otras personas."
+          ]
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Claude Code: corre aquí, piensa allí",
+          "texto": [
+            "<strong>Claude Code</strong> es la versión de Claude que trabaja sobre los archivos de una carpeta de tu equipo; se estudia en el bloque 5. El programa corre en tu ordenador y lee tus archivos allí. Pero para pensar envía por la red tus mensajes y lo que ha leído al modelo de la nube.",
+            "Por eso «corre en local» no significa «nada sale». Sale lo que escribes y lo que lee, cifrado en el trayecto. Además, las transcripciones de cada sesión se guardan también en tu disco, 30 días por defecto."
+          ]
+        },
+        {
+          "tipo": "animacion",
+          "titulo": "Claude Code, paso a paso",
+          "nodos": [
+            [
+              "Tú",
+              "En tu equipo"
+            ],
+            [
+              "Claude Code",
+              "Programa en tu equipo"
+            ],
+            [
+              "Modelo",
+              "Nube de Anthropic"
+            ]
+          ],
+          "pasos": [
+            [
+              0,
+              1,
+              "Pides: «resume este CSV de ejemplo»",
+              "Escribes en tu equipo; todavía no ha salido nada."
+            ],
+            [
+              1,
+              2,
+              "Envía tu mensaje y el contenido del archivo que ha leído",
+              "Aquí está el cruce: lo que Claude lee viaja por internet, cifrado."
+            ],
+            [
+              2,
+              1,
+              "El modelo devuelve su respuesta y lo que propone hacer",
+              "La nube piensa, pero no toca tus archivos."
+            ],
+            [
+              1,
+              0,
+              "Te pide permiso antes de cambiar o ejecutar algo",
+              "La acción ocurre en tu equipo y tú la apruebas."
+            ]
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "elegir",
+            "p": "Un compañero dice: «Claude Code corre en mi portátil, así que mis archivos no salen de él». ¿Qué le contestas?",
+            "o": [
+              [
+                "Es correcto: si corre en local, nada sale",
+                false,
+                "El programa es local, pero lo que lee y escribes viaja al modelo en la nube."
+              ],
+              [
+                "Solo sale lo que escribes en el chat, no lo que lee",
+                false,
+                "También sale el contenido de los archivos que lee: viaja al modelo para que pueda responder."
+              ],
+              [
+                "El programa corre en tu equipo, pero lo que escribes y lo que lee viaja al modelo; por eso se limita la carpeta y se evitan datos que no hacen falta",
+                true,
+                "Es lo que dice la documentación oficial de Claude Code."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Un script tuyo y una app desplegada",
+          "texto": [
+            "Un script que lanzas tú corre en tu equipo; si llama a la API (2.3), el texto viaja al modelo en la nube. Una <strong>app desplegada</strong> (<em>deployed app</em>) es una herramienta que alguien dejó funcionando en un servidor o en la nube para que otros la abran con un enlace.",
+            "Una app desplegada corre donde la hayan desplegado, nunca en tu equipo. Si usa Claude por dentro, el modelo sigue en la nube de Anthropic."
+          ],
+          "visual": {
+            "tipo": "tabla",
+            "cab": [
+              "Pieza",
+              "Qué corre en tu equipo",
+              "Qué corre fuera"
+            ],
+            "filas": [
+              [
+                "claude.ai",
+                "La pantalla",
+                "Modelo y conversación"
+              ],
+              [
+                "Claude Code",
+                "El programa y tus archivos",
+                "El modelo, con lo que le envías"
+              ],
+              [
+                "Script con la API",
+                "Tu script",
+                "El modelo"
+              ],
+              [
+                "App desplegada",
+                "Solo la pantalla",
+                "La app, en su servidor o nube"
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "detectar",
+            "p": "Un mapa de piezas tiene una línea falsa. ¿Cuál?",
+            "lineas": [
+              "claude.ai: el modelo y la conversación están en la nube de Anthropic.",
+              "Claude Code: el programa corre en tu equipo y el modelo en la nube.",
+              "Script con la API: todo corre en tu equipo, incluido el modelo.",
+              "App desplegada: corre en el servidor o la nube donde la dejaron."
+            ],
+            "fallo": 2,
+            "porque": "El modelo nunca corre en tu equipo: solo tu script lo hace.",
+            "arreglo": "Tu script corre en tu equipo y el modelo, en la nube de Anthropic."
+          }
+        },
+        {
+          "tipo": "prompt",
+          "titulo": "Pedir un mapa de dónde corre cada pieza",
+          "donde": "chat",
+          "situacion": "Una herramienta ficticia de RR. HH. calcula cada mes la rotación con una exportación y la publica en un informe. Quieres un borrador del mapa antes de hablar con TI. No pegas datos: solo describes las piezas.",
+          "piezas": [
+            [
+              "Eres un arquitecto de soluciones que prepara una propuesta para TI de una empresa. Explícalo para alguien que empieza de cero.",
+              "Fija el papel y el nivel para que no uses siglas sin explicar.",
+              "Recibes un esquema con términos que no conoces."
+            ],
+            [
+              "SITUACIÓN: herramienta de RR. HH. que cada mes toma una exportación (CSV), calcula la rotación por área con un script y publica un informe para los responsables. Los datos de esta fase son inventados.",
+              "Le da el flujo real sin ningún dato personal.",
+              "Obtienes un ejemplo genérico que no encaja con tu caso."
+            ],
+            [
+              "TAREA: haz una tabla con estas columnas: pieza, dónde corre (mi equipo, navegador, servidor de la empresa, nube de un proveedor), qué datos ve y si son individuales o agregados.",
+              "Separa «dónde corre» de «qué datos ve», la mezcla que viste en la lección 1.",
+              "Un texto mezclado donde no se distingue qué corre y qué se guarda."
+            ],
+            [
+              "LÍMITES: marca «por confirmar» todo lo que no te haya dicho (región, plazos, permisos). No supongas nada de mi empresa.",
+              "Frena las suposiciones sobre un entorno que Claude no conoce.",
+              "Rellena huecos con datos inventados que parecen hechos."
+            ],
+            [
+              "VERIFICACIÓN: termina con tres comprobaciones que haré yo contra la documentación oficial y la configuración de mi empresa.",
+              "Convierte el borrador en algo que se puede contrastar.",
+              "Das por bueno un mapa que nadie ha comprobado."
+            ]
+          ],
+          "descartado": [
+            [
+              "«¿Dónde se ejecuta mi herramienta?»",
+              "Sin el flujo, Claude no puede decir nada útil de tu caso."
+            ],
+            [
+              "Pegar la exportación real para que la analice",
+              "No hace falta para hacer el mapa y expone datos de personas."
+            ]
+          ],
+          "verifica": [
+            "Cada fila separa dónde corre de qué datos ve.",
+            "Lo que Claude no sabe aparece como «por confirmar».",
+            "Las tres comprobaciones finales se pueden hacer de verdad.",
+            "No has pegado ningún dato personal."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "escenario",
+            "p": "RR. HH. · Una compañera quiere probar Claude Code sobre la carpeta donde guarda sus exportaciones de ausencias con nombre y apellidos.",
+            "datos": [
+              [
+                "Herramienta",
+                "Claude Code en su portátil de trabajo"
+              ],
+              [
+                "Carpeta",
+                "Exportaciones reales y una carpeta de pruebas inventadas"
+              ],
+              [
+                "Plan",
+                "El que tiene aprobado la empresa"
+              ],
+              [
+                "Duda",
+                "¿Dónde lo abro?"
+              ]
+            ],
+            "o": [
+              [
+                "Abrirlo en la carpeta de exportaciones reales para que lo vea todo",
+                false,
+                "Todo lo que lea se envía al modelo para que responda; es más de lo necesario."
+              ],
+              [
+                "Abrirlo en la carpeta de pruebas inventadas y confirmar con TI las condiciones de datos del plan",
+                true,
+                "Limita lo que puede leer y confirma el trato de los datos."
+              ],
+              [
+                "Usar claude.ai gratis para no usar el portátil",
+                false,
+                "Otro plan tiene otras condiciones; no mejora el problema."
+              ]
+            ],
+            "experto": "Un programa local no es una burbuja: lo que lee viaja. Limito la carpeta y confirmo el plan."
+          }
+        }
+      ]
     },
     {
-      id: 's3', corto: 'Nivel profesional', minutos: 16,
-      recuerda: { h: 'verificar',
-        p: 'Según 01.5, ¿cómo decides cuánto verificar lo que te da Claude?',
-        r: 'Según el riesgo: lo que tiene dinero, personas o consecuencias legales se comprueba contra la fuente; lo trivial, por encima.' },
-      titulo: 'RR. HH.: «¿dónde vive este panel?», contestado con un esquema',
-      pregunta: '¿Qué preguntas hace seguridad por cada lugar y cómo se dibuja la respuesta?',
-      problema: 'La HRBP quiere un panel de rotación que se actualice solo. Hay que contestarle con un esquema que seguridad, TI y dirección entiendan y puedan aprobar.',
-      idea: [
-        'Por cada lugar donde corre algo o se guarda algo, seguridad hace cuatro preguntas: <strong>¿dónde se guardan los datos?</strong> (país o región y proveedor), <strong>¿quién accede?</strong> (personas, cuentas de servicio, el proveedor), <strong>¿cuánto tiempo se conservan?</strong> y <strong>¿qué pasa con ellos al terminar?</strong> Ahí entra la <strong>residencia de datos</strong>: el lugar físico y legal donde están. Después vienen dos criterios prácticos: <strong>latencia</strong> (lo que tarda en responder: un servidor lejano o un modelo grande tardan más) y <strong>coste</strong> (local suele ser gratis pero lo mantienes tú; la nube cobra por uso).',
-        'Cuando los datos son <strong>personales</strong> (nombre, ID de empleado, salario, ausencias, salud), todo se endurece: base jurídica y finalidad, minimizar (enviar solo lo imprescindible, mejor agregado o seudonimizado), consultar al delegado de protección de datos y no sacar nada a un sitio sin contrato. El <strong>esquema de «dónde está cada cosa»</strong> reúne todo: cajas por lugar, flechas de datos, qué datos viajan y quién es el responsable de cada caja.',
-      ],
-      porDentro: [
-        'En un esquema de propuesta, cada caja lleva cuatro datos: qué pieza es, dónde corre (tu equipo, servidor de TI, nube de Microsoft, nube de Anthropic), qué datos tiene o recibe, y quién responde de ella. Cada flecha lleva el tipo de dato (agregado o individual) y si va cifrada. Si no puedes rellenar una casilla, es una pregunta abierta para TI o para el proveedor, no una suposición. Así la respuesta a «¿dónde vive esto?» es una hoja, no un debate.',
-        'Dos trampas habituales: llamar «local» a algo que se sincroniza con la nube sin darte cuenta (carpetas de OneDrive), y dar por hecho que un proveedor «en la UE» procesa todo en la UE. Se confirma con el contrato, la configuración del tenant y la documentación de cada proveedor.',
-      ],
-      recorrido: {
-        titulo: 'El panel de rotación, desde el esquema hasta la propuesta',
-        situacion: 'Empresa ficticia con 3.000 empleados. Datos inventados. La exportación mensual del sistema de RR. HH. se transforma con un script y se publica en un informe de Power BI.',
-        pasos: [
-          ['Tú', 'Preguntas previas a TI y a seguridad (antes de dibujar)',
-            '1. ¿La exportación del sistema de RR. HH. se puede automatizar o la pide una persona cada mes? ¿A qué carpeta va?\n2. ¿Dónde se ejecutan los scripts aprobados: portátil, servidor de TI o nube de Microsoft?\n3. ¿Power BI está en nuestro tenant y en qué región?\n4. ¿Hay datos individuales en el panel o solo agregados por área y mes?\n5. ¿Quién puede ver cada área del panel?',
-            'Las respuestas decidirán el esquema. Lo que no se sabe, queda como pregunta abierta.'],
-          ['Tú', 'El prompt para que Claude prepare el esquema (Claude Enterprise)',
-            'Eres un arquitecto de soluciones que prepara una propuesta para seguridad y TI de una empresa.\n\nCONTEXTO: panel mensual de rotación para una HRBP. Flujo previsto: exportación mensual del sistema de RR. HH. (CSV) → script de Python que calcula la rotación por área y mes → informe de Power BI para los responsables. Datos: inventados en esta fase; en producción serían datos de personas.\n\nTAREA: produce un esquema de «dónde está cada cosa» con una tabla de estas columnas: pieza, dónde se ejecuta (equipo, servidor de TI, nube de Microsoft, nube de Anthropic), dónde se guardan los datos, qué datos (individuales o agregados), quién accede, cuánto tiempo se conservan y quién es el responsable.\n\nFORMATO: una tabla y, debajo, una lista de «preguntas abiertas para TI» con todo lo que no puedas saber.\n\nLÍMITES: no supongas regiones, plazos ni permisos que no te haya dado; escribe «por confirmar». Propón la alternativa con menos datos personales (agregar antes de salir del sistema de origen).\n\nVERIFICACIÓN: al final, añade tres comprobaciones que haré yo (por ejemplo: región del tenant, retención del plan, permisos del informe).',
-            'Rol, contexto, tarea, formato, límites («por confirmar») y verificación. Claude prepara el borrador; lo que se sabe de la empresa lo ponen las personas.'],
-          ['Claude', 'Salida de ejemplo (borrador)',
-            'PIEZA · DÓNDE SE EJECUTA · DATOS · ACCESO · CONSERVACIÓN · RESPONSABLE\nExportación del sistema de RR. HH. · sistema de origen · individuales · TI y People Analytics · según política · TI\nScript de Python · servidor de TI aprobado (por confirmar) · individuales de entrada, agregados de salida · cuenta de servicio · no guardar copia local · People Analytics\nAlmacén de agregados · nube de Microsoft (región por confirmar) · agregados por área y mes · People Analytics · 24 meses (por confirmar) · TI\nInforme de Power BI · nube de Microsoft · solo agregados (áreas con 10+ personas) · HRBP y responsables · según permisos · People Analytics\nPREGUNTAS ABIERTAS PARA TI: región del tenant, retención de la exportación, quién ejecuta el script, regla de mínimo de personas.',
-            'Lo que no sabe, lo deja «por confirmar»: eso es lo que revisa una persona.'],
-          ['Tú', 'Decisión y revisión',
-            '- El script corre en el servidor de TI con cuenta de servicio, no en portátiles.\n- El informe publica solo agregados; las áreas con menos de 10 personas se agrupan.\n- Claude no recibe datos individuales: solo se le pide el esquema y, si hace falta, ayuda con el código sobre datos inventados.\n- Se pregunta a TI y al delegado de protección de datos antes de pasar a producción.',
-            'Minimizar y agregar antes de que el dato salga de su sitio. Lo demás se resuelve con TI.'],
-          ['Tú', 'El esquema que entra en la propuesta',
-            'Sistema de RR. HH. (origen) → Exportación mensual → Servidor de TI (script, cuenta de servicio) → Almacén de agregados (nube de Microsoft) → Informe de Power BI (nube de Microsoft) → Responsables de área.\nEn cada flecha: tipo de dato y cifrado en tránsito. En cada caja: región, acceso, retención y responsable.\nClaude (nube de Anthropic): solo ayuda a diseñar, sin datos reales.',
-            'Una hoja para seguridad, otra explicación de tres frases para dirección.'],
-        ],
-        clave: 'Primero las preguntas a TI; después el esquema con un lugar, un acceso, una retención y un responsable por caja; y la IA recibe solo lo mínimo.',
-      },
-      dilo: {
-        termino: 'Esquema de ubicación de datos', en: 'data flow diagram',
-        define: 'Dibujo que muestra cada pieza de una solución, dónde se ejecuta, qué datos recibe y guarda, quién accede y quién responde de ella.',
-        equipo: 'Esta es la hoja con cada pieza, dónde corre y dónde quedan los datos; lo que no sabemos está marcado como pregunta abierta.',
-        tecnico: 'Diagrama de flujo de datos con cada componente, su entorno de ejecución, región, categoría de dato (individual o agregado), controles de acceso, retención y propietario.',
-        direccion: 'Sabemos dónde vive cada pieza y dónde quedan los datos de las personas; la propuesta se puede auditar.',
-      },
-      comprueba: [
-        { tipo: 'escenario', p: 'Escenario · Educación. Un centro quiere que Claude resuma encuestas de satisfacción del alumnado. Contienen comentarios libres con nombres de profesores y alumnos.',
-          datos: [
-            ['Datos', 'Comentarios libres con nombres y a veces datos de salud'],
-            ['Plataforma', 'Claude Enterprise aprobado por el centro'],
-            ['Volumen', '2.500 respuestas al curso'],
-            ['Riesgo', 'Datos personales de menores'],
+      "id": "l3",
+      "titulo": "Qué sale de tu equipo y a quién",
+      "minutos": 15,
+      "pantallas": [
+        {
+          "tipo": "idea",
+          "titulo": "Lo que viaja se llama contexto",
+          "texto": [
+            "Cada vez que Claude contesta, recibe tu mensaje y todo lo que adjuntas o lo que Claude Code ha leído. Ese material es el <strong>contexto</strong> (<em>context</em>): lo que el modelo ve para responder.",
+            "La pregunta de seguridad es siempre la misma: ¿qué entra en el contexto y quién lo recibe? Lo que no entra, no sale. Por eso lo primero que haces es decidir qué pegas, no cómo lo proteges después."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "elegir",
+            "p": "Vas a pedir a Claude un resumen de la rotación. ¿Qué es lo mejor para el contexto?",
+            "o": [
+              [
+                "La tabla de rotación por área y mes, sin nombres",
+                true,
+                "Lleva lo que hace falta y nada que identifique a personas."
+              ],
+              [
+                "La exportación completa, por si acaso",
+                false,
+                "«Por si acaso» mete datos que no hacen falta y expone a personas."
+              ],
+              [
+                "Solo los nombres de quienes se han ido",
+                false,
+                "Es lo más sensible y no sirve para calcular una rotación."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Cuatro preguntas por cada pieza",
+          "texto": [
+            "Seguridad hace cuatro preguntas por cada sitio donde algo corre o se guarda: ¿dónde se guardan los datos?, ¿quién accede?, ¿cuánto tiempo se conservan? y ¿quién es el responsable de esa pieza?",
+            "El dónde se llama <strong>residencia de datos</strong> (<em>data residency</em>): el lugar físico y legal donde están. El cuánto tiempo se llama <strong>retención</strong> (<em>retention</em>). Si no sabes una respuesta, no la inventes: queda como «por confirmar»."
+          ]
+        },
+        {
+          "tipo": "desglose",
+          "titulo": "Una fila del esquema «dónde está cada cosa»",
+          "intro": "Dato inventado, estructura real. Al unir los seis fragmentos sale la fila completa de una pieza.",
+          "partes": [
+            [
+              "Informe de rotación · ",
+              "Pieza",
+              "Qué es: una página con la rotación por área y mes."
+            ],
+            [
+              "servidor de TI · ",
+              "Dónde corre",
+              "En un servidor que mantiene tu empresa."
+            ],
+            [
+              "agregados por área y mes · ",
+              "Qué datos",
+              "Cifras por grupo, sin una fila por persona."
+            ],
+            [
+              "responsables de área · ",
+              "Quién accede",
+              "Solo quienes tienen permiso."
+            ],
+            [
+              "24 meses (por confirmar) · ",
+              "Retención",
+              "Cuánto se conserva; aún por confirmar con TI."
+            ],
+            [
+              "People Analytics",
+              "Responsable",
+              "El equipo que responde de esta pieza."
+            ]
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "clasificar",
+            "p": "¿Qué puede entrar en el contexto con cuidado y qué necesita aprobación expresa?",
+            "cajas": [
+              "Agregados: con cuidado",
+              "Personales: solo con aprobación"
+            ],
+            "items": [
+              [
+                "Rotación por área y mes, grupos de 10 o más personas",
+                0,
+                "Son cifras de grupo; el umbral protege a las personas."
+              ],
+              [
+                "Lista de personas con su salario",
+                1,
+                "Datos de personas, y además sensibles."
+              ],
+              [
+                "Total de altas por trimestre en toda la empresa",
+                0,
+                "Es un agregado global."
+              ],
+              [
+                "Comentarios libres de una encuesta con nombres",
+                1,
+                "El texto libre puede identificar a personas."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Con datos de personas todo se endurece",
+          "texto": [
+            "Los <strong>datos personales</strong> (<em>personal data</em>) son los que permiten saber de quién se habla: nombre, ID de empleado, salario, ausencias, salud. Para ellos, antes de enviar nada, haces tres cosas: ¿hace falta?, ¿puedo <strong>agregar</strong> antes de que salga?, ¿mi empresa lo ha aprobado?",
+            "Agregar es publicar totales por grupo, con un mínimo de personas por grupo. Y, si dudas, consultas al delegado de protección de datos antes de pasar a producción. Pruebas con datos inventados primero."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "escenario",
+            "p": "Educación · Un centro quiere que Claude resuma las encuestas de satisfacción del alumnado. Hay comentarios libres con nombres de profesores y alumnos.",
+            "datos": [
+              [
+                "Datos",
+                "Comentarios libres con nombres y a veces datos de salud"
+              ],
+              [
+                "Plataforma",
+                "Claude Enterprise aprobado por el centro"
+              ],
+              [
+                "Volumen",
+                "2.500 respuestas"
+              ],
+              [
+                "Riesgo",
+                "Datos personales de menores"
+              ]
+            ],
+            "o": [
+              [
+                "Pegar todas las respuestas tal cual",
+                false,
+                "Envía datos de menores sin minimizar ni consultar a nadie."
+              ],
+              [
+                "No usar IA nunca con encuestas",
+                false,
+                "Es posible con los controles adecuados; descartarlo pierde un caso útil."
+              ],
+              [
+                "Quitar o sustituir los nombres, resumir por temas y consultar al delegado de protección de datos",
+                true,
+                "Minimiza antes de salir y deja registro de dónde quedan los datos."
+              ]
+            ],
+            "experto": "Lo primero es dónde quedan los datos de menores. Si salen, salen minimizados y aprobados."
+          }
+        },
+        {
+          "tipo": "prompt",
+          "titulo": "Preparar las preguntas para TI y protección de datos",
+          "donde": "chat",
+          "situacion": "Quieres llevar a la intranet un panel de rotación para los responsables de área. Antes de la reunión, necesitas una lista de preguntas que TI y protección de datos puedan contestar. Sin datos reales.",
+          "piezas": [
+            [
+              "Actúa como asesor de proyectos que prepara una reunión con TI y con protección de datos. Usa lenguaje claro, sin siglas sin explicar.",
+              "Fija el papel y evita jerga innecesaria.",
+              "Una lista técnica que no sabes a quién pedirle."
+            ],
+            [
+              "CONTEXTO: panel mensual de rotación por área para los responsables de área. Flujo: exportación del sistema de RR. HH. → script que agrega → página en la intranet. En producción serían datos de personas.",
+              "Le da el flujo y avisa de que lo real es sensible.",
+              "Preguntas genéricas de seguridad, no de tu panel."
+            ],
+            [
+              "TAREA: escribe las preguntas en dos listas, una para TI y otra para protección de datos. Cada pregunta, con una frase de por qué se hace.",
+              "Separa quién responde qué y explica el motivo.",
+              "Una lista mezclada en la que no se sabe quién debe contestar."
+            ],
+            [
+              "FORMATO: máximo diez preguntas por lista, ordenadas de más a menos importante; marca con [BLOQUEANTE] las que impiden avanzar si no se responden.",
+              "Prioriza para que la reunión no se pierda en detalles.",
+              "Treinta preguntas sin orden y nadie las contesta."
+            ],
+            [
+              "LÍMITES: no respondas tú por mi empresa ni supongas regiones, plazos o permisos.",
+              "Las respuestas son de TI, no de Claude.",
+              "Rellena huecos con suposiciones que parecen hechos."
+            ],
+            [
+              "VERIFICACIÓN: añade tres comprobaciones que haré yo contra la documentación oficial de los servicios implicados.",
+              "Te deja una forma de contrastar lo que te cuente TI.",
+              "Das por buena una lista sin fuentes."
+            ]
           ],
-          o: [
-            ['Pegar todas las respuestas tal cual en Claude Enterprise', false, 'Envía datos personales de menores sin minimizar ni consultar al delegado de protección de datos.'],
-            ['Quitar o sustituir los nombres antes, resumir por temas, y consultar al delegado de protección de datos; el informe publica solo temas agregados', true, 'Minimiza antes de salir del origen y documenta dónde quedan los datos.'],
-            ['No usar IA nunca con encuestas', false, 'Es posible con seudonimización y los controles adecuados; descartarlo pierde un caso útil.'],
+          "descartado": [
+            [
+              "«¿Es seguro publicar mi panel?»",
+              "Claude no conoce tu empresa: solo puede dar ideas y no una aprobación."
+            ],
+            [
+              "Pegar la exportación para que Claude vea si hay datos personales",
+              "Es justo lo que quieres evitar: enviar datos reales."
+            ]
           ],
-          experto: 'Lo primero es dónde quedan los datos de menores. Si tengo que enviarlos a un proveedor, los minimizo antes y lo apruebo con quien corresponda.' },
-        { tipo: 'auditar', p: 'Esquema propuesto por un compañero para el panel de rotación. Hay tres fallos.',
-          lineas: [
-            'Script en el portátil personal de la analista.',
-            'Exportación en una carpeta de OneDrive personal «porque es más cómodo».',
-            'Informe de Power BI con la lista de personas que se han ido, con su nombre.',
-            'Claude Enterprise para redactar el comentario con las cifras agregadas.',
-            'Responsable de cada pieza anotado en el esquema.',
+          "verifica": [
+            "Cada pregunta dice a quién se hace y por qué.",
+            "Las preguntas bloqueantes están marcadas.",
+            "Nada en la lista da por hecha una región, un plazo o un permiso.",
+            "No hay datos personales en lo que has pegado."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "auditar",
+            "p": "Un compañero contesta así a seguridad sobre su herramienta. Hay tres fallos.",
+            "lineas": [
+              "«Corre en la nube, así que está en Europa».",
+              "«Los datos no se guardan en ningún sitio, solo pasan».",
+              "«Responsable: el equipo de People Analytics».",
+              "«Retención: por confirmar con TI».",
+              "«Es seguro porque va en un contenedor aislado»."
+            ],
+            "fallos": [
+              [
+                0,
+                "«La nube» no es una región: hay que decir proveedor y región.",
+                "Indicar proveedor y región de cada pieza, comprobadas en la documentación y el contrato."
+              ],
+              [
+                1,
+                "Los datos siempre quedan en algún sitio: registros, historial, copias.",
+                "Listar dónde quedan y por cuánto tiempo."
+              ],
+              [
+                4,
+                "Un contenedor aísla el programa; no decide qué datos entran ni quién accede.",
+                "Controlar los datos de entrada y los accesos; el contenedor es una capa más."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "profesional",
+          "titulo": "Así lo hacen los profesionales: leer qué guarda la herramienta",
+          "texto": [
+            "Antes de usar una herramienta con datos, un arquitecto lee cómo trata los datos su documentación oficial. La de Claude Code indica que corre en local, que envía por la red los mensajes y las salidas del modelo, y que cada plan tiene su política de conservación.",
+            "Anota la fecha de lo que lees: nombres, plazos y planes cambian. Y lo contrasta con la configuración de su empresa, que puede ser distinta de la estándar."
           ],
-          fallos: [
-            [0, 'Un portátil personal queda fuera del gobierno de la empresa: si la persona se va, el panel desaparece.', 'Script en un servidor de TI con cuenta de servicio.'],
-            [1, 'Datos de personas en una nube personal.', 'Carpeta de la empresa con permisos y retención definidos.'],
-            [2, 'Datos individuales en un informe que ven muchos.', 'Solo agregados, con un mínimo de personas por grupo.'],
-          ] },
-        { tipo: 'mejorar', p: 'Mejora este prompt para que Claude te dibuje un esquema de ubicación de datos.',
-          original: 'Dibújame dónde va todo en mi proyecto de datos de empleados.',
-          modelo: 'Eres un arquitecto de soluciones que prepara una propuesta para seguridad y TI.\nCONTEXTO: [flujo: exportación del sistema de RR. HH. → script → informe]. Datos: [inventados / agregados / individuales].\nTAREA: una tabla con pieza, dónde se ejecuta, dónde se guardan los datos, qué datos, quién accede, conservación y responsable.\nLÍMITES: no supongas regiones ni plazos; «por confirmar». Propón la alternativa con menos datos personales.\nFORMATO: tabla y lista de preguntas abiertas para TI.\nVERIFICACIÓN: tres comprobaciones que haré yo.',
-          mira: [
-            'Quién es y para quién prepara el esquema.',
-            'El flujo con las piezas y el tipo de datos.',
-            'Qué columnas lleva la tabla.',
-            'Lo que no sabe, como «por confirmar», y una verificación final.',
-          ] },
-      ],
-      llevate: 'Por cada lugar: dónde se guardan los datos, quién accede, cuánto tiempo y en qué región. Con datos personales, minimizar y agregar antes de que salgan de su sitio. La respuesta a «¿dónde vive esto?» es un esquema con un responsable por caja.',
+          "fuente": {
+            "nombre": "Claude Code · Data usage",
+            "url": "https://code.claude.com/docs/en/data-usage",
+            "oficial": true
+          },
+          "aprende": [
+            "Un programa local sigue enviando contexto al modelo.",
+            "La conservación depende del plan: se mira en el plan de tu empresa, no en el estándar.",
+            "Una comprobación vale con su fecha."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "detectar",
+            "p": "Vas a pedir ayuda a Claude con un panel. ¿Qué línea del mensaje es un riesgo?",
+            "lineas": [
+              "Flujo: exportación → script → informe en la intranet.",
+              "Tabla de ejemplo con áreas y cifras inventadas.",
+              "Tres filas reales con nombre, área y motivo de baja «para ver el formato».",
+              "Pregunta: ¿qué debo preguntar a TI?"
+            ],
+            "fallo": 2,
+            "porque": "Son datos personales reales y no hacen falta para ver un formato.",
+            "arreglo": "Usar filas inventadas con el mismo formato."
+          }
+        }
+      ]
     },
+    {
+      "id": "l4",
+      "titulo": "Decidir dónde poner una herramienta interna",
+      "minutos": 13,
+      "pantallas": [
+        {
+          "tipo": "idea",
+          "titulo": "Cuatro sitios para una herramienta interna",
+          "texto": [
+            "Cuando una herramienta ya funciona, toca decidir dónde vive para que otros la usen. Hay cuatro caminos habituales: un artefacto compartido, una página en la intranet o en SharePoint, un servidor de tu empresa o la nube de un proveedor.",
+            "Cada uno cuesta distinto, necesita un mantenimiento distinto y tiene su propio riesgo. La regla de partida es sencilla: elige el sitio más sencillo que cumple lo que necesitas."
+          ],
+          "visual": {
+            "tipo": "tabla",
+            "cab": [
+              "Sitio",
+              "Esfuerzo para montarlo",
+              "Mantenimiento",
+              "Riesgo"
+            ],
+            "filas": [
+              [
+                "Artefacto compartido",
+                "Mínimo",
+                "Casi ninguno",
+                "Compartir datos sin querer"
+              ],
+              [
+                "Intranet o SharePoint",
+                "Bajo",
+                "Poco, lo hace TI",
+                "Permisos mal puestos"
+              ],
+              [
+                "Servidor de tu empresa",
+                "Medio",
+                "TI, con tiempo",
+                "Falta de actualizaciones"
+              ],
+              [
+                "Nube de un proveedor",
+                "Medio o alto",
+                "Tú y el proveedor",
+                "Costes y contrato"
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "clasificar",
+            "p": "¿Dónde pondrías cada herramienta?",
+            "cajas": [
+              "Artefacto compartido",
+              "Intranet o SharePoint",
+              "Servidor de tu empresa",
+              "Nube de un proveedor"
+            ],
+            "items": [
+              [
+                "Una calculadora de vacaciones para un equipo pequeño, sin datos personales",
+                0,
+                "Es una página sencilla; no hace falta montar nada."
+              ],
+              [
+                "Un informe de plantilla agregado, para los responsables de área",
+                1,
+                "Basta una página con permisos que TI ya gestiona."
+              ],
+              [
+                "Un proceso nocturno que lee la exportación del sistema de RR. HH.",
+                2,
+                "Necesita estar siempre encendido y cerca de los datos de la empresa."
+              ],
+              [
+                "Una app que usan cientos de clientes fuera de la empresa",
+                3,
+                "Necesita escala y acceso externo, que un proveedor da mejor."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "Coste, mantenimiento y riesgo",
+          "texto": [
+            "El <em>coste</em> no es solo dinero: es también las horas de quien lo mantiene. El <em>mantenimiento</em> es todo lo que hay que hacer después: actualizar, hacer copias de seguridad, vigilar fallos.",
+            "Cuanto más abajo de la lista, más trabajo propio. Un servidor alquilado «para tener control» te obliga a actualizarlo y a custodiar las copias. Si nadie tiene tiempo para eso, el control es solo una promesa."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "escenario",
+            "p": "RR. HH. · Un equipo propone montar el panel de rotación en un servidor alquilado a un proveedor pequeño, «para no depender de TI».",
+            "datos": [
+              [
+                "Datos",
+                "Agregados de rotación; para calcularlos, individuales"
+              ],
+              [
+                "Equipo",
+                "Sin personal de sistemas"
+              ],
+              [
+                "Alternativa",
+                "Intranet y servicios que TI ya ha aprobado"
+              ],
+              [
+                "Riesgo",
+                "Actualizaciones, copias y datos de personas fuera del control de la empresa"
+              ]
+            ],
+            "o": [
+              [
+                "Rechazar y quedarse en lo que TI ha aprobado, salvo razón concreta justificada con el esquema",
+                true,
+                "Menos piezas que mantener y un gobierno que ya existe."
+              ],
+              [
+                "Aceptar: un servidor propio da más control",
+                false,
+                "Más control es más responsabilidad; sin personal de sistemas, queda sin dueño."
+              ],
+              [
+                "Montarlo en el portátil de la analista y publicarlo por correo",
+                false,
+                "Sin servidor, sin gobierno y con datos por correo."
+              ]
+            ],
+            "experto": "Elijo el sitio más sencillo que cumple los requisitos y lo justifico con el esquema de dónde está cada cosa."
+          }
+        },
+        {
+          "tipo": "idea",
+          "titulo": "¿Y con un agente?",
+          "texto": [
+            "Un <strong>agente</strong> (<em>agent</em>) es una IA que, además de contestar, ejecuta pasos por su cuenta con herramientas. Un agente local, como Claude Code, corre en tu equipo: ve los archivos de la carpeta que le abras y envía al modelo lo que lee. Compensa para trabajar con tus archivos y con supervisión directa.",
+            "Un agente alojado en la nube de Anthropic, los llamados <em>Managed Agents</em>, corre fuera de tu equipo y puede trabajar sin que tengas el portátil abierto. Compensa para tareas largas o repetidas; ve solo lo que le des y su acceso hay que revisarlo con TI. Para una duda puntual, basta el chat. Cuesta más tokens y exige más supervisión."
+          ],
+          "visual": {
+            "tipo": "tabla",
+            "cab": [
+              "",
+              "Agente local",
+              "Agente en la nube"
+            ],
+            "filas": [
+              [
+                "Dónde corre",
+                "Tu equipo",
+                "La nube de Anthropic"
+              ],
+              [
+                "Qué ve",
+                "La carpeta que le abres",
+                "Lo que le des en su entorno"
+              ],
+              [
+                "Compensa para",
+                "Tus archivos, con supervisión",
+                "Tareas largas o repetidas"
+              ],
+              [
+                "Ojo con",
+                "Lo que lee viaja al modelo",
+                "Revisar su acceso con TI"
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "elegir",
+            "p": "Quieres que un agente prepare cada semana un resumen con cifras agregadas, sin que tengas el portátil abierto. ¿Qué eliges primero?",
+            "o": [
+              [
+                "Un agente local en tu portátil, que dejas encendido",
+                false,
+                "Depende de un equipo personal; si se apaga, el resumen no sale."
+              ],
+              [
+                "Un agente alojado en la nube, con acceso solo a las cifras agregadas y aprobado por TI",
+                true,
+                "Trabaja sin tu equipo y solo ve lo mínimo; el acceso se revisa antes."
+              ],
+              [
+                "El chat, copiando y pegando cada semana",
+                false,
+                "Sirve para una duda puntual, no para una tarea repetida."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "prompt",
+          "titulo": "Convertir un análisis local en una página para la intranet",
+          "donde": "agente",
+          "situacion": "Tienes en tu equipo un análisis de rotación en Python que genera una tabla agregada. Quieres que Claude Code construya una página HTML estática con esos datos agregados para que TI la publique en la intranet, y un manual para mantenerla.",
+          "piezas": [
+            [
+              "Eres un desarrollador web cuidadoso. Convierte mi análisis en una página HTML estática para la intranet. Parte solo de datos/rotacion-agregada.csv (columnas: area, mes, plantilla, bajas). Antes de escribir código, enséñame el plan en cinco líneas y espera mi visto bueno.",
+              "Fija el encargo, la entrada exacta y obliga a un plan antes de tocar archivos.",
+              "El agente empieza con supuestos propios y hay que deshacer lo que salga mal."
+            ],
+            [
+              "STACK: solo HTML, CSS y JavaScript sin frameworks. Nada de recursos externos: ni librerías desde internet, ni fuentes web, ni analítica. Debe funcionar abriendo index.html.",
+              "Una página sin recursos externos no envía datos fuera y TI la revisa fácil.",
+              "Aparecen librerías cargadas de internet que nadie controla."
+            ],
+            [
+              "PRIVACIDAD: muestra solo datos agregados. Si un grupo tiene menos de 10 personas, escribe «dato no disponible». Si el CSV trae columnas que identifiquen a alguien (id, nombre, fecha de nacimiento, salario), detente y avísame.",
+              "El umbral evita deducir personas; la parada evita que entren datos que no deben.",
+              "La página sale con un detalle que permite saber de quién se habla."
+            ],
+            [
+              "ENTREGA: index.html, estilos.css, app.js y MANTENIMIENTO.md con: qué hace, cómo se actualiza el CSV, quién lo revisa, qué no tocar y qué preguntar a TI antes de publicar.",
+              "Quien herede la página en seis meses podrá mantenerla sin llamarte.",
+              "La página funciona hoy y nadie sabe tocarla mañana."
+            ],
+            [
+              "VERIFICACIÓN: abre la página y confirma que la consola no muestra errores; busca en todos los archivos las columnas prohibidas; prueba un grupo de menos de 10 y enséñame el resultado. No instales nada ni salgas de esta carpeta. No publiques nada: lo hacen TI y protección de datos.",
+              "Convierte «creo que está bien» en comprobaciones repetibles y deja la publicación en manos de personas.",
+              "Recibes un «ya está» sin pruebas, o el agente publica por su cuenta."
+            ]
+          ],
+          "descartado": [
+            [
+              "«Hazme una página bonita con los datos de rotación»",
+              "No dice qué datos, qué stack ni qué límites: el agente decide por ti, incluida la privacidad."
+            ],
+            [
+              "Pedir que la publique él en una web pública",
+              "Dónde se publica lo deciden personas, con TI y protección de datos."
+            ]
+          ],
+          "verifica": [
+            "La consola del navegador no muestra errores al abrir la página.",
+            "Una búsqueda de las columnas prohibidas no devuelve nada.",
+            "Un grupo de menos de 10 personas muestra «dato no disponible».",
+            "MANTENIMIENTO.md explica cómo actualizar los datos y qué no tocar.",
+            "Nadie ha publicado nada: lo siguiente es la revisión de TI y protección de datos."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "auditar",
+            "p": "Un compañero escribe este encargo para el agente. Tiene tres fallos.",
+            "lineas": [
+              "Crea una página con la rotación: una fila por empleado con nombre, área y motivo de baja.",
+              "Usa el framework que prefieras y carga los gráficos desde una librería externa.",
+              "Que se vea bien en el móvil.",
+              "Cuando termines, súbela tú a una web pública gratuita y pásame el enlace."
+            ],
+            "fallos": [
+              [
+                0,
+                "Datos personales fila a fila en una página: no debe existir fuera de un entorno controlado.",
+                "Pedir datos agregados con umbral mínimo y sin columnas identificativas."
+              ],
+              [
+                1,
+                "Un framework y recursos externos añaden piezas sin revisar y envían tráfico a terceros.",
+                "Pedir HTML, CSS y JavaScript sin frameworks ni recursos externos."
+              ],
+              [
+                3,
+                "Publicar en una web pública es una decisión de personas.",
+                "El agente entrega los archivos; TI y protección de datos deciden dónde van."
+              ]
+            ]
+          }
+        },
+        {
+          "tipo": "profesional",
+          "titulo": "Así lo hacen los profesionales: comprobar el almacenamiento antes de compartir",
+          "texto": [
+            "Antes de compartir un artefacto con un equipo, un profesional comprueba cómo guarda los datos. La ayuda oficial de Claude indica que un artefacto puede guardar datos entre sesiones, personales o compartidos, y recomienda comprobar si usa almacenamiento compartido antes de escribir algo sensible.",
+            "Es el mismo hábito que con cualquier herramienta: antes de compartir, mira qué guarda, quién lo ve y por cuánto tiempo."
+          ],
+          "fuente": {
+            "nombre": "Claude Help Center · What are artifacts and how do I use them?",
+            "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+            "oficial": true
+          },
+          "aprende": [
+            "Compartir es también compartir dónde se guardan los datos.",
+            "Un artefacto sirve para probar con el equipo, no para datos sensibles sin revisar.",
+            "Compruebas la ayuda oficial antes de decidir, no después."
+          ]
+        },
+        {
+          "tipo": "pregunta",
+          "pieza": {
+            "tipo": "ordenar",
+            "p": "Ordena los pasos para decidir dónde poner una herramienta interna.",
+            "pasos": [
+              [
+                "Dibujar el esquema: qué pieza corre dónde y qué datos ve",
+                "Sin mapa no se puede decidir."
+              ],
+              [
+                "Listar los requisitos reales: quién la usa, con qué frecuencia y qué datos",
+                "Los requisitos acotan los sitios posibles."
+              ],
+              [
+                "Elegir el sitio más sencillo que los cumple",
+                "Menos piezas, menos mantenimiento."
+              ],
+              [
+                "Llevar las preguntas a TI y a protección de datos",
+                "Ellos confirman lo que tú no sabes."
+              ],
+              [
+                "Anotar un responsable y cómo se mantiene",
+                "Sin dueño, la herramienta se queda huérfana."
+              ]
+            ]
+          }
+        }
+      ]
+    }
   ],
-
-  taller: {
-    intro: 'Dos escenarios, una auditoría de un esquema y un prompt que mejorar.',
-    comprueba: [
-      { tipo: 'escenario', p: 'Escenario 1 · Finanzas. Un analista quiere que Claude Code revise un modelo de valoración. La carpeta del proyecto contiene también un archivo con claves de acceso a una fuente de datos de mercado.',
-        datos: [
-          ['Herramienta', 'Claude Code en el portátil del analista'],
-          ['Carpeta', 'Modelo, datos de ejemplo y un archivo con claves'],
-          ['Política', 'Las claves no pueden salir de la empresa'],
-          ['Plan', 'Claude Enterprise de la empresa (planes comerciales)'],
+  "test": [
+    {
+      "tipo": "clasificar",
+      "p": "RR. HH. · ¿En qué sitio corre cada cosa?",
+      "cajas": [
+        "Tu equipo",
+        "Servidor de tu empresa",
+        "Nube de un proveedor"
+      ],
+      "items": [
+        [
+          "Un script que lanzas tú sobre un CSV de tu disco",
+          0,
+          "Corre en tu ordenador."
         ],
-        o: [
-          ['Dejarlo así: como Claude Code corre en local, no pasa nada', false, 'Lo que lee y se pone en el contexto viaja a la nube de Anthropic: las claves no deben estar donde pueda leerlas.'],
-          ['Sacar el archivo de claves de la carpeta de trabajo, trabajar solo con la carpeta del modelo y confirmar con TI las condiciones de retención del plan', true, 'Limita lo que puede leer y verifica dónde y cuánto tiempo se conserva lo enviado.'],
-          ['Cambiar a Claude.ai gratuito para no usar el equipo local', false, 'Un plan de consumo tiene otras condiciones de uso y retención; empeora el problema.'],
+        [
+          "El proceso nocturno que TI mantiene en su máquina",
+          1,
+          "Es un servidor de tu empresa."
         ],
-        experto: 'Un programa local no es una burbuja: lo que lee se envía como contexto. Limito la carpeta, quito lo sensible y confirmo la retención del plan.' },
-      { tipo: 'escenario', p: 'Escenario 2 · RR. HH. Un equipo propone montar el panel en un servidor propio alquilado a un proveedor pequeño, «para no depender de Microsoft».',
-        datos: [
-          ['Datos', 'Agregados de rotación y, para el cálculo, datos individuales'],
-          ['Equipo', 'Sin personal de sistemas'],
-          ['Alternativa', 'Power BI y Power Automate del tenant ya aprobado por TI'],
-          ['Riesgo', 'Seguridad, actualizaciones y copias de seguridad'],
+        [
+          "El modelo de Claude que escribe la respuesta",
+          2,
+          "Corre en la nube de Anthropic."
         ],
-        o: [
-          ['Aceptar: el servidor propio da más control', false, 'Más control es más responsabilidad: sin personal de sistemas, las actualizaciones y las copias quedan sin dueño.'],
-          ['Rechazar y quedarse en el entorno aprobado por TI (SaaS / PaaS) salvo que haya una razón concreta, con el esquema de ubicación de datos', true, 'Menos piezas que mantener y gobierno ya existente; se justifica con el esquema.'],
-          ['Hacerlo en el portátil de la analista y publicarlo por correo', false, 'Es lo que se quiere evitar: sin servidor, sin gobierno y con datos por correo.'],
+        [
+          "La pantalla de un Excel de SharePoint",
+          0,
+          "Se ve en tu equipo, pero el archivo está en la nube."
+        ]
+      ]
+    },
+    {
+      "tipo": "elegir",
+      "p": "Un artefacto de Claude que llama a Claude: ¿qué parte corre en la infraestructura de Anthropic?",
+      "o": [
+        [
+          "Todo el artefacto, incluida la pantalla",
+          false,
+          "La pantalla se ve en tu navegador."
         ],
-        experto: 'Cuanto más abajo en SaaS-PaaS-IaaS, más trabajo y riesgo propios. Elijo el nivel más alto que cumple los requisitos y lo justifico con el esquema.' },
-      { tipo: 'auditar', p: 'Auditoría · Respuesta de un compañero a seguridad sobre dónde corre su agente de consultas de empleados. Hay tres fallos.',
-        lineas: [
-          '«El agente corre en la nube, así que está en Europa».',
-          '«Los datos no se guardan en ningún sitio, solo pasan».',
-          '«Lo ejecutamos en un contenedor, así que es seguro».',
-          '«Responsable: el equipo de People Analytics».',
-          '«Retención: por confirmar con TI».',
+        [
+          "La parte que llama a Claude",
+          true,
+          "Esa parte corre en la infraestructura de Anthropic, según la ayuda oficial."
         ],
-        fallos: [
-          [0, '«La nube» no es una región: hay que decir proveedor, región y qué se procesa dónde.', 'Indicar proveedor y región de cada pieza, comprobada en la documentación y el contrato.'],
-          [1, 'Los datos siempre quedan en algún sitio (registros, historial, contenedor); la documentación suele indicar plazos.', 'Listar dónde quedan registros y copias y por cuánto tiempo.'],
-          [2, 'Un contenedor aísla el programa, no decide qué datos entran ni quién accede.', 'Controlar los datos de entrada y el acceso; el contenedor es una capa más.'],
-        ] },
-      { tipo: 'mejorar', p: 'Mejora esta pregunta a Claude para entender dónde se ejecuta una herramienta.',
-        original: '¿Es seguro usar Claude Code con mis archivos?',
-        modelo: 'Actúa como asesor de seguridad.\nCONTEXTO: uso Claude Code en mi portátil de trabajo, con Claude Enterprise de mi empresa, para ayudarme con un script sobre datos de ejemplo.\nTAREA: dime qué corre en mi equipo, qué se envía a la nube de Anthropic y qué se guarda en mi disco.\nFORMATO: tres listas cortas.\nLÍMITES: cita solo lo que figure en la documentación oficial de Anthropic y marca «por confirmar» lo demás.\nVERIFICACIÓN: indica en qué página oficial puedo comprobar cada punto.',
-        mira: [
-          'Rol y plan concreto.',
-          'La pregunta se reparte en tres: qué corre, qué se envía y qué se guarda.',
-          'Solo documentación oficial; lo demás, «por confirmar».',
-          'Pide la página para verificar.',
-        ] },
+        [
+          "Nada: todo corre en tu portátil",
+          false,
+          "El modelo nunca corre en tu equipo."
+        ]
+      ]
+    },
+    {
+      "tipo": "escenario",
+      "p": "Finanzas · Un analista ficticio usa Claude Code sobre una carpeta con un modelo de valoración y un archivo con claves de acceso a una fuente de datos.",
+      "datos": [
+        [
+          "Herramienta",
+          "Claude Code en su portátil"
+        ],
+        [
+          "Carpeta",
+          "Modelo, datos de ejemplo y un archivo con claves"
+        ],
+        [
+          "Política",
+          "Las claves no pueden salir de la empresa"
+        ],
+        [
+          "Duda",
+          "¿Pasa algo si corre en local?"
+        ]
+      ],
+      "o": [
+        [
+          "No pasa nada: como corre en local, nada sale",
+          false,
+          "Lo que lee entra en el contexto y viaja al modelo."
+        ],
+        [
+          "Cambiar a un plan gratuito para no usar el equipo",
+          false,
+          "Otro plan tiene otras condiciones y no arregla el problema."
+        ],
+        [
+          "Sacar el archivo de claves de la carpeta y abrir solo la carpeta del modelo",
+          true,
+          "Limita lo que puede leer; lo sensible no entra en el contexto."
+        ]
+      ],
+      "experto": "Un programa local no es una burbuja: lo que lee viaja. Limito la carpeta y quito lo sensible."
+    },
+    {
+      "tipo": "ordenar",
+      "p": "Ordena lo que ocurre cuando Claude Code te ayuda con un CSV de ejemplo.",
+      "pasos": [
+        [
+          "Escribes tu petición en tu equipo",
+          "Todo empieza en tu máquina."
+        ],
+        [
+          "Claude Code lee el archivo en tu carpeta",
+          "Lee en local lo que necesita."
+        ],
+        [
+          "Envía tu mensaje y el contenido leído al modelo en la nube",
+          "Aquí sale el contexto."
+        ],
+        [
+          "El modelo devuelve su respuesta",
+          "Piensa en la nube."
+        ],
+        [
+          "Te pide permiso antes de cambiar o ejecutar algo",
+          "La acción es tuya."
+        ]
+      ]
+    },
+    {
+      "tipo": "detectar",
+      "p": "Consultoría · Vas a pedir ayuda a Claude con un informe. ¿Qué línea del mensaje es un riesgo?",
+      "lineas": [
+        "Flujo: exportación → script → informe interno.",
+        "Cifras agregadas por área, con un mínimo de 10 personas.",
+        "Una captura del sistema de RR. HH. con nombres reales visibles.",
+        "Pregunta: ¿qué debería comprobar con TI?"
+      ],
+      "fallo": 2,
+      "porque": "La captura enseña datos de personas que no hacen falta.",
+      "arreglo": "Sustituirla por una captura con datos inventados."
+    },
+    {
+      "tipo": "elegir",
+      "p": "Educación · Un colegio pone una página con notas en un servidor alquilado a un proveedor. ¿Qué dice «está en la nube» sobre los datos?",
+      "o": [
+        [
+          "Todo lo necesario: ya sabemos dónde están",
+          false,
+          "No dice proveedor ni región."
+        ],
+        [
+          "Que son seguros porque la nube es segura",
+          false,
+          "La nube no es segura por sí sola; depende del contrato y la configuración."
+        ],
+        [
+          "Casi nada: falta saber el proveedor, la región, quién accede y cuánto tiempo se conservan",
+          true,
+          "«La nube» no es un sitio concreto; hay que preguntar."
+        ]
+      ]
+    },
+    {
+      "tipo": "auditar",
+      "p": "Un esquema para un panel de rotación tiene tres fallos.",
+      "lineas": [
+        "Script en el portátil personal de la analista.",
+        "Exportación en una carpeta de la empresa con permisos definidos.",
+        "Informe con el nombre de cada persona que se ha ido.",
+        "Responsable anotado en cada pieza.",
+        "Exportación guardada además en una nube personal «para tener copia»."
+      ],
+      "fallos": [
+        [
+          0,
+          "Un portátil personal queda fuera del gobierno de la empresa.",
+          "Un servidor de TI con cuenta de servicio."
+        ],
+        [
+          2,
+          "Datos individuales en un informe que ven muchos.",
+          "Solo agregados con un mínimo de personas por grupo."
+        ],
+        [
+          4,
+          "Datos de personas en una nube personal, sin contrato ni responsable.",
+          "Copias solo en la carpeta de la empresa, con retención definida."
+        ]
+      ]
+    },
+    {
+      "tipo": "clasificar",
+      "p": "Finanzas · ¿Agregado o personal?",
+      "cajas": [
+        "Agregado",
+        "Personal"
+      ],
+      "items": [
+        [
+          "Rentabilidad media de una cartera por trimestre",
+          0,
+          "Es una cifra de grupo."
+        ],
+        [
+          "Posiciones de un cliente con su nombre",
+          1,
+          "Identifica a una persona."
+        ],
+        [
+          "Comisiones totales por oficina y mes, grupos de 10 o más",
+          0,
+          "Son totales por grupo."
+        ],
+        [
+          "Saldo de una cuenta con su titular",
+          1,
+          "Es un dato individual."
+        ]
+      ]
+    },
+    {
+      "tipo": "escenario",
+      "p": "RR. HH. · Un equipo quiere que un agente en la nube prepare cada lunes un resumen de ausencias. Hoy lo hace uno local, en un portátil que a veces se queda apagado.",
+      "datos": [
+        [
+          "Datos",
+          "Cifras agregadas de ausencias, sin nombres"
+        ],
+        [
+          "Problema",
+          "El portátil no siempre está encendido"
+        ],
+        [
+          "Opción",
+          "Agente alojado en la nube, con acceso solo a los agregados"
+        ],
+        [
+          "Duda",
+          "¿Qué hace falta antes?"
+        ]
+      ],
+      "o": [
+        [
+          "Activarlo ya, porque son solo ausencias",
+          false,
+          "Aunque sean agregados, hay que revisar acceso y condiciones antes."
+        ],
+        [
+          "Que lo haga el equipo, sin pasar por TI",
+          false,
+          "Sin TI, nadie responde de los accesos ni de los datos."
+        ],
+        [
+          "Revisar con TI el acceso del agente y confirmar que solo ve los agregados, y poner un responsable",
+          true,
+          "El agente en la nube ve lo que le des; se confirma y se asigna dueño."
+        ]
+      ],
+      "experto": "Un agente en la nube trabaja sin tu equipo, pero su acceso se revisa y alguien responde de él."
+    },
+    {
+      "tipo": "elegir",
+      "p": "Consultoría · ¿Cuál es la mejor respuesta a «¿dónde vive esta solución?»",
+      "o": [
+        [
+          "En la nube",
+          false,
+          "No dice proveedor, región ni qué pieza."
+        ],
+        [
+          "Un esquema: cada pieza con dónde corre, qué datos ve, quién accede, cuánto tiempo y quién responde",
+          true,
+          "Es lo que seguridad necesita para aprobar."
+        ],
+        [
+          "Depende, ya veremos",
+          false,
+          "No decide nada ni genera confianza."
+        ]
+      ]
+    },
+    {
+      "tipo": "elegir",
+      "p": "Una herramienta sencilla, sin datos personales, para un equipo de cinco personas. ¿Qué sitio eliges primero?",
+      "o": [
+        [
+          "Un artefacto compartido o una página interna",
+          true,
+          "Es el sitio más sencillo que cumple lo que necesitas."
+        ],
+        [
+          "Un servidor propio alquilado",
+          false,
+          "Añade mantenimiento que nadie tiene tiempo de hacer."
+        ],
+        [
+          "Una nube de proveedor con servidores a medida",
+          false,
+          "Es demasiado coste y trabajo para algo tan pequeño."
+        ]
+      ]
+    },
+    {
+      "tipo": "ordenar",
+      "p": "Ordena cómo preparas una herramienta con datos de personas para la intranet.",
+      "pasos": [
+        [
+          "Pruebas con datos inventados",
+          "Antes de tocar nada real."
+        ],
+        [
+          "Agregas y quitas lo que identifica a personas",
+          "Minimizar antes de que salga."
+        ],
+        [
+          "Preparas las preguntas para TI y protección de datos",
+          "Ellos confirman lo que no sabes."
+        ],
+        [
+          "TI revisa el esquema y los permisos",
+          "Se aprueba antes de publicar."
+        ],
+        [
+          "Se publica con un responsable y un manual de mantenimiento",
+          "Sin dueño, se queda huérfana."
+        ]
+      ]
+    }
+  ],
+  "hazlo": {
+    "titulo": "El mapa «dónde está cada cosa» de una herramienta tuya",
+    "minutos": 25,
+    "enunciado": "Elige una herramienta o un proceso real o ficticio de tu trabajo (un informe mensual, un panel, un script). Pide a Claude un borrador del mapa con datos inventados y revísalo: cada pieza, dónde corre, qué datos ve, quién accede, cuánto tiempo se conservan y qué queda por confirmar con TI.",
+    "prompt": "Eres un arquitecto de soluciones que prepara una propuesta para TI. Explícalo para alguien que empieza de cero.\n\nCONTEXTO: [describe tu herramienta: qué hace, para quién y el flujo de piezas]. Los datos de esta fase son inventados.\n\nTAREA: haz una tabla con pieza, dónde corre (mi equipo, navegador, servidor de la empresa, nube de un proveedor), qué datos ve (individuales o agregados), quién accede, cuánto tiempo se conservan y quién es el responsable.\n\nLÍMITES: marca «por confirmar» todo lo que no te haya dicho; no supongas regiones, plazos ni permisos.\n\nVERIFICACIÓN: termina con tres comprobaciones que haré yo contra la documentación oficial y la configuración de mi empresa.",
+    "donde": "chat",
+    "debeSalir": [
+      "Una tabla con todas las piezas y las columnas pedidas.",
+      "Lo desconocido marcado como «por confirmar».",
+      "Una lista de preguntas para TI.",
+      "Tres comprobaciones que puedas hacer tú."
     ],
+    "rubrica": [
+      [
+        "Lugares",
+        "Dice «en la nube» sin más.",
+        "Nombra el tipo de sitio de cada pieza.",
+        "Distingue qué corre en local y qué envía contexto a la nube."
+      ],
+      [
+        "Datos",
+        "No dice dónde quedan.",
+        "Indica dónde se guardan, quién accede y cuánto tiempo.",
+        "Minimiza y agrega antes de que salgan del origen."
+      ],
+      [
+        "Honestidad",
+        "Afirma lo que no sabe.",
+        "Marca lo que está por confirmar.",
+        "Cita la fuente oficial de cada dato concreto y su fecha."
+      ],
+      [
+        "Comunicación",
+        "Solo texto técnico.",
+        "Una hoja que entiende alguien de seguridad.",
+        "Y tres frases claras para dirección."
+      ]
+    ]
   },
-
-  practica: [
-    ['Haz el mapa de una herramienta que usas', 'Elige una (Claude.ai, Claude Code, Power Automate o Power BI) y escribe qué corre en tu equipo, qué en la nube, dónde quedan los datos y dónde lo puedes comprobar.', 15],
-    ['Dibuja el esquema de un proceso tuyo', 'Con la plantilla: una tabla con pieza, dónde se ejecuta, datos, acceso, conservación y responsable; y una lista de preguntas abiertas para TI.', 20],
-    ['Opcional: pídele a Claude un borrador con datos inventados', 'Con el prompt de la plantilla y sin datos reales; contrasta lo que dice con la documentación oficial.', 15],
+  "profundizar": [
+    {
+      "titulo": "Claude Code · Data usage",
+      "url": "https://code.claude.com/docs/en/data-usage",
+      "oficial": true,
+      "minutos": 10,
+      "busca": "Qué se envía al modelo, qué se guarda en local y cuánto tiempo, según el plan."
+    },
+    {
+      "titulo": "Claude Code · Security",
+      "url": "https://code.claude.com/docs/en/security",
+      "oficial": true,
+      "minutos": 10,
+      "busca": "Los permisos y el límite de la carpeta de trabajo."
+    },
+    {
+      "titulo": "Claude Help Center · What are artifacts and how do I use them?",
+      "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+      "oficial": true,
+      "minutos": 8,
+      "busca": "Dónde corre un artefacto cuando llama a Claude y cómo guarda los datos."
+    },
+    {
+      "titulo": "MDN · Overview of HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+      "oficial": true,
+      "minutos": 10,
+      "busca": "El modelo cliente-servidor: quién inicia la petición y quién responde."
+    },
+    {
+      "titulo": "NIST SP 800-145 · The NIST Definition of Cloud Computing",
+      "url": "https://csrc.nist.gov/pubs/sp/800/145/final",
+      "oficial": true,
+      "minutos": 10,
+      "busca": "La definición de nube y los tres modelos de servicio."
+    }
   ],
-  entregable: {
-    titulo: 'El esquema «dónde está cada cosa» de una solución',
-    enunciado: 'Elige un proceso de cualquiera de tus ámbitos (panel de rotación, informe de cartera, encuestas de un centro) y prepara su esquema de ubicación: cada pieza, dónde se ejecuta, qué datos tiene, quién accede, cuánto tiempo se conservan, quién responde y las preguntas abiertas para TI, con una explicación de tres frases para dirección.',
-    entrega: [
-      'La tabla con todas las piezas y las cuatro preguntas de seguridad por cada una.',
-      'Qué cambia si los datos son personales y cómo los minimizas.',
-      'Las preguntas abiertas para TI y para el proveedor.',
-      'La explicación a dirección en tres frases.',
+  "glosario": [
+    [
+      "Ejecutarse",
+      "Funcionar un programa en un ordenador concreto."
     ],
-    rubrica: [
-      ['Lugares', 'Dice «en la nube» sin más.', 'Nombra proveedor y tipo de lugar de cada pieza.', 'Y distingue qué corre en local y qué envía contexto a la nube.'],
-      ['Datos', 'No dice dónde quedan.', 'Dónde se guardan, quién accede y cuánto tiempo.', 'Y minimiza y agrega antes de que salgan del origen.'],
-      ['Honestidad', 'Afirma lo que no sabe.', 'Marca lo que está por confirmar.', 'Y cita la fuente oficial de cada dato concreto.'],
-      ['Comunicación', 'Solo texto técnico.', 'Una hoja entendible por seguridad.', 'Y una versión de tres frases para dirección.'],
+    [
+      "Local",
+      "Se ejecuta en tu propio equipo."
     ],
-    revisar: 'Actúa como responsable de seguridad que revisa una propuesta antes de aprobarla. Evalúa el esquema con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<esquema>\n[pega aquí el esquema completo, las preguntas abiertas y la explicación a dirección]\n</esquema>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita que lo justifique y una mejora concreta.\nDespués: ¿qué le preguntarías a TI antes de aprobarlo?\nNo rediseñes la solución: señala.',
-  },
-
-  errores: [
-    ['Decir «está en la nube» como si fuera un lugar.', 'Decir proveedor, región y qué pieza.'],
-    ['Creer que un programa local no manda nada fuera.', 'Mirar qué se envía como contexto al modelo y limitar la carpeta y los datos.'],
-    ['Dar por hecho dónde se procesa o cuánto se conserva.', 'Comprobarlo en la documentación oficial y el contrato, y anotar la fecha.'],
-    ['Montar la solución en un portátil o una cuenta personal.', 'Entorno de la empresa, cuenta de servicio y responsable.'],
+    [
+      "Nube (cloud)",
+      "Servidores de un proveedor que alquilas y usas por red, pagando por uso."
+    ],
+    [
+      "Contexto (context)",
+      "Todo lo que el modelo recibe para contestar: tu mensaje y lo que se adjunta o se lee."
+    ],
+    [
+      "Residencia de datos",
+      "Lugar físico y legal donde están los datos."
+    ],
+    [
+      "Retención",
+      "Cuánto tiempo se conservan los datos."
+    ],
+    [
+      "Agente (agent)",
+      "IA que, además de contestar, ejecuta pasos con herramientas."
+    ],
+    [
+      "App desplegada",
+      "Herramienta que alguien dejó funcionando en un servidor o en la nube para que otros la usen."
+    ]
   ],
-  clave: {
-    frases: [
-      { cuando: 'Te preguntan dónde vive una solución', frase: 'Pieza por pieza: dónde corre, dónde quedan los datos, quién accede y cuánto tiempo.', evita: '«Está en la nube».' },
-      { cuando: 'Usas una herramienta local con IA', frase: 'El programa corre aquí, pero lo que lee se envía al modelo como contexto.', evita: '«Es local, no sale nada».' },
-      { cuando: 'Hay datos de personas', frase: 'Agregar o seudonimizar antes de salir del origen, y consultar al delegado de protección de datos.', evita: 'Pegar la exportación entera «por probar».' },
-      { cuando: 'No sabes un dato del esquema', frase: 'Por confirmar con TI; esto es lo que he comprobado y esta es la fuente.', evita: 'Rellenar la casilla con una suposición.' },
+  "repaso": [
+    [
+      "¿Cuáles son los cuatro sitios donde puede correr algo?",
+      "Tu equipo, el navegador, un servidor de tu empresa y la nube de un proveedor."
     ],
-    ejemplos: [
-      ['«Mis datos están seguros porque está en la nube».', '«Los datos están en la región X del proveedor Y, con acceso para estos roles y conservación de Z».', 'cambias una impresión por algo que se puede comprobar.'],
+    [
+      "¿Dónde corre el modelo de Claude?",
+      "Siempre en la nube de Anthropic."
     ],
-    rapidos: [
-      { tipo: 'elegir', p: 'Un script de Python que corre en tu portátil llama a la API de Claude con un texto. ¿Dónde se ejecuta cada cosa?',
-        o: [['Todo en tu portátil, incluido el modelo', false, 'El modelo no corre en tu equipo.'], ['El script en tu portátil; el modelo, en la nube de Anthropic, y el texto viaja hasta allí', true, 'Es la separación de lugar que hay que tener clara.'], ['Todo en la nube porque usa una API', false, 'Tu script corre donde tú lo ejecutes.']] },
-      { tipo: 'detectar', p: '¿Qué línea del esquema de un panel de personas es un riesgo?',
-        lineas: ['Script en un servidor de TI con cuenta de servicio.', 'Exportación en una carpeta de la empresa con permisos definidos.', 'Informe con el nombre de cada persona que se ha ido.', 'Responsable anotado en cada caja.'],
-        fallo: 2, porque: 'Datos individuales en un informe de muchos lectores.', arreglo: 'Publicar solo agregados con un mínimo de personas por grupo.' },
+    [
+      "Claude Code corre en tu equipo. ¿Qué sale de él?",
+      "Lo que escribes y lo que lee, que viaja al modelo como contexto."
     ],
-  },
-  chuleta: {
-    titulo: 'Dónde se ejecuta cada cosa',
-    puntos: [
-      'Local = tu equipo; servidor = siempre encendido y atiende peticiones; nube = servidores de un proveedor que alquilas (SaaS, PaaS, IaaS); contenedor = caja aislada.',
-      'El modelo de Claude corre siempre en la nube de Anthropic; Claude Code corre en local pero envía el contexto que lee.',
-      'Por cada pieza: dónde se guardan los datos, quién accede, cuánto tiempo y quién responde. Con datos personales, minimizar y agregar.',
+    [
+      "¿Qué cuatro preguntas hace seguridad por cada pieza?",
+      "Dónde se guardan los datos, quién accede, cuánto tiempo y quién responde."
     ],
-    plantilla: 'Esquema «dónde está cada cosa»',
-  },
-  entrevista: [
-    ['Un cliente te pregunta «¿dónde vive la solución que propones?». ¿Cómo respondes?',
-     'Con un esquema, no con una frase: cada pieza con dónde se ejecuta (equipo, servidor de TI, nube de Microsoft, nube de Anthropic), dónde se guardan sus datos y en qué región, si son individuales o agregados, quién accede, cuánto tiempo se conservan y quién responde de ella. Lo que no sé lo dejo como pregunta abierta para TI, no lo supongo. Y propongo la variante que menos datos personales mueve.',
-     'Que contestes con una estructura y con honestidad sobre lo desconocido.'],
-    ['Claude Code corre en local. ¿Significa que mis archivos no salen del equipo?',
-     'No. El programa y los comandos se ejecutan en el equipo, pero para que el modelo conteste se envía por la red lo que escribes y el contexto que reúne, como el contenido de los archivos que lee. Por eso limito la carpeta de trabajo, saco lo sensible, reviso los permisos y confirmo la retención del plan de la empresa en la documentación oficial.',
-     'Que no confundas dónde corre el programa con dónde se procesan los datos.'],
-    ['¿Qué diferencia hay entre SaaS, PaaS e IaaS y por qué importa?',
-     'Es cuánto te da hecho el proveedor. En SaaS usas una aplicación terminada; en PaaS pones tu programa en su plataforma; en IaaS alquilas la infraestructura y tú instalas y mantienes el resto. Cuanto más abajo, más control y más responsabilidad de seguridad y mantenimiento. Elijo el nivel más alto que cumple los requisitos y lo justifico en el esquema.',
-     'Criterio de arquitectura y de reparto de responsabilidades (NIST SP 800-145).'],
-    ['¿Qué cambia cuando los datos son personales?',
-     'Hay que tener base jurídica y finalidad, minimizar y agregar o seudonimizar antes de que salgan de su sitio, consultar al delegado de protección de datos y no enviar nada a un lugar sin contrato. Documento dónde se guardan, quién accede y cuánto tiempo, y lo contrasto con la documentación oficial del proveedor y con la configuración de la empresa.',
-     'Madurez en protección de datos, sin dogmas ni atajos.'],
+    [
+      "¿Cómo eliges dónde poner una herramienta interna?",
+      "El sitio más sencillo que cumple los requisitos, comparando coste, mantenimiento y riesgo."
+    ],
+    [
+      "¿Cuándo compensa un agente en la nube frente a uno local?",
+      "En tareas largas o repetidas sin tu equipo, con su acceso revisado por TI."
+    ]
   ],
-  esencial: {
-    resumen: [
-      'Local es tu equipo; un servidor es un ordenador siempre encendido que atiende peticiones; la nube son servidores de un proveedor que alquilas (SaaS, PaaS o IaaS según NIST); un contenedor es una caja aislada.',
-      'Los datos están donde se guardan, no donde los miras: un archivo en SharePoint está en la nube aunque lo veas en tu pantalla.',
-      'El modelo de Claude corre en la nube de Anthropic. Claude Code corre en tu equipo, pero envía como contexto lo que escribes y lee; la ejecución de código usa un contenedor aislado de Anthropic; Power Automate corre en la nube de Microsoft.',
-      'Por cada pieza, seguridad pregunta dónde se guardan los datos, quién accede, cuánto tiempo y en qué región; con datos personales, minimizar y agregar antes de que salgan.',
-      'Se contesta con un esquema «dónde está cada cosa», con lo desconocido como pregunta abierta, y se comprueba en la documentación oficial y en tu tenant.',
-    ],
-    tabla: { titulo: 'Qué lugar elegir según lo que necesitas', cab: ['Si…', 'Lugar', 'Ojo con'], filas: [
-      ['Pruebas con datos inventados o un cálculo puntual', 'Tu equipo (local)', 'No dejes datos de personas en el equipo ni en una nube personal'],
-      ['Compartir un informe con varias personas', 'Nube de la empresa (SaaS) con permisos', 'Quién accede y región del tenant'],
-      ['Un proceso que se repite solo', 'Flujo en la nube o servidor de TI con cuenta de servicio', 'Responsable, retención y registros'],
-      ['Hablar con el modelo desde tu programa', 'Tu programa donde lo apruebe TI + API del modelo en la nube', 'Qué datos viajan y las condiciones del plan'],
-      ['Ejecutar código que Claude escribe', 'Contenedor aislado', 'Sin internet; datos del contenedor retenidos hasta 30 días según la documentación'],
-    ] },
-    plantillas: [
-      { tipo: 'Prompt', donde: 'chat', nombre: 'Esquema «dónde está cada cosa»', uso: 'Para que Claude prepare el borrador del esquema de ubicación de una solución antes de hablar con TI.',
-        texto: 'Eres un arquitecto de soluciones que prepara una propuesta para seguridad y TI de [tu empresa].\n\nCONTEXTO: [qué hace la solución y para quién]. Flujo previsto: [origen] → [script o herramienta] → [destino o informe]. Datos: [inventados / agregados / individuales].\n\nTAREA: produce una tabla con estas columnas: pieza, dónde se ejecuta (equipo, servidor de TI, nube de Microsoft, nube de Anthropic, otro), dónde se guardan los datos, qué datos (individuales o agregados), quién accede, cuánto tiempo se conservan y quién es el responsable.\n\nFORMATO: una tabla y, debajo, una lista de «preguntas abiertas para TI».\n\nLÍMITES: no supongas regiones, plazos ni permisos que no te haya dado; escribe «por confirmar». Propón la alternativa con menos datos personales.\n\nVERIFICACIÓN: al final, tres comprobaciones que haré yo contra la documentación oficial y la configuración de mi empresa.' },
-      { tipo: 'Lista', secundaria: true, nombre: 'Las cuatro preguntas de seguridad por cada lugar', uso: 'Para revisar cada pieza de una solución antes de la reunión con TI.',
-        texto: '[ ] ¿Dónde se guardan los datos? (proveedor, país o región)\n[ ] ¿Quién accede? (personas, cuentas de servicio, proveedor)\n[ ] ¿Cuánto tiempo se conservan y qué pasa al terminar? (plazo, borrado)\n[ ] ¿Qué datos entran? (individuales o agregados; ¿hace falta enviar tanto?)\n[ ] ¿Quién es responsable de esta pieza?\n[ ] ¿Qué he confirmado en la documentación oficial y qué queda por confirmar? (fecha)' },
-      { tipo: 'Lista', secundaria: true, nombre: 'Si los datos son personales', uso: 'Para endurecer cualquier esquema que toque datos de personas.',
-        texto: '[ ] Finalidad y base jurídica definidas\n[ ] Se envía solo lo imprescindible (agregar o seudonimizar antes de salir del origen)\n[ ] Nada en equipos o nubes personales\n[ ] Delegado de protección de datos consultado antes de pasar a producción\n[ ] Contrato y condiciones del plan del proveedor revisados (retención, uso para entrenar)\n[ ] Pruebas con datos inventados antes de usar datos reales' },
-    ],
-  },
-  repaso: [
-    ['¿Qué diferencia hay entre un servidor y la nube?', 'Un servidor es un ordenador siempre encendido que atiende peticiones, y puede ser tuyo; la nube son servidores de un proveedor que alquilas y usas a demanda.'],
-    ['¿Qué significan SaaS, PaaS e IaaS?', 'Aplicación ya hecha, plataforma donde pones tu programa e infraestructura que alquilas; cuanto más abajo, más control y más responsabilidad.'],
-    ['Claude Code corre en tu equipo. ¿Qué sale de él?', 'Lo que escribes y el contexto que reúne (por ejemplo, el contenido de los archivos que lee), que se envía al modelo en la nube de Anthropic.'],
-    ['¿Qué cuatro preguntas hace seguridad por cada lugar?', 'Dónde se guardan los datos, quién accede, cuánto tiempo se conservan y en qué región; y quién es responsable.'],
-    ['¿Cómo contestas a «¿dónde vive esto?»', 'Con un esquema pieza por pieza, con lo desconocido como pregunta abierta y verificado en la documentación oficial.'],
-  ],
-  masAlla: [
-    ['Regiones y residencia', 'Muchos proveedores permiten elegir región, pero que una pieza esté en la UE no garantiza que todo el procesamiento lo esté. Se confirma en el contrato y la documentación de cada proveedor. Lo verás de nuevo en 13.7.'],
-    ['Contenedores en tu equipo', 'Un contenedor también puede ejecutarse en tu propio ordenador o servidor, no solo en la nube. Se usa para repetir el mismo entorno en cualquier sitio; la documentación de Claude Code habla de «dev containers» como una capa extra de aislamiento.'],
-    ['Verificar siempre', 'Plazos de conservación, regiones, planes y nombres de producto cambian. Contrasta con la documentación oficial y con la configuración de tu tenant, y anota la fecha de la comprobación.'],
-  ],
-  glosario: [
-    ['Local', 'Se ejecuta en tu propio ordenador.'],
-    ['Servidor', 'Ordenador siempre encendido que atiende peticiones de otros.'],
-    ['Nube (cloud)', 'Servidores y servicios de un proveedor que se usan por red y a demanda, según el uso.'],
-    ['SaaS, PaaS, IaaS', 'Aplicación ya hecha, plataforma donde pones tu programa e infraestructura alquilada (NIST SP 800-145).'],
-    ['Contenedor (container)', 'Caja aislada donde se ejecuta un programa sin tocar el resto del ordenador.'],
-    ['Residencia de datos', 'Lugar físico y legal donde se guardan y procesan los datos.'],
-  ],
-  fuentes: [
-    ['NIST SP 800-145 · The NIST Definition of Cloud Computing', 'https://csrc.nist.gov/pubs/sp/800/145/final'],
-    ['Claude Code · Data usage', 'https://code.claude.com/docs/en/data-usage'],
-    ['Claude Code · Security', 'https://code.claude.com/docs/en/security'],
-    ['Claude Platform Docs · Code execution tool', 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool'],
-    ['Claude Help Center · What are artifacts and how do I use them?', 'https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them'],
-    ['Microsoft Learn · What is Power Automate? (tipos de flujos)', 'https://learn.microsoft.com/en-us/power-automate/flow-types'],
-    ['Microsoft Learn · Overview of cloud flows', 'https://learn.microsoft.com/en-us/power-automate/overview-cloud'],
-  ],
+  "fuentes": [
+    "NIST SP 800-145 · The NIST Definition of Cloud Computing · https://csrc.nist.gov/pubs/sp/800/145/final",
+    "Claude Code · Data usage · https://code.claude.com/docs/en/data-usage",
+    "Claude Code · Security · https://code.claude.com/docs/en/security",
+    "Claude Platform Docs · Code execution tool · https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool",
+    "Claude Help Center · What are artifacts and how do I use them? · https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+    "MDN · Overview of HTTP · https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+  ]
 };

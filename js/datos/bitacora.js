@@ -1286,4 +1286,14 @@ const BITACORA = [
     porque: 'Un vídeo bueno vale más que mil palabras, pero un enlace roto o inventado resta confianza: por eso cada ID se comprueba antes de publicarlo.',
     concepto: 'Paralelizar con subagentes y verificar cada fuente', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Bloque 2 completo en formato v10: temas 2.5 y 2.6',
+    hicimos: [
+      'Temas 2.5 «Git y GitHub» y 2.6 «Dónde se ejecuta cada cosa» en formato v10. La portada del 2.5 se reescribió: soltaba ocho palabras técnicas antes de explicar ninguna. Enlaces comprobados uno a uno y notas «por confirmar» resueltas.',
+      'El validador ya compara palabras completas: antes «rama» casaba dentro de «programa». La pieza «mejorar» ahora desbloquea «Continuar» al comparar con el experto (antes dejaba la lección atascada).',
+      'Vídeos verificados añadidos al 2.5 (cursos de consulta) y al 2.6 (qué es un servidor).',
+    ],
+    porque: 'Un validador que da falsas alarmas acaba ignorándose; uno preciso se respeta. Y una pieza que no avisa al motor rompe la lección sin que nadie lo vea hasta que un alumno se atasca.',
+    concepto: 'Afinar las comprobaciones automáticas', pilar: null,
+  },
 ];

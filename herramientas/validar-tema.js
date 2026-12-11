@@ -57,6 +57,8 @@ for (const l of lecciones) {
 }
 
 // Formato v10: lecciones → pantallas (docs/guia-redaccion.md)
+// ¿Aparece el término como palabra completa? (evita que «rama» case dentro de «programa»)
+function usado(txt, t) { return new RegExp(`(^|[^\\p{L}\\p{N}])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu').test(txt); }
 function validarV10(l) {
   const EXPLICA = ['idea', 'animacion', 'desglose', 'captura', 'prompt', 'profesional', 'video'];
   const CAMPOS = ['portada', 'lecciones', 'test', 'hazlo', 'profundizar', 'glosario', 'repaso', 'fuentes'];
@@ -76,7 +78,7 @@ function validarV10(l) {
         if (n > LIM_PALABRAS) aviso(`${donde} párrafo ${j + 1}`, `${n} palabras (máx. ${LIM_PALABRAS})`);
         const nuevos = terminos(p).filter((t) => !yaDefinidos.has(t));
         if (nuevos.length > LIM_TERMINOS) aviso(`${donde} párrafo ${j + 1}`, `${nuevos.length} términos nuevos: ${nuevos.join(', ')}`);
-        nuevos.forEach((t) => { if (texto(leido).toLowerCase().includes(t)) aviso(`${donde} párrafo ${j + 1}`, `«${t}» ya se usó antes de explicarse`); yaDefinidos.add(t); });
+        nuevos.forEach((t) => { if (usado(texto(leido), t)) aviso(`${donde} párrafo ${j + 1}`, `«${t}» ya se usó antes de explicarse`); yaDefinidos.add(t); });
       });
       if (P.tipo === 'prompt' && (!P.piezas || P.piezas.length < 3)) aviso(donde, 'un prompt profesional necesita al menos 3 piezas anotadas');
       if (P.tipo === 'animacion') (P.pasos || []).forEach(([de, a]) => { if (!P.nodos[de] || !P.nodos[a]) aviso(donde, `paso con nodo inexistente (${de} → ${a})`); });
