@@ -1336,4 +1336,15 @@ const BITACORA = [
     porque: 'Quien redacta sin internet escribe de memoria; por eso cada cifra pasa por una segunda comprobación contra la fuente antes de publicarse.',
     concepto: 'Separar redactar de verificar', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Temas 3.5 «Artefactos» y 3.6 «Búsqueda web y Research» en formato v10',
+    hicimos: [
+      'Tema 3.5: qué es un artefacto, cuándo elegirlo frente a un archivo o un chat, pedirlo e iterarlo, compartirlo sin exponer datos y artefactos con IA dentro.',
+      'Tema 3.6: búsqueda web frente a Research, pedir una investigación, verificar citas y, con la mini oficina, cómo Research trabaja como un equipo de agentes (según el artículo de ingeniería de Anthropic, unas 15 veces más tokens que un chat).',
+      'Datos de producto contrastados con la ayuda oficial: se matizaron las versiones de un artefacto y el acceso a los adjuntos del chat, y el nombre del botón Research.',
+      'Un corte de red bloqueó una prueba de navegador; se repitió al volver la conexión.',
+    ],
+    porque: 'Lo que el redactor escribe de memoria suele estar casi bien; el «casi» es justo lo que un cliente detecta. Verificar contra la fuente convierte un texto plausible en uno defendible.',
+    concepto: 'Defendible frente a plausible', pilar: null,
+  },
 ];
