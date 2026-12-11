@@ -11,7 +11,7 @@ window.Estado = (function () {
   // Niveles de la rúbrica de un entregable: 0 insuficiente · 1 competente · 2 experto
   const NIVELES = ['Insuficiente', 'Competente', 'Experto'];
   // Lecciones fusionadas (2026-11-26): si completaste la antigua, cuenta como completada la que la absorbió
-  const FUSIONADAS = { '02-06': '01-00', '05-06': '10-04', '07-06': '11-02', '03-05': '03-04', '02-07': '03-11', '02-02': '02-01', '10-02': '10-01', '10-05': '10-01', '10-06': '10-04' };
+  const FUSIONADAS = { '02-06': '01-00', '05-06': '10-04', '07-06': '11-02', '03-05': '03-04', '02-07': '03-11', '02-02': '02-01', '10-02': '10-01', '10-05': '10-01', '10-06': '10-04', '06-03': '06-04' };
   function migrar(e) {
     Object.entries(FUSIONADAS).forEach(([viejo, nuevo]) => {
       const v = e.completadas?.[viejo];

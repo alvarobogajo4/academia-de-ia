@@ -33,7 +33,7 @@ window.VistaSelector = (function () {
       continuar: { peq: ['01-00', 'Retomar un proyecto en una sesión nueva', 'El contexto vive en CLAUDE.md y progreso.md: apunta a ellos.'], grande: ['05-03', 'Mensaje de arranque de cada sesión', 'En proyectos por fases, cada sesión arranca leyendo el estado y la fase que toca.'] },
       mejorar: { peq: ['01-00', 'Petición de mejora sobre algo que ya existe', 'Qué cambia, cómo lo reconocerás y qué no tocar, con su plan antes de actuar.'], grande: ['10-01', 'Función nueva en algo que ya existe', 'Una mejora grande: describe qué podrá hacer el usuario paso a paso y aprueba el diseño antes de construir.'] },
       corregir: { peq: ['02-05', 'Corrección precisa', 'Señala qué está mal y cómo debería ser; pide que te enseñe la comprobación.'], grande: ['10-04', 'Petición nueva tras dos fallos', 'Tras dos correcciones fallidas: /clear y una petición nueva con lo que ya se probó.'] },
-      cerrar: { peq: ['10-04', 'Cierre de sesión', 'Deja el estado escrito: qué se hizo, qué falta y cómo seguir.'], grande: ['06-03', 'Cierre de fase con evidencia', 'Una fase termina con su comprobación, el progreso anotado y el commit propuesto.'] },
+      cerrar: { peq: ['10-04', 'Cierre de sesión', 'Deja el estado escrito: qué se hizo, qué falta y cómo seguir.'], grande: ['06-04', 'Cierre de fase con evidencia', 'Una fase termina con su comprobación, el progreso anotado y el commit propuesto.'] },
     },
     sistema: {
       empezar: { peq: ['09-02', 'Prompt para un paso de flujo', 'Dentro de un flujo: instrucción fija y salida JSON que el flujo pueda validar.'], grande: ['07-01', 'Instrucciones de sistema para un proceso', 'Para una integración completa: rol, entrada, salida exacta y error definido.'] },

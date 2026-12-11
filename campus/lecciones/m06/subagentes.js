@@ -1,434 +1,667 @@
-// Tema 8.4 · Subagentes y sistemas de varios agentes — formato de tema v8 (docs/plan-estudios-v8.md; rehecho el 2026-12-08 sobre 06.5).
-// Bloque 8 · Agentes y orquestación. Casos: due diligence de una empresa (mercados), informe de movilidad internacional (RR. HH.),
-// auditoría de seguridad de una aplicación de reservas de formación (educación). Datos ficticios.
-// Fuentes verificadas el 2026-12-08:
-// - Claude Code · Subagents: contexto propio, instrucciones propias, herramientas y permisos; reciben sus instrucciones y datos básicos
-//   del entorno, no las instrucciones de sistema de Claude Code; cuentan para los mismos límites de uso; archivos Markdown con
-//   frontmatter YAML (obligatorios name y description; además tools, disallowedTools, model, permissionMode, maxTurns, skills,
-//   mcpServers, hooks, memory, background, effort, isolation, color…); sin tools hereda todas las disponibles; prioridad: gestionados,
-//   --agents, .claude/agents/ del proyecto, ~/.claude/agents/ del usuario y plugins; la description decide la delegación automática;
-//   de serie: Explore y Plan (sin Edit ni Write) y general-purpose; los subagentes propios que lanza Claude arrancan en segundo plano;
-//   para tareas laterales que inundarían la conversación con resultados que no volverás a consultar.
-// - Claude Code · Agent teams: experimentales y desactivados por defecto; compañeros que se escriben entre sí y comparten una lista de
-//   tareas; más tokens que los subagentes; empezar con 3 a 5; evitar que dos editen el mismo archivo.
-// - OWASP Top 10:2025 (edición vigente, comprobada el 2026-12-08): A01 Control de acceso roto, A04 Fallos criptográficos,
-//   A05 Inyección, A10 Mal manejo de condiciones excepcionales (códigos distintos de la edición 2021).
-// - Anthropic · How we built our multi-agent research system (13-06-2025): ≈15× tokens de un chat; mal encaje con contexto compartido,
-//   muchas dependencias y la mayoría de tareas de programación; encargos con objetivo, formato, herramientas y límites.
+// VERIFICADO 2026-12-11 (web): solo name y description obligatorios; sin tools hereda todas; model sonnet/opus/haiku/inherit o id completo; /agents hoy solo recuerda pedírselo a Claude o editar .claude/agents/ (asistente en v2.1.197 y anteriores); delegación por description o petición explícita; contexto propio (sub-agents).
+// Tema 12.7 (módulo 06, id 06-04) · Tu primer subagente: el archivo, la descripción que lo activa, herramientas mínimas y modelo — FORMATO 10 (2026-12-11).
+// Reescribe el v7 «Subagentes y sistemas de varios agentes» (06.5) y ABSORBE lo útil de 06-03 «Claude Code» (campus/lecciones/m06/claude-code.js, que borra el alumno):
+// el bucle de un agente que trabaja en tus archivos y comprueba, y el «Cierre de fase con evidencia» (ahora con un subagente revisor).
+// Cuatro lecciones: qué es un subagente en Claude Code; el archivo (cabecera, descripción, herramientas, modelo); crearlo y usarlo (ejemplo anotado y vídeo);
+// errores, cierre de fase y caso real (el subagente redactor-tema de esta academia). Analogía única: la mini oficina de 12.3 (jefa y mesas).
+// Supone 12.1-12.6 (agente, cuándo compensa, mini oficina, encargos, retomar y carpetas) y el Bloque 5 (Claude Code básico, CLAUDE.md, git).
+// Casos: informe mensual de rotación y de absentismo de RR. HH. Datos ficticios.
+// Acoplamiento: campus/js/selector.js busca una pantalla de prompt titulada exactamente «Cierre de fase con evidencia» en esta lección
+// (apuntaba antes a '06-03': hay que cambiarlo a '06-04').
+// Hábito candidato del tema: l2, «herramientas mínimas y descripción con cuándo sí y cuándo no» (id sugerido 'minimas' en js/datos/habitos.js; no se ha tocado).
+//
+// POR CONFIRMAR (redactado sin acceso a internet el 2026-12-11; la versión v7 de este tema se verificó el 2026-12-08 contra la misma página, pero hay que comprobar de nuevo antes de publicar):
+// A) https://code.claude.com/docs/en/sub-agents
+//   1. Un subagente trabaja con su propia ventana de contexto, su propio prompt de sistema (el cuerpo del archivo) y las herramientas que se le permitan; devuelve un resumen.
+//   2. Es un archivo Markdown con cabecera YAML, en .claude/agents/ (proyecto) o ~/.claude/agents/ (usuario).
+//   3. Campos obligatorios: name y description. Opcionales: tools (si se omite, hereda todas las herramientas), model (p. ej. sonnet, haiku, opus o inherit), entre otros.
+//   4. Claude decide cuándo delegar automáticamente leyendo la description; también se puede pedir de forma explícita por su nombre.
+//   5. El comando /agents abre un menú para crear y gestionar subagentes (forma exacta del menú por confirmar); también se puede escribir el archivo a mano.
+//   6. Los nombres de herramientas Read, Grep y Glob (leer archivos, buscar texto y listar archivos por patrón) y que un subagente sin Write ni Edit no puede modificar archivos.
+//   7. El subagente no ve la conversación principal: solo recibe su cuerpo, datos básicos del entorno y el encargo que le pasa Claude.
+// B) Hecho del propio repositorio: esta academia tiene un subagente redactor de temas en .claude/agents/redactor-tema.md (no se ha vuelto a leer aquí; se describe por el encargo de trabajo de la academia: lee la guía, escribe el archivo, ejecuta el validador e informa).
+// C) Vídeos (IDs facilitados por quien encarga el tema, comprobados por él): 0hsbPBLgMKQ (MoureDev, es, minuto 30:04), D1AUq3OCHHM (Alejandro Manzanera, es, desde 5:15, 22 min) y
+//   Phr7vBx9yFQ (The Net Ninja, en). Solo Phr7vBx9yFQ figura en docs/videos-recomendados.md; los otros dos vienen del encargo.
 window.LECCIONES_V5['06-04'] = {
-  id: '06-04', modulo: '06', orden: 5, formato: 7,
-  titulo: 'Subagentes y sistemas de varios agentes',
-  subtitulo: 'Especialistas con su propio contexto, sus herramientas y su modelo: cuándo compensan, cómo se configuran y cuánto cuestan',
-  minutos: 46, minPractica: 50, dominios: ['D1', 'D2'],
-  aprender: [
-    ['Saber qué resuelve un subagente', 'Contexto aislado, instrucciones propias, herramientas restringidas y modelo propio; cuándo sí y, sobre todo, cuándo no.'],
-    ['Configurarlo como un profesional', 'El archivo de .claude/agents/, sus campos, la descripción que decide la delegación y la prioridad entre niveles.'],
-    ['Montar un equipo de especialistas', 'Investigación en paralelo, revisión independiente y auditoría de seguridad, con su coste frente a los equipos de agentes.'],
-  ],
-
-  apertura: {
-    encargo: [
-      'Un fondo de capital riesgo te contrata para preparar en dos días la <strong>due diligence preliminar</strong> de una empresa de software (datos ficticios): sus cuentas de tres años, sus contratos con clientes, las noticias y la regulación del sector, y su código, porque el fondo quiere saber si la aplicación es segura.',
-      'Si lo haces todo en una conversación, a la mitad el contexto estará lleno de balances, contratos y archivos de código, y Claude empezará a mezclar cosas. Además, quien escribe las conclusiones no debería ser quien las revisa. Es el caso de libro para <strong>subagentes</strong>, y también una buena ocasión para ver dónde no compensan.',
+  id: '06-04',
+  modulo: '06',
+  orden: 7,
+  formato: 10,
+  etiqueta: '12.7',
+  revisado: '2026-12-11T00:00:00Z',
+  titulo: 'Tu primer subagente: el archivo, la descripción que lo activa, herramientas mínimas y modelo',
+  subtitulo: 'Cómo se escribe un ayudante en Claude Code, qué frase hace que Claude lo llame, por qué conviene darle pocas herramientas y cómo cerrar una fase con su informe',
+  minutos: 56,
+  dominios: ['D1', 'D2'],
+  portada: {
+    podras: [
+      'Explicar qué es un subagente de Claude Code: qué sabe, qué puede tocar y qué te devuelve.',
+      'Escribir el archivo de un subagente revisor con su cabecera y sus instrucciones.',
+      'Redactar la descripción que hace que Claude lo llame cuando toca, y no cuando no toca.',
+      'Elegir las herramientas mínimas y el modelo, y cerrar una fase con un informe de evidencia.'
     ],
-    preguntas: [
-      { tipo: 'elegir', diferida: true, p: '¿Cómo repartes el trabajo de la due diligence?',
-        o: [
-          ['Todo en la conversación principal, por partes', false, 'El contexto se llena de material que no volverás a consultar y la calidad cae. Sesión 1.'],
-          ['Tres subagentes en paralelo (finanzas, mercado y seguridad del código), cada uno con su contexto y sus herramientas, y la síntesis en la principal', true, 'Partes independientes con mucha salida: cada especialista lee aparte y devuelve un resumen. Sesiones 1 y 3.'],
-          ['Un subagente para cada documento', false, 'Repartir de más multiplica el coste y pierde la visión de conjunto. Sesión 4.'],
-        ] },
+    porque: 'Un subagente bien escrito es una pieza que un equipo reutiliza cada mes: revisa cifras, audita datos o redacta con las mismas reglas. Mal escrito, se llama cuando no toca, toca lo que no debe o devuelve un texto que nadie puede comprobar. Saber escribirlo es la diferencia entre una demostración y un proceso que un cliente puede pagar.',
+    requisitos: [
+      'Haber visto 12.3 (la mini oficina) y 12.4 a 12.6 (encargos, retomar un agente y organizar carpetas).',
+      'Saber abrir Claude Code en una carpeta de proyecto (Bloque 5).'
     ],
+    proyecto: 'Aportas al Copiloto de People Analytics su primer especialista: un revisor de cifras de solo lectura que comprueba cada informe mensual antes de que salga.'
   },
-
-  sesiones: [
+  lecciones: [
     {
-      id: 's1', corto: 'Qué resuelven', minutos: 11,
-      recuerda: { h: 'justo',
-        p: 'Tu conversación lleva 30 contratos leídos y Claude empieza a confundirlos. Según 01.3, ¿qué principio estás rompiendo?',
-        r: 'El del contexto justo: el conjunto más pequeño que consigue el resultado. Lo que sobra resta precisión; mejor una tarea por conversación o por contexto.' },
-      titulo: 'Un especialista con su propio contexto',
-      pregunta: '¿Qué es un subagente y qué problemas resuelve de verdad?',
-      problema: 'Para la parte financiera hay que leer tres años de cuentas y 30 contratos. Solo necesitas de vuelta una tabla con ingresos recurrentes, concentración de clientes y cláusulas de riesgo.',
-      idea: [
-        'Un <strong>subagente</strong> es un agente especializado que trabaja en <strong>su propio contexto</strong>, con <strong>sus instrucciones</strong>, <strong>sus herramientas</strong> y <strong>su modelo</strong>. Lee, busca y trabaja aparte, y a tu conversación solo vuelve el resultado. Resuelve cuatro problemas: el <strong>ruido en el contexto</strong> (lo que lee no entra en tu conversación), la <strong>falta de paralelismo</strong> (varios trabajan a la vez), la <strong>restricción de herramientas</strong> (un revisor que solo puede leer) y la <strong>segunda opinión</strong> (quien revisa no es quien escribió).',
-        'Úsalo para tareas con <strong>mucha salida</strong> que no vas a volver a consultar, <strong>trabajos independientes</strong> que pueden ir en paralelo, tareas que necesitan <strong>herramientas limitadas</strong> y <strong>revisiones independientes</strong>. No lo uses para tareas rápidas, cuando necesitas <strong>ida y vuelta</strong> contigo, cuando dos tendrían que <strong>editar el mismo archivo</strong> ni para pasos que <strong>dependen unos de otros</strong> en secuencia.',
-      ],
-      visual: { tipo: 'tabla', titulo: 'Subagente sí o no', ancho: 680, cab: ['Úsalo para…', 'No lo uses para…'], filas: [
-        ['Leer mucho y devolver poco (contratos, logs, código)', 'Tareas rápidas: el arranque cuesta más que la tarea'],
-        ['Trabajos independientes en paralelo', 'Pasos que dependen del anterior'],
-        ['Herramientas limitadas (solo lectura)', 'Conversaciones de ida y vuelta contigo'],
-        ['Revisión independiente o segunda opinión', 'Dos agentes editando el mismo archivo'],
-      ] },
-      porDentro: [
-        'El subagente <strong>no ve tu conversación</strong>. Recibe sus propias instrucciones (el cuerpo de su archivo), unos datos básicos del entorno y el encargo que le pasa Claude; no las instrucciones de sistema de Claude Code. Todo lo que necesite saber (qué es «ingreso recurrente», qué periodo, qué formato) tiene que estar en su archivo o en el encargo.',
-        'Claude Code trae subagentes de serie. <strong>Explore</strong> busca y lee sin poder editar ni escribir, para explorar un proyecto sin llenar tu contexto. <strong>Plan</strong> investiga en modo plan, también sin editar. <strong>general-purpose</strong> tiene todas las herramientas, para tareas de varios pasos que exploran y modifican.',
-      ],
-      ejemplo: { tipo: 'antesDespues', items: [
-        ['«Lee las cuentas y los 30 contratos y dime qué ves».',
-         '«Usa un subagente para leer cuentas/ y contratos/ (solo lectura). Devuelve solo una tabla: ingresos recurrentes por año, los 5 mayores clientes con su % de ingresos y las cláusulas de cambio de control o de exclusividad, con el contrato y la página. Si un dato no aparece, FALTA».',
-         'el ruido se queda en el subagente y a tu conversación vuelve una tabla comprobable.'],
-      ] },
-      dilo: {
-        termino: 'Aislamiento de contexto', en: 'context isolation',
-        define: 'Propiedad de un subagente de trabajar en una ventana de contexto separada, de modo que lo que lee y produce por el camino no entra en la conversación principal; solo vuelve su resultado.',
-        equipo: 'El especialista lee los contratos aparte y nos devuelve solo la tabla: nuestra conversación no se llena de documentos.',
-        tecnico: 'Subagentes con contexto propio para tareas laterales de alta salida, devolviendo un resumen estructurado al orquestador.',
-        direccion: 'Repartimos el análisis entre especialistas que trabajan en paralelo y entregan conclusiones verificables.',
-      },
-      comprueba: [
-        { tipo: 'clasificar', p: '¿Subagente o conversación principal?',
-          cajas: ['Subagente', 'Conversación principal'],
-          items: [
-            ['Revisar 200 archivos de registro de errores y devolver los 5 patrones más frecuentes', 0, 'Mucha salida, resultado pequeño.'],
-            ['Ajustar contigo, frase a frase, el resumen ejecutivo para el comité', 1, 'Ida y vuelta: necesita tu conversación.'],
-            ['Revisar de forma independiente las cifras de un informe que ya ha escrito Claude', 0, 'Segunda opinión con contexto limpio y solo lectura.'],
-            ['Cambiar el título de un gráfico', 1, 'Tarea rápida: delegarla cuesta más que hacerla.'],
-          ] },
-      ],
-      llevate: 'Subagente para leer mucho y devolver poco, trabajar en paralelo, limitar herramientas o revisar con ojos limpios. No para tareas rápidas, ida y vuelta, el mismo archivo o pasos dependientes.',
-    },
-    {
-      id: 's2', corto: 'Configurarlo', minutos: 12,
-      recuerda: { h: 'permisos',
-        p: 'Tu subagente lector solo tiene que leer contratos. Según 04.1, ¿qué herramientas le das?',
-        r: 'Permiso mínimo: leer, sí; escribir, enviar o borrar, no, o solo con aprobación. Lo que no hace falta, bloqueado.' },
-      titulo: 'Un archivo con nombre, descripción, herramientas y modelo',
-      pregunta: '¿Cómo se define un subagente y qué campos importan?',
-      problema: 'Cada trimestre preparas el informe de movilidad internacional a partir de unos 40 expedientes (carta de asignación, país, fechas, anexos). Quieres un especialista fijo para leerlos, no explicarle la tarea cada vez.',
-      idea: [
-        'Un subagente propio es un <strong>archivo Markdown</strong> con una cabecera en YAML y un cuerpo. La cabecera lleva dos campos obligatorios, <strong>name</strong> y <strong>description</strong>, y otros opcionales: <strong>tools</strong> (lista de herramientas permitidas; si lo omites, hereda todas), <strong>model</strong>, <strong>maxTurns</strong> (límite de turnos), <strong>permissionMode</strong>, <strong>skills</strong> que se cargan al empezar, <strong>memory</strong>, <strong>isolation</strong> (trabajar en una copia aparte del repositorio) y alguno más. El cuerpo son sus <strong>instrucciones de sistema</strong>.',
-        'Dónde vive decide quién lo usa: en <strong>.claude/agents/</strong> del proyecto (se comparte con el equipo a través de git) o en <strong>~/.claude/agents/</strong> (todos tus proyectos). Si hay dos con el mismo nombre, manda el de mayor prioridad: los gestionados por la organización, después los pasados al arrancar, después los del proyecto, los del usuario y los de plugins. Y lo más importante: <strong>Claude decide cuándo delegar leyendo la description</strong>. Si no dice cuándo usarlo, no se usará, o se usará cuando no toca.',
-      ],
-      porDentro: [
-        'Tres campos son decisiones de riesgo y coste. <strong>tools</strong>: sin él, el subagente hereda todas las herramientas, incluidas las de escribir; un revisor con capacidad de editar puede cambiar lo que revisa. <strong>model</strong>: elígelo a propósito; un lector de documentos con formatos distintos merece un modelo capaz, y una búsqueda simple puede ir con uno pequeño. <strong>maxTurns</strong>: el presupuesto del subagente, como el límite de vueltas del tema anterior.',
-        'Los subagentes cuentan para los mismos límites de uso que la conversación principal: delegar no es gratis, solo reparte el contexto. También puedes pedirlo de forma explícita («usa el subagente lector-expedientes para…») cuando quieras decidir tú y no dejarlo a la descripción.',
-      ],
-      ejemplo: { tipo: 'resuelto',
-        titulo: 'El lector de expedientes del informe de movilidad',
-        situacion: 'Expedientes ficticios con la misma forma que los reales. El informe lo redacta la conversación principal; las cifras las revisa otro subagente.',
-        decisiones: [
-          ['¿Qué delego y qué no?', 'Leer 40 expedientes es ruidoso y solo necesito una tabla: subagente. Redactar el informe necesita lo hablado y el criterio del comité: conversación principal. Revisar las cifras, alguien que no las haya escrito: otro subagente.'],
-          ['¿Qué herramientas?', 'Solo leer y buscar (Read, Grep, Glob). Si no puede escribir, no puede estropear nada.'],
-          ['¿Qué modelo?', 'Uno capaz (sonnet): extraer fechas y países de formatos distintos es donde un error se arrastra a todo el informe.'],
-          ['¿Qué devuelve?', 'Una tabla fija, siempre con las mismas columnas, comprobable contra la exportación del sistema de RR. HH.'],
-        ],
-        resultado: { nombre: '.claude/agents/lector-expedientes.md',
-          texto: '---\nname: lector-expedientes\ndescription: Lee expedientes de asignaciones internacionales (cartas de asignación y anexos) y devuelve una tabla con sus datos clave. Úsalo cuando haya que extraer datos de varios expedientes de movilidad. No lo uses para redactar informes ni para calcular indicadores.\ntools: Read, Grep, Glob\nmodel: sonnet\nmaxTurns: 30\n---\nEres un analista de movilidad internacional. No escribes ni cambias archivos.\nPara cada expediente de la carpeta que te indiquen:\n1. Extrae: código de empleado, país de origen, país de destino, tipo (larga duración, corta duración, traslado), fecha de inicio y fecha de fin prevista.\n2. Si un dato no aparece en el documento, escribe FALTA. No lo deduzcas.\n3. Si dos documentos del mismo expediente se contradicen, marca CONFLICTO y cita ambos.\nDevuelve solo una tabla con esas columnas y una línea final: expedientes leídos, con FALTA y con CONFLICTO.\nNo incluyas datos del paquete retributivo: no hacen falta para este informe.' },
-        clave: 'una sola tarea, una descripción que dice cuándo sí y cuándo no, solo las herramientas necesarias, un modelo elegido a propósito, un límite de turnos y una salida pequeña y comprobable.' },
-      dilo: {
-        termino: 'Revisión independiente', en: 'independent review',
-        define: 'Verificación hecha por un agente o una persona distinta de quien produjo el trabajo, sin acceso a su razonamiento previo, para evitar el sesgo de confirmar lo propio.',
-        equipo: 'Las cifras no las revisa quien las escribió: las revisa otro subagente que solo puede leer.',
-        tecnico: 'Subagente revisor con tools de solo lectura y contexto limpio, que recalcula cada cifra contra la fuente.',
-        direccion: 'Cada informe pasa una revisión independiente antes de llegar a dirección.',
-      },
-      comprueba: [
-        { tipo: 'auditar', p: 'La cabecera de un subagente revisor de cifras tiene tres fallos.',
-          lineas: [
-            'name: revisor',
-            'description: Revisor.',
-            '(sin campo tools)',
-            'model: sonnet',
-            '(sin maxTurns)',
-            'Cuerpo: «Eres un revisor de cifras. Recalcula cada cifra contra datos/trabajo/ y marca CUADRA o NO CUADRA».',
+      id: 'l1',
+      titulo: 'Qué es un subagente dentro de Claude Code',
+      minutos: 13,
+      pantallas: [
+        {
+          tipo: 'idea',
+          titulo: 'Un ayudante con su propia mesa',
+          texto: [
+            'En el Bloque 5 viste que Claude Code es un agente que trabaja en tu carpeta: lee archivos, ejecuta comandos, edita y comprueba lo que ha hecho. Ahora puedes darle ayudantes. Un <strong>subagente</strong> (<em>subagent</em>) es un ayudante con una sola tarea que trabaja en su propia mesa, con su propia memoria de trabajo, que se llama <strong>ventana de contexto</strong> (<em>context window</em>).',
+            'Tiene sus instrucciones, las herramientas que tú le permitas y, si quieres, su propio modelo. Cuando termina, no te trae todo lo que leyó: te devuelve un resumen. Tu conversación queda limpia.'
           ],
-          fallos: [
-            [1, 'Una descripción de una palabra no dice cuándo usarlo: Claude no sabrá cuándo delegar.', '«Revisa que las cifras de un informe de RR. HH. cuadren con la exportación. Úsalo después de generar o cambiar un informe.»'],
-            [2, 'Sin tools hereda todas las herramientas, incluidas las de escribir: podría cambiar lo que revisa.', 'tools: Read, Grep, Glob.'],
-            [4, 'Sin límite de turnos, un informe largo puede consumir mucho más de lo previsto.', 'maxTurns con un valor acorde a la tarea (por ejemplo, 30).'],
-          ] },
-      ],
-      llevate: 'Archivo en .claude/agents/: descripción que diga cuándo sí y cuándo no, tools mínimas (sin tools, las hereda todas), model elegido, maxTurns y salida comprobable.',
-    },
-    {
-      id: 's3', corto: 'Un equipo', minutos: 12,
-      titulo: 'Un equipo de especialistas: investigar en paralelo y auditar la seguridad',
-      pregunta: '¿Cómo se coordina un equipo de subagentes en un encargo real?',
-      problema: 'Para la due diligence necesitas tres análisis a la vez (finanzas, mercado y seguridad del código de la aplicación) y una síntesis para el comité de inversión del fondo.',
-      idea: [
-        'La conversación principal hace de <strong>orquestador</strong> (tema 06.3): reparte los encargos, cada subagente trabaja en paralelo con su contexto limpio y la principal junta los resultados. Cada encargo lleva lo que Anthropic aprendió que necesita una buena delegación: <strong>objetivo</strong>, <strong>formato de salida</strong>, <strong>qué herramientas y fuentes usar</strong> y <strong>límites</strong> claros, para que dos no hagan lo mismo.',
-        'El especialista de seguridad es el que más valor añade y el que más cuidado exige. Un buen revisor de seguridad tiene <strong>solo lectura</strong>, una lista de qué revisar (autenticación y roles, inyección SQL, validación de entradas, secretos en el código, errores que filtran datos), un <strong>formato por hallazgo</strong> (archivo y línea, gravedad, categoría OWASP y arreglo concreto) y la orden de priorizar vulnerabilidades reales frente a cuestiones de estilo.',
-      ],
-      porDentro: [
-        'Los subagentes propios que lanza Claude arrancan en segundo plano, así que los tres trabajan a la vez mientras la conversación principal espera sus resultados. El tiempo total es el del más lento, no la suma de los tres.',
-        'La síntesis es el paso que más se descuida. La conversación principal debe cruzar los resultados: una vulnerabilidad en el módulo de facturación (seguridad) pesa más si ese módulo genera el 60 % de los ingresos (finanzas). Eso no lo ve ningún especialista por separado.',
-      ],
-      recorrido: {
-        titulo: 'La due diligence en paralelo, con la auditoría de seguridad resuelta',
-        situacion: 'Empresa ficticia de software de reservas para academias. El código está en un repositorio de prueba con fallos sembrados a propósito; las cuentas y los contratos son ficticios.',
-        pasos: [
-          ['Tú', 'El encargo a la conversación principal',
-            'Vamos a preparar la due diligence preliminar de [empresa]. Usa tres subagentes en paralelo:\n\n1. analista-financiero (solo lectura sobre cuentas/ y contratos/):\n   OBJETIVO: ingresos recurrentes por año, concentración de clientes y cláusulas de riesgo.\n   SALIDA: una tabla por tema, cada dato con su documento y su página; FALTA si no aparece.\n   LÍMITES: no analices el código ni el mercado.\n\n2. analista-mercado (solo búsqueda web y lectura de mercado/):\n   OBJETIVO: tamaño del mercado, 3 competidores y regulación aplicable al software educativo.\n   SALIDA: máximo una página; separa hechos con fuente y fecha de opiniones.\n   LÍMITES: nada de las cuentas de la empresa.\n\n3. security-reviewer (solo lectura sobre app/):\n   OBJETIVO: vulnerabilidades reales de la aplicación.\n   SALIDA: un hallazgo por fila (archivo:línea, gravedad, categoría OWASP, arreglo).\n   LÍMITES: no modifiques nada; ignora el estilo.\n\nCuando vuelvan, cruza los resultados y prepara una página para el comité: hallazgos que afectan a la valoración, preguntas para la dirección de la empresa y lo que no se ha podido comprobar.',
-            'Los tres encargos tienen la misma estructura (objetivo, salida y límites), y la síntesis pide cruzar los resultados, no pegarlos uno detrás de otro.'],
-          ['Tú', 'El archivo del especialista de seguridad',
-            '---\nname: security-reviewer\ndescription: Revisa la seguridad de aplicaciones web con datos de usuarios. Úsalo cuando haya que auditar código antes de una inversión, una entrega o un paso a producción. No corrige: informa.\ntools: Read, Grep, Glob\nmodel: sonnet\nmaxTurns: 40\n---\nEres un auditor de seguridad de aplicaciones. No escribes ni cambias archivos.\nRevisa, en este orden:\n1. Autenticación y control de acceso por roles (alumno, profesor, administrador).\n2. Inyección SQL y validación de entradas.\n3. Secretos en el código o en archivos de configuración.\n4. Errores que devuelven al usuario datos internos o personales.\n5. Límites de peticiones y CORS.\nPara cada hallazgo devuelve una fila: archivo:línea | gravedad (Crítica, Alta, Media, Baja) | categoría del OWASP Top 10:2025 | qué permite a un atacante | arreglo concreto.\nPrioriza vulnerabilidades explotables frente a estilo. Si no puedes confirmar algo, márcalo «a verificar» y di por qué.\nAl final: total por gravedad y las tres correcciones más urgentes.',
-            'Solo lectura, una lista ordenada de qué revisar, un formato por hallazgo y la orden de no perder el tiempo en estilo. Es el nivel de un encargo profesional.'],
-          ['Claude', 'Lo que devuelve el especialista de seguridad (extracto)',
-            'app/rutas/reservas.js:42 | Crítica | A01:2025 Control de acceso roto | Un alumno puede ver las reservas de cualquier otro cambiando el id en la URL | Comprobar que la reserva pertenece al usuario de la sesión\napp/config.js:7 | Alta | A04:2025 Fallos criptográficos | La clave de firma de sesiones está escrita en el código | Moverla a una variable de entorno y rotarla\napp/rutas/cursos.js:88 | Alta | A05:2025 Inyección | La búsqueda construye la consulta SQL concatenando el texto del usuario | Consultas con parámetros\napp/errores.js:15 | Media | A10:2025 Mal manejo de condiciones excepcionales | Los errores devuelven el mensaje SQL completo | Mensaje genérico y detalle solo en el registro\nTotal: 1 crítica, 2 altas, 1 media.',
-            'Cada fila dice qué permite a un atacante: eso es lo que entiende un comité de inversión, no el nombre técnico.'],
-          ['Claude', 'La síntesis de la conversación principal (extracto)',
-            'Para el comité:\n1. El 58 % de los ingresos viene de 3 clientes, y uno tiene cláusula de cambio de control (contrato C-07, p. 12): la operación podría permitirle rescindir.\n2. La aplicación tiene una vulnerabilidad crítica de acceso a datos de alumnos (menores en parte de los clientes): riesgo regulatorio y reputacional; corrección estimada en días, no meses.\n3. Mercado: crecimiento con fuente y fecha; regulación de datos de menores aplicable.\nPreguntas para la dirección de la empresa: plan de corrección de seguridad, renegociación del contrato C-07.\nNo comprobado: si las vulnerabilidades se han explotado (no hay registros en el repositorio).',
-            'El cruce que ningún especialista podía hacer solo: la vulnerabilidad pesa más porque afecta a datos de menores de los clientes que más facturan.'],
-          ['Persona', 'Revisión del socio del fondo',
-            'Confirma dos hallazgos de seguridad con el equipo técnico de la empresa y pide el contrato C-07 completo antes del comité.',
-            null],
-        ],
-        clave: 'tres especialistas con encargos de la misma forma, el de seguridad con solo lectura y un formato por hallazgo, y una síntesis que cruza los resultados. La decisión de inversión la toma una persona.',
-      },
-      dilo: {
-        termino: 'Encargo de delegación', en: 'delegation brief',
-        define: 'Instrucción que recibe un subagente o trabajador con su objetivo, la entrada que le toca, el formato de salida, las herramientas o fuentes permitidas y los límites de lo que no es suyo.',
-        equipo: 'Cada especialista recibe lo mismo: qué tiene que conseguir, qué devuelve y qué no es cosa suya.',
-        tecnico: 'Delegation briefs estructurados (objective, output schema, tools/sources, boundaries) para evitar solapes y facilitar la síntesis.',
-        direccion: 'Cada parte del análisis tiene un responsable, un entregable y unos límites claros.',
-      },
-      comprueba: [
-        { tipo: 'ordenar', p: 'Ordena el trabajo de un equipo de subagentes.',
+          visual: {
+            tipo: 'tarjetas',
+            items: [
+              ['Memoria propia', 'Lo que lee en su mesa no entra en tu conversación.'],
+              ['Instrucciones propias', 'Un texto escrito para su tarea, no el de Claude Code entero.'],
+              ['Herramientas limitadas', 'Solo las que tú le das: un revisor puede solo leer.'],
+              ['Resumen de vuelta', 'A ti solo llega el resultado, corto y con formato.']
+            ]
+          }
+        },
+        {
+          tipo: 'oficina',
+          titulo: 'Un revisor en su mesa, con su propia memoria',
+          encargo: 'Informe mensual de rotación, revisado antes de enviarlo',
+          jefe: { nombre: 'el agente principal (la jefa, contigo al lado)', hace: 'escribe el informe y reparte la nota al revisor' },
+          equipo: [['revisor-cifras', 'solo lee y recalcula cada cifra del informe']],
+          carpeta: ['informe-rotacion.md', 'datos/trabajo/', 'revision.md'],
           pasos: [
-            ['Decidir qué partes son independientes', 'solo eso se reparte.'],
-            ['Escribir un encargo por especialista', 'objetivo, salida, herramientas y límites.'],
-            ['Lanzarlos en paralelo', 'cada uno con su contexto limpio.'],
-            ['Cruzar los resultados en la conversación principal', 'lo que ninguno ve por separado.'],
-            ['Revisión de una persona', 'antes de decidir.'],
-          ] },
-      ],
-      llevate: 'La principal orquesta: encargos con objetivo, salida, herramientas y límites; especialistas en paralelo; y una síntesis que cruza resultados.',
+            ['encargo', 'Pides el informe y su revisión', 'Escribes el encargo con datos ficticios y dices que alguien que no lo ha escrito debe comprobar las cifras. Quien revisa su propio trabajo tiende a darlo por bueno.'],
+            ['trabajan', 'El agente principal escribe el informe', 'Su memoria se llena de la exportación, las cuentas y vuestra conversación. Todo eso es necesario para escribir, pero no para revisar.'],
+            ['reparte', 'Entrega una nota al revisor', 'La nota dice qué archivo revisar y dónde están los datos. El revisor no ha oído tu conversación: solo sabe lo que dicen su archivo y la nota.'],
+            ['trabajan', 'El revisor trabaja en su mesa', 'Lee el informe y la exportación, y recalcula cada cifra. Como solo tiene herramientas de lectura, no puede cambiar nada de lo que revisa.'],
+            ['informes', 'Vuelve una tabla corta', 'Cifra, valor del informe, valor recalculado y estado. De todo lo que leyó, a la jefa solo le llega eso.'],
+            ['entrega', 'Tú decides', 'Si alguna cifra no cuadra, la jefa corrige el informe y tú compruebas el resultado antes de enviarlo. La oficina ayuda, pero la responsabilidad sigue siendo tuya.']
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'elegir',
+            p: 'El revisor-cifras acaba su trabajo. ¿Qué recibe el agente principal?',
+            o: [
+              ['Todo lo que el revisor leyó: la exportación y el informe enteros', false, 'Eso llenaría otra vez la memoria de la jefa. El sentido de la mesa propia es que lo leído se quede allí.'],
+              ['Un resumen con el resultado, en el formato que pidieron sus instrucciones', true, 'Es lo que devuelve un subagente: el resultado, no el camino. Por eso el formato del informe importa.'],
+              ['Nada: el revisor corrige directamente el informe', false, 'Con herramientas de solo lectura no puede editar, y no debe: quien revisa informa, no reescribe.']
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Tres decisiones al crear uno',
+          texto: [
+            'Al crear un subagente decides tres cosas, y cada una tiene su coste. Qué hace: sus instrucciones, que son el cuerpo de su archivo. Con qué lo hace: sus herramientas (<em>tools</em>), es decir, qué puede leer, buscar o escribir. Y con qué cabeza: su modelo (<em>model</em>), más potente y caro o más pequeño y barato.',
+            'Y una cuarta decisión, que es la más importante: cuándo debe llamarlo Claude. Eso lo decide una sola frase del archivo, la <em>descripción</em>. La tendrás completa en la lección siguiente.'
+          ]
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Lo que Claude Code te enseñó, aplicado aquí',
+          texto: [
+            'Un subagente hereda la forma de trabajar de Claude Code: actúa en tus archivos y comprueba con lo que encuentra, no con lo que imagina. Por eso un buen revisor no dice «parece correcto»: abre la exportación, recalcula y escribe el cálculo.',
+            'Y por eso el ciclo que ya conoces sigue valiendo: un plan, una fase cada vez, la evidencia de que funciona y un punto de vuelta en git. Al final del tema verás cómo un subagente cierra una fase con su evidencia.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'clasificar',
+            p: '¿Subagente o conversación principal?',
+            cajas: ['Subagente', 'Conversación principal'],
+            items: [
+              ['Revisar con ojos limpios las cifras de un informe que ya has escrito', 0, 'Segunda opinión, con memoria limpia y solo lectura.'],
+              ['Ajustar contigo, frase a frase, el tono de un correo a dirección', 1, 'Ida y vuelta contigo: necesita tu conversación, y un subagente no conversa.'],
+              ['Leer 40 expedientes y devolver una tabla con cuatro datos de cada uno', 0, 'Mucho que leer, poco que devolver: el ruido se queda en su mesa.'],
+              ['Cambiar el título de un gráfico', 1, 'Es una tarea de segundos: preparar la nota cuesta más que hacerla.']
+            ]
+          }
+        }
+      ]
     },
     {
-      id: 's4', corto: 'Coste y alternativas', minutos: 11,
-      titulo: 'Cuándo no compensan y qué alternativas hay',
-      pregunta: '¿Subagente, skill, conversación principal o equipo de agentes?',
-      problema: 'Animado por la due diligence, alguien del fondo propone «un subagente para cada documento» y montar también un «equipo de agentes» que discutan entre ellos la valoración.',
-      idea: [
-        'Cada subagente es un contexto nuevo que hay que llenar: sus instrucciones, el encargo y todo lo que lee. Los sistemas de varios agentes consumen del orden de <strong>15 veces los tokens de un chat</strong>, y los subagentes cuentan para tus mismos límites de uso. Funcionan mal cuando todos necesitan el mismo contexto o hay muchas dependencias. Un subagente por documento multiplica el arranque y pierde la visión de conjunto.',
-        'Hay alternativas. Una <strong>skill</strong> carga instrucciones reutilizables en la conversación principal: sirve cuando quieres un método, no un contexto aparte. Los <strong>equipos de agentes</strong> de Claude Code son varias instancias que se escriben entre sí y comparten una lista de tareas. Son <strong>experimentales y vienen desactivados</strong>, consumen más tokens que los subagentes y se recomiendan para trabajos que necesitan debate, empezando con 3 a 5 compañeros. Y para un sistema en producción, el reparto lo programas tú con la API o el Agent SDK.',
-      ],
-      visual: { tipo: 'tabla', titulo: 'Qué usar', ancho: 700, cab: ['Necesitas…', 'Usa', 'Porque'], filas: [
-        ['Un método reutilizable en tu conversación', 'Skill', 'Carga instrucciones, no abre otro contexto'],
-        ['Leer mucho aparte o revisar con ojos limpios', 'Subagente', 'Contexto propio y solo vuelve el resultado'],
-        ['Que varios especialistas debatan y se coordinen entre ellos', 'Equipo de agentes (experimental)', 'Se escriben entre sí; más tokens'],
-        ['Un sistema que corre solo en producción', 'API o Agent SDK', 'El reparto y los límites, en tu código'],
-      ] },
-      porDentro: [
-        'La regla de esfuerzo del tema 06.3 vale aquí: una tarea simple, ningún subagente o uno; una comparación, de 2 a 4; más, solo para lo muy complejo. Cada subagente que añades debería resolver uno de los cuatro problemas (ruido, paralelismo, herramientas o segunda opinión). Si no resuelve ninguno, sobra.',
-        'Hay un riesgo propio en los equipos: dos agentes editando el mismo archivo se pisan. La documentación lo desaconseja, y es la misma razón por la que un subagente no debe compartir archivo con otro.',
-      ],
-      dilo: {
-        termino: 'Equipo de agentes', en: 'agent team',
-        define: 'Varias instancias de Claude Code coordinadas por una principal, cada una con su contexto, que se comunican entre sí y comparten una lista de tareas. Función experimental y desactivada por defecto.',
-        equipo: 'Los subagentes devuelven su resultado y ya; en un equipo, los agentes hablan entre ellos, y eso cuesta más.',
-        tecnico: 'Agent teams con mensajería entre compañeros y lista de tareas compartida, frente a subagentes que solo reportan al llamante; mayor coste de tokens y estado experimental.',
-        direccion: 'Usamos la forma de colaboración más barata que resuelve el trabajo; los equipos de agentes, solo cuando haga falta debate.',
-      },
-      comprueba: [
-        { tipo: 'escenario', p: 'Un controller quiere preparar el cierre mensual con subagentes.',
-          datos: [
-            ['Pasos', 'Conciliar bancos, provisionar, calcular amortizaciones y redactar la memoria'],
-            ['Dependencias', 'Las provisiones dependen de la conciliación; la memoria, de todo'],
-            ['Archivo', 'Todo acaba en el mismo libro de Excel'],
-            ['Frecuencia', 'Mensual'],
+      id: 'l2',
+      titulo: 'El archivo: cabecera, descripción, herramientas y modelo',
+      minutos: 15,
+      pantallas: [
+        {
+          tipo: 'idea',
+          titulo: 'Un subagente es un archivo de texto',
+          texto: [
+            'Para Claude Code, un subagente es un archivo escrito en <strong>Markdown</strong> (texto normal con marcas sencillas). Empieza con una <strong>cabecera</strong> (<em>frontmatter</em>): unas líneas entre dos rayas <code>---</code> con pares «nombre: valor», en un formato llamado YAML. Debajo de la cabecera va el cuerpo: las instrucciones, escritas como si hablaras a alguien que llega nuevo.',
+            'Lo guardas en <strong>.claude/agents/</strong> dentro de tu proyecto, y lo usa quien trabaje en él (se comparte con git). O en <strong>~/.claude/agents/</strong>, y lo tienes en todos tus proyectos. Para algo que el equipo debe usar igual, el del proyecto.'
+          ]
+        },
+        {
+          tipo: 'desglose',
+          titulo: 'Anatomía del archivo revisor-cifras.md',
+          intro: 'Este es el archivo completo de un revisor de cifras, con datos ficticios. Cada trozo cumple una función.',
+          partes: [
+            ['---\n', 'Apertura de la cabecera', 'Una línea de tres rayas marca dónde empieza la cabecera.'],
+            ['name: revisor-cifras\n', 'Nombre (obligatorio)', 'Con él se pide por su nombre: «usa el subagente revisor-cifras». Minúsculas y guiones.'],
+            ['description: Revisa que las cifras de un informe de RR. HH. cuadren con la exportación. Úsalo después de generar o cambiar un informe. No corrige: informa.\n', 'Descripción (obligatoria)', 'La frase por la que Claude decide si llamarlo. Dice qué hace, cuándo usarlo y qué no hace.'],
+            ['tools: Read, Grep, Glob\n', 'Herramientas (opcional)', 'Leer un archivo, buscar un texto y listar archivos. Ninguna escribe: un revisor no necesita más.'],
+            ['model: sonnet\n', 'Modelo (opcional)', 'El modelo con el que trabaja el subagente. Se elige según la dificultad de la tarea.'],
+            ['---\n', 'Cierre de la cabecera', 'Aquí acaba la cabecera y empieza el cuerpo.'],
+            ['Eres un revisor de cifras. No escribes ni cambias archivos. Devuelve una tabla con cifra, valor del informe, valor recalculado y estado.', 'Cuerpo: las instrucciones', 'Es el texto que lee el subagente al empezar. Lo escribes tú, y manda sobre cómo trabaja.']
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'clasificar',
+            p: '¿Obligatorio u opcional en la cabecera?',
+            cajas: ['Obligatorio', 'Opcional'],
+            items: [
+              ['name', 0, 'Sin nombre no se puede identificar ni pedir por su nombre.'],
+              ['description', 0, 'Es lo que permite a Claude decidir cuándo llamarlo.'],
+              ['tools', 1, 'Opcional, pero cuidado: si lo omites, el subagente hereda todas las herramientas.'],
+              ['model', 1, 'Opcional: sin él se usa el modelo que se indique por defecto.']
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'La descripción es la frase que lo activa',
+          texto: [
+            'Claude decide cuándo llamar a un subagente leyendo su <strong>descripción</strong> (<em>description</em>). No lee el cuerpo para decidirlo. Si la descripción dice «Revisor», Claude no sabe cuándo usarlo: lo llamará a destiempo o nunca.',
+            'Una buena descripción tiene tres partes: qué hace, cuándo usarlo («úsalo cuando…» o «úsalo después de…») y qué no hace. Es la frase más importante del archivo, y la que más veces vas a reescribir.'
           ],
-          o: [
-            ['Cuatro subagentes en paralelo, uno por paso', false, 'Pasos dependientes y un mismo archivo: lo peor para subagentes.'],
-            ['Un flujo secuencial en la conversación principal o en código, con un subagente revisor independiente al final', true, 'La secuencia manda; el subagente aporta donde resuelve un problema real: la segunda opinión.'],
-            ['Un equipo de agentes que discuta el cierre', false, 'Experimental, más caro y sin necesidad de debate.'],
+          visual: {
+            tipo: 'tabla',
+            cab: ['Descripción', 'Qué ocurre'],
+            filas: [
+              ['Revisor.', 'Claude no sabe cuándo llamarlo: casi nunca lo usa.'],
+              ['Ayuda con todo lo de informes.', 'Se llama a destiempo, también para escribir, que no es su trabajo.'],
+              ['Revisa que las cifras cuadren con la exportación. Úsalo tras generar o cambiar un informe. No corrige: informa.', 'Se llama cuando toca y se sabe qué esperar.']
+            ]
+          }
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'mejorar',
+            p: 'Mejora la descripción de este subagente.',
+            original: 'description: Ayuda con cosas de datos.',
+            modelo: 'description: Perfila un archivo de datos (CSV o Excel) antes de cualquier análisis: filas, columnas, vacíos, duplicados y valores fuera de rango. Úsalo siempre antes de calcular indicadores sobre una exportación nueva. No calcula indicadores ni corrige datos: informa.',
+            mira: [
+              'Dice qué hace con palabras concretas, no «cosas de datos».',
+              'Dice cuándo usarlo: «siempre antes de calcular indicadores».',
+              'Dice qué no hace, para que no se llame para otra cosa.'
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Herramientas mínimas',
+          texto: [
+            'Dale al subagente solo las herramientas que necesita. Si omites el campo <strong>tools</strong>, hereda todas las que tenga Claude Code, incluidas las que escriben, editan o ejecutan comandos. Un revisor con esos permisos puede cambiar lo que revisa, y ya no es independiente.',
+            'Es el mismo principio de permiso mínimo del Bloque 4. Piensa qué verbo hace el subagente y dale solo ese: leer, buscar o listar. Si más adelante necesita escribir, lo añades; quitar un permiso después de un susto es más difícil.'
           ],
-          experto: 'Antes de repartir miro dependencias y archivos compartidos. Aquí hay las dos cosas, así que el único subagente que compensa es el revisor, que trabaja al final y solo lee.' },
-      ],
-      llevate: 'Cada subagente, por un problema concreto: ruido, paralelismo, herramientas o segunda opinión. Skill para un método, equipo de agentes solo si hace falta debate, y API o SDK para producción.',
+          visual: {
+            tipo: 'tabla',
+            cab: ['Si el subagente…', 'Herramientas'],
+            filas: [
+              ['Revisa o audita', 'Read, Grep, Glob (solo leer)'],
+              ['Redacta un borrador en una carpeta concreta', 'Lo anterior y la de escribir archivos, y nada más'],
+              ['Ejecuta comprobaciones de código', 'Las de leer y la de ejecutar comandos, con cuidado'],
+              ['No sabes todavía qué necesita', 'Empieza por solo lectura y añade al fallar']
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'El modelo: la cabeza que le pones',
+          texto: [
+            'El campo <strong>model</strong> elige con qué modelo trabaja el subagente. Un modelo más potente razona mejor y cuesta más; uno pequeño es rápido y barato. Elige por la dificultad de la tarea: leer documentos con formatos distintos y extraer datos exige un modelo capaz, porque un error se arrastra al informe.',
+            'Una búsqueda sencilla o un perfilado de columnas puede ir con uno pequeño. Y si no pones nada, el subagente usa el que indique Claude Code por defecto. Eliges a propósito: cada mesa con la cabeza que necesita, no la más cara para todo.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'auditar',
+            p: 'Esta es la cabecera de un subagente revisor de absentismo. Hay tres fallos.',
+            lineas: [
+              'name: revisor',
+              'description: Revisor.',
+              'tools: Read, Grep, Glob, Write, Edit, Bash',
+              'model: opus',
+              'Cuerpo: «Revisa las cifras del informe y dime qué te parece».'
+            ],
+            fallos: [
+              [1, 'Una descripción de una palabra no dice cuándo usarlo ni qué hace: Claude no sabrá cuándo llamarlo.', 'Revisa que las cifras del informe de absentismo cuadren con la exportación. Úsalo tras generar o cambiar un informe. No corrige: informa.'],
+              [2, 'Un revisor con herramientas de escribir, editar y ejecutar puede cambiar lo que revisa.', 'tools: Read, Grep, Glob'],
+              [4, 'El cuerpo no pide un formato: «dime qué te parece» devuelve opiniones, no cifras comprobables.', 'Pedir una tabla: cifra, valor del informe, valor recalculado y estado (CUADRA o NO CUADRA).']
+            ]
+          }
+        }
+      ]
     },
+    {
+      id: 'l3',
+      titulo: 'Créalo, pruébalo y llámalo',
+      minutos: 15,
+      pantallas: [
+        {
+          tipo: 'idea',
+          titulo: 'Dos formas de crearlo',
+          texto: [
+            'Hay dos caminos. Pedírselo a Claude en lenguaje normal («crea un subagente revisor de cifras de solo lectura»), y él escribe el archivo. O hacerlo a mano: creas el archivo en <strong>.claude/agents/</strong> con el contenido que viste en la lección anterior. (El comando <strong>/agents</strong> abría un asistente en versiones anteriores; hoy te recuerda estos dos caminos.)',
+            'Para aprender, hazlo a mano: ves cada línea y entiendes qué hace. Para ir más deprisa, deja que Claude te dé un primer borrador y léelo entero, porque la descripción y las herramientas son tuyas y revisarlas es lo que importa.'
+          ]
+        },
+        {
+          tipo: 'prompt',
+          titulo: 'El archivo completo del revisor de cifras',
+          donde: 'sistema',
+          situacion: 'Cada mes generas un informe de rotación con datos ficticios y quieres que alguien que no lo ha escrito compruebe las cifras contra la exportación del sistema de RR. HH. Este es el archivo .claude/agents/revisor-cifras.md.',
+          piezas: [
+            ['---\nname: revisor-cifras', 'El nombre con el que lo pides: «usa el subagente revisor-cifras». Las tres rayas abren la cabecera.', 'Sin nombre, Claude Code no carga el archivo como subagente.'],
+            ['description: Revisa que las cifras de un informe de RR. HH. cuadren con la exportación del sistema de RR. HH. Úsalo después de generar o cambiar un informe. No corrige el informe: informa.', 'Dice qué hace, cuándo usarlo y qué no hace. Es lo que lee Claude para decidir si lo llama.', 'Sin cuándo usarlo, Claude no lo llama; sin qué no hace, lo llama también para corregir.'],
+            ['tools: Read, Grep, Glob', 'Leer, buscar y listar: lo único que necesita un revisor.', 'Sin este campo hereda todas las herramientas y podría editar el informe que revisa.'],
+            ['model: sonnet\n---', 'Un modelo capaz para recalcular con formatos distintos. La raya cierra la cabecera.', 'Sin cierre, el cuerpo se leería como parte de la cabecera y el archivo fallaría.'],
+            ['Eres un revisor de cifras de People Analytics. No escribes ni cambias archivos.', 'Dice quién es y le recuerda el límite que ya marca su lista de herramientas.', 'Sin rol, responde como un asistente general y mezcla revisar con opinar.'],
+            ['Para cada cifra del informe:\n1. Localiza su origen en datos/trabajo/.\n2. Recalcula con la definición de CLAUDE.md (rotación = bajas voluntarias entre plantilla media).\n3. Marca CUADRA o NO CUADRA, con el cálculo.', 'Los pasos exactos y de dónde sale la definición: así no recalcula con una fórmula inventada.', 'Sin definición, cada revisión puede usar una fórmula distinta y no se podrán comparar.'],
+            ['Si un dato no aparece en la exportación, escribe FALTA. No lo deduzcas.', 'Obliga a separar lo comprobado de lo supuesto.', 'Sin esta regla, rellena huecos con datos verosímiles que no existen.'],
+            ['Devuelve solo una tabla: cifra, valor del informe, valor recalculado, estado y causa probable. Después, una línea: cifras revisadas, cuántas NO CUADRAN y cuántas FALTAN.', 'El formato del informe que vuelve a la jefa: corto, fijo y comprobable.', 'Sin formato, vuelve un texto largo con opiniones y no sabes si todo se revisó.']
+          ],
+          descartado: [
+            ['Dejar la descripción en «Revisor»', 'Claude no sabría cuándo llamarlo; una descripción concreta es lo que activa al subagente.'],
+            ['Omitir tools para que «pueda ayudar en más cosas»', 'Hereda todo, incluido escribir: deja de ser un revisor independiente.'],
+            ['Pedir «dime qué te parece el informe»', 'Devuelve opiniones. Una tabla con cálculo se puede comprobar contra la exportación.']
+          ],
+          verifica: [
+            'Siembra un error a propósito (por ejemplo, 14 bajas donde la exportación dice 12) y comprueba que el revisor marca NO CUADRA con el cálculo.',
+            'Comprueba con git que no ha cambiado ningún archivo: un revisor de solo lectura no deja huellas.',
+            'Mira que la tabla trae todas las cifras del informe y la línea final de cuántas NO CUADRAN y cuántas FALTAN.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'ordenar',
+            p: 'Ordena los pasos para crear y probar tu primer subagente.',
+            pasos: [
+              ['Decide una tarea concreta y su formato de salida', 'Sin saber qué debe devolver no puedes escribir ni comprobar nada.'],
+              ['Escribe la descripción: qué hace, cuándo usarlo y qué no hace', 'Es lo que activa al subagente; mejor tenerla clara antes del resto.'],
+              ['Elige las herramientas mínimas y el modelo', 'Solo lectura al empezar y el modelo que pida la dificultad.'],
+              ['Escribe el cuerpo y guarda el archivo en .claude/agents/', 'Las instrucciones, con los pasos y el formato.'],
+              ['Pruébalo con un error sembrado y ajusta', 'Un revisor que no detecta un fallo conocido no sirve.']
+            ]
+          }
+        },
+        {
+          tipo: 'idea',
+          titulo: 'Llamarlo tú o dejar que Claude decida',
+          texto: [
+            'Hay dos formas de usarlo. La <strong>delegación explícita</strong> (<em>explicit invocation</em>): lo pides por su nombre, «usa el subagente revisor-cifras para revisar informe-rotacion.md». Siempre actúa y sabes por qué. La <strong>delegación automática</strong> (<em>automatic delegation</em>): Claude lo llama solo cuando la descripción encaja con lo que estás haciendo.',
+            'Empieza por la explícita para probar. Cuando la descripción esté afinada, la automática te ahorra recordarlo. Si no se llama cuando esperabas, casi siempre falla la descripción, no el modelo.'
+          ]
+        },
+        {
+          tipo: 'video',
+          youtube: '0hsbPBLgMKQ',
+          desde: 1804,
+          titulo: 'Crea tu propio equipo de Agentes de IA con Claude Code, OpenCode y Codex',
+          canal: 'MoureDev by Brais Moure',
+          idioma: 'es',
+          oficial: false,
+          porque: 'Empieza en el minuto 30:04: Brais Moure crea su primer subagente revisor en directo, de la descripción a la prueba. Para hacerlo paso a paso con él, en castellano, mientras escribes el tuyo. Es un directo largo: quédate con ese tramo.'
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'escenario',
+            p: 'RR. HH. · Has creado revisor-cifras, pero al terminar el informe de absentismo Claude no lo llama solo. ¿Qué haces?',
+            datos: [
+              ['Descripción', 'Revisor de informes.'],
+              ['Herramientas', 'Read, Grep, Glob'],
+              ['Prueba explícita', 'Cuando lo pides por su nombre, funciona bien'],
+              ['Síntoma', 'En automático no se activa nunca']
+            ],
+            o: [
+              ['Darle más herramientas, por si le faltan permisos', false, 'Funciona al pedirlo, así que no faltan permisos. Más herramientas solo añadirían riesgo.'],
+              ['Cambiar de modelo a uno más potente', false, 'El modelo no decide si se llama: lo decide la descripción.'],
+              ['Reescribir la descripción: qué hace, «úsalo después de generar o cambiar un informe» y qué no hace', true, 'Si funciona al pedirlo y no se activa solo, falla la descripción: es lo que lee Claude para decidir.']
+            ],
+            experto: 'Compruebo primero por la vía explícita: si funciona, el cuerpo y las herramientas están bien y el problema es la descripción, que es lo único que lee Claude para decidir si lo llama.'
+          }
+        }
+      ]
+    },
+    {
+      id: 'l4',
+      titulo: 'Errores, cierre de fase y un caso real',
+      minutos: 13,
+      pantallas: [
+        {
+          tipo: 'idea',
+          titulo: 'Tres errores que se repiten',
+          texto: [
+            'Casi todos los subagentes que fallan lo hacen por una de tres razones, y las tres se arreglan en el archivo. Una descripción vaga: no se llama o se llama mal. Demasiadas herramientas: el que debía solo mirar acaba tocando. Y ningún formato de informe: vuelve un párrafo que nadie puede comprobar.'
+          ],
+          visual: {
+            tipo: 'tarjetas',
+            items: [
+              ['Descripción vaga', 'Qué hace, cuándo usarlo y qué no hace.'],
+              ['Demasiadas herramientas', 'Solo las del verbo que hace: un revisor, leer.'],
+              ['Sin formato de informe', 'Una tabla fija, con estados y lo que falta.']
+            ]
+          }
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'detectar',
+            p: 'Una línea del cuerpo de un subagente de auditoría de datos hará que sus informes no sirvan. ¿Cuál?',
+            lineas: [
+              'Eres un auditor de calidad de datos. No escribes ni cambias archivos.',
+              'Revisa la exportación de bajas: columnas que faltan, fechas imposibles y duplicados.',
+              'Si algo no puedes comprobarlo, escríbelo en una lista aparte llamada «No comprobado».',
+              'Cuéntame lo que encuentres, como te salga mejor.'
+            ],
+            fallo: 3,
+            porque: 'Sin formato fijo, cada informe sale distinto, no se pueden comparar entre meses y es fácil que falte algo sin que lo notes.',
+            arreglo: 'Pedir una tabla con hallazgo, fila y gravedad, y una línea final con el número de hallazgos por gravedad.'
+          }
+        },
+        {
+          tipo: 'prompt',
+          titulo: 'Cierre de fase con evidencia',
+          donde: 'agente',
+          situacion: 'Has terminado una fase de un trabajo largo en Claude Code (por ejemplo, el cálculo de la rotación de todos los meses). Antes de darla por buena, el subagente revisor comprueba y deja un informe de lo que ha hecho, lo que ha salido y lo que queda.',
+          piezas: [
+            ['Antes de dar la fase [nombre de la fase] por terminada, ejecuta [comando de comprobación] y pasa su salida al subagente revisor-cifras.', 'La jefa ejecuta la comprobación y el revisor, que solo lee, comprueba sus resultados contra los datos.', 'Sin esto, «terminado» es una afirmación y no una evidencia.'],
+            ['Que el informe tenga tres apartados: QUÉ SE HA COMPROBADO (cada comprobación, con el archivo o la cifra revisados), RESULTADO (cuadra o no cuadra, con el cálculo) y PENDIENTE (lo que no se ha podido comprobar).', 'Define el formato de la evidencia: qué se miró, qué salió y qué queda sin cubrir.', 'Sin apartados, vuelve un «todo bien» que no dice qué se miró ni qué falta.'],
+            ['Incluye también lo que ya funcionaba antes de esta fase, no solo lo nuevo.', 'Un cambio puede romper lo de al lado; comprobar solo lo nuevo no lo detecta.', 'Sin esto, arreglas un mes y estropeas otros once sin enterarte.'],
+            ['Después, resume qué archivos has cambiado, actualiza progreso.md y propón el mensaje de commit. No hagas el commit hasta que te lo diga.', 'Deja el estado escrito para la siguiente sesión y el punto de vuelta bajo tu control.', 'Sin progreso anotado, la próxima sesión empieza a ciegas; sin tu visto bueno, se guarda algo sin revisar.']
+          ],
+          descartado: [
+            ['«Dime si está todo bien»', 'Invita a un sí sin evidencia. Pedir apartados obliga a enseñar qué se comprobó.'],
+            ['Que el mismo agente que construyó la fase la dé por buena', 'Quien revisa su propio trabajo tiende a aprobarlo; el subagente tiene la memoria limpia.'],
+            ['Hacer el commit automáticamente al terminar', 'El commit es tu punto de vuelta: lo decide una persona tras leer el informe.']
+          ],
+          verifica: [
+            'Que el informe traiga los tres apartados y que PENDIENTE no esté vacío por pereza: si dice «nada», pregunta qué se dejó sin mirar.',
+            'Que al menos una comprobación cubra lo que ya funcionaba, no solo lo nuevo.',
+            'Que progreso.md refleje lo hecho antes de que hagas el commit.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'elegir',
+            p: 'El informe de cierre dice: «Todo correcto». No hay apartado de lo comprobado ni de lo pendiente. ¿Qué haces?',
+            o: [
+              ['Lo aceptas: el revisor es independiente y no tiene motivo para fallar', false, 'Independiente no es infalible: sin detalle no puedes saber qué miró.'],
+              ['Lo devuelves y pides los tres apartados, con las comprobaciones y el cálculo de cada una', true, 'Una evidencia que no enseña qué se comprobó no se puede verificar. Sin apartado de pendiente, no sabes qué quedó sin mirar.'],
+              ['Cambias el modelo del revisor por uno más potente', false, 'El problema no es la potencia, es que sus instrucciones no exigen un formato.']
+            ]
+          }
+        },
+        {
+          tipo: 'profesional',
+          titulo: 'Así lo hacen los profesionales: el redactor-tema de esta academia',
+          texto: [
+            'Esta academia usa un subagente real, redactor-tema, que está en .claude/agents/. Redacta cada tema siguiendo una guía de redacción, lee solo los archivos que el encargo le nombra, ejecuta un validador que comprueba las reglas y devuelve un informe de cinco líneas.',
+            'Es lo mismo que has aprendido: una tarea, el encargo con sus límites, una comprobación antes de dar nada por bueno y un informe corto con avisos y dudas. Y quien decide si el tema se publica es una persona.'
+          ],
+          fuente: { nombre: 'Claude Code · Subagents', url: 'https://code.claude.com/docs/en/sub-agents', oficial: true },
+          aprende: [
+            'Un subagente útil nace de una tarea que se repite y tiene unas reglas escritas.',
+            'Su archivo se versiona con el proyecto: se lee, se discute y se mejora como cualquier otro.',
+            'El informe corto con avisos y dudas hace que el control humano sea rápido.'
+          ]
+        },
+        {
+          tipo: 'idea',
+          titulo: '¿Y con un agente?',
+          texto: [
+            'Con el chat, revisas tú las cifras o se lo pides a la misma conversación que las escribió. Con un subagente revisor, la revisión es independiente y se repite igual cada mes. Compensa cuando la tarea se repite, tiene reglas claras y su resultado se puede comprobar.',
+            'Cuesta tokens (cada mesa lee su material), contexto para escribir la nota y mantenimiento del archivo. Para una revisión única, una pregunta suelta o algo que cambia en cada ocasión, basta el chat. Crear uno solo cuando lo vayas a usar de verdad más de una vez.'
+          ]
+        },
+        {
+          tipo: 'pregunta',
+          pieza: {
+            tipo: 'escenario',
+            p: 'RR. HH. · Tu responsable quiere subagentes para el informe mensual de rotación y para una consulta que le hicieron ayer una sola vez.',
+            datos: [
+              ['Informe mensual', 'Mismos pasos cada mes, con cifras que se pueden recalcular'],
+              ['Consulta de ayer', 'Pregunta suelta sobre un caso concreto, no se repetirá'],
+              ['Riesgo', 'Las cifras del informe llegan a dirección'],
+              ['Mantenimiento', 'Cada subagente es un archivo que alguien debe cuidar']
+            ],
+            o: [
+              ['Un subagente para cada una, para ser coherentes', false, 'Para la consulta única, escribir y mantener un archivo cuesta más que preguntar en el chat.'],
+              ['Un subagente revisor para el informe mensual y el chat para la consulta puntual', true, 'El informe se repite y se puede comprobar, así que el archivo se amortiza. La consulta única no.'],
+              ['Ningún subagente: todo en el chat, porque es más sencillo', false, 'El informe llega a dirección cada mes y gana una revisión independiente que se repite igual.']
+            ],
+            experto: 'Creo un subagente cuando la tarea se repite, tiene reglas claras y su resultado se puede comprobar. Si no se cumplen las tres, el chat basta.'
+          }
+        }
+      ]
+    }
   ],
-
-  taller: {
-    intro: 'Tres escenarios, una auditoría de un equipo de subagentes y una descripción que mejorar. Todo se puede hacer leyendo.',
-    comprueba: [
-      { tipo: 'escenario', p: 'Escenario 1 · RR. HH. Revisar 600 comentarios abiertos de la encuesta de clima y proponer acciones por área.',
-        datos: [
-          ['Volumen', '600 comentarios, 8 áreas'],
-          ['Salida', 'Temas por área con su número de comentarios y 3 acciones'],
-          ['Privacidad', 'Ningún grupo de menos de 5 personas'],
-          ['Revisión', 'La directora de RR. HH. valida las acciones'],
-        ],
-        o: [
-          ['Un subagente por comentario', false, '600 arranques para tareas de segundos: coste sin sentido.'],
-          ['Un subagente por área (8 en paralelo) que clasifica en una lista cerrada de temas; puerta de privacidad en código; síntesis y acciones en la principal', true, 'Partes independientes con mucha salida, contexto limpio por área y lo exacto (grupos de 5) en código.'],
-          ['Todo en la conversación principal', false, '600 comentarios llenan el contexto y mezclan áreas.'],
-        ],
-        experto: 'El grano del reparto es la decisión clave: por área (8), no por comentario (600). Cada subagente resuelve el problema del ruido; la privacidad la impone el código.' },
-      { tipo: 'escenario', p: 'Escenario 2 · Educación. Revisar 12 módulos de un curso online: errores, accesibilidad y coherencia entre módulos.',
-        datos: [
-          ['Errores y accesibilidad', 'Se revisan módulo a módulo'],
-          ['Coherencia', 'Necesita ver todos los módulos juntos'],
-          ['Formato', 'Un informe con fallos por módulo y por curso'],
-          ['Autor', 'El equipo docente decide qué cambiar'],
-        ],
-        o: [
-          ['12 subagentes para todo', false, 'La coherencia entre módulos no la ve nadie si cada uno solo ve el suyo.'],
-          ['12 subagentes para errores y accesibilidad (independientes) y la coherencia en la principal con las 12 fichas', true, 'Se reparte lo independiente; lo que necesita contexto compartido se queda junto.'],
-          ['Un equipo de agentes que debata la coherencia', false, 'Experimental y caro para algo que resuelve la síntesis.'],
-        ],
-        experto: 'Divido la tarea por su naturaleza: lo que es por módulo se reparte y lo que es transversal se queda en un solo contexto.' },
-      { tipo: 'escenario', p: 'Escenario 3 · Mercados. Un analista quiere un subagente que, además de investigar empresas, actualice la hoja de la cartera con los precios.',
-        datos: [
-          ['Investigar', 'Leer noticias y resultados'],
-          ['Actualizar', 'Escribir en la hoja que usan los socios'],
-          ['Riesgo', 'Un error en la hoja lo ven todos'],
-          ['Propuesta', 'tools sin restricciones para que «pueda hacer todo»'],
-        ],
-        o: [
-          ['Aceptar la propuesta: más capacidades, más útil', false, 'Mezcla investigar con escribir en algo compartido y le da herramientas de sobra.'],
-          ['Dos piezas: un investigador de solo lectura y la actualización de precios como paso en código con una comprobación', true, 'Cada pieza con sus herramientas mínimas; lo que escribe en algo compartido, con control.'],
-          ['Un subagente que escriba en una copia y avise', false, 'Mejor que la propuesta, pero sigue mezclando dos trabajos de riesgo distinto.'],
-        ],
-        experto: 'Una tarea por subagente y herramientas mínimas. Leer y escribir en algo compartido son riesgos distintos y van en piezas distintas.' },
-      { tipo: 'auditar', p: 'Auditoría · El diseño de un equipo de subagentes para preparar el presupuesto anual. Hay cuatro fallos.',
-        lineas: [
-          'presupuesto-ventas: lee el histórico de ventas y propone el presupuesto de ingresos.',
-          'presupuesto-personal: lee la plantilla y propone el coste de personal; tools: todas.',
-          'presupuesto-gastos: lee el histórico de gastos y propone el presupuesto de gastos.',
-          'Los tres escriben su parte directamente en presupuesto.xlsx, a la vez.',
-          'El margen, que depende de ventas y gastos, lo calcula presupuesto-gastos.',
-          'Nadie revisa el resultado: los subagentes ya son especialistas.',
-        ],
-        fallos: [
-          [1, 'Sin restricción de herramientas para un subagente que solo lee y propone.', 'tools: Read, Grep, Glob; devuelve su propuesta, no escribe.'],
-          [3, 'Tres agentes escribiendo el mismo archivo a la vez se pisan.', 'Cada uno devuelve su tabla; la principal la consolida en el archivo.'],
-          [4, 'El margen depende de dos partes: calcularlo en un subagente rompe la dependencia.', 'El margen, en la conversación principal y en código, con las dos partes.'],
-          [5, 'Sin revisión independiente, nadie detecta incoherencias entre partes.', 'Un subagente revisor de solo lectura y una persona antes de enviar.'],
-        ] },
-      { tipo: 'mejorar', p: 'Reescribe la cabecera de este subagente.',
-        original: 'name: ayudante\ndescription: Ayuda con cosas de datos.',
-        modelo: 'name: perfilador-datos\ndescription: Perfila un archivo de datos (CSV o Excel) antes de cualquier análisis: filas, columnas, vacíos, duplicados y valores fuera de rango. Úsalo siempre antes de calcular indicadores sobre una exportación nueva. No calcula indicadores ni corrige datos: informa.\ntools: Read, Grep, Glob, Bash\nmodel: haiku\nmaxTurns: 15',
-        mira: [
-          'Nombre que dice qué hace.',
-          'Cuándo usarlo y cuándo no.',
-          'Herramientas mínimas para su tarea.',
-          'Modelo y límite de turnos elegidos a propósito.',
-        ] },
-    ],
-  },
-
-  practica: [
-    ['Clasifica tus tareas (sin gastar tokens)', 'De diez tareas de tu trabajo o de un proyecto personal, marca cuáles irían a un subagente y por cuál de los cuatro problemas.', 10],
-    ['Escribe dos subagentes', 'Un lector de solo lectura y un revisor independiente para un proceso tuyo, con la plantilla.', 25],
-    ['Opcional: pruébalos', 'En Claude Code, crea los dos en .claude/agents/ de un proyecto de prueba con datos ficticios y comprueba que la descripción hace que se usen cuando toca.', 30],
+  test: [
+    {
+      tipo: 'elegir',
+      p: '¿Qué es un subagente en Claude Code?',
+      o: [
+        ['Una copia de tu conversación que trabaja en paralelo con tu misma memoria', false, 'No comparte tu conversación: trabaja con su propia memoria y solo le llega el encargo.'],
+        ['Un ayudante con su propia memoria, sus instrucciones y sus herramientas, que devuelve un resumen', true, 'Esas cuatro cosas lo definen: memoria propia, instrucciones propias, herramientas limitadas y resumen de vuelta.'],
+        ['Un modelo más barato que sustituye a Claude cuando hay mucho trabajo', false, 'Tiene su propio modelo si quieres, pero un subagente no es un modelo: es una pieza con su archivo.']
+      ]
+    },
+    {
+      tipo: 'clasificar',
+      p: '¿Obligatorio u opcional en la cabecera de un subagente?',
+      cajas: ['Obligatorio', 'Opcional'],
+      items: [
+        ['name', 0, 'Identifica al subagente y permite pedirlo por su nombre.'],
+        ['tools', 1, 'Opcional, y si falta, hereda todas las herramientas.'],
+        ['description', 0, 'Es lo que Claude lee para decidir cuándo llamarlo.'],
+        ['model', 1, 'Opcional: sin él se usa el modelo por defecto.']
+      ]
+    },
+    {
+      tipo: 'elegir',
+      p: 'Quieres que todo tu equipo use el mismo revisor de cifras en el proyecto. ¿Dónde guardas el archivo?',
+      o: [
+        ['En ~/.claude/agents/ de tu ordenador', false, 'Ahí solo lo tienes tú, en todos tus proyectos; tu equipo no lo recibe.'],
+        ['En cualquier carpeta del proyecto, con el nombre que quieras', false, 'Claude Code busca los subagentes en carpetas concretas, no en cualquier sitio.'],
+        ['En .claude/agents/ del proyecto, versionado con git', true, 'Lo comparte quien trabaje en el proyecto y se mejora como el resto del código.']
+      ]
+    },
+    {
+      tipo: 'mejorar',
+      p: 'Mejora la descripción de este subagente.',
+      original: 'description: Ayuda con las encuestas.',
+      modelo: 'description: Clasifica los comentarios abiertos de una encuesta de clima por tema y área, sin identificar a nadie. Úsalo cuando haya que resumir comentarios de texto libre. No calcula puntuaciones ni redacta el informe final.',
+      mira: [
+        'Dice qué hace con detalle: clasificar comentarios por tema y área.',
+        'Dice cuándo usarlo: ante comentarios de texto libre.',
+        'Dice qué no hace: calcular puntuaciones ni redactar el informe.'
+      ]
+    },
+    {
+      tipo: 'detectar',
+      p: 'La cabecera de un subagente que solo debe revisar informes. Una línea es un riesgo. ¿Cuál?',
+      lineas: [
+        'name: revisor-informes',
+        'description: Revisa que las cifras de un informe cuadren. Úsalo tras generar o cambiar un informe. No corrige: informa.',
+        'tools: Read, Grep, Glob, Write, Edit',
+        'model: sonnet'
+      ],
+      fallo: 2,
+      porque: 'Con Write y Edit el revisor puede cambiar el informe que revisa y deja de ser independiente.',
+      arreglo: 'tools: Read, Grep, Glob'
+    },
+    {
+      tipo: 'escenario',
+      p: 'RR. HH. · Tu subagente revisor funciona cuando lo pides por su nombre, pero Claude no lo llama solo al terminar un informe.',
+      datos: [
+        ['Descripción', 'Revisa cosas.'],
+        ['Herramientas', 'Read, Grep, Glob'],
+        ['Modelo', 'sonnet'],
+        ['Prueba explícita', 'Devuelve una tabla correcta']
+      ],
+      o: [
+        ['Reescribir la descripción con qué hace, cuándo usarlo y qué no hace', true, 'Si va bien al pedirlo, el cuerpo y las herramientas funcionan; lo que decide la llamada automática es la descripción.'],
+        ['Añadir herramientas, por si le faltan permisos', false, 'Ya funciona al pedirlo: no faltan permisos, y más herramientas solo añaden riesgo.'],
+        ['Cambiar a un modelo más potente', false, 'El modelo no decide si se llama.']
+      ],
+      experto: 'Si va bien por la vía explícita, aísla el problema: la descripción es lo único que Claude lee para decidir si llama al subagente.'
+    },
+    {
+      tipo: 'ordenar',
+      p: 'Ordena los pasos para crear y probar un subagente.',
+      pasos: [
+        ['Decide la tarea y el formato de lo que devuelve', 'Sin saber qué debe entregar, no puedes escribir ni comprobar nada.'],
+        ['Escribe la descripción con qué hace, cuándo usarlo y qué no hace', 'Es lo que activa al subagente.'],
+        ['Elige herramientas mínimas y modelo', 'Solo lectura al empezar, y el modelo que pida la tarea.'],
+        ['Escribe el cuerpo y guarda el archivo en .claude/agents/', 'Las instrucciones y el formato de salida.'],
+        ['Pruébalo con un error sembrado y ajusta', 'Si no detecta un fallo que conoces, no sirve.']
+      ]
+    },
+    {
+      tipo: 'elegir',
+      p: '¿Qué pasa si omites el campo tools en el archivo de un subagente?',
+      o: [
+        ['Hereda todas las herramientas disponibles, incluidas las de escribir', true, 'Por eso un revisor siempre lleva tools explícito, con solo leer, buscar y listar.'],
+        ['No puede usar ninguna herramienta y solo conversa', false, 'Es al revés: sin el campo hereda todas.'],
+        ['Claude Code te obliga a rellenarlo antes de guardar el archivo', false, 'Es opcional: por eso es fácil olvidarlo y dejar permisos de sobra.']
+      ]
+    },
+    {
+      tipo: 'auditar',
+      p: 'El archivo de un subagente que redacta resúmenes de encuesta. Hay tres fallos.',
+      lineas: [
+        'name: resumen',
+        'description: Resume.',
+        'tools: Read, Grep, Glob, Write',
+        'Cuerpo: «Resume los comentarios y escribe lo que veas importante».',
+        'Se guarda en la carpeta personal, aunque lo usará todo el equipo.'
+      ],
+      fallos: [
+        [1, 'Una palabra no dice qué resume, cuándo usarlo ni qué no hace.', 'Clasifica comentarios abiertos de una encuesta de clima por tema y área; úsalo cuando haya texto libre; no calcula puntuaciones.'],
+        [3, 'No hay formato ni límites: «lo que veas importante» devuelve resultados distintos cada vez.', 'Pedir una ficha fija con tema, número de comentarios y dos citas; sin identificar a nadie.'],
+        [4, 'Si lo usa todo el equipo, tiene que estar en el proyecto, no en tu carpeta personal.', 'Guardarlo en .claude/agents/ del proyecto y versionarlo con git.']
+      ]
+    },
+    {
+      tipo: 'elegir',
+      p: 'Un informe de cierre de fase dice solo «todo correcto». ¿Qué le falta para ser una evidencia?',
+      o: [
+        ['Un tono más seguro y una conclusión final', false, 'Más seguridad no es evidencia: se necesita ver qué se comprobó.'],
+        ['Más extensión, para que parezca más completo', false, 'La longitud no es evidencia. Una tabla breve con cálculo vale más que un párrafo largo.'],
+        ['Qué se ha comprobado, el resultado con su cálculo y lo que queda pendiente', true, 'Son los tres apartados que permiten verificar la fase y saber qué no se ha mirado.']
+      ]
+    },
+    {
+      tipo: 'escenario',
+      p: 'RR. HH. · Dos tareas candidatas a tener un subagente. ¿Para cuál compensa?',
+      datos: [
+        ['Tarea A', 'Revisar cada mes las cifras de un informe con reglas fijas'],
+        ['Tarea B', 'Responder una duda puntual de un compañero sobre un convenio'],
+        ['Coste', 'Cada subagente es un archivo que mantener y gasta tokens'],
+        ['Riesgo', 'Las cifras llegan a dirección']
+      ],
+      o: [
+        ['Para la B: así se reutiliza la respuesta', false, 'Una duda puntual no se repite: el archivo no se amortiza.'],
+        ['Para las dos: cuantos más subagentes, mejor', false, 'Cada subagente cuesta y se mantiene: solo compensa cuando se va a reutilizar.'],
+        ['Para la A: se repite, tiene reglas claras y su resultado se puede comprobar', true, 'Se amortiza mes a mes y gana una revisión independiente en un informe que llega a dirección.']
+      ],
+      experto: 'Mi regla: creo el subagente si la tarea se repite, tiene reglas escritas y se puede comprobar. La duda puntual va al chat.'
+    },
+    {
+      tipo: 'detectar',
+      p: 'Las instrucciones de un subagente revisor. Una línea impide que sus informes sirvan. ¿Cuál?',
+      lineas: [
+        'Eres un revisor de cifras. No escribes ni cambias archivos.',
+        'Para cada cifra, recalcula y marca CUADRA o NO CUADRA con el cálculo.',
+        'Si un dato no aparece, escribe FALTA. No lo deduzcas.',
+        'Cuando acabes, cuéntame qué te ha parecido, sin formato concreto.'
+      ],
+      fallo: 3,
+      porque: 'Sin formato fijo, cada revisión vuelve distinta y no puedes saber si se ha mirado todo.',
+      arreglo: 'Pedir una tabla: cifra, valor del informe, valor recalculado, estado y causa probable.'
+    }
   ],
-  entregable: {
-    titulo: 'El equipo de subagentes de un encargo',
-    enunciado: 'Elige un encargo de cualquiera de tus ámbitos (una due diligence, un cierre, un informe de RR. HH., la revisión de un curso o un proyecto personal) y diseña su equipo: qué se reparte y qué no, los archivos completos de cada subagente, el encargo que recibe cada uno y cómo se cruzan los resultados. Justifica cada subagente con el problema que resuelve.',
-    entrega: [
-      'Qué partes se reparten y cuáles se quedan en la conversación principal, con su motivo.',
-      'El archivo completo de cada subagente (cabecera y cuerpo).',
-      'El encargo de cada uno y cómo se hace la síntesis.',
-      'Una estimación del coste frente a hacerlo sin subagentes.',
+  hazlo: {
+    titulo: 'Crea tu primer subagente revisor y pruébalo con un error sembrado',
+    minutos: 30,
+    enunciado: 'En un proyecto de prueba con datos ficticios (un informe breve y su exportación en CSV), crea con Claude Code el archivo de un subagente revisor de solo lectura. Después siembra un error a propósito en el informe y comprueba que el revisor lo encuentra. Anota qué cambiaste de la descripción tras la primera prueba.',
+    prompt: 'Quiero crear un subagente de Claude Code en .claude/agents/ de este proyecto de prueba. Es un revisor de cifras de solo lectura para un informe de [tu proceso, con datos ficticios].\n\nANTES DE ESCRIBIR: dime en dos líneas qué entiendes de la tarea y qué herramientas mínimas necesita. Espera mi visto bueno.\n\nDESPUÉS, escribe el archivo con: name, una description que diga qué hace, cuándo usarlo y qué no hace; tools con solo leer, buscar y listar; model elegido con un motivo; y un cuerpo con rol, pasos, la regla de escribir FALTA si un dato no aparece y un formato de tabla fijo para el informe.\n\nLÍMITES: no crees ni cambies ningún otro archivo; no añadas herramientas de escribir o ejecutar. Si algo no lo sabes, dilo en lugar de inventarlo.',
+    donde: 'agente',
+    debeSalir: [
+      'El archivo .claude/agents/ con name, description, tools y model, y un cuerpo con formato de tabla.',
+      'La descripción con qué hace, cuándo usarlo y qué no hace.',
+      'Solo herramientas de lectura.',
+      'La prueba con un error sembrado, con lo que respondió el revisor.'
     ],
     rubrica: [
-      ['Qué se reparte', 'Todo, o por documento.', 'Solo lo independiente y con mucha salida.', 'Y cada subagente justificado por uno de los cuatro problemas.'],
-      ['Configuración', 'Descripciones vagas, sin tools.', 'Descripción con cuándo sí y cuándo no, tools mínimas y model elegido.', 'Y maxTurns y una salida comprobable con formato fijo.'],
-      ['Delegación y síntesis', 'Encargos vagos; resultados pegados.', 'Objetivo, salida, herramientas y límites; síntesis en la principal.', 'Y la síntesis cruza resultados que ningún especialista ve solo.'],
-      ['Riesgo y coste', 'Sin revisión ni estimación.', 'Revisión independiente y una persona al final.', 'Y estimación del coste frente a la alternativa sin subagentes.'],
-    ],
-    revisar: 'Actúa como arquitecto principal que revisa el diseño de un equipo de subagentes de Claude Code antes de usarlo con un cliente. Evalúalo con esta rúbrica:\n\n<rubrica>\n{rubrica}\n</rubrica>\n\n<diseno>\n[pega aquí el encargo, el reparto, los archivos de los subagentes, los encargos y la síntesis]\n</diseno>\n\nPara cada criterio: nivel (insuficiente, competente o experto), una cita que lo justifique y una mejora concreta.\nDespués: ¿qué subagente quitarías? ¿Qué riesgo de herramientas o de archivos compartidos ves?\nNo rediseñes el equipo: señala.',
+      ['Descripción', 'Una palabra o una frase genérica.', 'Qué hace y cuándo usarlo.', 'Y qué no hace, y se mejoró tras la primera prueba.'],
+      ['Herramientas y modelo', 'Sin campo tools o con herramientas de escribir.', 'Solo leer, buscar y listar, y un modelo razonable.', 'Y justifica por qué cada herramienta y por qué ese modelo.'],
+      ['Cuerpo y formato', 'Instrucciones vagas, sin formato de salida.', 'Pasos claros y una tabla fija.', 'Y FALTA para lo que no aparece y una línea final con recuento.'],
+      ['Prueba', 'No se ha probado.', 'Se probó y encontró el error sembrado.', 'Y se probó también la llamada automática, con ajustes.']
+    ]
   },
-
-  errores: [
-    ['Un subagente para cada cosa.', 'Cada subagente, por un problema: ruido, paralelismo, herramientas o segunda opinión.'],
-    ['Descripción vaga.', 'Qué hace, cuándo usarlo y cuándo no: es lo que decide la delegación.'],
-    ['Sin campo tools en un revisor.', 'Sin tools hereda todas: solo lectura explícita.'],
-    ['Repartir pasos dependientes o el mismo archivo.', 'Secuencia en la principal o en código; cada subagente devuelve, la principal consolida.'],
-  ],
-  clave: {
-    frases: [
-      { cuando: 'Escribes la descripción de un subagente', frase: 'Úsalo cuando [situación]. No lo uses para [lo que no es suyo].', evita: '«Ayuda con datos».' },
-      { cuando: 'El subagente solo revisa o lee', frase: 'tools: Read, Grep, Glob.', evita: 'Omitir tools: las hereda todas.' },
-      { cuando: 'Delegas un trabajo', frase: 'OBJETIVO, SALIDA, HERRAMIENTAS y LÍMITES en cada encargo.', evita: '«Investiga lo que veas útil».' },
-      { cuando: 'Vuelven los resultados', frase: 'Cruza los resultados: qué cambia al verlos juntos.', evita: 'Pegar un informe detrás de otro.' },
-    ],
-    ejemplos: [
-      ['name: revisor · description: Revisor. · (sin tools)', 'name: revisor-cifras · description: Revisa que las cifras cuadren con la exportación; úsalo tras generar un informe · tools: Read, Grep, Glob · maxTurns: 30', 'cuándo usarlo, solo lectura y límite.'],
-    ],
-    rapidos: [
-      { tipo: 'elegir', p: 'Necesitas ajustar contigo el tono de un correo a un cliente. ¿Subagente?',
-        o: [['Sí, uno de redacción', false, 'Es ida y vuelta contigo: la conversación principal.'], ['No: conversación principal', true, 'Los subagentes no sirven para conversar contigo.'], ['Un equipo de agentes', false, 'Mucho coste para nada.']] },
-      { tipo: 'detectar', p: '¿Qué línea del equipo dará problemas?',
-        lineas: ['Lector de contratos: solo lectura.', 'Lector de cuentas: solo lectura.', 'Los dos escriben su resultado en informe.docx a la vez.', 'La principal cruza los resultados.'],
-        fallo: 2, porque: 'Dos agentes escribiendo el mismo archivo se pisan.', arreglo: 'Cada uno devuelve su resultado; la principal escribe el informe.' },
-    ],
-  },
-  chuleta: {
-    titulo: 'Subagentes y sistemas de varios agentes',
-    puntos: [
-      'Subagente = contexto propio, instrucciones, herramientas y modelo. Para ruido, paralelismo, herramientas limitadas o segunda opinión.',
-      'No para: tareas rápidas, ida y vuelta, el mismo archivo o pasos dependientes.',
-      'Archivo en .claude/agents/: description con cuándo sí y no, tools mínimas, model, maxTurns. ≈15× tokens en multiagente.',
-    ],
-    plantilla: 'Subagente revisor de seguridad (.claude/agents/security-reviewer.md)',
-  },
-  entrevista: [
-    ['¿Qué es un subagente y cuándo lo usarías?',
-     'Un agente especializado que trabaja en su propio contexto, con sus instrucciones, herramientas y modelo, y que devuelve solo su resultado. Lo uso para cuatro cosas: leer mucho y devolver poco (para no llenar el contexto principal), trabajar en paralelo partes independientes, limitar herramientas (un revisor de solo lectura) y obtener una revisión independiente. No lo uso para tareas rápidas, conversaciones de ida y vuelta, pasos que dependen unos de otros ni para que dos agentes editen el mismo archivo.',
-     'Que conozcas los beneficios y, sobre todo, los límites.'],
-    ['¿Cómo configurarías un subagente de revisión de seguridad?',
-     'Archivo en .claude/agents/ del proyecto para compartirlo con el equipo. Descripción que diga cuándo usarlo (antes de una entrega o un paso a producción) y que no corrige. tools de solo lectura, modelo capaz y maxTurns. En el cuerpo, una lista ordenada de qué revisar (control de acceso, inyección, secretos, errores que filtran datos), un formato por hallazgo con archivo y línea, gravedad, categoría OWASP y arreglo, y la orden de priorizar lo explotable frente al estilo.',
-     'Nivel profesional en el encargo: herramientas mínimas, formato accionable y criterio de seguridad.'],
-    ['¿Qué riesgos tiene un sistema con varios agentes y cómo los controlas?',
-     'Coste (del orden de 15 veces los tokens de un chat), trabajo duplicado por encargos vagos, pérdida de contexto compartido cuando las partes dependen entre sí, agentes que se pisan en el mismo archivo y una síntesis que solo pega resultados. Lo controlo repartiendo solo lo independiente, con encargos estructurados (objetivo, salida, herramientas y límites), herramientas mínimas, límites de turnos, un único responsable de escribir y una síntesis que cruza los resultados, más una revisión humana.',
-     'Experiencia con los fallos reales de los sistemas multiagente.'],
-    ['¿En qué se diferencian los subagentes de los equipos de agentes de Claude Code?',
-     'Los subagentes trabajan para quien los llama y solo le devuelven su resultado. En un equipo de agentes, varias instancias se escriben entre sí y comparten una lista de tareas, lo que sirve para trabajos que necesitan debate. Los equipos son experimentales, vienen desactivados y consumen más tokens, así que por defecto uso subagentes y solo pruebo un equipo si la coordinación entre especialistas aporta algo que la síntesis no puede.',
-     'Que estés al día de las capacidades de la herramienta y que elijas por coste y necesidad.'],
-  ],
-  esencial: {
-    resumen: [
-      'Subagente: contexto propio, instrucciones, herramientas y modelo; a tu conversación solo vuelve el resultado.',
-      'Cuatro usos: leer mucho y devolver poco, paralelo, herramientas limitadas y segunda opinión. No para lo rápido, la ida y vuelta, el mismo archivo o pasos dependientes.',
-      'Archivo en .claude/agents/ (proyecto) o ~/.claude/agents/ (usuario): la description decide la delegación; tools mínimas (sin tools las hereda todas); model y maxTurns.',
-      'Equipo de especialistas: encargos con objetivo, salida, herramientas y límites; síntesis que cruza resultados; revisión humana.',
-      'Coste del orden de 15 veces un chat; skill para un método; equipos de agentes (experimentales) solo si hace falta debate.',
-    ],
-    tabla: { titulo: 'Subagente o no', cab: ['Si…', 'Elige', 'Ojo con'], filas: [
-      ['La tarea lee mucho y devuelve poco', 'Subagente de solo lectura', 'Salida con formato fijo y comprobable'],
-      ['Hay partes independientes', 'Subagentes en paralelo', 'Reparto por grano adecuado, no por documento'],
-      ['Hay que revisar lo que ya se ha hecho', 'Subagente revisor independiente', 'Que no pueda escribir'],
-      ['Los pasos dependen unos de otros', 'Conversación principal o código', 'Repartir rompe la dependencia'],
-      ['Necesitas un método que se repite', 'Skill', 'Abrir otro contexto sin necesidad'],
-      ['Los especialistas deben debatir entre sí', 'Equipo de agentes (experimental)', 'Más tokens y limitaciones'],
-    ] },
-    plantillas: [
-      { tipo: 'Plantilla', nombre: 'Subagente revisor de seguridad (.claude/agents/security-reviewer.md)', uso: 'Auditoría de seguridad de una aplicación antes de una entrega, un paso a producción o una inversión.',
-        texto: '---\nname: security-reviewer\ndescription: Revisa la seguridad de aplicaciones web con datos de usuarios. Úsalo cuando haya que auditar código antes de una entrega, un paso a producción o una due diligence. No corrige: informa.\ntools: Read, Grep, Glob\nmodel: sonnet\nmaxTurns: 40\n---\nEres un auditor de seguridad de aplicaciones. No escribes ni cambias archivos.\nRevisa, en este orden:\n1. Autenticación y control de acceso por roles ([roles de la aplicación]).\n2. Inyección (SQL, comandos) y validación de entradas.\n3. Secretos en el código o en archivos de configuración.\n4. Errores que devuelven al usuario datos internos o personales.\n5. Límites de peticiones, CORS y cabeceras de seguridad.\nPara cada hallazgo, una fila: archivo:línea | gravedad (Crítica, Alta, Media, Baja) | categoría del OWASP Top 10:2025 | qué permite a un atacante | arreglo concreto.\nPrioriza lo explotable frente al estilo. Si no puedes confirmar algo, márcalo «a verificar» y explica por qué.\nAl final: total por gravedad y las tres correcciones más urgentes.' },
-      { tipo: 'Plantilla', secundaria: true, nombre: 'Subagente revisor de cifras (.claude/agents/revisor-cifras.md)', uso: 'Revisión independiente de informes de RR. HH.',
-        texto: '---\nname: revisor-cifras\ndescription: Revisa que las cifras de un informe de RR. HH. cuadren con la exportación del sistema de RR. HH. Úsalo después de generar o cambiar un informe. No corrige el informe: informa.\ntools: Read, Grep, Glob\nmodel: sonnet\nmaxTurns: 30\n---\nEres un revisor de cifras de People Analytics. No escribes ni cambias archivos.\nPara cada cifra del informe:\n1. Localiza su origen en datos/trabajo/.\n2. Recalcula con la definición de CLAUDE.md (p. ej. rotación = bajas voluntarias / plantilla media).\n3. Marca CUADRA o NO CUADRA, con el cálculo.\nDevuelve solo una tabla: cifra, valor del informe, valor recalculado, estado y causa probable.' },
-      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Investigación en paralelo con subagentes', uso: 'Para repartir un encargo grande entre especialistas y cruzar los resultados.',
-        texto: 'Vamos a [encargo]. Usa [n] subagentes en paralelo:\n\n1. [nombre] (herramientas: [solo lectura sobre carpeta]):\n   OBJETIVO: [qué debe resolver].\n   SALIDA: [formato fijo; FALTA si no aparece].\n   LÍMITES: [qué no es suyo].\n\n2. [nombre] (…):\n   OBJETIVO: …  SALIDA: …  LÍMITES: …\n\nCuando vuelvan, cruza los resultados: qué cambia al verlos juntos, qué contradicciones hay y qué no se ha podido comprobar. Entrega [documento] para [quién] en [formato]. No escribas en ningún archivo hasta que te dé el visto bueno.' },
-      { tipo: 'Esquema de prompt', donde: 'agente', secundaria: true, nombre: 'Delegar en un subagente', uso: 'Cuando quieres elegir tú el especialista.',
-        texto: 'Usa el subagente [nombre] para [tarea].\nDale este contexto: [archivos, definiciones, periodo].\nQuiero de vuelta solo: [formato del resumen].' },
-    ],
-  },
-  repaso: [
-    ['¿Ve el subagente tu conversación?', 'No: recibe sus instrucciones, unos datos básicos del entorno y el encargo que le pasa Claude.'],
-    ['¿Qué cuatro problemas resuelve un subagente?', 'El ruido en el contexto, la falta de paralelismo, la restricción de herramientas y la segunda opinión.'],
-    ['¿Qué pasa si un subagente no tiene campo tools?', 'Hereda todas las herramientas disponibles, incluidas las de escribir.'],
-    ['¿Qué decide que Claude delegue en un subagente?', 'Su description: debe decir cuándo usarlo y cuándo no.'],
-    ['¿Cuándo no se deben usar subagentes?', 'Tareas rápidas, ida y vuelta contigo, pasos dependientes o varios agentes editando el mismo archivo.'],
-  ],
-  masAlla: [
-    ['Más campos', 'Un subagente puede precargar skills, añadir servidores MCP, tener hooks propios, memoria persistente (de usuario, de proyecto o local) o trabajar en una copia aparte del repositorio (isolation: worktree, lección 06.A1). Consulta la documentación antes de usarlos: es una función que cambia a menudo.'],
-    ['Subagentes de serie que puedes sustituir', 'Si creas uno llamado Explore en tu proyecto, sustituye al de serie. Útil para adaptar cómo explora un repositorio grande, pero con cuidado: el de serie está bien ajustado.'],
-    ['Fuera de Claude Code', 'El Agent SDK permite definir subagentes en tu propia aplicación con la misma lógica; en un sistema propio con la API, el reparto lo programas tú (lección 06.3).'],
+  profundizar: [
+    {
+      titulo: 'Cómo Utilizar los Subagentes de Claude Code Mejor que el 99% (Alejandro Manzanera, en castellano)',
+      youtube: 'D1AUq3OCHHM',
+      desde: 315,
+      oficial: false,
+      busca: 'Un repaso más corto (unos 22 minutos) en castellano: úsalo cuando ya hayas hecho el tuyo, para ver otras formas de organizar subagentes. El de MoureDev, de la lección, es mejor para crear uno desde cero paso a paso.'
+    },
+    {
+      titulo: 'Claude Code Tutorial #8 - Subagents (The Net Ninja, en inglés)',
+      youtube: 'Phr7vBx9yFQ',
+      oficial: false,
+      busca: 'La opción en inglés: un capítulo corto de una serie para principiantes que muestra la creación de subagentes con calma. Para quien prefiera verlo en inglés o quiera un segundo ejemplo de otro formador.'
+    },
+    {
+      titulo: 'Claude Code · Subagents',
+      url: 'https://code.claude.com/docs/en/sub-agents',
+      oficial: true,
+      minutos: 15,
+      busca: 'La lista completa de campos de la cabecera, dónde se guardan, la prioridad entre ubicaciones y cómo decide Claude cuándo delegar.'
+    }
   ],
   glosario: [
-    ['Subagente', 'Agente especializado con contexto, instrucciones, herramientas y modelo propios que devuelve solo su resultado.'],
-    ['Aislamiento de contexto', 'Trabajo en una ventana de contexto separada de la conversación principal.'],
-    ['Revisión independiente', 'Verificación hecha por quien no produjo el trabajo.'],
-    ['Encargo de delegación', 'Objetivo, entrada, salida, herramientas y límites que recibe un subagente.'],
-    ['Equipo de agentes', 'Varias instancias de Claude Code que se comunican entre sí; experimental.'],
+    ['Subagente (subagent)', 'Ayudante con una tarea, su propia memoria, instrucciones y herramientas, que devuelve un resumen.'],
+    ['Ventana de contexto (context window)', 'La memoria de trabajo de una conversación o de un subagente: todo lo que tiene delante para trabajar.'],
+    ['Markdown', 'Texto normal con marcas sencillas; los archivos de los subagentes están escritos así.'],
+    ['Cabecera (frontmatter)', 'Bloque entre dos líneas de tres rayas, al inicio de un archivo, con pares «nombre: valor» en formato YAML.'],
+    ['Descripción (description)', 'Campo de la cabecera que dice qué hace el subagente y cuándo usarlo; Claude la lee para decidir si lo llama.'],
+    ['Herramientas (tools)', 'Lo que un subagente puede hacer: leer, buscar, escribir, ejecutar. Si se omite el campo, hereda todas.'],
+    ['Modelo (model)', 'El modelo con el que trabaja el subagente: más potente y caro, o más pequeño y barato.'],
+    ['Delegación explícita (explicit invocation)', 'Pedir un subagente por su nombre.'],
+    ['Delegación automática (automatic delegation)', 'Claude llama al subagente por su cuenta cuando la descripción encaja con la tarea.'],
+    ['/agents', 'Comando de Claude Code sobre subagentes; hoy te recuerda que basta con pedírselo a Claude o escribir el archivo.']
+  ],
+  repaso: [
+    ['¿Qué define a un subagente de Claude Code?', 'Memoria propia, instrucciones propias, herramientas limitadas y un resumen de vuelta.'],
+    ['¿Dónde se guarda y en qué formato?', 'En .claude/agents/ (proyecto) o ~/.claude/agents/ (usuario), como archivo Markdown con cabecera.'],
+    ['¿Qué campos son obligatorios?', 'name y description.'],
+    ['¿Qué decide que Claude llame a un subagente?', 'Su descripción: qué hace, cuándo usarlo y qué no hace.'],
+    ['¿Por qué un revisor lleva tools de solo lectura?', 'Sin el campo hereda todas las herramientas y podría cambiar lo que revisa.'],
+    ['¿Qué lleva un cierre de fase con evidencia?', 'Qué se ha comprobado, el resultado con su cálculo y lo que queda pendiente, incluyendo lo que ya funcionaba.']
   ],
   fuentes: [
-    ['Claude Code · Subagents', 'https://code.claude.com/docs/en/sub-agents'],
-    ['Claude Code · Agent teams', 'https://code.claude.com/docs/en/agent-teams'],
-    ['Anthropic · How we built our multi-agent research system', 'https://www.anthropic.com/engineering/multi-agent-research-system'],
-    ['OWASP Top 10:2025', 'https://top10.owasp.org/2025'],
-  ],
+    ['Claude Code · Subagents', 'https://code.claude.com/docs/en/sub-agents']
+  ]
 };

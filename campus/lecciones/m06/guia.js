@@ -17,7 +17,7 @@ window.GUIAS_MODULO['06'] = {
       o: ['El propio modelo', 'Tu código, o Anthropic si es una herramienta de servidor', 'El usuario', 'Nadie: es una simulación'], c: 1 },
     { l: '06-02', p: 'Quieres revisar si una oferta tiene lenguaje discriminatorio. ¿Qué patrón?',
       o: ['Una sola revisión', 'Votación: varias revisiones y, si una marca algo, a una persona', 'Un orquestador', 'Un enrutador'], c: 1 },
-    { l: '06-03', p: 'Vas a tocar un script que no conoces en Claude Code. ¿Cómo empiezas?',
+    { l: '06-04', p: 'Vas a tocar un script que no conoces en Claude Code. ¿Cómo empiezas?',
       o: ['Aceptando ediciones', 'En modo plan: que lea y proponga sin tocar', 'Saltando permisos', 'Reescribiéndolo'], c: 1 },
     { l: '06-04', p: 'Defines un subagente revisor sin el campo tools. ¿Qué pasa?',
       o: ['No tiene herramientas', 'Hereda todas las herramientas, incluidas las de escribir', 'Solo puede leer', 'No arranca'], c: 1 },

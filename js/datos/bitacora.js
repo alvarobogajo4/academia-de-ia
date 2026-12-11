@@ -1423,4 +1423,15 @@ const BITACORA = [
     porque: 'Reorganizar sin romper el progreso exige mover por id, no por archivo: los id se conservan, lo fusionado se registra y se prueba que el avance antiguo aparece «por revisar».',
     concepto: 'Migraciones que conservan el progreso', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Bloque 12, tercera tanda: 12.7 Tu primer subagente, 12.8 Cómo verlo trabajar y 12.9 Subagentes que ahorran tokens',
+    hicimos: [
+      '12.7: el archivo de un subagente paso a paso (revisor de cifras de solo lectura), con el vídeo de MoureDev creando el suyo; absorbe la lección 06-03 «Claude Code», que ya cubre el Bloque 5.',
+      '12.8 (nuevo): quién lanza un subagente, primer y segundo plano, el informe como lo único que vuelve y el caso real de los cuatro redactores en paralelo de esta academia.',
+      '12.9 (nuevo): un subagente ahorra contexto, no necesariamente dinero; cuándo compensa y el caso del redactor de esta academia.',
+      'Corregido tras verificar: el comando /agents ya no abre un asistente (hoy se pide a Claude o se escribe el archivo) y los subagentes propios empiezan en segundo plano.',
+    ],
+    porque: 'La documentación de herramientas que cambian cada mes caduca rápido: por eso cada dato se contrasta el día que se publica y se anota la versión.',
+    concepto: 'Verificar contra la versión actual', pilar: null,
+  },
 ];
