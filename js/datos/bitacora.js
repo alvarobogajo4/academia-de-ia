@@ -1326,4 +1326,14 @@ const BITACORA = [
     porque: 'Repartir dos temas independientes entre dos subagentes ahorra tiempo sin mezclar contextos; la revisión final (enlaces, navegador, fechas) sigue siendo del responsable.',
     concepto: 'Paralelizar y revisar', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Temas 3.3 «Memoria» y 3.4 «Archivos y documentos» en formato v10, con datos verificados',
+    hicimos: [
+      'Tema 3.3: qué recuerda Claude, cómo verlo, pausarlo o borrarlo, dónde vive cada regla y cómo continuar el trabajo de un agente con notas de relevo (idea respaldada por el artículo de Anthropic sobre agentes de larga duración).',
+      'Tema 3.4: qué hace Claude con cada archivo, pedir Excel o Word revisables, cifras defendibles, datos de personas y carpetas entradas/borradores/entregables cuando trabaja un agente; mini oficina incluida.',
+      'Cada dato de producto que los redactores dejaron «por confirmar» se comprobó leyendo la ayuda oficial: se corrigió el límite visual de los PDF, se añadió el de 500 MB y los «estilos» se presentan como función que la ayuda actual ya no menciona. También se confirmaron los datos del 3.2.',
+    ],
+    porque: 'Quien redacta sin internet escribe de memoria; por eso cada cifra pasa por una segunda comprobación contra la fuente antes de publicarse.',
+    concepto: 'Separar redactar de verificar', pilar: null,
+  },
 ];

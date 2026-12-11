@@ -3,18 +3,16 @@
 // Caso conductor: el proyecto del informe mensual de rotación de un equipo de People Analytics (datos ficticios; la rotación se define aquí como ejemplo, no como norma).
 // Analogía única: la carpeta física de un caso en una oficina (instrucciones = la hoja de reglas, conocimiento = los documentos de referencia, conversaciones = las notas de cada reunión).
 // Usa lo explicado antes: archivos CSV y Markdown (2.2), CLAUDE.md y subagentes (2.7), y el mapa chat / proyecto / agente / sistema (3.1).
-// HÁBITO: este tema es el origen del hábito «probar» (js/datos/habitos.js tiene origen '03-03:s3'; en v10 la prueba está en la lección l3 → actualizar a '03-03:l3').
-// Fuentes (oficiales, verificadas por última vez el 2026-12-09 en la versión anterior; esta redacción se hizo SIN acceso a internet y no las ha vuelto a abrir):
+// HÁBITO: este tema es el origen del hábito «probar» (origen '03-03:l3').
+// Fuentes oficiales, comprobadas el 2026-12-11 (leídas enteras):
 // - Claude Help Center · What are projects? https://support.claude.com/en/articles/9517075-what-are-projects
+//   Confirmado: espacio con su historial, sus instrucciones y su conocimiento; plan gratuito, máximo cinco proyectos;
+//   compartir con «Can view» / «Can edit» solo en Team y Enterprise. Matiz: los proyectos de la nueva versión beta no se comparten.
 // - Claude Help Center · RAG for projects https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects
-// - Anthropic · Building effective agents https://www.anthropic.com/engineering/building-effective-agents (la idea de empezar por la solución más simple; sin cifras)
+//   Confirmado: el modo RAG se activa solo cuando el conocimiento se acerca al límite de contexto; planes de pago (Pro, Max, Ultra, Team, Enterprise).
+// - Anthropic · Building effective agents https://www.anthropic.com/engineering/building-effective-agents (empezar por la solución más simple)
 // - Claude Code · Memory https://code.claude.com/docs/en/memory (ya usada en 2.7)
-// POR CONFIRMAR antes de publicar (datos concretos de producto, cambian con los planes y la versión):
-// - Un proyecto es un espacio con su historial de conversaciones, sus instrucciones y su conocimiento.
-// - El plan gratuito permite hasta cinco proyectos.
-// - Compartir un proyecto (permisos «Can view» y «Can edit») es de los planes de equipo y empresa; la organización puede desactivarlo.
-// - Con mucho conocimiento, en los planes de pago Claude pasa a buscar fragmentos (RAG) en lugar de leerlo todo, y avisa con un indicador.
-// - Los nombres de los botones y campos de las capturas («Nuevo proyecto», «Contexto», «Coordinador del proyecto (Beta)») pueden haber cambiado.
+// Por confirmar: los nombres de botones de las capturas («Nuevo proyecto», «Contexto», «Coordinador del proyecto (Beta)») pueden haber cambiado.
 // Vídeo: sin pantalla de vídeo; docs/videos-recomendados.md no tiene ningún ID verificado sobre proyectos de Claude.
 window.LECCIONES_V5['03-03'] = {
   id: '03-03',
@@ -263,7 +261,7 @@ window.LECCIONES_V5['03-03'] = {
           tipo: 'profesional',
           titulo: 'Así lo hacen los profesionales: un proyecto es un servicio',
           texto: [
-            'La ayuda oficial de Claude describe un proyecto como un espacio con su propio historial, sus instrucciones y su conocimiento, que en los planes de equipo se comparte con permisos de ver o de editar. Un equipo serio reparte esos permisos con cuidado: muchas personas usan el proyecto y solo una o dos lo editan.',
+            'La ayuda oficial de Claude describe un proyecto como un espacio con su propio historial, sus instrucciones y su conocimiento, que en los planes de equipo y empresa se comparte con permisos de ver o de editar (los proyectos de la nueva versión beta, de momento, no se comparten). Un equipo serio reparte esos permisos con cuidado: muchas personas usan el proyecto y solo una o dos lo editan.',
             'Y nombran a quien lo mantiene. Sin un responsable que cambie el documento cuando cambie la definición, en seis meses el proyecto responderá con reglas viejas y nadie sabrá por qué.'
           ],
           fuente: { nombre: 'Claude Help Center · What are projects?', url: 'https://support.claude.com/en/articles/9517075-what-are-projects', oficial: true },
