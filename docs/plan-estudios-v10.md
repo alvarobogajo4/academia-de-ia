@@ -52,17 +52,18 @@ Se mantienen las de docs/guia-redaccion.md: una idea por pantalla, 2 términos n
 2. Piloto: el tema 2.1 completo. Lo revisa el alumno.
 3. Nivel I (bloques 0 a 4), un tema cada vez, con el subagente `redactor-tema` y el validador.
 
-## Propuestas pendientes de aprobación (2026-12-11, petición del alumno)
+## Propuestas del alumno (2026-12-11)
 
-### P1 · Agentes y subagentes: el Bloque 12 pasa de 10 a 16 temas, en cuatro escalones
-El alumno pide dedicar «mucho temario» a crear bien agentes y subagentes: es lo que de verdad funciona. Además del hilo transversal (punto 6), el bloque 12 se amplía:
-- **Entender:** 12.1 Qué es un agente: bucle, herramientas y condición de parada · 12.2 ¿Hace falta un agente? Complejidad, valor, viabilidad y coste del error (criterios de Anthropic) · 12.3 Patrones: encadenar, enrutar, paralelizar, orquestador-trabajadores, evaluador-optimizador.
-- **Construir en Claude Code:** 12.4 Tu primer subagente: el archivo, la descripción que lo activa, herramientas mínimas y modelo · 12.5 Cuándo se crea un subagente y cómo verlo (tareas en segundo plano, informe final) · 12.6 Subagentes que ahorran tokens: contexto aislado, modelo barato e informe corto (caso real: `redactor-tema` de esta academia) · 12.7 Equipos de agentes: reparto, paralelismo y cuándo no compensa · 12.8 Skills, hooks y comandos al servicio de un agente.
-- **Construir fuera de Claude Code:** 12.9 Claude Agent SDK · 12.10 Agentes alojados por Anthropic (Managed Agents): programados, con resultado y rúbrica · 12.11 Diseñar herramientas y MCP para agentes · 12.12 Contexto y memoria en tareas largas.
-- **Producción:** 12.13 Controlar un agente: permisos, sandbox y aprobación humana · 12.14 Evaluar un agente: conjuntos de prueba y jueces · 12.15 Coste, vigilancia y mantenimiento · 12.16 Agentes sin código: n8n, Make, Power Automate y Copilot Studio.
-- Vídeos verificados para todo el bloque en `docs/videos-recomendados.md` (25 sobre agentes, entre ellos la charla de Anthropic sobre agentes eficaces y el taller del Agent SDK).
+### P1 · APROBADA (2026-12-11) · Agentes y subagentes: el Bloque 12 pasa a 19 temas, en cinco escalones
+El alumno lo considera «lo más importante de todo»: además de construir agentes, saber hablarles, continuar su trabajo, ordenar lo que producen y optimizar su uso. Hilo visual del bloque: **la mini oficina** (el orquestador es la jefa o el jefe; los subagentes, el equipo; cada mesa es un contexto aislado). Sirve para entender lo que se ve en los vídeos. Prototipo en propuestas-diseno/piloto/mini-oficina.html, pendiente de aprobación.
+- **Entender:** 12.1 Qué es un agente: bucle, herramientas y condición de parada · 12.2 ¿Hace falta un agente? Complejidad, valor, viabilidad y coste del error (criterios de Anthropic) · 12.3 La mini oficina: los patrones (encadenar, enrutar, paralelizar, orquestador-trabajadores, evaluador-optimizador).
+- **Trabajar con agentes:** 12.4 Hablarle a un agente: qué cambia frente a un chat o un proyecto (objetivo, contexto, criterio de «hecho», límites y formato del informe) · 12.5 Continuar el trabajo: retomar sesiones, seguir hablando con un subagente, traspasos y notas de relevo · 12.6 Ordenar lo que producen: carpetas, nombres, borradores frente a entregables, informes y limpieza.
+- **Construir en Claude Code:** 12.7 Tu primer subagente: el archivo, la descripción que lo activa, herramientas mínimas y modelo · 12.8 Cuándo se crea un subagente y cómo verlo (segundo plano, informe final) · 12.9 Subagentes que ahorran tokens (caso real: `redactor-tema`) · 12.10 Equipos de agentes: montar tu mini oficina, reparto, paralelismo y cuándo no compensa · 12.11 Skills, hooks y comandos al servicio de un agente.
+- **Construir fuera de Claude Code:** 12.12 Claude Agent SDK · 12.13 Agentes alojados por Anthropic (Managed Agents) · 12.14 Diseñar herramientas y MCP para agentes · 12.15 Contexto y memoria en tareas largas.
+- **Producción:** 12.16 Controlar un agente: permisos, sandbox y aprobación humana · 12.17 Evaluar un agente: conjuntos de prueba y jueces · 12.18 Optimizar: coste, modelo adecuado, vigilancia y mantenimiento · 12.19 Agentes sin código: n8n, Make, Power Automate y Copilot Studio.
+- Vídeos verificados para todo el bloque en `docs/videos-recomendados.md`.
 
-### P2 · Claude + otras apps de IA: el Bloque 10 pasa a «Herramientas, integración y apps de IA» (de 4 a 10 temas)
+### P2 · APROBADA (2026-12-11) · Claude + otras apps de IA: el Bloque 10 pasa a «Herramientas, integración y apps de IA» (de 4 a 10 temas)
 Ampliar el bloque 10 evita renumerar los bloques 11-17. Investigación verificada en `docs/apps-ia-conectables.md` (15 apps con fuente oficial):
 10.1 Uso de herramientas · 10.2 Diseñar herramientas · 10.3 MCP por dentro · **10.4 El directorio de conectores y cómo elegir uno** · **10.5 Presentaciones y diseño con IA (Gamma, Canva)** · **10.6 Investigar con fuentes (Perplexity) y verificar citas** · **10.7 Voz y audio (ElevenLabs): transcribir y analizar entrevistas** · **10.8 Reuniones y tareas (Granola, Zoom, Notion)** · **10.9 Automatizar con Zapier, Make, n8n y Power Automate** · 10.10 Integrar con la empresa: Microsoft 365, gobierno, coste y privacidad de cada conector.
 - Alternativa: un bloque nuevo propio, que obligaría a renumerar los bloques 11-17 (todavía no son visibles en la web).
