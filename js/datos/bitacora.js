@@ -1369,4 +1369,14 @@ const BITACORA = [
     porque: 'Un bloque terminado es un bloque comprobado de punta a punta: contenido, datos, navegación y progreso del alumno.',
     concepto: 'Definición de «hecho»', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Criterio de calidad para los vídeos y reparto del Bloque 4',
+    hicimos: [
+      'Nueva regla del alumno: los vídeos de YouTube deben tener valor (autoridad, demostración o caso real, actuales), nunca los primeros de una búsqueda; con dos sobre lo mismo, se dice para qué sirve mejor cada uno. Escrita en CLAUDE.md, en la guía de redacción y en el agente redactor-tema.',
+      'Aprobado el reparto del Bloque 4: 4.1 absorbe «Esquemas de prompt», 4.4 «Ingeniería de contexto» y 4.5 «Prompts de producción» son temas nuevos, y «Peticiones sobre datos de personas» se fusiona en el 3.10 (con su hábito y sus preguntas del diagnóstico).',
+      'La búsqueda de vídeos pasa a un subagente de investigación propio, separado de la redacción.',
+    ],
+    porque: 'Separar quien escribe de quien busca vídeos permite aplicar a cada tarea su propio criterio, y el redactor no rellena con lo primero que encuentra.',
+    concepto: 'Un criterio escrito, aplicado por todos', pilar: null,
+  },
 ];

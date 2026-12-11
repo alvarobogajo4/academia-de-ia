@@ -22,7 +22,7 @@ window.GUIAS_MODULO['02'] = {
       o: ['Quitar el ejemplo', 'Dos o tres ejemplos variados y decir qué imitar', 'Pedir que sea creativo', 'Subir el esfuerzo'], c: 1 },
     { l: '02-04', p: 'Vas a importar en Power BI la clasificación de 800 comentarios. ¿Qué es imprescindible en la petición?',
       o: ['Que sea breve', 'Cabecera fija, valores cerrados con «otro» y solo el CSV', 'Un resumen ejecutivo', 'Un rol de analista'], c: 1 },
-    { l: '02-07', p: 'Quieres analizar el absentismo y la exportación trae nombres y diagnósticos. ¿Qué haces antes de subirla?',
+    { l: '03-11', p: 'Quieres analizar el absentismo y la exportación trae nombres y diagnósticos. ¿Qué haces antes de subirla?',
       o: ['Nada: la cuenta de empresa es segura', 'Copia con solo las columnas necesarias, IDs en vez de nombres, sin diagnósticos y grupos pequeños agregados', 'Subirla en modo incógnito', 'Pedir que no mire los nombres'], c: 1 },
   ],
   sintesis: {

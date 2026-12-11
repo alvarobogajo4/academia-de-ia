@@ -21,7 +21,7 @@ window.HABITOS = [
     regla: 'Instrucción para el qué, ejemplos para el cómo: de tres a cinco, variados, diciendo qué imitar.' },
   { id: 'formato', nombre: 'El destino elige el formato', origen: '02-04:s1',
     regla: 'Si lo lee una persona, que se entienda; si lo lee una máquina, siempre la misma forma, con una regla para lo que falta.' },
-  { id: 'datos', nombre: 'Solo los datos necesarios; decide una persona', origen: '02-07:s1',
+  { id: 'datos', nombre: 'Solo los datos necesarios; decide una persona', origen: '03-11:l3',
     regla: 'La pregunta decide los datos: quitar, seudonimizar y agregar, con herramientas aprobadas. Sobre personas concretas, decide una persona.' },
   { id: 'sitio', nombre: 'Cada regla en su sitio, y en uno solo', origen: '03-01:l2',
     regla: 'El sitio más estrecho que no te obligue a repetir: perfil, proyecto, skill o mensaje. Cada regla en un solo sitio, y revisada.' },

@@ -41,6 +41,7 @@ Después, actúa. Nada de pasos sin explicar.
 - **Cero teoría aislada**: cada concepto se explica resolviendo un problema práctico (negocio, RR. HH., finanzas).
 - Se puede consultar información actualizada de la web (documentación oficial de Anthropic, foros, repositorios). Citar la fuente cuando el dato sea concreto (precios, límites, nombres de modelos).
 - Idioma de la web: español.
+- Vídeos de YouTube: solo vídeos con valor (autoridad, demostración o caso real, actuales), nunca los primeros resultados de una búsqueda; si hay dos sobre lo mismo, decir para qué sirve mejor cada uno. Criterios en `docs/guia-redaccion.md` § Vídeos.
 
 ## Estado actual (2026-12-10): rehacer el campus como máster estudiable (v10)
 - El alumno dijo que la web «no es estudiable»: parece un artículo, poca interacción, faltan tests y exámenes, y el lenguaje es demasiado avanzado para quien empieza. **Es un máster**: Duolingo solo aporta ideas (repaso, recordatorios, práctica breve); mandan la profundidad, el rigor y los proyectos.
