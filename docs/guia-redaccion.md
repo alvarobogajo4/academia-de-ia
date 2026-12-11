@@ -28,6 +28,7 @@ Una pantalla `video` por tema cuando haya uno bueno: `{ tipo: 'video', youtube: 
 - Enseña algo que el texto no puede: una demostración, un caso real, un criterio de experto o una explicación visual.
 - Actual (las funciones de Claude cambian: preferir los últimos 12 meses) y con un tramo útil identificable (minuto de inicio en `start` si conviene).
 - Si hay duda, mejor ningún vídeo que uno flojo.
+**Castellano primero (alumno, 2026-12-11):** a igual calidad, el vídeo en castellano va antes que el inglés; busca primero canales hispanohablantes con el mismo nivel y solo si no hay uno bueno usa el de inglés (y dilo). Estilo de referencia que le gusta: tutoriales prácticos de automatización con IA como los de Nate Herk (pantalla real, de principio a fin, montando algo útil). Es un ejemplo de estilo, no una lista cerrada.
 **Varios vídeos sobre lo mismo:** se pueden poner dos, diciendo para qué sirve mejor cada uno (p. ej. «el primero, para entender la idea en 5 minutos; el segundo, para verlo montado en un proyecto real»). En «Para profundizar», cada vídeo con su `porque` comparativo.
 La búsqueda de vídeos la hace un subagente de investigación con estos criterios (varias búsquedas, canales de referencia, descartar lo superficial) y cada ID se comprueba con oEmbed antes de usarlo.
 

@@ -61,6 +61,8 @@ El alumno lo considera «lo más importante de todo»: además de construir agen
 - **Construir en Claude Code:** 12.7 Tu primer subagente: el archivo, la descripción que lo activa, herramientas mínimas y modelo · 12.8 Cuándo se crea un subagente y cómo verlo (segundo plano, informe final) · 12.9 Subagentes que ahorran tokens (caso real: `redactor-tema`) · 12.10 Equipos de agentes: montar tu mini oficina, reparto, paralelismo y cuándo no compensa · 12.11 Skills, hooks y comandos al servicio de un agente.
 - **Construir fuera de Claude Code:** 12.12 Claude Agent SDK · 12.13 Agentes alojados por Anthropic (Managed Agents) · 12.14 Diseñar herramientas y MCP para agentes · 12.15 Contexto y memoria en tareas largas.
 - **Producción:** 12.16 Controlar un agente: permisos, sandbox y aprobación humana · 12.17 Evaluar un agente: conjuntos de prueba y jueces · 12.18 Optimizar: coste, modelo adecuado, vigilancia y mantenimiento · 12.19 Agentes sin código: n8n, Make, Power Automate y Copilot Studio.
+- **Mapa aprobado (2026-12-11) de las lecciones actuales a los 19 temas** (los id no cambian; las absorbidas van a FUSIONADAS al reescribir su tema; todo pasa al módulo 06 y el módulo 10 queda vacío):
+  12.1 ← 06-10 · 12.2 ← 06-01 · 12.3 ← 06-02 · 12.4 ← 10-01 (+10-05, 10-02) · 12.5 ← 10-04 (+10-06) · 12.6 nuevo · 12.7 ← 06-04 (+06-03) · 12.8 nuevo · 12.9 nuevo · 12.10 ← 06-09 · 12.11 ← 06-05 (+06-07) · 12.12 nuevo · 12.13 ← 06-12 · 12.14 ← 06-06 · 12.15 ← 06-11 · 12.16 ← 06-08 · 12.17 ← 10-03 · 12.18 nuevo · 12.19 ← 06-13.
 - Vídeos verificados para todo el bloque en `docs/videos-recomendados.md`.
 
 ### P2 · APROBADA (2026-12-11) · Claude + otras apps de IA: el Bloque 10 pasa a «Herramientas, integración y apps de IA» (de 4 a 10 temas)
