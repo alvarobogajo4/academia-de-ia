@@ -1401,4 +1401,14 @@ const BITACORA = [
     porque: 'Repartir el trabajo entre agentes acelera, pero cada entrega se verifica igual: lo que un redactor sin internet da por cierto se contrasta con la fuente antes de publicarse.',
     concepto: 'Paralelizar sin perder el control', pilar: null,
   },
+  {
+    fecha: '2026-12-11', titulo: 'Bloque 12, primera tanda: temas 12.1, 12.2 y 12.3 (la mini oficina) en formato v10',
+    hicimos: [
+      'Mapa aprobado: las 19 lecciones de los módulos 06 y 10 se reparten en los 19 temas del Bloque 12; las absorbidas pasarán a FUSIONADAS al reescribir su tema.',
+      '12.1 Qué es un agente (bucle, herramientas, parada), 12.2 ¿Hace falta un agente? (cuatro preguntas y escalera) y 12.3 La mini oficina: una animación de oficina por cada patrón de Anthropic y otra para lo que se pierde entre mesas.',
+      'Vídeos con la regla nueva de castellano primero: MoureDev para el bucle y para ver una mini oficina montada en directo; Barry Zhang (Anthropic) donde no hay equivalente en castellano. Catálogo del bloque en docs/videos-bloque12.md.',
+    ],
+    porque: 'Un subagente investigador con criterios escritos encuentra mejores vídeos que una búsqueda rápida, y dejar el catálogo por escrito evita repetir la búsqueda en cada tema.',
+    concepto: 'Investigar una vez, reutilizar muchas', pilar: null,
+  },
 ];
