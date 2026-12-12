@@ -96,9 +96,10 @@ docs/
 │   ├── plan-master.md           → Plan general: perfil, proyecto insignia y meta a 12 meses
 │   ├── plan-profundidad.md      → Competencias y roles
 │   └── plan-estudios-v8.md · plan-v7.md · temario-v5.md → Históricos (el porqué de decisiones pasadas)
-├── Cómo escribir lecciones
+├── Cómo escribir lecciones y skills
 │   ├── guia-redaccion.md        → Normas de redacción (lenguaje de principiante, vídeos…)
-│   └── formato-lecciones.md     → Campos de los motores v7/v8
+│   ├── formato-lecciones.md     → Campos de los motores v7/v8
+│   └── buenas-practicas-skills.md → Cómo escribir, probar y mantener skills (descripción con «NO para», evals, validador)
 ├── Fuentes y recursos verificados
 │   ├── fuentes.md               → Fuentes oficiales citadas
 │   ├── recursos-profesionales.md→ Catálogo de recursos comprobados

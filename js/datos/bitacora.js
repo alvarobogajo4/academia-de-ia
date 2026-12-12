@@ -1468,4 +1468,13 @@ const BITACORA = [
     porque: 'Una skill son instrucciones que la IA obedecerá: se lee como se revisa una librería. Y antes de borrar se comprueba qué usa cada archivo, incluidos los que git no guarda.',
     concepto: 'Revisar antes de instalar y antes de borrar', pilar: null,
   },
+  {
+    fecha: '2026-12-12', titulo: 'Higgsfield analizado, desinstalado y su método de skills aprovechado',
+    hicimos: [
+      'CLI y 9 skills de Higgsfield revisadas e instaladas; precio oficial analizado: el plan gratis da 0 créditos y desde el terminal todo se paga (Starter 19 $/mes, 270 créditos; un vídeo de 5 s en 720p cuesta 30). Desinstalado.',
+      'Nuevo docs/buenas-practicas-skills.md con lo aprovechable: descripción con «Úsala cuando / NO para», regla de las 300 líneas, escenarios de prueba (evals), validador automático y aprobaciones explícitas.',
+    ],
+    porque: 'De una herramienta que no te vas a quedar se puede aprender igualmente: el valor de un repositorio profesional está a menudo en cómo se mantiene, no en lo que hace.',
+    concepto: 'Aprender el método, no solo la herramienta', pilar: null,
+  },
 ];
