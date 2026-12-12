@@ -113,6 +113,7 @@ docs/
 | Archivo | Para qué sirve |
 |---|---|
 | `validar-tema.js` | Comprueba que un tema cumple el formato: `node herramientas/validar-tema.js <archivo>` |
+| `probar-temas.js` | Recorre cada tema v10 en un navegador de pruebas (lecciones, test, práctica y cierre) y avisa de errores: `node herramientas/probar-temas.js [id…]` |
 | `construir_web.py` | Genera `dist/` para publicar en Cloudflare Pages (sin lecciones ni claves) |
 | `publicar_artifact.py` | Genera `publicar/academia.html`: la versión antigua para claude.ai |
 | `sincronizar.bat` | Sube y baja tu progreso con GitHub (lo usan los `.bat` de la raíz) |

@@ -1463,6 +1463,7 @@ const BITACORA = [
       'Limpieza: fuera ≈55 MB de capturas de prueba, cachés, propuestas de diseño superadas (v7 a v11 c3) y referencias-v11. Lo que estaba en git sigue en el historial.',
       'Nuevo docs/mapa-del-proyecto.md: el árbol de todo el proyecto con qué hay en cada carpeta.',
       'Error aprendido: con .playwright-mcp se borró también probar-temas.js, el script de pruebas por tema, que no estaba en git. Lección: un archivo útil no puede vivir en una carpeta ignorada.',
+      'Recuperado: reescrito en herramientas/probar-temas.js (ya en git), con su propio servidor y un simulador de Supabase. Resultado: 35 de 35 temas v10 de principio a fin sin errores.',
     ],
     porque: 'Una skill son instrucciones que la IA obedecerá: se lee como se revisa una librería. Y antes de borrar se comprueba qué usa cada archivo, incluidos los que git no guarda.',
     concepto: 'Revisar antes de instalar y antes de borrar', pilar: null,
