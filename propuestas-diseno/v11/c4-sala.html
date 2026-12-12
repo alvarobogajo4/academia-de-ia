@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta C4 · Sala de control en directo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Spectral:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* C4 · Sala de control en directo.
+     Referencias (capturadas con Playwright): horizonte luminoso de los héroes de 21st.dev, haces que viajan entre nodos
+     («animated beam»), consola de agente tipo v0/Claude Code y bordes que siguen al ratón. Ámbar = en marcha; verde = comprobado; coral = detenido. */
+  :root { --fondo:#070D1A; --superficie:#0E172B; --elevada:#142039; --tinta:#EDF1F8; --suave:#B5C0D4; --gris:#7F8CA6; --linea:#1E2B47;
+          --ambar:#F2B544; --verde:#5FD0A0; --coral:#F07F67; --azul:#86A6FF; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--fondo); color: var(--tinta); font-family: 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  button { font: inherit; cursor: pointer; color: inherit; }
+  :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* ---------- Portada: horizonte luminoso + rejilla que se desvanece ---------- */
+  .portada { position: relative; min-height: 560px; padding: 96px 48px 120px; overflow: hidden; isolation: isolate; }
+  .rejilla { position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(var(--linea) 1px, transparent 1px), linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+             background-size: 56px 56px; opacity: .35; mask-image: radial-gradient(ellipse 70% 60% at 50% 100%, #000 10%, transparent 70%); }
+  .horizonte { position: absolute; left: 50%; bottom: -1180px; width: 2000px; height: 1300px; margin-left: -1000px; z-index: -1; border-radius: 50%;
+               background: var(--fondo);
+               box-shadow: 0 -2px 0 0 rgba(255,214,140,.9), 0 -10px 40px 2px rgba(242,181,68,.55), 0 -60px 160px 30px rgba(240,127,103,.25); }
+  .portada::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 180px; z-index: -1; background: linear-gradient(transparent, var(--fondo) 85%); }
+  .portada-in { max-width: 1080px; margin: 0 auto; text-align: center; }
+  .chip { display: inline-flex; gap: 10px; align-items: center; padding: 6px 14px 6px 6px; border: 1px solid var(--linea); border-radius: 999px; background: rgba(14,23,43,.7); font-size: 13.5px; color: var(--suave); }
+  .chip b { padding: 3px 10px; border-radius: 999px; background: var(--ambar); color: #1A1204; font-size: 12px; }
+  .portada h1 { font-family: 'Spectral', Georgia, serif; font-weight: 500; font-size: clamp(42px, 6.4vw, 84px); line-height: 1; letter-spacing: -0.025em; margin: 26px auto 22px; max-width: 14ch; }
+  .portada h1 .linea { display: block; overflow: hidden; } .portada h1 .linea span { display: block; animation: sube .9s cubic-bezier(.2,.8,.2,1) both; }
+  .portada h1 .linea:nth-child(2) span { animation-delay: .12s; }
+  @keyframes sube { from { transform: translateY(105%); } }
+  .portada p { font-size: 19px; line-height: 1.6; color: var(--suave); max-width: 54ch; margin: 0 auto; animation: aparece 1s .35s both; }
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } }
+
+  /* ---------- Sala en directo ---------- */
+  main { max-width: 1240px; margin: -60px auto 0; padding: 0 32px 80px; position: relative; }
+  .sala { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border: 1px solid var(--linea); border-radius: 20px; background: rgba(14,23,43,.82);
+          backdrop-filter: blur(12px); box-shadow: 0 40px 120px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.02) inset; overflow: hidden; }
+  .barra { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--linea); font-size: 13.5px; color: var(--gris); }
+  .barra .vivo { display: inline-flex; align-items: center; gap: 7px; color: var(--tinta); font-weight: 600; }
+  .barra .vivo i { width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
+  .sala.pausa .barra .vivo i { background: var(--gris); animation: none; }
+  .barra .metricas { margin-left: auto; display: flex; gap: 18px; } .barra .metricas b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+  .mandos { display: flex; gap: 6px; }
+  .mandos button { border: 1px solid var(--linea); background: var(--elevada); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .mandos button:hover { border-color: #33466F; }
+
+  .grafo { position: relative; min-height: 470px; border-right: 1px solid var(--linea);
+           background: radial-gradient(circle at 1px 1px, rgba(127,140,166,.18) 1px, transparent 1.4px) 0 0 / 24px 24px; }
+  .grafo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .cable { fill: none; stroke: var(--linea); stroke-width: 1.5; }
+  .haz { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 60 600; stroke-dashoffset: 60; opacity: 0; }
+  .haz.va { opacity: 1; animation: viaja 1.25s cubic-bezier(.5,0,.3,1) forwards; }
+  @keyframes viaja { from { stroke-dashoffset: 60; } to { stroke-dashoffset: -600; } }
+  .nodo { position: absolute; width: 196px; transform: translate(-50%, -50%); padding: 12px 14px; border-radius: 14px; border: 1px solid var(--linea); background: var(--superficie);
+          transition: border-color .4s, box-shadow .4s, transform .4s; }
+  .nodo .cab { display: flex; align-items: center; gap: 10px; }
+  .nodo .ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--elevada); border: 1px solid var(--linea); font-size: 13px; font-weight: 800; color: var(--suave); }
+  .nodo b { font-size: 14px; display: block; } .nodo small { font-size: 12px; color: var(--gris); }
+  .estado { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gris); }
+  .estado .pill { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--linea); font-weight: 700; }
+  .estado .barrita { flex: 1; height: 3px; border-radius: 2px; background: var(--linea); overflow: hidden; }
+  .estado .barrita span { display: block; height: 100%; width: 0; background: var(--ambar); transition: width .9s linear; }
+  .nodo.trabaja { border-color: rgba(242,181,68,.7); background: linear-gradient(rgba(242,181,68,.07), rgba(242,181,68,.07)), var(--superficie); }
+  .nodo.trabaja .pill { color: var(--ambar); border-color: rgba(242,181,68,.5); } .nodo.trabaja .ico { color: var(--ambar); }
+  .nodo.ok { border-color: rgba(95,208,160,.55); } .nodo.ok .pill { color: var(--verde); border-color: rgba(95,208,160,.5); } .nodo.ok .barrita span { background: var(--verde); }
+  .nodo.parado { border-color: rgba(240,127,103,.75); background: linear-gradient(rgba(240,127,103,.08), rgba(240,127,103,.08)), var(--superficie); animation: sacude .4s; }
+  .nodo.parado .pill { color: var(--coral); border-color: rgba(240,127,103,.5); }
+  @keyframes sacude { 25% { transform: translate(calc(-50% - 4px), -50%); } 75% { transform: translate(calc(-50% + 4px), -50%); } }
+  .puerta { width: 150px; text-align: center; padding: 9px 10px; }
+  .puerta b { font-size: 13px; } .puerta .cifra { font-size: 12.5px; margin-top: 4px; color: var(--gris); }
+
+  .consola { display: flex; flex-direction: column; min-height: 470px; background: #060B16; }
+  .consola .tit { padding: 12px 16px; border-bottom: 1px solid var(--linea); font-size: 12.5px; color: var(--gris); display: flex; justify-content: space-between; }
+  .log { flex: 1; padding: 14px 16px; font-size: 12.8px; line-height: 1.75; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  .log div { white-space: pre-wrap; animation: aparece .3s both; } .log .h { color: #56627C; } .log .q { color: var(--azul); } .log .a { color: var(--ambar); } .log .v { color: var(--verde); } .log .x { color: var(--coral); }
+  .cursor::after { content: '▍'; color: var(--ambar); animation: parpadea 1s steps(1) infinite; } @keyframes parpadea { 50% { opacity: 0; } }
+  .narra { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 16px 20px; border-top: 1px solid var(--linea); }
+  .narra .n { font-family: 'Spectral', serif; font-size: 34px; color: var(--ambar); line-height: 1; font-variant-numeric: tabular-nums; }
+  .narra b { display: block; font-size: 15px; } .narra span { font-size: 14.5px; color: var(--suave); line-height: 1.5; }
+
+  /* ---------- Tarjetas con borde que sigue al ratón ---------- */
+  .ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .foco { position: relative; padding: 22px; border-radius: 16px; background: var(--superficie); border: 1px solid var(--linea); }
+  .foco::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .3s;
+                  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(242,181,68,.75), transparent 60%);
+                  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .foco:hover::before { opacity: 1; }
+  .foco h2 { font-family: 'Spectral', serif; font-weight: 500; font-size: 22px; margin-bottom: 8px; } .foco p { font-size: 15px; line-height: 1.6; color: var(--suave); }
+
+  @media (max-width: 960px) {
+    .sala { grid-template-columns: 1fr; } .grafo { border-right: 0; border-bottom: 1px solid var(--linea); min-height: 560px; }
+    .consola { min-height: 300px; } .ideas { grid-template-columns: 1fr; } .barra .metricas { display: none; }
+    .portada { padding: 64px 20px 110px; } main { padding: 0 14px 60px; }
+  }
+  @media (max-width: 640px) {
+    .grafo { min-height: 640px; }
+    .nodo { width: 74%; left: 50% !important; } .puerta { width: 52%; }
+    #jefa { top: 9% !important; } #ext { top: 30% !important; } #puerta { top: 50% !important; } #ana { top: 70% !important; } #red { top: 90% !important; }
+    .barra { flex-wrap: wrap; } .mandos button { padding: 6px 9px; font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .haz { display: none; } }
+</style>
+</head>
+<body>
+<section class="portada">
+  <div class="rejilla" aria-hidden="true"></div>
+  <div class="horizonte" aria-hidden="true"></div>
+  <div class="portada-in">
+    <span class="chip"><b>Tema 12.3</b>Bloque 12 · Agentes y subagentes</span>
+    <h1><span class="linea"><span>La mini oficina,</span></span><span class="linea"><span>en directo</span></span></h1>
+    <p>Mira cómo una jefa reparte un informe de rotación entre tres ayudantes, cómo una puerta detiene un error y cuánto cuesta cada paso.</p>
+  </div>
+</section>
+
+<main>
+  <section class="sala" id="sala" aria-label="Simulación de la mini oficina">
+    <div class="barra">
+      <span class="vivo"><i></i><span id="vivo-txt">En directo</span></span>
+      <div class="mandos"><button id="play">Pausa</button><button id="paso">Paso a paso</button><button id="reinicia">Empezar otra vez</button></div>
+      <div class="metricas mono"><span>tokens <b id="tokens">0</b></span><span>llamadas <b id="llamadas">0</b></span><span>tiempo <b id="reloj">0,0 s</b></span></div>
+    </div>
+
+    <div class="grafo" id="grafo">
+      <svg id="cables" aria-hidden="true"></svg>
+      <div class="nodo" id="jefa" style="left:50%;top:13%"><div class="cab"><span class="ico">J</span><div><b>La jefa</b><small>reparte y revisa</small></div></div>
+        <div class="estado"><span class="pill">En espera</span><span class="barrita"><span></span></span></div></div>
+      <div class="nodo" id="ext" style="left:20%;top:50%"><div class="cab"><span class="ico">E</span><div><b>Extractor</b><small>saca las cifras</small></div></div>
+        <div class="estado"><span class="pill">En cola</span><span class="barrita"><span></span></span></div></div>
+      <div class="nodo puerta" id="puerta" style="left:50%;top:50%"><b>Puerta</b><div class="cifra mono" id="cifra">recuento: —</div></div>
+      <div class="nodo" id="ana" style="left:80%;top:50%"><div class="cab"><span class="ico">A</span><div><b>Analista</b><small>calcula las tasas</small></div></div>
+        <div class="estado"><span class="pill">En cola</span><span class="barrita"><span></span></span></div></div>
+      <div class="nodo" id="red" style="left:50%;top:86%"><div class="cab"><span class="ico">R</span><div><b>Redactor</b><small>escribe el resumen</small></div></div>
+        <div class="estado"><span class="pill">En cola</span><span class="barrita"><span></span></span></div></div>
+    </div>
+
+    <div class="consola" aria-label="Registro de la oficina">
+      <div class="tit mono"><span>registro · informe-rotacion</span><span>datos ficticios</span></div>
+      <div class="log mono" id="log" aria-live="polite"></div>
+    </div>
+
+    <div class="narra"><span class="n" id="n">1</span><div><b id="narra-t">La jefa recibe el encargo</b><span id="narra-x">El orden es fijo, así que no tiene que decidir quién va después: la cadena ya lo dice.</span></div></div>
+  </section>
+
+  <div class="ideas">
+    <article class="foco"><h2>Encadenar</h2><p>Cada mesa trabaja con lo que entrega la anterior. Sirve cuando el orden no cambia nunca.</p></article>
+    <article class="foco"><h2>La puerta</h2><p>Una comprobación entre pasos. Parar aquí es más barato que corregir un resumen ya enviado.</p></article>
+    <article class="foco"><h2>El coste</h2><p>Cada mesa es una llamada al modelo. Mira el contador: repetir un paso también se paga.</p></article>
+  </div>
+</main>
+
+<script>
+  // ---------- Cables entre nodos (curvas) y haces que viajan por ellos ----------
+  const grafo = document.getElementById('grafo'), svg = document.getElementById('cables');
+  const RUTAS = { 'jefa-ext': ['jefa', 'ext'], 'ext-puerta': ['ext', 'puerta'], 'puerta-ext': ['puerta', 'ext'], 'puerta-ana': ['puerta', 'ana'], 'ana-red': ['ana', 'red'], 'red-jefa': ['red', 'jefa'] };
+  const centro = (id) => { const g = grafo.getBoundingClientRect(), r = document.getElementById(id).getBoundingClientRect(); return [r.left - g.left + r.width / 2, r.top - g.top + r.height / 2]; };
+  const curva = (a, b, k) => { const [x1, y1] = centro(a), [x2, y2] = centro(b); const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - k; return `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`; };
+  function dibujaCables() {
+    const curv = { 'jefa-ext': 0, 'ext-puerta': 0, 'puerta-ext': 46, 'puerta-ana': 0, 'ana-red': 0, 'red-jefa': -0 };
+    svg.innerHTML = `<defs>${['ambar', 'verde', 'coral'].map((c) => `<linearGradient id="g-${c}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--${c})" stop-opacity="0"/><stop offset="1" stop-color="var(--${c})"/></linearGradient>`).join('')}</defs>` +
+      Object.entries(RUTAS).map(([k, [a, b]]) => (k === 'puerta-ext' || k === 'red-jefa' ? '' : `<path class="cable" d="${curva(a, b, curv[k])}"/>`) + `<path class="haz" id="h-${k}" d="${curva(a, b, curv[k])}"/>`).join('');
+  }
+  const haz = (k, color) => { const h = document.getElementById('h-' + k); h.style.stroke = `var(--${color})`; h.classList.remove('va'); void h.getBBox(); h.classList.add('va'); };
+
+  // ---------- Estado de cada nodo ----------
+  const ESTADO = { trabaja: 'Trabajando', ok: 'Comprobado', parado: 'Detenido', cola: 'En cola', espera: 'En espera' };
+  const pon = (id, e, avance) => { const n = document.getElementById(id); n.classList.remove('trabaja', 'ok', 'parado'); if (['trabaja', 'ok', 'parado'].includes(e)) n.classList.add(e);
+    const p = n.querySelector('.pill'); if (p) p.textContent = ESTADO[e]; const b = n.querySelector('.barrita span'); if (b && avance != null) b.style.width = avance + '%'; };
+
+  // ---------- Guion: cada paso cambia nodos, lanza haces, escribe en el registro y suma coste ----------
+  const log = document.getElementById('log'); let t0 = 0, tokens = 0, llamadas = 0;
+  const linea = (cls, txt) => { const d = document.createElement('div'); d.className = cls; d.textContent = txt; log.appendChild(d); while (log.children.length > 14) log.firstChild.remove(); };
+  const hora = () => (t0 / 1000).toFixed(1).replace('.', ',').padStart(5, ' ') + ' s';
+  const gasta = (tk) => { llamadas++; const de = tokens, a = tokens + tk, ini = performance.now();
+    const anima = (ahora) => { const f = Math.min(1, (ahora - ini) / 700); document.getElementById('tokens').textContent = Math.round(de + (a - de) * f).toLocaleString('es-ES'); if (f < 1) requestAnimationFrame(anima); };
+    tokens = a; requestAnimationFrame(anima); document.getElementById('llamadas').textContent = llamadas; };
+  const GUION = [
+    [1, 'La jefa recibe el encargo', 'El orden es fijo, así que no tiene que decidir quién va después: la cadena ya lo dice.', () => { pon('jefa', 'trabaja', 100); linea('q', `${hora()}  jefa      › encargo: informe de rotación de noviembre`); }],
+    [2, 'El extractor saca las cifras', 'Lee la exportación del sistema de RR. HH. y cuenta las bajas del mes.', () => { pon('jefa', 'espera', 0); haz('jefa-ext', 'ambar'); pon('ext', 'trabaja', 100); gasta(3200); linea('a', `${hora()}  extractor › leyendo exportacion_bajas.csv …`); }],
+    [3, 'La puerta comprueba el recuento', '412 extraídas frente a 418 en la exportación. No cuadra: la cadena se detiene antes de calcular nada.', () => { haz('ext-puerta', 'coral'); pon('ext', 'parado'); pon('puerta', 'parado'); document.getElementById('cifra').textContent = '412 ≠ 418'; linea('x', `${hora()}  puerta    ✕ recuento 412 de 418 · se detiene`); }],
+    [4, 'El extractor repite su paso', 'Faltaban seis bajas de un centro. Repetir cuesta otra llamada: mira cómo sube el contador.', () => { haz('puerta-ext', 'coral'); pon('puerta', 'espera'); pon('ext', 'trabaja', 100); gasta(2900); linea('a', `${hora()}  extractor › repite con la exportación completa`); }],
+    [5, 'Ahora sí: la puerta se abre', '418 de 418. Las cifras pasan a la analista.', () => { haz('ext-puerta', 'verde'); pon('ext', 'ok', 100); pon('puerta', 'ok'); document.getElementById('cifra').textContent = '418 = 418'; linea('v', `${hora()}  puerta    ✓ recuento 418 de 418`); }],
+    [6, 'La analista calcula las tasas', 'Trabaja solo con cifras comprobadas: rotación total, voluntaria y por área.', () => { haz('puerta-ana', 'verde'); pon('ana', 'trabaja', 100); gasta(4100); linea('a', `${hora()}  analista  › rotación 1,9 % · voluntaria 1,2 %`); }],
+    [7, 'El redactor escribe el resumen', 'Usa lo que entregó la analista, sin volver a calcular nada.', () => { pon('ana', 'ok', 100); haz('ana-red', 'verde'); pon('red', 'trabaja', 100); gasta(2600); linea('a', `${hora()}  redactor  › resumen de 5 líneas para dirección`); }],
+    [8, 'La jefa revisa y entrega', 'Cuatro llamadas y una repetición. Sin la puerta, el error habría llegado a dirección.', () => { pon('red', 'ok', 100); haz('red-jefa', 'verde'); pon('jefa', 'ok', 100); linea('v', `${hora()}  jefa      ✓ entregado · cifras comprobadas`); }],
+  ];
+  let i = 0, enMarcha = true, temporizador = null, inicio = 0;
+  const narra = ([n, t, x]) => { document.getElementById('n').textContent = n; document.getElementById('narra-t').textContent = t; document.getElementById('narra-x').textContent = x; };
+  function avanza() {
+    if (i >= GUION.length) { parar(); document.getElementById('vivo-txt').textContent = 'Terminado'; return; }
+    t0 = performance.now() - inicio; document.getElementById('reloj').textContent = hora().trim();
+    GUION[i][3](); narra(GUION[i]); i++;
+    if (enMarcha) temporizador = setTimeout(avanza, 2300);
+  }
+  function parar() { enMarcha = false; clearTimeout(temporizador); document.getElementById('sala').classList.add('pausa'); document.getElementById('play').textContent = 'Reproducir'; }
+  function seguir() { if (i >= GUION.length) reinicia(); enMarcha = true; document.getElementById('sala').classList.remove('pausa'); document.getElementById('play').textContent = 'Pausa'; document.getElementById('vivo-txt').textContent = 'En directo'; avanza(); }
+  function reinicia() { clearTimeout(temporizador); i = 0; tokens = 0; llamadas = 0; inicio = performance.now(); log.innerHTML = '<div class="h cursor">esperando encargo </div>';
+    ['jefa', 'ext', 'ana', 'red'].forEach((id) => pon(id, id === 'jefa' ? 'espera' : 'cola', 0)); pon('puerta', 'espera'); document.getElementById('cifra').textContent = 'recuento: —';
+    document.getElementById('tokens').textContent = '0'; document.getElementById('llamadas').textContent = '0'; }
+  document.getElementById('play').onclick = () => (enMarcha ? parar() : seguir());
+  document.getElementById('paso').onclick = () => { parar(); if (i >= GUION.length) reinicia(); avanza(); };
+  document.getElementById('reinicia').onclick = () => { reinicia(); seguir(); };
+
+  // Se arranca solo cuando la sala entra en pantalla; respeta «reducir movimiento» (entonces, paso a paso)
+  dibujaCables(); addEventListener('resize', dibujaCables); reinicia();
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (quieto) parar();
+  else new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); inicio = performance.now(); setTimeout(avanza, 600); } }, { threshold: .4 }).observe(document.getElementById('sala'));
+
+  // Borde que sigue al ratón
+  document.querySelectorAll('.foco').forEach((c) => c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); }));
+</script>
+</body>
+</html>

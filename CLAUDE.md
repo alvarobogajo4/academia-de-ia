@@ -52,6 +52,7 @@ Después, actúa. Nada de pasos sin explicar.
 - **Decisiones visuales y de estructura: enseñar referencias o un prototipo barato y pedir aprobación antes.** Referencias capturadas en propuestas-diseno/referencias/.
 
 ## Dónde está cada cosa (leer solo lo que haga falta)
+- `docs/mapa-del-proyecto.md`: árbol de todo el proyecto con qué hay en cada carpeta. Actualizarlo al crear, mover o borrar carpetas.
 - `campus/` = la web actual (máster). La raíz (`index.html`, `js/`, `modulos/`) es la web antigua, congelada como histórico.
 - `docs/arquitectura-campus.md`: tecnología, sistema de diseño «Claustro · Medianoche», carpetas y archivos del campus, flujo de lecciones y publicación (Cloudflare Pages + Supabase). Leer antes de tocar código, diseño o publicación.
 - `docs/formato-lecciones.md`: formatos v2 a v9 y campos del motor v7/v8. Leer antes de escribir o tocar una lección.

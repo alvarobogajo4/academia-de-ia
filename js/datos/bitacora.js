@@ -1456,4 +1456,15 @@ const BITACORA = [
     porque: 'Cambiar el motor y los tokens de diseño, y no cada tema, aplica el diseño a todo lo publicado de una vez: es más barato, más coherente y no toca el contenido.',
     concepto: 'Diseño por sistema, no pantalla a pantalla', pilar: null,
   },
+  {
+    fecha: '2026-12-12', titulo: 'Skills de diseño revisadas antes de instalar, limpieza del proyecto y mapa de carpetas',
+    hicimos: [
+      'Skills landing-page-design y figma-designer leídas antes de instalarlas a nivel usuario; el plugin scroll-world se revisó, se instaló y se quitó por ser de pago (≈27 $ por web).',
+      'Limpieza: fuera ≈55 MB de capturas de prueba, cachés, propuestas de diseño superadas (v7 a v11 c3) y referencias-v11. Lo que estaba en git sigue en el historial.',
+      'Nuevo docs/mapa-del-proyecto.md: el árbol de todo el proyecto con qué hay en cada carpeta.',
+      'Error aprendido: con .playwright-mcp se borró también probar-temas.js, el script de pruebas por tema, que no estaba en git. Lección: un archivo útil no puede vivir en una carpeta ignorada.',
+    ],
+    porque: 'Una skill son instrucciones que la IA obedecerá: se lee como se revisa una librería. Y antes de borrar se comprueba qué usa cada archivo, incluidos los que git no guarda.',
+    concepto: 'Revisar antes de instalar y antes de borrar', pilar: null,
+  },
 ];
