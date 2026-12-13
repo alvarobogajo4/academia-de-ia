@@ -159,13 +159,21 @@ window.TEMARIO = [
     ],
     lecciones: ['14-05'],
     archivos: ['m14/construye-web.js'] },
+  { id: '15', titulo: 'Skills, plugins y MCP en la práctica', lema: 'Las piezas con las que Claude Code se convierte en un sistema: qué hace cada una y cuándo se elige',
+    objetivos: [
+      'Elegir la pieza adecuada (CLAUDE.md, skill, subagente, hook, MCP o plugin) para cada necesidad.',
+      'Distinguir una petición de una garantía y proteger lo importante con permisos y hooks.',
+      'Revisar, crear, probar y compartir piezas con criterio de seguridad.',
+    ],
+    lecciones: ['15-01'],
+    archivos: ['m15/mapa-piezas.js'] },
 ];
 
 // Bloques del máster: agrupan los módulos en el orden de estudio. Los pinta la barra lateral, el panel «Temario» y la portada.
 // Numeración v11 visible (docs/plan-estudios-v11.md, aprobada el 2026-12-13): de abajo arriba, entender → construir → automatizar → dirigir.
 // id del bloque = número v11 (o 'PF', proyecto final). rehacer: el módulo aún no sigue el índice v11.
 // Los id de módulo y de lección NO cambian: el progreso se guarda por id. Los bloques v11 sin módulo todavía
-// (6 Skills, plugins y MCP · 8 Ciberseguridad · 10 API y datos · 16 Vender · 17 Carrera) se añaden al crear su primer tema.
+// (8 Ciberseguridad · 10 API y datos · 16 Vender · 17 Carrera) se añaden al crear su primer tema.
 window.NIVELES = [
   { id: 'I', titulo: 'Entender y usar la IA' },
   { id: 'II', titulo: 'Construir con Claude' },
@@ -178,6 +186,7 @@ window.BLOQUES = [
   { id: '3', nivel: 'I', titulo: 'Claude a fondo', lema: 'Cada pieza de Claude y cuándo usarla', modulos: ['03'] },
   { id: '4', nivel: 'I', titulo: 'Prompts y contexto', lema: 'Pedir bien a la primera y corregir con precisión', modulos: ['02'] },
   { id: '5', nivel: 'II', titulo: 'Claude Code', lema: 'De instalarlo a sostener un proyecto grande', modulos: ['05'] },
+  { id: '6', nivel: 'II', titulo: 'Skills, plugins y MCP en la práctica', lema: 'Las piezas que convierten Claude Code en un sistema', modulos: ['15'] },
   { id: '7', nivel: 'II', titulo: 'Taller de webs', lema: 'Construir webs entendiendo todo lo que hay detrás', modulos: ['14'] },
   { id: '9', nivel: 'II', titulo: 'Tecnología para consultores', lema: 'Entender todo lo que hay detrás de lo que encargas', modulos: ['11'], rehacer: true },
   { id: '11', nivel: 'II', titulo: 'Herramientas, integración y apps de IA', lema: 'Claude conectado a tus datos y herramientas', modulos: ['04'], rehacer: true },

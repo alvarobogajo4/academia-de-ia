@@ -1537,4 +1537,16 @@ const BITACORA = [
     porque: 'Enseñar una herramienta con datos falsos crea malos hábitos difíciles de quitar. Por eso cada afirmación técnica del tema sale de la documentación oficial y está fechada.',
     concepto: 'Fuente primaria', pilar: null,
   },
+  {
+    fecha: '2026-12-13', titulo: 'Tema 6.1: el mapa de piezas de Claude Code',
+    hecho: [
+      'Abre el Bloque 6 «Skills, plugins y MCP en la práctica» (módulo 15), como marca el orden de construcción aprobado.',
+      'Siete piezas, una pregunta cada una: CLAUDE.md, skill, comando, subagente, hook, MCP y plugin, con datos de la documentación oficial.',
+      'El caso práctico es la propia carpeta .claude de esta academia: sus permisos, su hook, su subagente redactor y su skill.',
+      'Idea central: una instrucción escrita es una petición; un permiso o un hook es una garantía.',
+      'Sin vídeo: no había ninguno con valor que comparara todas las piezas; se usa la página oficial en castellano. Pruebas: tema sin errores y regresión completa.',
+    ],
+    porque: 'Elegir la pieza equivocada es la causa más común de que un sistema con Claude falle o gaste de más. Aprenderlo sobre un proyecto real, el tuyo, lo hace concreto.',
+    concepto: 'Petición frente a garantía', pilar: null,
+  },
 ];
