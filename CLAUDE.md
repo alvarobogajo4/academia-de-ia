@@ -56,7 +56,7 @@ Después, actúa. Nada de pasos sin explicar.
 - `campus/` = la web actual (máster). La raíz (`index.html`, `js/`, `modulos/`) es la web antigua, congelada como histórico.
 - `docs/arquitectura-campus.md`: tecnología, sistema de diseño «Claustro · Medianoche», carpetas y archivos del campus, flujo de lecciones y publicación (Cloudflare Pages + Supabase). Leer antes de tocar código, diseño o publicación.
 - `docs/formato-lecciones.md`: formatos v2 a v9 y campos del motor v7/v8. Leer antes de escribir o tocar una lección.
-- Planes: `docs/plan-estudios-v9.md` (índice vigente hasta que exista el v10), `docs/plan-master.md`, fuentes en `docs/fuentes.md`.
+- Planes: **`docs/plan-estudios-v11.md` (plan vigente desde 2026-12-13: aprender haciendo, bloques como base, misiones de oficio y Mapa de tecnologías)**; histórico en `docs/plan-estudios-v9.md` y `v10`; `docs/plan-master.md`, fuentes en `docs/fuentes.md`.
 - Para redactar temas: subagente `redactor-tema` (.claude/agents/), guía `docs/guia-redaccion.md` y validador `node herramientas/validar-tema.js <archivo>`.
 
 ## Reglas que se aplican siempre

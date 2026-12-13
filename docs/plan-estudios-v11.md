@@ -1,4 +1,4 @@
-# Plan de estudios v11 · Aprender haciendo (propuesta del 2026-12-13, pendiente de aprobación)
+# Plan de estudios v11 · Aprender haciendo (aprobado el 2026-12-13)
 
 **Qué cambia.** El máster sigue siendo un máster: profundidad, tests, proyectos y fuentes verificadas. Lo que cambia es **cómo se enseña**. Cada tema empieza viendo a alguien hacerlo de verdad, después se entiende qué ha pasado por dentro, luego lo haces tú y al final lo llevas a un proceso de empresa.
 
@@ -26,6 +26,8 @@ Al final de cada tema sigue **Para ir más allá**: repositorios, webs analizada
 
 ## 2. El índice v11
 
+**Cómo se organiza (aprobado el 2026-12-13).** De abajo arriba: primero **entender** (nivel I), después **construir y entender la tecnología** (nivel II), luego **automatizar empresas y agentes** (nivel III) y al final **dirigir** (nivel IV). Los bloques son la columna vertebral y la base de todo: prompts, tecnología, ciberseguridad y todo lo que conlleva una web tienen su bloque completo. **Los oficios** (los usos reales de Claude según el Anthropic Economic Index) **no sustituyen a los bloques**: son misiones prácticas que cierran cada nivel y ocupan el sitio de los antiguos retos R1-R4. Se descartó navegar solo por oficios: repartía los fundamentos en trozos y el alumno quiere entender todo lo que hay detrás, no solo usar Claude.
+
 Se mantienen los 4 niveles y 18 bloques. Los bloques 0 a 5 y el **12 (Agentes)** conservan su número. Del 6 en adelante cambia el número visible, pero no los id; los bloques afectados estaban marcados «por rehacer».
 
 ### NIVEL I · Entender y usar la IA
@@ -36,6 +38,8 @@ Se mantienen los 4 niveles y 18 bloques. Los bloques 0 a 5 y el **12 (Agentes)**
 | 2 Vocabulario técnico desde cero | Igual (ya en v10) |
 | 3 Claude a fondo | Igual (ya en v10); se le añade «Míralo hecho» |
 | 4 Prompts y contexto | Pasa a ser también la **Biblioteca de prompts profesionales**: cada prompt anotado del máster se puede buscar y copiar |
+
+**Misión de oficio I · Escribir, comunicar e investigar.** Un documento de RR. HH. revisado (política, informe o presentación de dirección) y un informe con fuentes citadas. Usa los bloques 1 a 4.
 
 ### NIVEL II · Construir con Claude
 | Bloque | Contenido | Sale de (v9) |
@@ -48,6 +52,8 @@ Se mantienen los 4 niveles y 18 bloques. Los bloques 0 a 5 y el **12 (Agentes)**
 | 10 La API de Claude y tus datos | Une API/SDK (4 temas) y Conocimiento y datos (5) | 8 + 9 |
 | 11 Herramientas, integración y apps de IA | Los 10 temas aprobados en P2 | 10 |
 
+**Misiones de oficio II · Analizar datos y construir herramientas.** De una exportación ficticia del sistema de RR. HH. a un informe con cifras verificadas, y una herramienta interna (web o aplicación pequeña) publicada y auditada. Usan los bloques 5 a 11.
+
 ### NIVEL III · Automatizar y orquestar
 | Bloque | Contenido | Sale de (v9) |
 |---|---|---|
@@ -55,10 +61,14 @@ Se mantienen los 4 niveles y 18 bloques. Los bloques 0 a 5 y el **12 (Agentes)**
 | **13 Automatizar procesos de empresa (AMPLIADO)** | 13.1 Mapear procesos y elegir qué automatizar · 13.2 Las tres vías: Claude/Cowork, flujo (n8n, Make, Power Automate) o código/agente · **Casos resueltos de extremo a extremo:** 13.3 Incorporar a una persona nueva · 13.4 Cribar candidaturas con una persona en el bucle (y por qué la IA no decide sola) · 13.5 Informe mensual de plantilla automático · 13.6 Gastos y facturas: extraer, validar y conciliar · 13.7 De la reunión al acta y a las tareas · 13.8 Responder dudas de empleados con los documentos de la empresa · 13.9 Cómo organizan otros sus automatizaciones y agentes: repositorios abiertos · 13.10 Autoservicio de datos y aplicaciones internas · 13.11 El documento de diseño | 14 + nuevo |
 | 14 Evaluación y producción | Igual | 13 |
 
+**Misiones de oficio III · Automatizar un proceso y diseñar agentes.** Un proceso de empresa automatizado de punta a punta, con una persona en el bucle, y una mini oficina de agentes evaluada. Usan los bloques 12 a 14.
+
 ### NIVEL IV · Dirigir y liderar
 15 Proyectos, gobierno y negocio · 16 Vender servicios y productos con IA · 17 Liderazgo y carrera · PF Proyecto final. Sin cambios de contenido.
 
-### Secciones nuevas, fuera del temario
+### Consulta, siempre a mano (fuera del temario)
+- **Mapa de tecnologías (NUEVO, aprobado el 2026-12-13):** cada tecnología que aparece en el máster (HTML, CSS, JavaScript, DNS, HTTPS, API, JSON, SQL, Python, git, nube, OAuth, MCP, skills, plugins, agentes…), con qué es, para qué sirve, cuándo se elige frente a otra y en qué tema se practica. Responde a «entender todo lo que hay detrás, no solo que Claude Code lo haga».
+- **Biblioteca de prompts profesionales:** ver bloque 4.
 - **Videoteca:** todos los vídeos del máster por tema, con «qué mirar», minuto útil e idioma. Se puede filtrar por «castellano» y «demostración».
 - **Galería de casos:** repositorios abiertos, webs reales analizadas y vídeos cortos (TikTok o reels), cada uno con qué aprender y a qué tema lleva.
 
@@ -89,11 +99,13 @@ Se mantienen los 4 niveles y 18 bloques. Los bloques 0 a 5 y el **12 (Agentes)**
 3. Piloto: **7.5 Construye tu web con Claude Code**, completo.
 4. Bloque 6 (Skills, plugins y MCP) y bloque 13 (Automatizar procesos): son los que más pidió el alumno.
 5. Añadir «Míralo hecho» a los 35 temas v10 ya hechos. Es barato: ya tienen vídeos.
-6. Videoteca y Galería de casos.
+6. Videoteca, Galería de casos y Mapa de tecnologías.
 7. El resto, bloque a bloque, con `redactor-tema` y el validador.
 
-## 5. Decisiones que tiene que tomar el alumno
-1. ¿Se aprueba el método de cinco movimientos?
-2. ¿Se aprueba la numeración v11, que cambia el número visible de los bloques 6 en adelante salvo el 12?
-3. ¿Se unen API y datos en el bloque 10?
-4. ¿Es el orden de construcción el adecuado, o empezamos por automatización?
+## 5. Decisiones del alumno (2026-12-13)
+1. Método de cinco movimientos: **aprobado**.
+2. Numeración v11 (cambia el número visible de los bloques 6 en adelante salvo el 12): **aprobada**.
+3. API y datos juntos en el bloque 10: **aprobado**.
+4. Orden de construcción: **aprobado**.
+5. Organización de abajo arriba con bloques como base, misiones de oficio al cerrar cada nivel y Mapa de tecnologías: **aprobada**.
+6. Diseño: prototipo 7.5 (segunda versión) con el fondo «red de agentes» y vista previa del resultado en la cabecera: **aprobado**.

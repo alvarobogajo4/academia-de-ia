@@ -91,7 +91,7 @@ docs/
 │   ├── mapa-del-proyecto.md     → Este archivo
 │   └── arquitectura-campus.md   → Tecnología, carpetas, flujo de lecciones y publicación
 ├── Planes de estudio (el más reciente manda)
-│   ├── plan-estudios-v11.md     → 🆕 PROPUESTA (pendiente de aprobar): «aprender haciendo» en cinco movimientos e índice v11
+│   ├── plan-estudios-v11.md     → ✅ PLAN VIGENTE (aprobado 2026-12-13): «aprender haciendo», índice v11, misiones de oficio y Mapa de tecnologías
 │   ├── plan-estudios-v10.md     → ✅ VIGENTE: anatomía de un tema estudiable
 │   ├── plan-estudios-v9.md      → Índice de bloques y temas (numeración que se ve en la web)
 │   ├── plan-master.md           → Plan general: perfil, proyecto insignia y meta a 12 meses
