@@ -1549,4 +1549,16 @@ const BITACORA = [
     porque: 'Elegir la pieza equivocada es la causa más común de que un sistema con Claude falle o gaste de más. Aprenderlo sobre un proyecto real, el tuyo, lo hace concreto.',
     concepto: 'Petición frente a garantía', pilar: null,
   },
+  {
+    fecha: '2026-12-13', titulo: 'Tema 6.2: qué skills usa la gente y cómo leer un ranking',
+    hecho: [
+      'Ranking real de skills.sh (de Vercel, no de Anthropic) consultado hoy: los diez primeros puestos vienen de pocos editores y la mejor skill de Anthropic es la 15.ª.',
+      'Seis skills muy instaladas explicadas en una frase, con su editor, y comprobadas en sus fichas.',
+      'Consola nueva: qué pasa al pedir «búscame una skill» y por qué tener 40 skills instaladas empeora la elección.',
+      'Taller sin instalar nada: analizar tres skills y rellenar una ficha de decisión lista para presentar a TI.',
+      'Pruebas: tema sin errores y capturas revisadas; se quitó un enlace que marcaba la casilla del taller al pulsarlo.',
+    ],
+    porque: 'Una cifra de instalaciones mide popularidad, no calidad ni seguridad. Decidir con una ficha escrita es lo que permite defender una herramienta ante una empresa.',
+    concepto: 'Ficha de decisión', pilar: null,
+  },
 ];
