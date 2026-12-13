@@ -4,101 +4,296 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prototipo v11 · Tema 7.5 · Construye tu web con Claude Code</title>
-<!-- Prototipo barato del método v11 «aprender haciendo» (docs/plan-estudios-v11.md). No forma parte del campus. -->
+<!-- Prototipo del método v11 «aprender haciendo» (docs/plan-estudios-v11.md), segunda versión:
+     más explicativa y con capa «nivel experto». No forma parte del campus. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Spectral:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--fondo:#070D1A;--superficie:#0E172B;--elevada:#142039;--tinta:#EDF1F8;--suave:#B5C0D4;--gris:#7F8CA6;--linea:#1E2B47;
-    --ambar:#F2B544;--verde:#5FD0A0;--coral:#F07F67;--azul:#86A6FF}
+  /* Tokens: paleta «Sala de control» aprobada + escalas de espaciado, radio y tipo (figma-designer) */
+  :root{
+    --fondo:#070D1A;--superficie:#0E172B;--elevada:#142039;--tinta:#EDF1F8;--suave:#B5C0D4;--gris:#8592AB;--linea:#1E2B47;--linea-viva:#2C3D63;
+    --ambar:#F2B544;--verde:#5FD0A0;--coral:#F07F67;--azul:#86A6FF;
+    --e2:2px;--e4:4px;--e8:8px;--e12:12px;--e16:16px;--e24:24px;--e32:32px;--e40:40px;--e48:48px;--e64:64px;--e80:80px;--e96:96px;
+    --r4:4px;--r8:8px;--r12:12px;--r16:16px;--r24:24px;--rp:9999px;
+    --t12:12px;--t14:14px;--t16:16px;--t18:18px;--t20:20px;--t24:24px;--t30:30px;--t36:36px;--t48:48px;
+    --curva:cubic-bezier(.22,1,.36,1);
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.6 Manrope,system-ui,sans-serif;
-    background-image:radial-gradient(60rem 30rem at 85% -10%,rgba(242,181,68,.10),transparent 60%)}
-  h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.15;margin:0}
-  a{color:var(--azul)} button{font:inherit;cursor:pointer}
-  .envoltura{max-width:1120px;margin:0 auto;padding:32px 20px 80px;display:grid;gap:40px;grid-template-columns:230px minmax(0,1fr)}
-  @media (max-width:860px){.envoltura{grid-template-columns:1fr}.pasos{position:static!important}}
-  .migas{color:var(--gris);font-size:14px}
-  .cabecera h1{font-size:clamp(34px,5vw,52px);margin-top:10px}
-  .cabecera p{color:var(--suave);max-width:640px;font-size:18px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .chip{border:1px solid var(--linea);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--suave)}
-  /* Navegación de los cinco movimientos */
-  .pasos{position:sticky;top:24px;align-self:start;list-style:none;margin:0;padding:0;display:grid;gap:4px}
-  .pasos a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;color:var(--suave);text-decoration:none;font-size:15px}
-  .pasos a:hover,.pasos a[aria-current]{background:var(--superficie);color:var(--tinta)}
-  .num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--linea);font-size:13px;flex:none}
-  .pasos a[aria-current] .num{border-color:var(--ambar);color:var(--ambar)}
-  .pasos a.hecho .num{background:var(--verde);border-color:var(--verde);color:#062016}
-  /* Bloques */
-  section.mov{border:1px solid var(--linea);background:rgba(14,23,43,.85);border-radius:22px;padding:28px;margin-bottom:28px;scroll-margin-top:20px}
-  .etiqueta{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ambar)}
-  section.mov h2{font-size:30px;margin:6px 0 10px}
-  .lectura{color:var(--suave);max-width:680px}
-  .caja{border:1px solid var(--linea);background:var(--elevada);border-radius:16px;padding:18px;margin-top:16px}
-  .btn{border:0;border-radius:99px;padding:10px 18px;background:var(--tinta);color:var(--fondo);font-weight:600}
-  .btn.sec{background:transparent;color:var(--tinta);border:1px solid var(--linea)}
-  .btn:focus-visible,.pasos a:focus-visible,.pieza:focus-visible,.op:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
-  .nota{font-size:13px;color:var(--gris)}
-  .insignia{display:inline-block;font-size:12px;border-radius:99px;padding:2px 10px;border:1px solid var(--linea);color:var(--suave)}
-  .insignia.of{border-color:rgba(95,208,160,.5);color:var(--verde)} .insignia.no{border-color:rgba(242,181,68,.5);color:var(--ambar)}
-  /* 1 · Vídeo: no se carga YouTube hasta pulsar (sin cookies) */
-  .video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--linea)}
-  .video img{width:100%;height:100%;object-fit:cover;opacity:.75}
-  .video button{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--tinta);color:var(--fondo);font-size:28px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font:var(--t16)/1.6 Manrope,system-ui,sans-serif;
+    background-image:radial-gradient(60rem 30rem at 85% -10%,rgba(242,181,68,.09),transparent 60%);background-repeat:no-repeat}
+  h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;margin:0;text-wrap:balance}
+  p{margin:0}
+  a{color:var(--azul)}
+  button{font:inherit;cursor:pointer}
+  code,.mono{font-family:'JetBrains Mono',monospace;font-size:var(--t14)}
+  code{background:var(--fondo);border:1px solid var(--linea);border-radius:var(--r4);padding:0 var(--e4)}
+  .icono{width:20px;height:20px;fill:currentColor;flex:none}
+  .icono.g{width:24px;height:24px}
+  .salto{position:absolute;left:var(--e16);top:-60px;background:var(--tinta);color:var(--fondo);padding:var(--e8) var(--e12);border-radius:var(--r8);z-index:9}
+  .salto:focus{top:var(--e16)}
+  :focus-visible{outline:2px solid var(--ambar);outline-offset:3px}
+
+  /* Estructura: raíl de pasos a la izquierda, lectura a la derecha */
+  .envoltura{max-width:1200px;margin:0 auto;padding:var(--e40) var(--e24) var(--e96);display:grid;gap:var(--e48);grid-template-columns:220px minmax(0,1fr)}
+  @media (max-width:900px){.envoltura{grid-template-columns:1fr;gap:var(--e24);padding-top:var(--e24)}}
+  .raiz{min-width:0}
+
+  /* Raíl de los movimientos (es una secuencia real, por eso lleva números) */
+  .rail{position:sticky;top:var(--e24);align-self:start}
+  @media (max-width:900px){.rail{position:static}}
+  .rail ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--e4)}
+  .rail a{display:flex;gap:var(--e12);align-items:center;min-height:44px;padding:var(--e8) var(--e12);border-radius:var(--r12);color:var(--suave);text-decoration:none;font-size:var(--t14);font-weight:500;transition:background .3s var(--curva),color .3s var(--curva)}
+  .rail a:hover{background:var(--superficie);color:var(--tinta)}
+  .rail a[aria-current]{background:var(--superficie);color:var(--tinta)}
+  .num{display:grid;place-items:center;width:28px;height:28px;border-radius:var(--rp);border:1px solid var(--linea-viva);font-size:var(--t12);font-weight:600;flex:none;transition:all .3s var(--curva)}
+  .rail a[aria-current] .num{border-color:var(--ambar);color:var(--ambar)}
+  .rail a.hecho .num{background:var(--verde);border-color:var(--verde);color:#062016}
+  .progreso{margin-top:var(--e16);padding:var(--e12);border:1px solid var(--linea);border-radius:var(--r12);font-size:var(--t12);color:var(--gris)}
+  .progreso b{color:var(--tinta);font-weight:600}
+  @media (max-width:900px){.rail ol{grid-template-columns:repeat(3,minmax(0,1fr))}.rail a{font-size:var(--t12);padding:var(--e8)}}
+
+  /* Cabecera del tema */
+  .migas{display:flex;flex-wrap:wrap;gap:var(--e8);list-style:none;margin:0;padding:0;font-size:var(--t14);color:var(--gris)}
+  .migas li+li::before{content:"/";margin-right:var(--e8);color:var(--linea-viva)}
+  .cabecera h1{font-size:var(--t48);line-height:1.05;margin-top:var(--e16);max-width:680px}
+  @media (max-width:600px){.cabecera h1{font-size:var(--t36);line-height:1.1}}
+  .entradilla{color:var(--suave);font-size:var(--t18);line-height:1.55;max-width:680px;margin-top:var(--e16)}
+  .requisitos{font-size:var(--t14);color:var(--gris);margin-top:var(--e12);max-width:680px}
+  .objetivos{margin-top:var(--e32);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e12) var(--e24);padding:var(--e24);border:1px solid var(--linea);border-radius:var(--r16);background:var(--superficie)}
+  @media (max-width:700px){.objetivos{grid-template-columns:1fr}}
+  .objetivos h2{grid-column:1/-1;font-size:var(--t20);display:flex;gap:var(--e8);align-items:center}
+  .objetivos h2 .icono{color:var(--ambar)}
+  .objetivos p{display:flex;gap:var(--e8);color:var(--suave);font-size:var(--t14)}
+  .objetivos p .icono{color:var(--verde);width:18px;height:18px;margin-top:2px}
+
+  /* Movimientos: abiertos sobre el fondo, separados por una línea de 1 px */
+  .mov{padding-top:var(--e64);scroll-margin-top:var(--e16)}
+  .separador{height:1px;background:var(--linea);border:0;margin:var(--e64) 0 0}
+  .mov-cab{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e16);flex-wrap:wrap}
+  .mov-cab .que{display:flex;gap:var(--e12);align-items:center;font-size:var(--t14);font-weight:600;color:var(--ambar)}
+  .mov-cab .que .num{border-color:var(--ambar)}
+  .mov-cab .dura{font-size:var(--t14);color:var(--gris)}
+  .mov h2{font-size:var(--t36);line-height:1.15;margin-top:var(--e12);max-width:760px}
+  @media (max-width:600px){.mov h2{font-size:var(--t30)}}
+  .lectura{color:var(--suave);max-width:680px;margin-top:var(--e12)}
+  .lectura b,.lectura strong{color:var(--tinta);font-weight:600}
+  .nota{font-size:var(--t14);color:var(--gris);margin-top:var(--e8)}
+  .insignia{display:inline-flex;align-items:center;font-size:var(--t12);font-weight:600;border-radius:var(--rp);padding:var(--e2) var(--e8);border:1px solid var(--linea-viva);color:var(--suave)}
+  .insignia.of{border-color:rgba(95,208,160,.5);color:var(--verde)}
+  .insignia.no{border-color:rgba(242,181,68,.5);color:var(--ambar)}
+  h3.sub{font-size:var(--t24);margin-top:var(--e40)}
+
+  /* Botones: un solo sistema con sus estados */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--e8);min-height:44px;border:1px solid transparent;border-radius:var(--rp);padding:var(--e8) var(--e16);background:var(--tinta);color:var(--fondo);font-weight:600;font-size:var(--t14);text-decoration:none;transition:transform .15s var(--curva),background .3s var(--curva),border-color .3s var(--curva)}
+  .btn:hover{background:#FFFFFF}
+  .btn:active{transform:translateY(1px) scale(.98)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .btn.sec{background:transparent;color:var(--tinta);border-color:var(--linea-viva)}
+  .btn.sec:hover{border-color:var(--suave);background:rgba(237,241,248,.04)}
+  .btn .icono{width:18px;height:18px}
+
+  /* 1 · Vídeo: YouTube solo se carga al pulsar, desde el dominio sin cookies */
+  .video{position:relative;aspect-ratio:16/9;border-radius:var(--r16);overflow:hidden;background:#000;border:1px solid var(--linea);margin-top:var(--e24)}
+  .video img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .3s var(--curva),transform .5s var(--curva)}
+  .video:hover img{opacity:.85;transform:scale(1.02)}
+  .video button{position:absolute;inset:0;margin:auto;width:80px;height:80px;border-radius:var(--rp);border:0;background:var(--tinta);color:var(--fondo);display:grid;place-items:center;transition:transform .2s var(--curva)}
+  .video button:hover{transform:scale(1.05)} .video button:active{transform:scale(.97)}
+  .video button .icono{width:32px;height:32px;margin-left:4px}
   .video iframe{width:100%;height:100%;border:0}
-  .mirar{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-  .mirar li{display:flex;gap:10px;color:var(--suave)} .mirar b{color:var(--tinta);font-weight:600}
-  /* 2 · Animación del bucle del agente */
-  .bucle{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
-  @media (max-width:700px){.bucle{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .nodo{border:1px solid var(--linea);border-radius:14px;padding:12px 8px;text-align:center;font-size:13px;color:var(--gris);transition:all .4s cubic-bezier(.22,1,.36,1)}
-  .nodo b{display:block;font-size:22px;margin-bottom:4px}
-  .nodo.activo{border-color:var(--ambar);color:var(--tinta);background:rgba(242,181,68,.08);transform:translateY(-3px)}
-  .nodo.pasado{color:var(--suave);border-color:rgba(95,208,160,.45)}
-  .explica{min-height:96px}
-  .contador{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--suave)}
-  .barra{height:6px;border-radius:9px;background:var(--linea);overflow:hidden;margin-top:6px}
-  .barra span{display:block;height:100%;width:0;background:var(--ambar);transition:width .5s cubic-bezier(.22,1,.36,1)}
-  /* 3 · Taller y prompt anotado */
-  .taller{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-  .taller li{border:1px solid var(--linea);border-radius:14px;padding:14px 16px;background:var(--elevada)}
-  .taller label{display:flex;gap:12px;cursor:pointer;font-weight:600}
-  .taller input{width:18px;height:18px;margin-top:4px;accent-color:#5FD0A0;flex:none}
-  .taller p{margin:6px 0 0 30px;color:var(--suave);font-size:15px}
-  code,.mono{font-family:'JetBrains Mono',monospace;font-size:13px}
-  code{background:var(--fondo);border:1px solid var(--linea);border-radius:6px;padding:1px 6px}
-  .prompt{border:1px solid var(--linea);border-radius:16px;overflow:hidden;margin-top:16px}
-  .prompt-cab{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;background:var(--elevada)}
-  .pieza{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--linea);background:transparent;color:var(--tinta);padding:12px 16px}
-  .pieza:hover{background:rgba(134,166,255,.05)}
-  .pieza .t{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--suave);white-space:pre-wrap}
-  .pieza .k{font-size:12px;font-weight:600;color:var(--azul)}
-  .porque{display:none;margin-top:8px;font-size:14.5px;color:var(--tinta);border-left:2px solid var(--ambar);padding-left:12px}
+  .mirar-rej{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--e32);margin-top:var(--e32)}
+  @media (max-width:800px){.mirar-rej{grid-template-columns:1fr}}
+  .mirar-rej h3{font-size:var(--t20);display:flex;gap:var(--e8);align-items:center}
+  .mirar-rej h3 .icono{color:var(--ambar)}
+  .mirar{list-style:none;margin:var(--e16) 0 0;padding:0;display:grid;gap:var(--e12);counter-reset:m}
+  .mirar li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--e12);color:var(--suave);font-size:var(--t14)}
+  .mirar li::before{counter-increment:m;content:counter(m);display:grid;place-items:center;width:28px;height:28px;border-radius:var(--rp);background:var(--elevada);color:var(--tinta);font-size:var(--t12);font-weight:600}
+  .mirar b{color:var(--tinta);font-weight:600;display:block}
+  .glosario{margin:var(--e16) 0 0;display:grid;gap:var(--e8)}
+  .glosario div{padding:var(--e12) var(--e16);border:1px solid var(--linea);border-radius:var(--r12);background:var(--superficie)}
+  .glosario dt{font-weight:600;font-size:var(--t14)}
+  .glosario dt i{font-style:normal;color:var(--gris);font-weight:500}
+  .glosario dd{margin:var(--e2) 0 0;color:var(--suave);font-size:var(--t14)}
+
+  /* 2 · Elemento firma: la consola de la sala de control */
+  .consola{margin-top:var(--e32);border:1px solid var(--linea-viva);border-radius:var(--r24);background:var(--superficie);overflow:hidden;box-shadow:0 24px 64px -32px rgba(0,0,0,.8),0 0 0 1px rgba(242,181,68,.04)}
+  .consola-barra{display:flex;align-items:center;gap:var(--e12);padding:var(--e12) var(--e24);background:var(--elevada);font-size:var(--t14);color:var(--suave)}
+  .luces{display:flex;gap:6px} .luces i{width:10px;height:10px;border-radius:var(--rp);background:var(--linea-viva)}
+  .consola-barra .simul{margin-left:auto;font-size:var(--t12);color:var(--gris)}
+  @media (max-width:640px){.consola-barra{flex-wrap:wrap;padding:var(--e12) var(--e16)}.luces{display:none}.consola-barra .simul{margin-left:0;width:100%}}
+  .consola-cuerpo{display:grid;grid-template-columns:200px minmax(0,1fr) 220px}
+  @media (max-width:1100px){.consola-cuerpo{grid-template-columns:180px minmax(0,1fr)}.panel-der{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--e24)}}
+  @media (max-width:640px){.consola-cuerpo{grid-template-columns:1fr}.panel-der{grid-template-columns:1fr}}
+  .consola-cuerpo>div{padding:var(--e24)}
+  .titulo-panel{font-size:var(--t12);font-weight:600;color:var(--gris);margin-bottom:var(--e12)}
+  /* El bucle: seis nodos unidos por una vía; un pulso recorre la vía hasta el nodo activo */
+  .bucle{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:var(--e12)}
+  .bucle::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--linea)}
+  .via{position:absolute;left:15px;top:16px;width:2px;height:0;background:var(--ambar);transition:height .6s var(--curva)}
+  .nodo{position:relative;display:flex;gap:var(--e12);align-items:center;font-size:var(--t14);color:var(--gris);transition:color .3s var(--curva)}
+  .nodo .punto{width:32px;height:32px;border-radius:var(--rp);display:grid;place-items:center;background:var(--superficie);border:1px solid var(--linea-viva);transition:all .3s var(--curva);flex:none}
+  .nodo .punto .icono{width:16px;height:16px}
+  .nodo.pasado{color:var(--suave)} .nodo.pasado .punto{border-color:var(--verde);color:var(--verde)}
+  .nodo.activo{color:var(--tinta);font-weight:600} .nodo.activo .punto{border-color:var(--ambar);color:var(--fondo);background:var(--ambar)}
+  .nodo.activo .punto::after{content:"";position:absolute;left:0;width:32px;height:32px;border-radius:var(--rp);border:2px solid var(--ambar);animation:latido 1.8s var(--curva) infinite}
+  @keyframes latido{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
+  .vuelta{margin-top:var(--e12);font-size:var(--t12);color:var(--gris);display:flex;gap:var(--e8);align-items:center}
+  .vuelta .icono{width:16px;height:16px}
+  .vuelta.viva{color:var(--coral)}
+  /* Terminal simulada */
+  .terminal{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;background:var(--fondo);border:1px solid var(--linea);border-radius:var(--r12);padding:var(--e16);min-height:248px;max-height:320px;overflow:auto}
+  .terminal p{margin:0 0 var(--e4);white-space:pre-wrap;word-break:break-word;animation:entra .4s var(--curva) both}
+  @keyframes entra{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .terminal .tu{color:var(--tinta)} .terminal .tu::before{content:"> ";color:var(--ambar)}
+  .terminal .herr{color:var(--azul)} .terminal .herr::before{content:"● ";color:var(--azul)}
+  .terminal .ok{color:var(--verde)} .terminal .aviso{color:var(--coral)} .terminal .gris{color:var(--gris)}
+  .terminal .vacio{color:var(--gris)}
+  /* Explicación de cada paso: lo que pasa + la capa experta */
+  .capas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e12);margin-top:var(--e16)}
+  @media (max-width:800px){.capas{grid-template-columns:1fr}}
+  .capa{border:1px solid var(--linea);border-radius:var(--r12);padding:var(--e16);background:var(--elevada);min-height:128px}
+  .capa h4{margin:0 0 var(--e8);font-size:var(--t14);display:flex;gap:var(--e8);align-items:center}
+  .capa p{font-size:var(--t14);color:var(--suave)}
+  .capa.experta{border-color:rgba(242,181,68,.35);background:rgba(242,181,68,.05)}
+  .capa.experta h4{color:var(--ambar)}
+  .mandos{display:flex;flex-wrap:wrap;gap:var(--e12);margin-top:var(--e16);align-items:center}
+  .mandos .cuenta{font-size:var(--t14);color:var(--gris);margin-left:auto}
+  /* Panel derecho: archivos y memoria de trabajo */
+  .arbol{list-style:none;margin:0;padding:0;font-family:'JetBrains Mono',monospace;font-size:13px;display:grid;gap:var(--e4)}
+  .arbol li{display:flex;flex-wrap:wrap;gap:var(--e4) var(--e8);align-items:center;color:var(--suave)}
+  .arbol li .icono{width:16px;height:16px;color:var(--gris)}
+  .arbol .hijo{padding-left:var(--e24)}
+  .arbol .nuevo{color:var(--verde)} .arbol .nuevo .icono{color:var(--verde)}
+  .arbol .cambiado{color:var(--ambar)} .arbol .cambiado .icono{color:var(--ambar)}
+  .arbol .marca{font-size:var(--t12);padding:0 var(--e4);border-radius:var(--r4);border:1px solid currentColor}
+  .medidor{margin-top:var(--e24)}
+  @media (max-width:1100px) and (min-width:641px){.panel-der .medidor{margin-top:0}}
+  .medidor .cifra{font-family:'JetBrains Mono',monospace;font-size:var(--t20);color:var(--tinta)}
+  .medidor .de{font-size:var(--t12);color:var(--gris)}
+  .barra{height:8px;border-radius:var(--rp);background:var(--linea);overflow:hidden;margin-top:var(--e8)}
+  .barra span{display:block;height:100%;width:0;min-width:0;background:var(--ambar);border-radius:var(--rp);transition:width .6s var(--curva)}
+  .medidor p{font-size:var(--t12);color:var(--gris);margin-top:var(--e8)}
+
+  /* 3 · Taller: pasos con capas que se despliegan */
+  .taller{list-style:none;margin:var(--e24) 0 0;padding:0;display:grid;gap:var(--e12);counter-reset:t}
+  .paso{border:1px solid var(--linea);border-radius:var(--r16);background:var(--superficie);transition:border-color .3s var(--curva)}
+  .paso:has(input:checked){border-color:rgba(95,208,160,.4)}
+  .paso-cab{display:flex;gap:var(--e12);align-items:flex-start;padding:var(--e16)}
+  .paso-cab label{display:flex;gap:var(--e12);align-items:flex-start;cursor:pointer;font-weight:600;flex:1;min-height:44px;padding-top:var(--e2)}
+  .paso-cab input{appearance:none;width:24px;height:24px;margin:var(--e2) 0 0;border:1.5px solid var(--linea-viva);border-radius:var(--r8);display:grid;place-items:center;flex:none;cursor:pointer;transition:all .2s var(--curva)}
+  .paso-cab input:hover{border-color:var(--suave)}
+  .paso-cab input:checked{background:var(--verde);border-color:var(--verde)}
+  .paso-cab input:checked::after{content:"";width:6px;height:11px;border:solid #062016;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .paso-cab .sub-txt{display:block;font-weight:400;color:var(--suave);font-size:var(--t14);margin-top:var(--e4)}
+  .abrir{min-height:44px;min-width:44px;border:1px solid var(--linea);border-radius:var(--rp);background:transparent;color:var(--suave);font-size:var(--t12);font-weight:600;padding:0 var(--e12);flex:none;transition:all .2s var(--curva)}
+  .abrir:hover{border-color:var(--suave);color:var(--tinta)} .abrir:active{transform:scale(.97)}
+  .abrir[aria-expanded="true"]{border-color:var(--ambar);color:var(--ambar)}
+  .paso-capas{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e12);padding:0 var(--e16) var(--e16)}
+  .paso-capas.ver{display:grid}
+  @media (max-width:700px){.paso-capas.ver{grid-template-columns:1fr}}
+  .paso-capas .capa{min-height:0}
+
+  /* Escalera del prompt: el mismo encargo en tres niveles */
+  .escalera{margin-top:var(--e24);border:1px solid var(--linea-viva);border-radius:var(--r24);background:var(--superficie);padding:var(--e8)}
+  .niveles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e4);padding:var(--e4);background:var(--fondo);border-radius:var(--r16)}
+  .niveles button{min-height:44px;border:0;border-radius:var(--r12);background:transparent;color:var(--suave);font-weight:600;font-size:var(--t14);transition:all .3s var(--curva)}
+  .niveles button:hover{color:var(--tinta);background:rgba(237,241,248,.04)}
+  .niveles button[aria-pressed="true"]{background:var(--elevada);color:var(--tinta);box-shadow:0 0 0 1px var(--linea-viva)}
+  .escalera-cuerpo{padding:var(--e16)}
+  .resultado{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--e12);align-items:start;padding:var(--e16);border-radius:var(--r12);border:1px solid var(--linea);background:var(--elevada)}
+  .resultado .icono{width:24px;height:24px}
+  .resultado[data-n="b"] .icono{color:var(--coral)} .resultado[data-n="p"] .icono{color:var(--azul)} .resultado[data-n="e"] .icono{color:var(--verde)}
+  .resultado h4{margin:0;font-size:var(--t16)} .resultado p{color:var(--suave);font-size:var(--t14);margin-top:var(--e4)}
+  .piezas{margin-top:var(--e16);display:grid;gap:var(--e8)}
+  .pieza{display:block;width:100%;text-align:left;border:1px solid var(--linea);border-radius:var(--r12);background:var(--fondo);color:var(--tinta);padding:var(--e12) var(--e16);transition:border-color .3s var(--curva)}
+  .pieza:hover{border-color:var(--linea-viva)}
+  .pieza[hidden]{display:none}
+  .pieza .k{display:flex;justify-content:space-between;gap:var(--e8);font-size:var(--t12);font-weight:600;color:var(--azul)}
+  .pieza .k .mas{color:var(--gris);font-weight:500}
+  .pieza.experta{border-color:rgba(242,181,68,.35)} .pieza.experta .k{color:var(--ambar)}
+  .pieza.basica .k{color:var(--coral)}
+  .pieza .t{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--suave);white-space:pre-wrap;margin-top:var(--e4)}
+  .porque{display:none;margin-top:var(--e12);font-size:var(--t14);color:var(--tinta);padding:var(--e12);border-radius:var(--r8);background:var(--elevada);border:1px solid var(--linea)}
+  .porque b{color:var(--ambar);font-weight:600}
   .pieza[aria-expanded="true"] .porque{display:block}
-  .si-sale{display:grid;gap:8px;margin-top:12px}
-  .si-sale div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;font-size:15px;border-top:1px solid var(--linea);padding-top:8px}
-  .si-sale span:first-child{color:var(--coral)}
-  @media (max-width:700px){.si-sale div{grid-template-columns:1fr;gap:2px}}
-  a.tarjeta{text-decoration:none;color:inherit} a.tarjeta:hover{border-color:var(--suave)} a.tarjeta h3{color:var(--tinta)}
-  /* 4 · Preguntas */
-  .pregunta{margin-top:16px} .pregunta p{font-weight:600}
-  .op{display:block;width:100%;text-align:left;margin-top:8px;border:1px solid var(--linea);border-radius:12px;background:transparent;color:var(--tinta);padding:10px 14px}
-  .op:hover{border-color:var(--suave)} .op.bien{border-color:var(--verde);background:rgba(95,208,160,.08)} .op.mal{border-color:var(--coral);background:rgba(240,127,103,.08)}
-  .resp{display:none;margin-top:10px;color:var(--suave);font-size:15px} .resp.ver{display:block}
+  .escalera-pie{display:flex;flex-wrap:wrap;gap:var(--e12);align-items:center;justify-content:space-between;margin-top:var(--e16)}
+  .escalera-pie .nota{margin:0}
+
+  /* Tabla de problemas: filas separadas por línea completa */
+  .problemas{margin-top:var(--e16);display:grid;gap:var(--e8)}
+  .problema{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--e16);padding:var(--e16);border:1px solid var(--linea);border-radius:var(--r12);font-size:var(--t14)}
+  @media (max-width:700px){.problema{grid-template-columns:1fr;gap:var(--e8)}}
+  .problema .sintoma{display:flex;gap:var(--e8);color:var(--coral)} .problema .sintoma .icono{width:18px;height:18px;margin-top:2px}
+  .problema .remedio{color:var(--suave)} .problema .remedio b{color:var(--tinta);font-weight:600}
+
+  /* 4 · Preguntas y rúbrica */
+  .preguntas{display:grid;gap:var(--e24);margin-top:var(--e24)}
+  .pregunta{padding:var(--e24);border:1px solid var(--linea);border-radius:var(--r16);background:var(--superficie)}
+  .pregunta .tipo{font-size:var(--t12);font-weight:600;color:var(--gris)}
+  .pregunta .enunciado{font-weight:600;margin-top:var(--e4)}
+  .pregunta pre{margin:var(--e12) 0 0;padding:var(--e12);border-radius:var(--r8);background:var(--fondo);border:1px solid var(--linea);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--suave);white-space:pre-wrap}
+  .op{display:flex;gap:var(--e12);align-items:center;width:100%;min-height:44px;text-align:left;margin-top:var(--e8);border:1px solid var(--linea);border-radius:var(--r8);background:transparent;color:var(--tinta);padding:var(--e8) var(--e12);font-size:var(--t14);transition:border-color .2s var(--curva),background .2s var(--curva)}
+  .op:hover:not(:disabled){border-color:var(--suave)}
+  .op:active:not(:disabled){transform:scale(.995)}
+  .op:disabled{cursor:default}
+  .op .letra{display:grid;place-items:center;width:24px;height:24px;border-radius:var(--rp);border:1px solid var(--linea-viva);font-size:var(--t12);font-weight:600;flex:none}
+  .op.bien{border-color:var(--verde);background:rgba(95,208,160,.08)} .op.bien .letra{background:var(--verde);border-color:var(--verde);color:#062016}
+  .op.mal{border-color:var(--coral);background:rgba(240,127,103,.08)} .op.mal .letra{background:var(--coral);border-color:var(--coral);color:#2A0E08}
+  .resp{display:none;margin-top:var(--e12);padding:var(--e12);border-radius:var(--r8);background:var(--elevada);color:var(--suave);font-size:var(--t14)}
+  .resp.ver{display:block} .resp b{color:var(--tinta)}
+  .rubrica{display:grid;gap:var(--e12);margin-top:var(--e16)}
+  .criterio{padding:var(--e16);border:1px solid var(--linea);border-radius:var(--r16);background:var(--superficie)}
+  .criterio legend{float:left;width:100%;font-weight:600;padding:0}
+  .criterio fieldset{border:0;margin:0;padding:0;min-width:0}
+  .grados{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e8);padding-top:var(--e12)}
+  @media (max-width:700px){.grados{grid-template-columns:1fr}}
+  .grado{position:relative}
+  .grado input{position:absolute;opacity:0;inset:0}
+  .grado span{display:block;height:100%;min-height:44px;padding:var(--e12);border:1px solid var(--linea);border-radius:var(--r8);font-size:var(--t14);color:var(--suave);cursor:pointer;transition:all .2s var(--curva)}
+  .grado span b{display:block;color:var(--tinta);font-weight:600;margin-bottom:var(--e2)}
+  .grado input:hover+span{border-color:var(--suave)}
+  .grado input:focus-visible+span{outline:2px solid var(--ambar);outline-offset:2px}
+  .grado input:checked+span{border-color:var(--ambar);background:rgba(242,181,68,.06)}
+  .veredicto{margin-top:var(--e16);padding:var(--e16);border-radius:var(--r12);border:1px solid var(--linea);background:var(--elevada);font-size:var(--t14);color:var(--suave)}
+  .veredicto b{color:var(--tinta)}
+
   /* 5 · Empresa y más allá */
-  .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+  .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e16);margin-top:var(--e24)}
   @media (max-width:700px){.dos{grid-template-columns:1fr}}
-  .tarjeta{border:1px solid var(--linea);border-radius:16px;padding:16px;background:var(--elevada)}
-  .tarjeta h3{font-size:20px;margin:8px 0 6px}
-  .tarjeta p{color:var(--suave);font-size:15px;margin:0}
-  .cierre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  .tarjeta{display:flex;flex-direction:column;gap:var(--e8);border:1px solid var(--linea);border-radius:var(--r16);padding:var(--e24);background:var(--superficie)}
+  .tarjeta h3{font-size:var(--t20);color:var(--tinta)}
+  .tarjeta p{color:var(--suave);font-size:var(--t14)}
+  .tarjeta ol{margin:0;padding-left:var(--e24);color:var(--suave);font-size:var(--t14);display:grid;gap:var(--e4)}
+  a.tarjeta{text-decoration:none;color:inherit;transition:transform .2s var(--curva),border-color .3s var(--curva)}
+  a.tarjeta:hover{border-color:var(--linea-viva);transform:translateY(-2px)}
+  a.tarjeta:active{transform:translateY(0)}
+  .cierre{display:flex;flex-wrap:wrap;gap:var(--e12);align-items:center;justify-content:space-between;margin-top:var(--e48);padding:var(--e24);border:1px solid var(--linea);border-radius:var(--r16);font-size:var(--t14);color:var(--gris)}
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrows-clockwise" viewBox="0 0 256 256"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></symbol>
+    <symbol id="i-chat-circle-text" viewBox="0 0 256 256"><path d="M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM172.42,72.84l-64,32a8.05,8.05,0,0,0-3.58,3.58l-32,64A8,8,0,0,0,80,184a8.1,8.1,0,0,0,3.58-.84l64-32a8.05,8.05,0,0,0,3.58-3.58l32-64a8,8,0,0,0-10.74-10.74ZM138,138,97.89,158.11,118,118l40.15-20.07Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 256 256"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol>
+    <symbol id="i-file-code" viewBox="0 0 256 256"><path d="M181.66,146.34a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L164.69,152l-18.35-18.34a8,8,0,0,1,11.32-11.32Zm-72-24a8,8,0,0,0-11.32,0l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L91.31,152l18.35-18.34A8,8,0,0,0,109.66,122.34ZM216,88V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88Zm-56-8h28.69L160,51.31Zm40,136V96H152a8,8,0,0,1-8-8V40H56V216H200Z"/></symbol>
+    <symbol id="i-folder-open" viewBox="0 0 256 256"><path d="M245,110.64A16,16,0,0,0,232,104H216V88a16,16,0,0,0-16-16H130.67L102.94,51.2a16.14,16.14,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V208h0a8,8,0,0,0,8,8H211.1a8,8,0,0,0,7.59-5.47l28.49-85.47A16.05,16.05,0,0,0,245,110.64ZM93.34,64,123.2,86.4A8,8,0,0,0,128,88h72v16H69.77a16,16,0,0,0-15.18,10.94L40,158.7V64Zm112,136H43.1l26.67-80H232Z"/></symbol>
+    <symbol id="i-graduation-cap" viewBox="0 0 256 256"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 256 256"><path d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z"/></symbol>
+    <symbol id="i-monitor-play" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Zm-3.56-110.66-48-32A8,8,0,0,0,104,88v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,137.05V103l25.58,17Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 256 256"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 256 256"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></symbol>
+    <symbol id="i-terminal-window" viewBox="0 0 256 256"><path d="M128,128a8,8,0,0,1-3,6.25l-40,32a8,8,0,1,1-10-12.5L107.19,128,75,102.25a8,8,0,1,1,10-12.5l40,32A8,8,0,0,1,128,128Zm48,24H136a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm56-96V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z"/></symbol>
+    <symbol id="i-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+</svg>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
 <div class="envoltura">
-  <nav aria-label="Movimientos del tema">
-    <ol class="pasos" id="pasos">
+  <nav class="rail" aria-label="Movimientos del tema">
+    <ol id="pasos">
       <li><a href="#mirar"><span class="num">1</span>Míralo hecho</a></li>
       <li><a href="#dentro"><span class="num">2</span>Por dentro</a></li>
       <li><a href="#hazlo"><span class="num">3</span>Hazlo tú</a></li>
@@ -106,132 +301,284 @@
       <li><a href="#empresa"><span class="num">5</span>Llévalo a tu empresa</a></li>
       <li><a href="#mas"><span class="num">+</span>Para ir más allá</a></li>
     </ol>
+    <p class="progreso" id="progreso"><b>0 de 4</b> partes prácticas hechas</p>
   </nav>
 
-  <main>
+  <main class="raiz" id="contenido">
     <header class="cabecera">
-      <p class="migas">Nivel II · Bloque 7 · Taller de webs · Tema 7.5</p>
+      <ol class="migas" aria-label="Dónde estás">
+        <li>Nivel II</li><li>Bloque 7, Taller de webs</li><li>Tema 7.5</li>
+      </ol>
       <h1>Construye tu web con Claude&nbsp;Code</h1>
-      <p>Al acabar tendrás una página tuya funcionando en tu ordenador. Y sabrás qué hizo Claude en cada paso y por qué.</p>
-      <div class="chips"><span class="chip">≈ 60 min</span><span class="chip">Necesitas: Claude Code instalado (tema 5.1)</span><span class="chip">Resultado: index.html que se ve bien en el móvil</span></div>
+      <p class="entradilla">Al acabar tendrás una página tuya funcionando en tu ordenador. Y, lo más importante, sabrás qué hizo Claude en cada paso, por qué lo hizo y cómo lo pediría alguien con experiencia.</p>
+      <p class="requisitos">Unos 60 minutos. Necesitas Claude Code instalado (tema 5.1) y VS Code abierto.</p>
+      <section class="objetivos" aria-labelledby="obj-t">
+        <h2 id="obj-t"><svg class="icono" aria-hidden="true"><use href="#i-target"/></svg>Al terminar sabrás</h2>
+        <p><svg class="icono" aria-hidden="true"><use href="#i-check-circle"/></svg><span>Explicar el bucle que sigue un agente: leer, planificar, actuar, comprobar y corregir.</span></p>
+        <p><svg class="icono" aria-hidden="true"><use href="#i-check-circle"/></svg><span>Escribir un encargo con objetivo, contenido, límites y criterios que se puedan comprobar.</span></p>
+        <p><svg class="icono" aria-hidden="true"><use href="#i-check-circle"/></svg><span>Revisar un plan antes de aprobarlo y corregir a Claude con datos, no con «no me gusta».</span></p>
+        <p><svg class="icono" aria-hidden="true"><use href="#i-check-circle"/></svg><span>Dejar el proyecto listo para seguir otro día: versión guardada y reglas en CLAUDE.md.</span></p>
+      </section>
     </header>
 
     <!-- 1 · Míralo hecho -->
-    <section class="mov" id="mirar" data-mov>
-      <p class="etiqueta">1 · Míralo hecho · 10 min</p>
-      <h2>Mira a alguien hacerlo de principio a fin</h2>
-      <p class="lectura">Antes de ninguna explicación, mira el recorrido completo: de una carpeta vacía a una web publicada. No hace falta que lo entiendas todo. Fíjate en <b>qué le pide</b> y en <b>qué comprueba</b>.</p>
+    <section class="mov" id="mirar" data-mov aria-labelledby="t-mirar">
+      <div class="mov-cab"><p class="que"><span class="num">1</span>Míralo hecho</p><p class="dura">10 minutos</p></div>
+      <h2 id="t-mirar">Mira a alguien hacerlo de principio a fin</h2>
+      <p class="lectura">Antes de ninguna explicación, mira el recorrido completo: de una carpeta vacía a una web publicada. No hace falta entenderlo todo. Fíjate en <b>qué le pide</b>, <b>cuándo para a revisar</b> y <b>cómo corrige</b>.</p>
       <div class="video" id="video" data-id="P-8mWMur0GI">
         <img src="https://i.ytimg.com/vi/P-8mWMur0GI/hqdefault.jpg" alt="Miniatura del vídeo «How to build and publish a website with Claude Code»" loading="lazy">
-        <button aria-label="Reproducir el vídeo (se carga YouTube sin cookies)">▶</button>
+        <button aria-label="Reproducir el vídeo. Se carga YouTube sin cookies"><svg class="icono" aria-hidden="true"><use href="#i-play"/></svg></button>
       </div>
-      <p class="nota" style="margin-top:8px"><span class="insignia no">No oficial</span> «How to build and publish a website with Claude Code», Gyunay Aliev / AI Automations · en inglés, con subtítulos automáticos. Pendiente: buscar uno en castellano de igual calidad.</p>
-      <ul class="mirar">
-        <li><span aria-hidden="true">→</span><span><b>Cómo empieza:</b> qué contexto da antes de pedir nada.</span></li>
-        <li><span aria-hidden="true">→</span><span><b>Cuándo para:</b> los momentos en que revisa el resultado en el navegador.</span></li>
-        <li><span aria-hidden="true">→</span><span><b>Cómo corrige:</b> qué dice cuando algo no le gusta.</span></li>
-      </ul>
-      <p class="nota">En la versión final, cada «qué mirar» llevará su minuto exacto, que se anota después de ver el vídeo entero.</p>
-    </section>
+      <p class="nota"><span class="insignia no">No oficial</span> «How to build and publish a website with Claude Code», de Gyunay Aliev (AI Automations). En inglés, con subtítulos automáticos. Pendiente: uno en castellano de igual calidad.</p>
 
-    <!-- 2 · Por dentro -->
-    <section class="mov" id="dentro" data-mov>
-      <p class="etiqueta">2 · Por dentro · 8 min</p>
-      <h2>¿Qué hizo Claude Code mientras el vídeo avanzaba?</h2>
-      <p class="lectura">Claude Code no «escribe una web» de golpe. Repite un <b>bucle</b> (loop): mira, decide, actúa con una herramienta y comprueba. Pulsa «Siguiente» para verlo paso a paso.</p>
-      <div class="bucle" id="bucle">
-        <div class="nodo"><b>💬</b>Tu petición</div>
-        <div class="nodo"><b>📂</b>Lee la carpeta</div>
-        <div class="nodo"><b>🧭</b>Planifica</div>
-        <div class="nodo"><b>✍️</b>Escribe archivos</div>
-        <div class="nodo"><b>▶️</b>Ejecuta y mira</div>
-        <div class="nodo"><b>🔁</b>Corrige o termina</div>
-      </div>
-      <div class="caja explica" id="explica" aria-live="polite"><p class="lectura" style="margin:0">Pulsa «Siguiente» para empezar.</p></div>
-      <div class="caja">
-        <p class="contador">Memoria de trabajo usada (contexto): <span id="tokens">0</span> de 200.000 fichas (tokens)</p>
-        <div class="barra"><span id="barra"></span></div>
-        <p class="nota" style="margin-bottom:0">Cifras orientativas, no una medida real. Fíjate en que una web pequeña usa una parte mínima de la memoria; con un proyecto grande, la barra se llena y entra en juego la compactación (tema 4.4).</p>
-      </div>
-      <p style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="sig">Siguiente →</button><button class="btn sec" id="rep">↺ Repetir</button></p>
-    </section>
-
-    <!-- 3 · Hazlo tú -->
-    <section class="mov" id="hazlo" data-mov>
-      <p class="etiqueta">3 · Hazlo tú · 30 min</p>
-      <h2>Tu web, paso a paso</h2>
-      <p class="lectura">Marca cada paso al terminarlo; se guarda en este navegador. Si algo no sale como se espera, mira la tabla de abajo.</p>
-      <ol class="taller" id="taller">
-        <li><label><input type="checkbox" data-p="1">Crea una carpeta vacía llamada <code>mi-web</code></label><p>Una carpeta por proyecto: así Claude solo ve lo que necesita (y gasta menos contexto).</p></li>
-        <li><label><input type="checkbox" data-p="2">Ábrela en VS Code y abre la terminal</label><p>Menú Terminal → Nueva terminal. Abajo debe aparecer la ruta de <code>mi-web</code>.</p></li>
-        <li><label><input type="checkbox" data-p="3">Escribe <code>claude</code> y pulsa Intro</label><p>Debe saludarte Claude Code. Si dice «no se reconoce el comando», vuelve al tema 5.1.</p></li>
-        <li><label><input type="checkbox" data-p="4">Pega el prompt profesional de abajo</label><p>Primero te propondrá un plan. <b>No digas «sí» sin leerlo.</b></p></li>
-        <li><label><input type="checkbox" data-p="5">Abre <code>index.html</code> en el navegador y en vista móvil</label><p>Clic derecho → Inspeccionar → icono del móvil. Comprueba que nada se sale por los lados.</p></li>
-      </ol>
-
-      <div class="prompt" id="prompt">
-        <div class="prompt-cab"><b>El prompt profesional, pieza a pieza</b><button class="btn sec" id="copiar">Copiar el prompt</button></div>
-        <button class="pieza" aria-expanded="false"><span class="k">1 · Objetivo y público</span><div class="t">Crea la web de una sola página de [Tu nombre], analista de datos de RR. HH. Es para que un responsable de equipo entienda en 30 segundos qué hago y cómo contactarme.</div><div class="porque"><b>Por qué:</b> el público decide el tono y el orden. <b>Sin esto:</b> sale una web genérica de «portafolio» que podría ser de cualquiera.</div></button>
-        <button class="pieza" aria-expanded="false"><span class="k">2 · Contenido</span><div class="t">Secciones: presentación (2 líneas), tres proyectos con su resultado medible, herramientas que uso y contacto por correo (enlace mailto, sin formulario).</div><div class="porque"><b>Por qué:</b> si no le das el contenido, Claude se lo inventa. <b>Alternativa descartada:</b> un formulario de contacto, que necesita un servidor y trata datos personales.</div></button>
-        <button class="pieza" aria-expanded="false"><span class="k">3 · Tecnología</span><div class="t">Un único archivo index.html con HTML, CSS y JavaScript, sin librerías ni dependencias externas.</div><div class="porque"><b>Por qué:</b> se abre con doble clic y no se rompe con el tiempo. <b>Cuándo cambiarlo:</b> si la web tuviera muchas páginas o un blog, un framework como Astro (tema 7.2).</div></button>
-        <button class="pieza" aria-expanded="false"><span class="k">4 · Diseño</span><div class="t">Sobria y profesional: una tipografía para títulos y otra para texto, una paleta de 3 colores con buen contraste y diseño adaptable desde 390 px de ancho.</div><div class="porque"><b>Por qué:</b> «que quede bonita» no se puede comprobar; «390 px» y «contraste» sí. Lo que se puede medir se puede verificar.</div></button>
-        <button class="pieza" aria-expanded="false"><span class="k">5 · Forma de trabajar</span><div class="t">Antes de escribir código, propón un plan corto (secciones y estilo) y espera mi visto bueno.</div><div class="porque"><b>Por qué:</b> corregir un plan cuesta una línea; corregir una web hecha cuesta muchas fichas (tokens) y tiempo. Es el ciclo plan → cambio → prueba del tema 5.3.</div></button>
-        <button class="pieza" aria-expanded="false"><span class="k">6 · Verificación</span><div class="t">Al terminar, comprueba que no hay errores en la consola y que nada se desborda a 390 px. Dime qué has comprobado y qué no.</div><div class="porque"><b>Por qué:</b> obliga a Claude a revisar su propio trabajo y a decirte lo que queda sin comprobar. <b>Sin esto:</b> dirá «listo» aunque el móvil se vea mal.</div></button>
-      </div>
-
-      <div class="caja">
-        <b>Si te sale esto, haz esto</b>
-        <div class="si-sale">
-          <div><span>Te escribe el código sin proponer un plan</span><span>Pulsa Esc y escribe: «Para. Primero el plan, como pide el prompt».</span></div>
-          <div><span>La web se ve bien en el ordenador pero no en el móvil</span><span>«Revisa la vista de 390 px: [lo que ves]. Corrígelo sin cambiar el diseño de escritorio».</span></div>
-          <div><span>Te pide permiso para ejecutar algo que no entiendes</span><span>Responde «no» y pregúntale qué hace ese comando. Los permisos se ven en el tema 5.4.</span></div>
+      <div class="mirar-rej">
+        <div>
+          <h3><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg>Qué mirar mientras lo ves</h3>
+          <ol class="mirar">
+            <li><span><b>Cómo empieza</b>Qué contexto le da antes de pedir nada: para quién es la web y qué debe contener.</span></li>
+            <li><span><b>Cuándo para</b>Los momentos en que deja de escribir y mira el resultado en el navegador.</span></li>
+            <li><span><b>Cómo corrige</b>Qué palabras usa cuando algo no le gusta. ¿Describe lo que ve o solo dice «mal»?</span></li>
+            <li><span><b>Qué no hace</b>Busca un paso que tú añadirías: guardar versiones, comprobar el móvil, revisar permisos.</span></li>
+          </ol>
+          <p class="nota">En la versión final, cada punto llevará su minuto exacto del vídeo.</p>
+        </div>
+        <div>
+          <h3><svg class="icono" aria-hidden="true"><use href="#i-chat-circle-text"/></svg>Seis palabras que vas a oír</h3>
+          <dl class="glosario">
+            <div><dt>Contexto <i>(context)</i></dt><dd>La memoria de trabajo de Claude en esta conversación. Lo que no está ahí, no lo sabe.</dd></div>
+            <div><dt>Ficha <i>(token)</i></dt><dd>El trozo de texto con el que se mide esa memoria y lo que cuesta usarla.</dd></div>
+            <div><dt>Herramienta <i>(tool)</i></dt><dd>Una acción que Claude puede hacer: leer un archivo, escribirlo, ejecutar un comando.</dd></div>
+            <div><dt>Agente <i>(agent)</i></dt><dd>Un modelo que repite «decidir, actuar, comprobar» hasta acabar la tarea.</dd></div>
+            <div><dt>Modo plan <i>(plan mode)</i></dt><dd>Claude solo lee y propone; no toca ningún archivo hasta que apruebas.</dd></div>
+            <div><dt>CLAUDE.md</dt><dd>Un archivo con las reglas del proyecto que Claude lee al empezar cada sesión.</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- 4 · Compruébalo -->
-    <section class="mov" id="compruebalo" data-mov>
-      <p class="etiqueta">4 · Compruébalo · 5 min</p>
-      <h2>¿Entendiste lo que acabas de hacer?</h2>
-      <div class="pregunta" data-ok="1">
-        <p>Claude Code te enseña el plan y tú respondes «sí» sin leerlo. ¿Qué es lo más probable?</p>
-        <button class="op">Nada: el plan siempre es correcto.</button>
-        <button class="op">Que construya algo que no querías y corregirlo cueste más que haber leído el plan.</button>
-        <button class="op">Que Claude Code se detenga hasta que lo leas.</button>
-        <p class="resp">Corregir un plan cuesta una línea. Corregir una web hecha cuesta tiempo y contexto. Por eso el prompt pide un plan antes del código.</p>
+    <hr class="separador">
+
+    <!-- 2 · Por dentro: la consola -->
+    <section class="mov" id="dentro" data-mov aria-labelledby="t-dentro">
+      <div class="mov-cab"><p class="que"><span class="num">2</span>Por dentro</p><p class="dura">10 minutos</p></div>
+      <h2 id="t-dentro">Qué hizo Claude Code mientras el vídeo avanzaba</h2>
+      <p class="lectura">Claude Code no «escribe una web» de golpe. Repite un <b>bucle</b> (loop): mira, decide, actúa con una herramienta y comprueba. Avanza paso a paso y observa a la vez las cuatro cosas que cambian: el paso del bucle, lo que verías en la terminal, los archivos y la memoria usada.</p>
+
+      <div class="consola" id="consola">
+        <div class="consola-barra">
+          <span class="luces" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="icono" aria-hidden="true"><use href="#i-terminal-window"/></svg>
+          <span>Terminal de VS Code, carpeta <span class="mono">mi-web</span></span>
+          <span class="simul">Recreación simplificada</span>
+        </div>
+        <div class="consola-cuerpo">
+          <div>
+            <p class="titulo-panel" id="bucle-t">El bucle del agente</p>
+            <ol class="bucle" id="bucle" aria-labelledby="bucle-t">
+              <li class="via" id="via" aria-hidden="true"></li>
+              <li class="nodo"><span class="punto"><svg class="icono" aria-hidden="true"><use href="#i-chat-circle-text"/></svg></span>Tu petición</li>
+              <li class="nodo"><span class="punto"><svg class="icono" aria-hidden="true"><use href="#i-folder-open"/></svg></span>Lee la carpeta</li>
+              <li class="nodo"><span class="punto"><svg class="icono" aria-hidden="true"><use href="#i-compass"/></svg></span>Planifica</li>
+              <li class="nodo"><span class="punto"><svg class="icono" aria-hidden="true"><use href="#i-file-code"/></svg></span>Escribe archivos</li>
+              <li class="nodo"><span class="punto"><svg class="icono" aria-hidden="true"><use href="#i-monitor-play"/></svg></span>Comprueba</li>
+              <li class="nodo"><span class="punto"><svg class="icono" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg></span>Corrige o termina</li>
+            </ol>
+            <p class="vuelta" id="vuelta"><svg class="icono" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg><span>Vueltas del bucle: 0</span></p>
+          </div>
+          <div>
+            <p class="titulo-panel">Lo que verías en la terminal</p>
+            <div class="terminal" id="terminal" aria-live="polite"><p class="vacio">Pulsa «Siguiente paso» para empezar.</p></div>
+          </div>
+          <div class="panel-der">
+            <div>
+              <p class="titulo-panel">Archivos</p>
+              <ul class="arbol" id="arbol">
+                <li><svg class="icono" aria-hidden="true"><use href="#i-folder-open"/></svg>mi-web/</li>
+                <li class="hijo vacio" id="arbol-vacio"><span>(vacía)</span></li>
+              </ul>
+            </div>
+            <div class="medidor">
+              <p class="titulo-panel" style="margin:0">Memoria de trabajo usada</p>
+              <p><span class="cifra" id="tokens">0</span> <span class="de">de 200.000 fichas</span></p>
+              <div class="barra" role="progressbar" aria-label="Contexto usado" aria-valuemin="0" aria-valuemax="200000" aria-valuenow="0" id="barra-r"><span id="barra"></span></div>
+              <p>Cifras orientativas. Una web pequeña usa una parte mínima; en un proyecto grande la barra se llena (tema 4.4).</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pregunta" data-ok="2">
-        <p>¿Por qué el prompt dice «390 px» en vez de «que se vea bien en el móvil»?</p>
-        <button class="op">Porque Claude no sabe lo que es un móvil.</button>
-        <button class="op">Porque es más corto.</button>
-        <button class="op">Porque es un criterio que se puede comprobar, y Claude puede verificarlo y decírtelo.</button>
-        <p class="resp">Lo que se puede medir se puede verificar. «Que quede bien» depende del gusto; «nada se desborda a 390 px» es sí o no.</p>
+
+      <div class="capas" aria-live="polite">
+        <div class="capa"><h4><svg class="icono" aria-hidden="true"><use href="#i-lightbulb"/></svg>Qué está pasando</h4><p id="capa-que">Seis pasos. En el quinto, Claude encuentra un fallo y vuelve atrás: ese regreso es lo que lo convierte en un agente.</p></div>
+        <div class="capa experta"><h4><svg class="icono" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Nivel experto</h4><p id="capa-exp">Cada paso tiene un truco que usa la gente con experiencia. Aparecerá aquí.</p></div>
       </div>
-      <p class="nota">En la versión final, el test del tema tiene de 10 a 12 preguntas y se aprueba con un 80 %, como ahora.</p>
+      <div class="mandos">
+        <button class="btn" id="sig">Siguiente paso</button>
+        <button class="btn sec" id="rep" disabled>Empezar de nuevo</button>
+        <span class="cuenta" id="cuenta">Paso 0 de 6</span>
+      </div>
     </section>
+
+    <hr class="separador">
+
+    <!-- 3 · Hazlo tú -->
+    <section class="mov" id="hazlo" data-mov aria-labelledby="t-hazlo">
+      <div class="mov-cab"><p class="que"><span class="num">3</span>Hazlo tú</p><p class="dura">30 minutos</p></div>
+      <h2 id="t-hazlo">Tu web, paso a paso</h2>
+      <p class="lectura">Marca cada paso al terminarlo; se guarda en este navegador. Cada paso tiene dos capas: <b>qué está pasando</b>, para entenderlo, y <b>nivel experto</b>, para hacerlo como un profesional.</p>
+
+      <ol class="taller" id="taller">
+        <li class="paso"><div class="paso-cab"><label><input type="checkbox" data-p="1"><span>Crea una carpeta vacía llamada <code>mi-web</code><span class="sub-txt">Una carpeta por proyecto.</span></span></label><button class="abrir" aria-expanded="false" aria-controls="c1">Ver por qué</button></div>
+          <div class="paso-capas" id="c1"><div class="capa"><h4>Qué está pasando</h4><p>Claude solo ve la carpeta en la que lo abres. Si está vacía, no se distrae con archivos ajenos ni gasta memoria leyéndolos.</p></div><div class="capa experta"><h4>Nivel experto</h4><p>Escribe <code>git init</code> antes de empezar. Así cada cambio de Claude queda registrado y puedes deshacerlo. Sin esto, un error de Claude no tiene marcha atrás.</p></div></div></li>
+        <li class="paso"><div class="paso-cab"><label><input type="checkbox" data-p="2"><span>Ábrela en VS Code y abre la terminal<span class="sub-txt">Menú Terminal, Nueva terminal. Abajo debe aparecer la ruta de <code>mi-web</code>.</span></span></label><button class="abrir" aria-expanded="false" aria-controls="c2">Ver por qué</button></div>
+          <div class="paso-capas" id="c2"><div class="capa"><h4>Qué está pasando</h4><p>La terminal es donde escribes órdenes al ordenador. Abierta dentro de VS Code, ya está «situada» en tu carpeta.</p></div><div class="capa experta"><h4>Nivel experto</h4><p>Trabaja con el editor y la terminal a la vez: ves cada archivo que Claude cambia en el momento y lo revisas antes de aceptar el siguiente paso.</p></div></div></li>
+        <li class="paso"><div class="paso-cab"><label><input type="checkbox" data-p="3"><span>Escribe <code>claude</code> y pulsa Intro<span class="sub-txt">Si dice «no se reconoce el comando», vuelve al tema 5.1.</span></span></label><button class="abrir" aria-expanded="false" aria-controls="c3">Ver por qué</button></div>
+          <div class="paso-capas" id="c3"><div class="capa"><h4>Qué está pasando</h4><p>Arrancas una sesión: una conversación con memoria propia que empieza vacía. Lo que hablaste ayer en otra sesión no está aquí.</p></div><div class="capa experta"><h4>Nivel experto</h4><p>Pulsa <code>Mayús</code> + <code>Tab</code> para cambiar de modo. En el modo plan, Claude solo lee y propone. Úsalo siempre que el cambio sea grande.</p></div></div></li>
+        <li class="paso"><div class="paso-cab"><label><input type="checkbox" data-p="4"><span>Pega el encargo de nivel experto<span class="sub-txt">Está más abajo. Te propondrá un plan: no digas «sí» sin leerlo.</span></span></label><button class="abrir" aria-expanded="false" aria-controls="c4">Ver por qué</button></div>
+          <div class="paso-capas" id="c4"><div class="capa"><h4>Qué está pasando</h4><p>El encargo entra en la memoria de trabajo y se queda ahí toda la sesión. Lo que digas al principio guía todo lo demás.</p></div><div class="capa experta"><h4>Nivel experto</h4><p>Si ves que va por mal camino, pulsa <code>Esc</code>: lo interrumpe sin perder la conversación. Después explica qué cambiar.</p></div></div></li>
+        <li class="paso"><div class="paso-cab"><label><input type="checkbox" data-p="5"><span>Abre <code>index.html</code> en el navegador y en vista móvil<span class="sub-txt">Clic derecho, Inspeccionar, icono del móvil. Nada debe salirse por los lados.</span></span></label><button class="abrir" aria-expanded="false" aria-controls="c5">Ver por qué</button></div>
+          <div class="paso-capas" id="c5"><div class="capa"><h4>Qué está pasando</h4><p>Compruebas tú lo que Claude dice que ha comprobado. Su informe es una pista, no una prueba.</p></div><div class="capa experta"><h4>Nivel experto</h4><p>Si algo falla, describe lo que ves con datos: «a 390 px, la lista de herramientas se sale por la derecha». Un dato concreto se corrige a la primera.</p></div></div></li>
+        <li class="paso"><div class="paso-cab"><label><input type="checkbox" data-p="6"><span>Escribe <code>/init</code> y guarda la versión<span class="sub-txt">Crea CLAUDE.md con las reglas del proyecto. Luego pídele: «haz un commit con lo hecho».</span></span></label><button class="abrir" aria-expanded="false" aria-controls="c6">Ver por qué</button></div>
+          <div class="paso-capas" id="c6"><div class="capa"><h4>Qué está pasando</h4><p>CLAUDE.md es la memoria que sobrevive entre sesiones. Mañana, Claude lo leerá y sabrá qué colores, tono y reglas tiene tu web.</p></div><div class="capa experta"><h4>Nivel experto</h4><p>En un proyecto de cliente, CLAUDE.md es el contrato: qué no se toca, qué se comprueba siempre y qué hay que preguntar antes. Se revisa como cualquier otro archivo.</p></div></div></li>
+      </ol>
+
+      <h3 class="sub">El encargo, del nivel principiante al experto</h3>
+      <p class="lectura">El mismo encargo, escrito tres veces. Cambia de nivel y mira qué piezas aparecen y qué obtendrías con cada una. Pulsa una pieza para ver por qué está ahí.</p>
+      <div class="escalera" id="escalera">
+        <div class="niveles" role="group" aria-label="Nivel del encargo">
+          <button aria-pressed="false" data-n="b">Principiante</button>
+          <button aria-pressed="false" data-n="p">Profesional</button>
+          <button aria-pressed="true" data-n="e">Experto</button>
+        </div>
+        <div class="escalera-cuerpo">
+          <div class="resultado" id="resultado" data-n="e" aria-live="polite">
+            <svg class="icono" aria-hidden="true"><use href="#i-check-circle"/></svg>
+            <div><h4 id="res-t"></h4><p id="res-p"></p></div>
+          </div>
+          <div class="piezas" id="piezas">
+            <button class="pieza basica" data-n="b" aria-expanded="false"><span class="k">Todo el encargo<span class="mas">Ver por qué</span></span><span class="t">Hazme una web personal que quede bonita.</span><span class="porque"><b>Qué falta:</b> para quién es, qué contenido lleva, con qué tecnología y cómo se comprueba. Claude rellenará cada hueco con lo más genérico.</span></button>
+            <button class="pieza" data-n="p" aria-expanded="false"><span class="k">1. Objetivo y público<span class="mas">Ver por qué</span></span><span class="t">Crea la web de una sola página de [tu nombre], analista de datos de RR. HH. Es para que un responsable de equipo entienda en 30 segundos qué hago y cómo contactarme.</span><span class="porque"><b>Por qué:</b> el público decide el tono y el orden. Sin esto sale un «portafolio» que podría ser de cualquiera.</span></button>
+            <button class="pieza" data-n="p" aria-expanded="false"><span class="k">2. Contenido<span class="mas">Ver por qué</span></span><span class="t">Secciones: presentación (2 líneas), tres proyectos con su resultado medible, herramientas que uso y contacto por correo (enlace mailto, sin formulario).</span><span class="porque"><b>Por qué:</b> si no le das el contenido, se lo inventa. <b>Descartado:</b> un formulario, que necesita un servidor y trata datos personales.</span></button>
+            <button class="pieza" data-n="p" aria-expanded="false"><span class="k">3. Tecnología<span class="mas">Ver por qué</span></span><span class="t">Un único archivo index.html con HTML, CSS y JavaScript, sin librerías ni dependencias externas.</span><span class="porque"><b>Por qué:</b> se abre con doble clic y no se rompe con el tiempo. <b>Cuándo cambiarlo:</b> con muchas páginas o un blog, un framework como Astro (tema 7.2).</span></button>
+            <button class="pieza" data-n="p" aria-expanded="false"><span class="k">4. Diseño<span class="mas">Ver por qué</span></span><span class="t">Sobria y profesional: una tipografía para títulos y otra para texto, una paleta de 3 colores con buen contraste y diseño adaptable desde 390 px de ancho.</span><span class="porque"><b>Por qué:</b> «que quede bonita» no se puede comprobar; «390 px» y «contraste» sí.</span></button>
+            <button class="pieza" data-n="p" aria-expanded="false"><span class="k">5. Forma de trabajar<span class="mas">Ver por qué</span></span><span class="t">Antes de escribir código, propón un plan corto (secciones y estilo) y espera mi visto bueno.</span><span class="porque"><b>Por qué:</b> corregir un plan cuesta una línea; corregir una web hecha cuesta tiempo y memoria. Es el ciclo plan, cambio y prueba del tema 5.3.</span></button>
+            <button class="pieza" data-n="p" aria-expanded="false"><span class="k">6. Verificación<span class="mas">Ver por qué</span></span><span class="t">Al terminar, comprueba que no hay errores en la consola y que nada se desborda a 390 px. Dime qué has comprobado y qué no.</span><span class="porque"><b>Por qué:</b> le obliga a revisar su trabajo y a decirte lo que queda sin comprobar. Sin esto dirá «listo» aunque el móvil se vea mal.</span></button>
+            <button class="pieza experta" data-n="e" aria-expanded="false"><span class="k">7. Límites<span class="mas">Ver por qué</span></span><span class="t">No instales nada, no crees más archivos que index.html y no cargues imágenes ni fuentes de otras webs. Si necesitas algo de esto, pregúntame antes.</span><span class="porque"><b>Por qué:</b> lo que no prohíbes, puede pasar. Un experto marca el perímetro antes de empezar, no después del problema.</span></button>
+            <button class="pieza experta" data-n="e" aria-expanded="false"><span class="k">8. Referencia<span class="mas">Ver por qué</span></span><span class="t">Toma como referencia de estilo [una web que te guste]: fíjate en el espaciado y la jerarquía de los títulos. No copies sus textos ni sus imágenes.</span><span class="porque"><b>Por qué:</b> una referencia concreta dice más que diez adjetivos. Pedir «no copies» evita problemas de derechos.</span></button>
+            <button class="pieza experta" data-n="e" aria-expanded="false"><span class="k">9. Criterios de aceptación<span class="mas">Ver por qué</span></span><span class="t">Daré la web por buena si: se entiende qué hago en 30 segundos, cada proyecto tiene una cifra, el contacto funciona con un clic y todo el texto se lee sin hacer zoom en el móvil.</span><span class="porque"><b>Por qué:</b> son las preguntas con las que revisarás el resultado. Escritas antes, Claude puede trabajar para cumplirlas.</span></button>
+          </div>
+          <div class="escalera-pie"><p class="nota" id="nota-copiar">Se copian las piezas del nivel que estás viendo.</p><button class="btn sec" id="copiar">Copiar el encargo</button></div>
+        </div>
+      </div>
+
+      <h3 class="sub">Si te sale esto, haz esto</h3>
+      <div class="problemas">
+        <div class="problema"><p class="sintoma"><svg class="icono" aria-hidden="true"><use href="#i-warning-circle"/></svg>Te escribe el código sin proponer un plan</p><p class="remedio">Pulsa <b>Esc</b> y escribe: «Para. Primero el plan, como pide el encargo».</p></div>
+        <div class="problema"><p class="sintoma"><svg class="icono" aria-hidden="true"><use href="#i-warning-circle"/></svg>Se ve bien en el ordenador, pero no en el móvil</p><p class="remedio">«Revisa la vista de 390 px: [lo que ves]. Corrígelo sin cambiar el diseño de escritorio».</p></div>
+        <div class="problema"><p class="sintoma"><svg class="icono" aria-hidden="true"><use href="#i-warning-circle"/></svg>Te pide permiso para ejecutar algo que no entiendes</p><p class="remedio">Responde <b>no</b> y pregúntale qué hace ese comando. Los permisos se ven en el tema 5.4.</p></div>
+        <div class="problema"><p class="sintoma"><svg class="icono" aria-hidden="true"><use href="#i-warning-circle"/></svg>Las respuestas empeoran tras mucho rato de conversación</p><p class="remedio">La memoria está llena de intentos viejos. Escribe <b>/compact</b> para resumirla, o <b>/clear</b> y empieza otra sesión con un encargo limpio.</p></div>
+      </div>
+    </section>
+
+    <hr class="separador">
+
+    <!-- 4 · Compruébalo -->
+    <section class="mov" id="compruebalo" data-mov aria-labelledby="t-comp">
+      <div class="mov-cab"><p class="que"><span class="num">4</span>Compruébalo</p><p class="dura">10 minutos</p></div>
+      <h2 id="t-comp">Piensa como lo haría un experto</h2>
+      <p class="lectura">No son preguntas de memoria: son situaciones que te vas a encontrar. Después, puntúa tu propia web con la misma rúbrica que usaría un cliente.</p>
+
+      <div class="preguntas">
+        <div class="pregunta" data-ok="1">
+          <p class="tipo">Situación</p>
+          <p class="enunciado">Claude Code te enseña el plan y respondes «sí» sin leerlo. ¿Qué es lo más probable?</p>
+          <button class="op"><span class="letra">A</span>Nada: el plan siempre es correcto.</button>
+          <button class="op"><span class="letra">B</span>Que construya algo que no querías y corregirlo cueste más que haber leído el plan.</button>
+          <button class="op"><span class="letra">C</span>Que Claude Code se detenga hasta que lo leas.</button>
+          <p class="resp">Corregir un plan cuesta una línea. Corregir una web hecha cuesta tiempo y memoria. <b>Por eso el encargo pide un plan antes del código.</b></p>
+        </div>
+        <div class="pregunta" data-ok="2">
+          <p class="tipo">Criterio</p>
+          <p class="enunciado">¿Por qué el encargo dice «390 px» en vez de «que se vea bien en el móvil»?</p>
+          <button class="op"><span class="letra">A</span>Porque Claude no sabe lo que es un móvil.</button>
+          <button class="op"><span class="letra">B</span>Porque es más corto.</button>
+          <button class="op"><span class="letra">C</span>Porque se puede comprobar: Claude puede verificarlo y decirte si se cumple.</button>
+          <p class="resp">«Que quede bien» depende del gusto; «nada se desborda a 390 px» es sí o no. <b>Lo que se puede medir se puede verificar.</b></p>
+        </div>
+        <div class="pregunta" data-ok="1">
+          <p class="tipo">Detecta el fallo</p>
+          <p class="enunciado">Un compañero te enseña este encargo. ¿Cuál es el problema más grave?</p>
+          <pre>Hazme una web con un formulario de contacto que guarde los correos de los candidatos. Diseño moderno.</pre>
+          <button class="op"><span class="letra">A</span>No dice qué colores usar.</button>
+          <button class="op"><span class="letra">B</span>Recoge datos personales sin decir dónde se guardan, quién los ve ni durante cuánto tiempo.</button>
+          <button class="op"><span class="letra">C</span>Es demasiado corto.</button>
+          <p class="resp">El color se arregla en un minuto. Guardar correos de candidatos sin decidir dónde ni quién los ve es <b>un problema de protección de datos</b>. Un experto lo detecta antes de escribir una línea (bloque 8).</p>
+        </div>
+        <div class="pregunta" data-ok="2">
+          <p class="tipo">Situación</p>
+          <p class="enunciado">Claude dice «listo, todo comprobado», pero en el móvil la página se mueve hacia los lados. ¿Qué haces?</p>
+          <button class="op"><span class="letra">A</span>Pedirle que lo rehaga todo desde cero.</button>
+          <button class="op"><span class="letra">B</span>Aceptarlo: si dice que está comprobado, será tu móvil.</button>
+          <button class="op"><span class="letra">C</span>Decirle exactamente qué ves y a qué ancho, y pedirle que diga cómo lo ha comprobado esta vez.</button>
+          <p class="resp">Un dato concreto («a 390 px, la sección de herramientas se sale») se corrige a la primera. Pedirle <b>cómo</b> lo comprobó te dice si puedes fiarte la próxima vez.</p>
+        </div>
+      </div>
+      <p class="nota">En la versión final, el test del tema tiene de 10 a 12 preguntas y se aprueba con un 80 %.</p>
+
+      <h3 class="sub">Puntúa tu web como lo haría un cliente</h3>
+      <p class="lectura">Elige, con sinceridad, el nivel de tu web en cada criterio. No se guarda: es para que veas qué te falta para llegar a «experto».</p>
+      <div class="rubrica" id="rubrica">
+        <div class="criterio"><fieldset><legend>Contenido</legend><div class="grados">
+          <label class="grado"><input type="radio" name="r1" value="0"><span><b>Insuficiente</b>Textos genéricos que podría haber escrito cualquiera.</span></label>
+          <label class="grado"><input type="radio" name="r1" value="1"><span><b>Competente</b>Dice qué haces y cómo contactarte.</span></label>
+          <label class="grado"><input type="radio" name="r1" value="2"><span><b>Experto</b>Cada proyecto tiene un resultado con cifra y se entiende en 30 segundos.</span></label>
+        </div></fieldset></div>
+        <div class="criterio"><fieldset><legend>Se ve bien en cualquier pantalla</legend><div class="grados">
+          <label class="grado"><input type="radio" name="r2" value="0"><span><b>Insuficiente</b>En el móvil algo se sale o hay que hacer zoom.</span></label>
+          <label class="grado"><input type="radio" name="r2" value="1"><span><b>Competente</b>Se ve bien a 390 px y en el ordenador.</span></label>
+          <label class="grado"><input type="radio" name="r2" value="2"><span><b>Experto</b>Además, buen contraste y se puede usar solo con el teclado.</span></label>
+        </div></fieldset></div>
+        <div class="criterio"><fieldset><legend>Cómo trabajaste con Claude</legend><div class="grados">
+          <label class="grado"><input type="radio" name="r3" value="0"><span><b>Insuficiente</b>Aceptaste lo primero que salió.</span></label>
+          <label class="grado"><input type="radio" name="r3" value="1"><span><b>Competente</b>Revisaste el plan antes de aprobarlo.</span></label>
+          <label class="grado"><input type="radio" name="r3" value="2"><span><b>Experto</b>Plan revisado, correcciones con datos y comprobación tuya al final.</span></label>
+        </div></fieldset></div>
+        <div class="criterio"><fieldset><legend>Listo para seguir otro día</legend><div class="grados">
+          <label class="grado"><input type="radio" name="r4" value="0"><span><b>Insuficiente</b>Solo existe el archivo; nada más.</span></label>
+          <label class="grado"><input type="radio" name="r4" value="1"><span><b>Competente</b>Hay versiones guardadas con git.</span></label>
+          <label class="grado"><input type="radio" name="r4" value="2"><span><b>Experto</b>Versiones guardadas y CLAUDE.md con las reglas del proyecto.</span></label>
+        </div></fieldset></div>
+      </div>
+      <p class="veredicto" id="veredicto" aria-live="polite">Elige un nivel en cada criterio para ver tu resultado.</p>
+    </section>
+
+    <hr class="separador">
 
     <!-- 5 · Llévalo a tu empresa -->
-    <section class="mov" id="empresa" data-mov>
-      <p class="etiqueta">5 · Llévalo a tu empresa · 10 min</p>
-      <h2>El mismo patrón, en un proceso de RR. HH.</h2>
-      <p class="lectura">Con el mismo prompt, cambiando el objetivo y el contenido, puedes hacer la <b>página de bienvenida para las personas que se incorporan</b>: primer día, a quién preguntar, documentos y primeras tareas. Es el inicio del caso 13.3 «Incorporar a una persona nueva».</p>
+    <section class="mov" id="empresa" data-mov aria-labelledby="t-emp">
+      <div class="mov-cab"><p class="que"><span class="num">5</span>Llévalo a tu empresa</p><p class="dura">10 minutos</p></div>
+      <h2 id="t-emp">El mismo patrón, en un proceso de RR. HH.</h2>
+      <p class="lectura">Con el mismo encargo, cambiando objetivo y contenido, puedes hacer la <b>página de bienvenida para las personas que se incorporan</b>: primer día, a quién preguntar, documentos y primeras tareas. Es el inicio del caso 13.3, «Incorporar a una persona nueva».</p>
       <div class="dos">
-        <div class="tarjeta"><span class="insignia">Qué cambia en el prompt</span><h3>Objetivo, público y datos</h3><p>Público: personas nuevas. Contenido: ficticio hasta que RR. HH. lo valide. Sin nombres ni datos reales en la página.</p></div>
-        <div class="tarjeta"><span class="insignia">¿Y con un agente?</span><h3>Cuando haya 30 incorporaciones al mes</h3><p>Un agente podría generar la página de cada persona a partir del alta en el sistema de RR. HH. Compensa si se repite mucho; si no, el prompt basta. Lo verás en el bloque 12.</p></div>
+        <div class="tarjeta"><span class="insignia">Qué cambia en el encargo</span><h3>Objetivo, público y datos</h3>
+          <ol><li>Público: personas que se incorporan la semana que viene.</li><li>Contenido: ficticio hasta que RR. HH. lo valide.</li><li>Límite nuevo: ningún nombre ni dato real en la página.</li><li>Criterio nuevo: una persona nueva encuentra a quién preguntar en 10 segundos.</li></ol></div>
+        <div class="tarjeta"><span class="insignia">¿Y con un agente?</span><h3>Cuando haya 30 incorporaciones al mes</h3><p>Un agente podría generar la página de cada persona a partir del alta en el sistema de RR. HH. Compensa si se repite mucho; si no, el encargo basta. <b>La pregunta de experto es esta: ¿cuántas veces al mes se repite y cuánto cuesta equivocarse?</b> Lo verás en el bloque 12.</p></div>
       </div>
     </section>
 
+    <hr class="separador">
+
     <!-- + Para ir más allá -->
-    <section class="mov" id="mas" data-mov>
-      <p class="etiqueta">+ Para ir más allá</p>
-      <h2>Casos reales para aprender mirando</h2>
+    <section class="mov" id="mas" data-mov aria-labelledby="t-mas">
+      <div class="mov-cab"><p class="que"><span class="num">+</span>Para ir más allá</p><p class="dura">Opcional</p></div>
+      <h2 id="t-mas">Casos reales para aprender mirando</h2>
       <div class="dos">
-        <a class="tarjeta" href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener"><span class="insignia of">Oficial · Mozilla</span><h3>Analiza la seguridad de una web real ↗</h3><p>Pasa la web de una empresa conocida por MDN HTTP Observatory y compara su nota con la tuya cuando la publiques (tema 7.8).</p></a>
-        <a class="tarjeta" href="https://github.com/anthropics/skills" target="_blank" rel="noopener"><span class="insignia of">Oficial · Anthropic</span><h3>Las skills de Anthropic, por dentro ↗</h3><p>Abre la skill de diseño de interfaces y mira cómo describe cuándo se usa. Es una de las más instaladas (bloque 6).</p></a>
-        <a class="tarjeta" href="https://www.youtube.com/watch?v=pKO8BFKWET4" target="_blank" rel="noopener"><span class="insignia no">No oficial · vídeo</span><h3>Webs que no parecen hechas por IA ↗</h3><p>Un diseñador enseña su flujo para evitar el aspecto «genérico». Fíjate en qué decide él y qué deja a la IA.</p></a>
-        <div class="tarjeta"><span class="insignia no">No oficial · vídeo corto</span><h3>Píldora de 60 segundos</h3><p>Hueco para un TikTok o reel seleccionado a mano. Todavía no hay uno verificado.</p></div>
+        <a class="tarjeta" href="https://developer.mozilla.org/en-US/observatory" target="_blank" rel="noopener"><span class="insignia of">Oficial, Mozilla</span><h3>Analiza la seguridad de una web real</h3><p>Pasa la web de una empresa conocida por MDN HTTP Observatory y compara su nota con la tuya cuando la publiques (tema 7.8).</p></a>
+        <a class="tarjeta" href="https://github.com/anthropics/skills" target="_blank" rel="noopener"><span class="insignia of">Oficial, Anthropic</span><h3>Las skills de Anthropic, por dentro</h3><p>Abre la skill de diseño de interfaces y mira cómo describe cuándo se usa. Es una de las más instaladas (bloque 6).</p></a>
+        <a class="tarjeta" href="https://www.youtube.com/watch?v=pKO8BFKWET4" target="_blank" rel="noopener"><span class="insignia no">No oficial, vídeo</span><h3>Webs que no parecen hechas por IA</h3><p>Un diseñador enseña su flujo para evitar el aspecto «genérico». Fíjate en qué decide él y qué deja a la IA.</p></a>
+        <div class="tarjeta"><span class="insignia no">No oficial, vídeo corto</span><h3>Píldora de 60 segundos</h3><p>Hueco para un TikTok o reel seleccionado a mano. Todavía no hay uno verificado.</p></div>
       </div>
-      <div class="caja cierre"><span>Prototipo del método v11 · no guarda progreso en tu cuenta</span><a class="btn" href="#mirar" style="text-decoration:none">Volver al principio ↑</a></div>
+      <div class="cierre"><span>Prototipo del método v11. No guarda progreso en tu cuenta.</span><a class="btn sec" href="#mirar">Volver al principio</a></div>
     </section>
   </main>
 </div>
@@ -241,41 +588,105 @@
 const v = document.getElementById('video');
 v.querySelector('button').onclick = () => { v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0" title="Vídeo del tema" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; };
 
-// 2 · Animación del bucle del agente, paso a paso
+// 2 · Consola: cada paso añade líneas a la terminal, cambia archivos y suma memoria
+// [líneas de terminal, archivos, fichas, qué está pasando, nivel experto, vueltas]
 const PASOS = [
-  ['Tu petición', 'Tu prompt entra en la memoria de trabajo de Claude, el contexto (context). Todo lo que escribas aquí ocupa fichas (tokens).', 1200],
-  ['Lee la carpeta', 'Usa una herramienta (tool) para ver qué archivos hay. Por eso conviene una carpeta vacía: lo que lee también ocupa contexto.', 2600],
-  ['Planifica', 'Decide qué archivos crear y en qué orden. Si se lo pides, te enseña el plan y espera tu visto bueno antes de seguir.', 4100],
-  ['Escribe archivos', 'Usa la herramienta de escritura para crear index.html. Te pide permiso la primera vez: tú decides (tema 5.4).', 9800],
-  ['Ejecuta y mira', 'Abre o comprueba el resultado: errores de consola, ancho de 390 px… Sin este paso no sabe si ha funcionado.', 12500],
-  ['Corrige o termina', 'Si algo falla, vuelve a «Planifica» con lo que ha aprendido. Si todo está bien, te hace un informe. Este bucle es lo que hace que sea un agente (bloque 12).', 14000],
+  { t: [['tu', 'Crea la web de una sola página de [tu nombre], analista de datos de RR. HH. … Antes de escribir código, propón un plan.']], k: 1200,
+    que: 'Tu encargo entra en la memoria de trabajo (contexto). Todo lo que escribas ocupa fichas (tokens) y se queda ahí durante toda la sesión.',
+    exp: 'Un encargo completo al principio ahorra correcciones después. Cada corrección también ocupa memoria y empuja a Claude a mezclar ideas viejas con nuevas.' },
+  { t: [['herr', 'Lee la carpeta mi-web/'], ['gris', '  0 archivos']], k: 2600,
+    que: 'Usa una herramienta (tool) para ver qué hay. No «ve» tu ordenador: solo lo que le devuelven sus herramientas.',
+    exp: 'Claude no recuerda sesiones anteriores. Lo único que lee siempre al empezar es CLAUDE.md: por eso ahí van las reglas que no quieres repetir.' },
+  { t: [['herr', 'Plan'], ['gris', '  1. index.html con 4 secciones\n  2. estilos: 2 tipografías, 3 colores\n  3. comprobar consola y 390 px'], ['gris', '  ¿Sigo con este plan?'], ['tu', 'Sí, pero la sección de proyectos va antes que las herramientas.']], k: 4100,
+    que: 'Decide qué hacer y en qué orden. Como el encargo lo pide, se para y espera tu visto bueno. Fíjate: tú corriges el orden antes de que exista una sola línea.',
+    exp: 'Mayús + Tab activa el modo plan: Claude solo lee y propone, sin tocar archivos. En cambios grandes, un experto siempre empieza ahí.' },
+  { t: [['herr', 'Escribe index.html'], ['gris', '  ¿Permites crear este archivo? → Sí'], ['ok', '  + 214 líneas']], k: 9800, nuevo: true,
+    que: 'Usa la herramienta de escritura. La primera vez te pide permiso: tú decides si puede crear o cambiar archivos.',
+    exp: 'Los permisos se pueden dejar fijados en .claude/settings.json: qué se permite, qué se pregunta y qué se prohíbe. En un proyecto de cliente se fijan antes de empezar (tema 5.4).' },
+  { t: [['herr', 'Comprueba la página'], ['ok', '  consola sin errores'], ['aviso', '  a 390 px, la lista de herramientas se sale por la derecha']], k: 12500,
+    que: 'Mira el resultado contra los criterios del encargo. Encuentra un fallo. Sin este paso, habría dicho «listo» con el fallo dentro.',
+    exp: 'Este paso solo existe si el encargo tiene criterios que se puedan comprobar. «390 px» lo hace posible; «que quede bien» no.' },
+  { t: [['herr', 'Corrige index.html'], ['ok', '  3 líneas cambiadas'], ['herr', 'Comprueba de nuevo'], ['ok', '  consola sin errores, nada se sale a 390 px'], ['herr', 'Informe'], ['gris', '  Comprobado: consola y ancho de 390 px.\n  Sin comprobar: lectores de pantalla.']], k: 14000, cambiado: true, vuelta: true,
+    que: 'Vuelve atrás con lo aprendido, corrige y comprueba otra vez. Ese regreso es lo que hace que sea un agente (bloque 12). Al final te dice qué comprobó y qué no.',
+    exp: 'Lee siempre la línea «sin comprobar». Ahí está tu trabajo. Y si la conversación se alarga, /compact resume la memoria y /clear empieza de cero.' },
 ];
 const nodos = [...document.querySelectorAll('#bucle .nodo')];
-const explica = document.getElementById('explica'), tokens = document.getElementById('tokens'), barra = document.getElementById('barra');
+const $ = (id) => document.getElementById(id);
+const terminal = $('terminal'), arbol = $('arbol');
 let paso = -1;
+function linea([clase, texto]) { const p = document.createElement('p'); p.className = clase; p.textContent = texto; return p; }
 function pintar() {
   nodos.forEach((n, i) => { n.classList.toggle('activo', i === paso); n.classList.toggle('pasado', i < paso); });
-  if (paso < 0) { explica.innerHTML = '<p class="lectura" style="margin:0">Pulsa «Siguiente» para empezar.</p>'; tokens.textContent = '0'; barra.style.width = '0'; return; }
-  const [t, d, k] = PASOS[paso];
-  explica.innerHTML = `<p style="margin:0"><b>${paso + 1}. ${t}.</b> <span class="lectura">${d}</span></p>`;
-  tokens.textContent = k.toLocaleString('es-ES'); barra.style.width = (k / 200000 * 100) + '%';
-  document.getElementById('sig').textContent = paso === PASOS.length - 1 ? 'Fin del bucle ✓' : 'Siguiente →';
+  // La vía de color llega hasta el nodo activo
+  const destino = paso < 0 ? 0 : nodos[paso].offsetTop + 16 - 16;
+  $('via').style.height = destino + 'px';
+  const k = paso < 0 ? 0 : PASOS[paso].k;
+  $('tokens').textContent = String(k).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); // 9.800, no 9800
+  $('barra').style.width = (k / 200000 * 100) + '%';
+  $('barra-r').setAttribute('aria-valuenow', k);
+  $('cuenta').textContent = `Paso ${paso + 1} de ${PASOS.length}`;
+  $('rep').disabled = paso < 0;
+  const fin = paso === PASOS.length - 1;
+  $('sig').disabled = fin; $('sig').textContent = fin ? 'Bucle terminado' : 'Siguiente paso';
+  const vuelta = $('vuelta'); const v2 = paso >= 5;
+  vuelta.classList.toggle('viva', v2); vuelta.querySelector('span').textContent = `Vueltas del bucle: ${paso < 0 ? 0 : v2 ? 2 : 1}`;
+  // Archivos
+  const hay = paso >= 3, cambiado = paso >= 5;
+  arbol.innerHTML = '<li><svg class="icono" aria-hidden="true"><use href="#i-folder-open"/></svg>mi-web/</li>' + (hay
+    ? `<li class="hijo ${cambiado ? 'cambiado' : 'nuevo'}"><svg class="icono" aria-hidden="true"><use href="#i-file-code"/></svg>index.html<span class="marca">${cambiado ? 'cambiado' : 'nuevo'}</span></li>`
+    : '<li class="hijo vacio"><span>(vacía)</span></li>');
+  if (paso < 0) {
+    terminal.innerHTML = '<p class="vacio">Pulsa «Siguiente paso» para empezar.</p>';
+    $('capa-que').textContent = 'Seis pasos. En el quinto, Claude encuentra un fallo y vuelve atrás: ese regreso es lo que lo convierte en un agente.';
+    $('capa-exp').textContent = 'Cada paso tiene un truco que usa la gente con experiencia. Aparecerá aquí.';
+    return;
+  }
+  const P = PASOS[paso];
+  if (paso === 0) terminal.innerHTML = '';
+  P.t.forEach((l) => terminal.appendChild(linea(l)));
+  terminal.scrollTop = terminal.scrollHeight;
+  $('capa-que').textContent = P.que; $('capa-exp').textContent = P.exp;
 }
-document.getElementById('sig').onclick = () => { if (paso < PASOS.length - 1) { paso++; pintar(); } };
-document.getElementById('rep').onclick = () => { paso = -1; document.getElementById('sig').textContent = 'Siguiente →'; pintar(); };
+$('sig').onclick = () => { if (paso < PASOS.length - 1) { paso++; pintar(); marcarHechos(); } };
+$('rep').onclick = () => { paso = -1; pintar(); marcarHechos(); $('sig').focus(); };
 
-// 3 · Taller: casillas guardadas en este navegador
+// 3 · Taller: casillas guardadas en este navegador y capas desplegables
 const CLAVE = 'proto-v11-taller-web';
 const hechos = JSON.parse(localStorage.getItem(CLAVE) || '{}');
 document.querySelectorAll('#taller input').forEach((c) => {
   c.checked = !!hechos[c.dataset.p];
   c.onchange = () => { hechos[c.dataset.p] = c.checked; localStorage.setItem(CLAVE, JSON.stringify(hechos)); marcarHechos(); };
 });
-// Prompt anotado: cada pieza se abre para ver su porqué
-document.querySelectorAll('.pieza').forEach((p) => (p.onclick = () => p.setAttribute('aria-expanded', p.getAttribute('aria-expanded') !== 'true')));
-document.getElementById('copiar').onclick = (e) => {
-  const texto = [...document.querySelectorAll('.pieza .t')].map((t) => t.textContent).join('\n\n');
-  navigator.clipboard?.writeText(texto); e.target.textContent = 'Copiado ✓';
+document.querySelectorAll('.abrir').forEach((b) => (b.onclick = () => {
+  const abierto = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', abierto); b.textContent = abierto ? 'Ocultar' : 'Ver por qué';
+  $(b.getAttribute('aria-controls')).classList.toggle('ver', abierto);
+}));
+
+// Escalera del encargo: tres niveles del mismo encargo
+const RESULTADOS = {
+  b: ['Lo que obtendrías: una web genérica', 'Claude inventa tu contenido, elige el diseño y da por buena la primera versión. Nadie puede decir si está bien, porque no dijiste qué era «bien».'],
+  p: ['Lo que obtendrías: una web correcta y tuya', 'Con tu contenido, un plan que apruebas y una comprobación al final. Es el mínimo profesional: 6 piezas.'],
+  e: ['Lo que obtendrías: una web que puedes defender', 'Además, Claude sabe qué no debe hacer, a qué se tiene que parecer y con qué preguntas la vas a revisar. 9 piezas: las 3 nuevas son las que separan a un experto.'],
+};
+const botonesNivel = [...document.querySelectorAll('.niveles button')];
+function nivel(n) {
+  botonesNivel.forEach((b) => b.setAttribute('aria-pressed', b.dataset.n === n));
+  document.querySelectorAll('.pieza').forEach((p) => {
+    const d = p.dataset.n; p.hidden = n === 'b' ? d !== 'b' : n === 'p' ? d !== 'p' : d === 'b';
+  });
+  $('resultado').dataset.n = n; $('res-t').textContent = RESULTADOS[n][0]; $('res-p').textContent = RESULTADOS[n][1];
+  $('copiar').textContent = 'Copiar el encargo';
+}
+botonesNivel.forEach((b) => (b.onclick = () => nivel(b.dataset.n)));
+nivel('e');
+document.querySelectorAll('.pieza').forEach((p) => (p.onclick = () => {
+  const abierta = p.getAttribute('aria-expanded') !== 'true';
+  p.setAttribute('aria-expanded', abierta); p.querySelector('.mas').textContent = abierta ? 'Ocultar' : 'Ver por qué';
+}));
+$('copiar').onclick = (e) => {
+  const texto = [...document.querySelectorAll('.pieza:not([hidden]) .t')].map((t) => t.textContent).join('\n\n');
+  navigator.clipboard?.writeText(texto).catch(() => {}); e.currentTarget.textContent = 'Encargo copiado';
 };
 
 // 4 · Preguntas con corrección inmediata
@@ -287,21 +698,34 @@ document.querySelectorAll('.pregunta').forEach((q) => {
     q.querySelector('.resp').classList.add('ver'); q.dataset.hecha = '1'; marcarHechos();
   }));
 });
+// Rúbrica: resultado según los niveles elegidos
+$('rubrica').onchange = () => {
+  const elegidos = [1, 2, 3, 4].map((i) => document.querySelector(`input[name="r${i}"]:checked`));
+  const ver = $('veredicto');
+  if (elegidos.some((e) => !e)) { ver.textContent = `Te faltan ${elegidos.filter((e) => !e).length} criterios por puntuar.`; return; }
+  const v = elegidos.map((e) => +e.value), min = Math.min(...v);
+  const flojos = ['Contenido', 'Pantallas', 'Trabajo con Claude', 'Seguir otro día'].filter((_, i) => v[i] === min);
+  ver.innerHTML = min === 2 ? '<b>Nivel experto en todo.</b> Esta web ya la puedes enseñar a un cliente.'
+    : `<b>Tu nivel es el de tu criterio más bajo: ${min ? 'competente' : 'insuficiente'}.</b> Mejora primero: ${flojos.join(', ').toLowerCase()}. Un cliente juzga por lo más flojo.`;
+};
 
-// Navegación: movimiento actual y movimientos terminados
+// Navegación: movimiento actual y partes prácticas terminadas
 const enlaces = [...document.querySelectorAll('#pasos a')];
 function marcarHechos() {
-  const tallerOk = document.querySelectorAll('#taller input:checked').length === 5;
-  const testOk = [...document.querySelectorAll('.pregunta')].every((q) => q.dataset.hecha);
-  enlaces[1].classList.toggle('hecho', paso === PASOS.length - 1);
-  enlaces[2].classList.toggle('hecho', tallerOk);
-  enlaces[3].classList.toggle('hecho', testOk);
+  const estado = [
+    [1, paso === PASOS.length - 1],
+    [2, document.querySelectorAll('#taller input:checked').length === 6],
+    [3, [...document.querySelectorAll('.pregunta')].every((q) => q.dataset.hecha)],
+  ];
+  estado.forEach(([i, ok]) => enlaces[i].classList.toggle('hecho', ok));
+  const n = estado.filter(([, ok]) => ok).length + (document.querySelector('#video iframe') ? 1 : 0);
+  $('progreso').innerHTML = `<b>${n} de 4</b> partes prácticas hechas`;
 }
+v.addEventListener('click', () => setTimeout(() => { enlaces[0].classList.add('hecho'); marcarHechos(); }, 0));
 const observador = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) enlaces.forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-40% 0px -55% 0px' });
 document.querySelectorAll('[data-mov]').forEach((s) => observador.observe(s));
-document.getElementById('sig').addEventListener('click', marcarHechos);
 marcarHechos();
 </script>
 </body>

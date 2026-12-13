@@ -1489,4 +1489,16 @@ const BITACORA = [
     porque: 'Antes de rehacer 100 temas se prueba el método en uno con un prototipo barato: si no convence, se cambia una página, no el máster entero.',
     concepto: 'Prototipo antes de escalar', pilar: null,
   },
+  {
+    fecha: '2026-12-13', titulo: 'Prototipo 7.5, segunda versión: más explicativo y con capa experta',
+    hicimos: [
+      'El alumno aprobó el plan v11 y pidió más explicación y más práctica de experto, usando las skills de diseño figma-designer, design-taste-frontend y frontend-design.',
+      'Plan de diseño antes de programar: un solo elemento llamativo (la consola de «Por dentro», con bucle, terminal simulada, archivos y memoria avanzando a la vez) y el resto sobrio; se quitaron los rasgos de «página hecha por IA» (tarjetas para todo, etiquetas en mayúsculas, puntos medios, flechas en botones, bordes en un solo lado).',
+      'Contenido nuevo: objetivos del tema, glosario de seis palabras, capas «Qué está pasando» y «Nivel experto» en cada paso, escalera del encargo (principiante, profesional, experto), cuatro preguntas de situación y una rúbrica con la que el alumno puntúa su propia web.',
+      'Escalas de espaciado, radio y tipo como variables CSS, botones con todos sus estados, iconos Phosphor y áreas táctiles de 44 px.',
+      'Probado a 1280, 820 y 390 px: 0 errores, 0 px de desbordamiento, ningún control por debajo de 44 px. La revisión de capturas encontró y corrigió cuatro detalles (formato 9.800, barra de la consola en móvil, etiqueta de archivo y alineación en tableta).',
+    ],
+    porque: 'Las skills de diseño dan reglas, pero no todas valen para un máster: se aplicaron las que encajan (escalas, estados, contraste) y se descartaron las de webs comerciales (una sección por pantalla, fotos). Elegir qué regla aplicar también es criterio de arquitecto.',
+    concepto: 'Aplicar una guía de estilo con criterio', pilar: null,
+  },
 ];
