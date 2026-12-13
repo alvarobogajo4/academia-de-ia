@@ -1501,4 +1501,14 @@ const BITACORA = [
     porque: 'Las skills de diseño dan reglas, pero no todas valen para un máster: se aplicaron las que encajan (escalas, estados, contraste) y se descartaron las de webs comerciales (una sección por pantalla, fotos). Elegir qué regla aplicar también es criterio de arquitecto.',
     concepto: 'Aplicar una guía de estilo con criterio', pilar: null,
   },
+  {
+    fecha: '2026-12-13', titulo: 'Fondo «red de agentes» y vista previa del resultado',
+    hicimos: [
+      'Tres fondos probados en la página real con un selector (red de agentes, rejilla con foco y aurora). El alumno eligió la red de agentes; los otros dos se quitaron.',
+      'Cabecera con la web que vas a construir al lado del título (datos ficticios): enseñar el resultado desde el primer segundo.',
+      'El fondo se atenúa al bajar, se detiene con la pestaña oculta y se queda quieto si el sistema pide menos movimiento. 0 errores a 1280, 820 y 390 px.',
+    ],
+    porque: 'Para decidir algo visual, se enseñan las opciones en su sitio real y elige el cliente; describirlas con palabras no basta.',
+    concepto: 'Comparar opciones en contexto', pilar: null,
+  },
 ];
