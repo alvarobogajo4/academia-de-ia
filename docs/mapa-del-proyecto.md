@@ -62,7 +62,7 @@ campus/
     ├── m03/ → Bloque 3  · Claude a fondo
     ├── m02/ → Bloque 4  · Prompts y contexto
     ├── m05/ → Bloque 5  · Claude Code
-    ├── m15/ → Bloque 6  · Skills, plugins y MCP en la práctica (6.1 mapa-piezas.js · 6.2 skills-populares.js)
+    ├── m15/ → Bloque 6  · Skills, plugins y MCP en la práctica (6.1 mapa-piezas.js · 6.2 skills-populares.js · 6.3 instalar-con-cabeza.js)
     ├── m14/ → Bloque 7  · Taller de webs (piloto v11: construye-web.js = tema 7.5)
     ├── m11/ → Bloque 9  · Tecnología para consultores          (por rehacer)
     ├── m04/ → Bloque 11 · Herramientas, integración y apps     (por rehacer)

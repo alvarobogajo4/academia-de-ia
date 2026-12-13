@@ -1561,4 +1561,16 @@ const BITACORA = [
     porque: 'Una cifra de instalaciones mide popularidad, no calidad ni seguridad. Decidir con una ficha escrita es lo que permite defender una herramienta ante una empresa.',
     concepto: 'Ficha de decisión', pilar: null,
   },
+  {
+    fecha: '2026-12-13', titulo: 'Tema 6.3: instalar con cabeza, revisar antes de instalar',
+    hecho: [
+      'Caso real verificado: un estudio aceptado en USENIX Security 2026 revisó 98.380 skills y confirmó 157 maliciosas, más de la mitad de un solo atacante que suplantaba marcas.',
+      'Caso propio: lo que la academia revisó, probó y descartó el 12-12, contado sin nombres comerciales (dos descartes fueron por coste, no por seguridad).',
+      'Consola: revisión de una skill sospechosa ficticia en cinco capas (origen, cabecera, instrucciones, allowed-tools y código), sin ejecutar nada.',
+      'Taller: revisar la skill xlsx del repositorio oficial en una carpeta aparte; encargo experto que trata la skill como datos para que no pueda manipular al revisor.',
+      'Política de skills para un equipo de RR. HH. y comité de revisión con subagentes de solo lectura.',
+    ],
+    porque: 'Una skill son instrucciones que Claude obedece y, a veces, programas con tus permisos. Revisar antes de instalar es la diferencia entre aprovechar el ecosistema y abrirle la puerta a tus datos.',
+    concepto: 'Inyección de instrucciones', pilar: null,
+  },
 ];

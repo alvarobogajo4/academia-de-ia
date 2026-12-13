@@ -165,8 +165,8 @@ window.TEMARIO = [
       'Distinguir una petición de una garantía y proteger lo importante con permisos y hooks.',
       'Revisar, crear, probar y compartir piezas con criterio de seguridad.',
     ],
-    lecciones: ['15-01', '15-02'],
-    archivos: ['m15/mapa-piezas.js', 'm15/skills-populares.js'] },
+    lecciones: ['15-01', '15-02', '15-03'],
+    archivos: ['m15/mapa-piezas.js', 'm15/skills-populares.js', 'm15/instalar-con-cabeza.js'] },
 ];
 
 // Bloques del máster: agrupan los módulos en el orden de estudio. Los pinta la barra lateral, el panel «Temario» y la portada.
