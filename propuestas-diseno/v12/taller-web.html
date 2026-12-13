@@ -269,6 +269,48 @@
   a.tarjeta:active{transform:translateY(0)}
   .cierre{display:flex;flex-wrap:wrap;gap:var(--e12);align-items:center;justify-content:space-between;margin-top:var(--e48);padding:var(--e24);border:1px solid var(--linea);border-radius:var(--r16);font-size:var(--t14);color:var(--gris)}
 
+  /* Cabecera con la vista previa del resultado */
+  .cab-rej{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--e48);align-items:center}
+  @media (max-width:1100px){.cab-rej{grid-template-columns:1fr}.vista{max-width:420px}}
+  .vista{margin:0;border:1px solid var(--linea-viva);border-radius:var(--r16);background:#F6F4EF;color:#1B2230;overflow:hidden;box-shadow:0 32px 80px -32px rgba(0,0,0,.9),0 0 0 6px rgba(242,181,68,.06);transform:rotate(1.2deg);transition:transform .5s var(--curva)}
+  .vista:hover{transform:rotate(0) translateY(-2px)}
+  .vista-barra{display:flex;align-items:center;gap:var(--e12);padding:var(--e8) var(--e12);background:#E6E2D8}
+  .vista-barra .luces i{background:#C9C3B5}
+  .vista-barra .url{font-family:'JetBrains Mono',monospace;font-size:var(--t12);color:#5B6272;background:#F6F4EF;border-radius:var(--rp);padding:var(--e2) var(--e12)}
+  .vista-cuerpo{padding:var(--e24)}
+  .v-nombre{font-family:Spectral,Georgia,serif;font-size:var(--t30);line-height:1.1}
+  .v-rol{font-size:var(--t14);color:#5B6272;margin-top:var(--e4)}
+  .v-frase{font-size:var(--t14);margin-top:var(--e16);color:#2A3242}
+  .v-proy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e8);margin-top:var(--e16)}
+  .v-proy div{border:1px solid #DDD8CC;border-radius:var(--r8);padding:var(--e8)}
+  .v-proy b{display:block;font-family:Spectral,Georgia,serif;font-size:var(--t20);color:#1F4B99}
+  .v-proy span{font-size:var(--t12);color:#5B6272;line-height:1.3;display:block}
+  .v-btn{display:inline-block;margin-top:var(--e16);background:#1F4B99;color:#fff;font-size:var(--t12);font-weight:600;border-radius:var(--rp);padding:var(--e8) var(--e16)}
+
+  /* Fondos para comparar. La capa vive detrás de todo y se atenúa al bajar, para no molestar al leer */
+  .fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  body{position:relative;z-index:0}
+  html[data-fondo] body{background-image:none}
+  /* A · Red de agentes: lienzo dibujado por JS */
+  .fondo canvas{position:absolute;inset:0;width:100%;height:100%}
+  /* B · Rejilla de la sala de control con foco que sigue al puntero y un barrido ámbar */
+  .fondo-b{--x:70%;--y:10%;background-image:radial-gradient(circle,rgba(181,192,212,.42) 1.1px,transparent 1.6px);background-size:28px 28px;
+    -webkit-mask-image:radial-gradient(520px circle at var(--x) var(--y),#000 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.12) 100%);mask-image:radial-gradient(520px circle at var(--x) var(--y),#000 0%,rgba(0,0,0,.4) 45%,rgba(0,0,0,.16) 100%)}
+  .fondo-b::after{content:"";position:absolute;inset:-20% 0;background:linear-gradient(180deg,transparent 0%,rgba(242,181,68,.08) 46%,rgba(242,181,68,.2) 50%,transparent 53%);animation:barrido 9s linear infinite}
+  @keyframes barrido{from{transform:translateY(-60%)}to{transform:translateY(60%)}}
+  /* C · Aurora: tres luces difusas que se mueven despacio */
+  .fondo-c i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:flota 26s ease-in-out infinite alternate}
+  .fondo-c i:nth-child(1){background:#F2B544;left:55%;top:-18%}
+  .fondo-c i:nth-child(2){background:#86A6FF;left:-14%;top:20%;animation-duration:32s;opacity:.2}
+  .fondo-c i:nth-child(3){background:#5FD0A0;left:40%;top:55%;animation-duration:38s;opacity:.12}
+  @keyframes flota{to{transform:translate(-12vmax,10vmax) scale(1.15)}}
+  /* Selector de fondo (solo en el prototipo) */
+  .selector{position:fixed;right:var(--e16);bottom:var(--e16);z-index:20;display:flex;gap:var(--e4);align-items:center;padding:var(--e4);border:1px solid var(--linea-viva);border-radius:var(--rp);background:rgba(14,23,43,.92);backdrop-filter:blur(8px);font-size:var(--t12);color:var(--gris)}
+  .selector span{padding:0 var(--e8)}
+  .selector button{min-width:44px;min-height:44px;border:0;border-radius:var(--rp);background:transparent;color:var(--suave);font-weight:700}
+  .selector button:hover{color:var(--tinta);background:rgba(237,241,248,.06)}
+  .selector button[aria-pressed="true"]{background:var(--ambar);color:#1A1204}
+
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -290,6 +332,8 @@
     <symbol id="i-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
 </svg>
 <a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="fondo" id="fondo" aria-hidden="true"></div>
+<div class="selector" role="group" aria-label="Fondo del prototipo"><span>Fondo</span><button data-f="a" aria-pressed="false" title="Red de agentes">A</button><button data-f="b" aria-pressed="false" title="Rejilla con foco">B</button><button data-f="c" aria-pressed="false" title="Aurora">C</button></div>
 
 <div class="envoltura">
   <nav class="rail" aria-label="Movimientos del tema">
@@ -306,12 +350,25 @@
 
   <main class="raiz" id="contenido">
     <header class="cabecera">
+      <div class="cab-rej"><div>
       <ol class="migas" aria-label="Dónde estás">
         <li>Nivel II</li><li>Bloque 7, Taller de webs</li><li>Tema 7.5</li>
       </ol>
       <h1>Construye tu web con Claude&nbsp;Code</h1>
       <p class="entradilla">Al acabar tendrás una página tuya funcionando en tu ordenador. Y, lo más importante, sabrás qué hizo Claude en cada paso, por qué lo hizo y cómo lo pediría alguien con experiencia.</p>
       <p class="requisitos">Unos 60 minutos. Necesitas Claude Code instalado (tema 5.1) y VS Code abierto.</p>
+      </div>
+      <figure class="vista" aria-label="Así será tu web al terminar (ejemplo con datos ficticios)">
+        <div class="vista-barra" aria-hidden="true"><span class="luces"><i></i><i></i><i></i></span><span class="url">mi-web/index.html</span></div>
+        <div class="vista-cuerpo">
+          <p class="v-nombre">Nora Valls</p>
+          <p class="v-rol">Analista de datos de RR. HH.</p>
+          <p class="v-frase">Convierto las exportaciones del sistema de RR. HH. en decisiones que se entienden en 30 segundos.</p>
+          <div class="v-proy"><div><b>−18 %</b><span>rotación voluntaria en un año</span></div><div><b>6 h</b><span>menos al mes en informes</span></div><div><b>3</b><span>cuadros de mando en uso</span></div></div>
+          <span class="v-btn">Escríbeme</span>
+        </div>
+      </figure>
+      </div>
       <section class="objetivos" aria-labelledby="obj-t">
         <h2 id="obj-t"><svg class="icono" aria-hidden="true"><use href="#i-target"/></svg>Al terminar sabrás</h2>
         <p><svg class="icono" aria-hidden="true"><use href="#i-check-circle"/></svg><span>Explicar el bucle que sigue un agente: leer, planificar, actuar, comprobar y corregir.</span></p>
@@ -727,6 +784,64 @@ const observador = new IntersectionObserver((es) => es.forEach((e) => {
 }), { rootMargin: '-40% 0px -55% 0px' });
 document.querySelectorAll('[data-mov]').forEach((s) => observador.observe(s));
 marcarHechos();
+
+// Fondos para comparar: A red de agentes (lienzo), B rejilla con foco, C aurora. Se elige con ?fondo= o con el selector.
+const capa = $('fondo'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pararFondo = () => {};
+function fondoA() {
+  const c = document.createElement('canvas'); capa.appendChild(c);
+  const x = c.getContext('2d'); let W, H, nodos2 = [], pulsos = [], vivo = true, raton = { x: -999, y: -999 };
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  function medir() {
+    W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(56, Math.max(22, W * H / 26000)));
+    nodos2 = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, r: Math.random() < .15 ? 2.6 : 1.5 }));
+  }
+  const D = 170;
+  function cuadro() {
+    x.clearRect(0, 0, W, H);
+    const tenue = Math.max(.35, 1 - scrollY / 900);
+    nodos2.forEach((p) => { if (!quieto) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; } });
+    const aristas = [];
+    for (let i = 0; i < nodos2.length; i++) for (let j = i + 1; j < nodos2.length; j++) {
+      const a = nodos2[i], b = nodos2[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < D) { aristas.push([a, b]); x.strokeStyle = `rgba(134,166,255,${(1 - d / D) * .16 * tenue})`; x.lineWidth = 1; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    }
+    nodos2.forEach((p) => {
+      const cerca = Math.max(0, 1 - Math.hypot(p.x - raton.x, p.y - raton.y) / 200);
+      x.fillStyle = cerca > 0 ? `rgba(242,181,68,${(.35 + cerca * .6) * tenue})` : `rgba(181,192,212,${.35 * tenue})`;
+      x.beginPath(); x.arc(p.x, p.y, p.r + cerca * 1.5, 0, 7); x.fill();
+    });
+    // Pulsos: un mensaje que viaja de un agente a otro
+    if (!quieto && aristas.length && Math.random() < .05 && pulsos.length < 7) { const [a, b] = aristas[Math.floor(Math.random() * aristas.length)]; pulsos.push({ a, b, t: 0 }); }
+    pulsos = pulsos.filter((q) => (q.t += .012) < 1);
+    pulsos.forEach((q) => {
+      const px = q.a.x + (q.b.x - q.a.x) * q.t, py = q.a.y + (q.b.y - q.a.y) * q.t;
+      const g = x.createRadialGradient(px, py, 0, px, py, 10); g.addColorStop(0, `rgba(242,181,68,${.9 * tenue})`); g.addColorStop(1, 'rgba(242,181,68,0)');
+      x.fillStyle = g; x.beginPath(); x.arc(px, py, 10, 0, 7); x.fill();
+    });
+    if (vivo && !quieto) requestAnimationFrame(cuadro);
+  }
+  const mover = (e) => { raton = { x: e.clientX, y: e.clientY }; };
+  const visible = () => { const antes = vivo; vivo = !document.hidden; if (vivo && !antes) cuadro(); };
+  medir(); cuadro(); addEventListener('resize', medir); addEventListener('pointermove', mover); document.addEventListener('visibilitychange', visible);
+  addEventListener('scroll', () => { if (quieto) cuadro(); }, { passive: true });
+  return () => { vivo = false; removeEventListener('resize', medir); removeEventListener('pointermove', mover); document.removeEventListener('visibilitychange', visible); };
+}
+function fondoB() {
+  const d = document.createElement('div'); d.className = 'fondo-b'; d.style.position = 'absolute'; d.style.inset = '0'; capa.appendChild(d);
+  const mover = (e) => { d.style.setProperty('--x', e.clientX + 'px'); d.style.setProperty('--y', e.clientY + 'px'); };
+  addEventListener('pointermove', mover); return () => removeEventListener('pointermove', mover);
+}
+function fondoC() { const d = document.createElement('div'); d.className = 'fondo-c'; d.innerHTML = '<i></i><i></i><i></i>'; capa.appendChild(d); return () => {}; }
+function ponerFondo(f) {
+  pararFondo(); capa.innerHTML = ''; document.documentElement.dataset.fondo = f;
+  pararFondo = { a: fondoA, b: fondoB, c: fondoC }[f]();
+  document.querySelectorAll('.selector button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === f));
+  history.replaceState(null, '', '?fondo=' + f + location.hash);
+}
+document.querySelectorAll('.selector button').forEach((b) => (b.onclick = () => ponerFondo(b.dataset.f)));
+ponerFondo(['a', 'b', 'c'].includes(new URLSearchParams(location.search).get('fondo')) ? new URLSearchParams(location.search).get('fondo') : 'a');
 </script>
 </body>
 </html>
