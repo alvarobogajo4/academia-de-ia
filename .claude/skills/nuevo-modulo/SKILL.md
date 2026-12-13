@@ -1,6 +1,9 @@
 ---
 name: nuevo-modulo
-description: Crea una lección completa de la academia "Curso Claude" (formato máster) a partir de su id en el temario. Úsalo cuando el usuario escriba /nuevo-modulo pilar/leccion.
+description: |
+  Crea una lección de la web ANTIGUA de la academia (js/datos/curriculo.js, formato pilar/leccion) a partir de su id.
+  Úsalo cuando: el usuario escriba /nuevo-modulo pilar/leccion. Solo lo lanza el usuario.
+  NO para: temas del campus actual (campus/lecciones, formato v10: usa el subagente redactor-tema), ni para cambiar el temario.
 argument-hint: "<pilar>/<leccion>  (ej.: conexiones/mcp)"
 disable-model-invocation: true
 ---

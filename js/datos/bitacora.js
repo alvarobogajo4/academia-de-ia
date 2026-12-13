@@ -1477,4 +1477,16 @@ const BITACORA = [
     porque: 'De una herramienta que no te vas a quedar se puede aprender igualmente: el valor de un repositorio profesional está a menudo en cómo se mantiene, no en lo que hace.',
     concepto: 'Aprender el método, no solo la herramienta', pilar: null,
   },
+  {
+    fecha: '2026-12-13', titulo: 'Propuesta v11 «aprender haciendo» y prototipo del tema 7.5',
+    hicimos: [
+      'Decisión del alumno: sigue siendo un máster, pero se enseña desde la práctica (vídeos, casos reales, prompts profesionales) sin dejar de entender cómo funciona la IA. Por ahora es solo para él.',
+      'Investigación: tutoriales oficiales de Anthropic para RR. HH., documentación oficial de plugins en castellano, rankings no oficiales de skills, MDN HTTP Observatory para analizar webs reales y repositorios de agentes para ver cómo se organizan.',
+      'docs/plan-estudios-v11.md: cada tema en cinco movimientos (Míralo hecho, Por dentro, Hazlo tú, Compruébalo, Llévalo a tu empresa), bloque nuevo de skills, plugins y MCP, y bloque de automatización de procesos ampliado con casos resueltos.',
+      'Prototipo propuestas-diseno/v12/taller-web.html: probado en escritorio y móvil, con 0 errores y sin desbordamiento a 390 px.',
+      'Descripciones de redactor-tema y /nuevo-modulo reescritas con «Úsalo cuando / NO para».',
+    ],
+    porque: 'Antes de rehacer 100 temas se prueba el método en uno con un prototipo barato: si no convence, se cambia una página, no el máster entero.',
+    concepto: 'Prototipo antes de escalar', pilar: null,
+  },
 ];

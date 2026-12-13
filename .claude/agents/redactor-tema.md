@@ -1,6 +1,9 @@
 ---
 name: redactor-tema
-description: Redacta o reescribe UN tema (lección) del campus siguiendo docs/guia-redaccion.md, lo valida con herramientas/validar-tema.js y devuelve un informe breve. Úsalo cuando haya que escribir o rehacer el texto de una lección; no para cambiar el motor, el diseño ni el temario.
+description: |
+  Redacta o reescribe UN tema (lección) del campus siguiendo docs/guia-redaccion.md, lo valida con herramientas/validar-tema.js y devuelve un informe breve.
+  Úsalo cuando: haya que escribir un tema nuevo del temario v10, rehacer el texto de un tema existente o redactar varios temas en paralelo (un redactor por tema).
+  NO para: cambiar el motor de lecciones, el diseño o el temario; revisar vídeos sin redactar; ni tocar archivos fuera del tema indicado.
 tools: Read, Write, Edit, Bash, Grep
 model: sonnet
 ---
