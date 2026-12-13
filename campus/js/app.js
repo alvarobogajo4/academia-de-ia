@@ -304,14 +304,14 @@ window.App = (function () {
     let miga = 'Campus';
     if (vista === 'leccion' && window.C.leccion(arg)) {
       const L = window.C.leccion(arg); const M = window.C.modulo(L.modulo);
-      miga = `${L.formato === 10 ? window.VistaLeccionV10.ruta(L) : `${window.C.nombreModulo(M.id)} · ${M.titulo}`} <span class="mx-1">/</span> <span class="text-tinta">${L.formato === 10 ? `Tema ${L.etiqueta} · ` : ''}${L.titulo}</span>`;
+      miga = `${L.formato >= 10 ? window.VistaLeccionV10.ruta(L) : `${window.C.nombreModulo(M.id)} · ${M.titulo}`} <span class="mx-1">/</span> <span class="text-tinta">${L.formato >= 10 ? `Tema ${L.etiqueta} · ` : ''}${L.titulo}</span>`;
       $('#acciones').innerHTML = `<button id="ver-esencial" class="rounded-md bg-navy px-3 py-2 text-sm font-medium text-white hover:bg-navy2">Lo esencial</button>`;
       $('#ver-esencial').onclick = () => { $('#panel-titulo').textContent = 'Lo esencial'; $('#panel-cuerpo').innerHTML = window.VistaLeccion.panelEsencial(L); panel.classList.remove('hidden'); };
       // Las lecciones v7 se repintan al cambiar de etapa; las v6 solo saltan a la sección
       const etapa = seccion || '';
-      if (raiz.dataset.vista !== arg || ((L.sesiones || L.formato === 10) && raiz.dataset.etapa !== etapa)) { window.VistaLeccion.render(L, raiz, etapa); window.scrollTo(0, 0); }
+      if (raiz.dataset.vista !== arg || ((L.sesiones || L.formato >= 10) && raiz.dataset.etapa !== etapa)) { window.VistaLeccion.render(L, raiz, etapa); window.scrollTo(0, 0); }
       raiz.dataset.vista = arg; raiz.dataset.etapa = etapa;
-      if (seccion && !L.sesiones && L.formato !== 10) setTimeout(() => document.getElementById(seccion)?.scrollIntoView(), 0);
+      if (seccion && !L.sesiones && !(L.formato >= 10)) setTimeout(() => document.getElementById(seccion)?.scrollIntoView(), 0);
     } else {
       raiz.dataset.vista = ''; raiz.dataset.etapa = '';
       if (vista === 'modulo' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { if (window.VistaModulo.tiene(arg)) window.VistaModulo.apertura(arg, raiz); else modulo(arg); miga = `${window.C.nombreModulo(arg)} · ${window.C.modulo(arg).titulo}`; }
@@ -325,7 +325,7 @@ window.App = (function () {
       else if (vista === 'entrevista') { window.VistaEntrevista.render(raiz); miga = 'Modo entrevista'; }
       else if (vista === 'selector') { window.VistaSelector.render(raiz); miga = 'Selector de prompts'; }
       else if (vista === 'publicar' && window.Acceso.usuario?.admin && enLocal) { publicar(); miga = 'Publicar contenido'; }
-      else if (vista === 'subrayar' && (window.C.leccion(arg)?.sesiones || window.C.leccion(arg)?.formato === 10)) { window.VistaManual.tema(arg, raiz); miga = `Para subrayar · ${window.C.leccion(arg).titulo}`; }
+      else if (vista === 'subrayar' && (window.C.leccion(arg)?.sesiones || window.C.leccion(arg)?.formato >= 10)) { window.VistaManual.tema(arg, raiz); miga = `Para subrayar · ${window.C.leccion(arg).titulo}`; }
       else if (vista === 'manual' && window.C.modulo(arg) && disponible(window.C.modulo(arg))) { window.VistaManual.render(arg, raiz); miga = `Manual · ${window.C.nombreModulo(arg)}`; }
       else if (vista === 'prueba' && window.PRUEBAS_V5[arg]) { prueba(arg); miga = `Prueba · ${window.C.nombreModulo(arg)}`; }
       else inicio();

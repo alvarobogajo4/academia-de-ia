@@ -1511,4 +1511,17 @@ const BITACORA = [
     porque: 'Para decidir algo visual, se enseñan las opciones en su sitio real y elige el cliente; describirlas con palabras no basta.',
     concepto: 'Comparar opciones en contexto', pilar: null,
   },
+  {
+    fecha: '2026-12-13', titulo: 'Motor v11: cinco movimientos, taller, caso real y escalera de prompts',
+    hicimos: [
+      'El motor de temas pinta ahora también el formato 11: el tema va en Míralo hecho, Por dentro, Hazlo tú, Compruébalo (test) y Llévalo a tu empresa, y cierra con Para ir más allá.',
+      'Tres pantallas nuevas: taller paso a paso con «Qué está pasando» y «Nivel experto», caso real con su fuente, y prompt en escalera (principiante, profesional y experto).',
+      'Numeración v11 en la barra lateral, sin cambiar ningún id: tu progreso se conserva.',
+      'Tema de prueba fijo (herramientas/fixtures) y opción --motor en probar-temas.js; el validador conoce las reglas v11.',
+      'Resultado: 36 de 36 temas sin errores, y cada tema cuenta como completado al llegar al final (comprobación nueva).',
+      'Error mío detectado por las pruebas: un comentario se tragó una llave en progreso.js. Se corrigió antes de guardar; también un fallo antiguo del panel de progreso con los temas v10.',
+    ],
+    porque: 'Cambiar el motor de un producto en uso es como cambiar el motor de un coche en marcha: se añade lo nuevo sin tocar lo que funciona y se prueba todo lo anterior (prueba de regresión) antes de guardar.',
+    concepto: 'Prueba de regresión', pilar: null,
+  },
 ];

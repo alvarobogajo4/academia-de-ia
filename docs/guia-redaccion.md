@@ -65,3 +65,13 @@ PANTALLA (campo `tipo`):
 - `pregunta`: `{ tipo, pieza: PIEZA_INTERACTIVA }` · tipos en campus/js/interactivos.js: elegir, clasificar, ordenar, detectar, escenario, auditar (cada opción con su porqué).
 - `profesional`: «Así lo hacen los profesionales». `{ tipo, titulo, texto: ['…'], fuente: { nombre, url, oficial }, aprende: ['…'] }`.
 Ritmo: nunca dos pantallas de explicación seguidas sin una `pregunta` en medio, como mucho tres. Cada lección termina con una `pregunta`.
+
+## Formato v11 «aprender haciendo» (motor listo el 2026-12-13; plan en docs/plan-estudios-v11.md)
+Lo mismo que el v10, con estos cambios. Ejemplo mínimo de todas las pantallas: `herramientas/fixtures/tema-v11-prueba.js`.
+- `formato: 11`. Sin campo `hazlo` (la práctica va dentro del tema).
+- Cada lección lleva `mov`: `'mirar'` (Míralo hecho), `'dentro'` (Por dentro), `'hazlo'` (Hazlo tú) o `'empresa'` (Llévalo a tu empresa). Orden en pantalla: mirar → dentro → hazlo → **test («Compruébalo»)** → empresa → «Para ir más allá» (profundizar). Los id `test`, `cierre` y `portada` están reservados.
+- Solo la lección `dentro` tiene que acabar en `pregunta`. `hazlo` acaba en práctica; `mirar`, normalmente en `video` o `caso`.
+- `taller` (obligatorio en `hazlo`): `{ tipo, titulo, intro, pasos: [{ hacer, detalle?, que, experto }], problemas?: [[síntoma, remedio]], rubrica?: [[criterio, insuficiente, competente, experto]] }`. `que` = qué está pasando (para entender); `experto` = cómo lo hace un profesional (atajos, riesgos, por qué). Cada paso marcado se guarda como práctica.
+- `caso` (caso real): `{ tipo, titulo, clase: 'web'|'repositorio'|'video'|'empresa', fuente: { nombre, url, oficial }, contexto, mira: ['qué mirar'], aprende: ['qué te llevas'], pruebalo? }`. Lo no oficial, con `oficial: false`.
+- `prompt` con escalera: añade `resultados: { b: [título, qué obtienes], p: [...], e: [...] }`. Cada pieza puede llevar un 4.º campo: `'b'` (solo el prompt de principiante, con `por qué` = qué le falta) o `'e'` (lo que añade un experto); sin él, la pieza es del nivel profesional. Experto = profesional + `'e'`.
+- Prueba: `node herramientas/validar-tema.js <archivo>` y `node herramientas/probar-temas.js <id>`. Si tocas el motor: `node herramientas/probar-temas.js --motor`.

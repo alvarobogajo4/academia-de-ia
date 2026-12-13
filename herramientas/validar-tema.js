@@ -28,7 +28,7 @@ const aviso = (donde, msg) => { avisos++; console.log(`  ⚠ ${donde}: ${msg}`);
 for (const l of lecciones) {
   console.log(`\n${l.id} · ${l.titulo}`);
   console.log(`  Tamaño: ${palabras(JSON.stringify(l))} palabras en total (unos ${Math.round(palabras(JSON.stringify(l)) / 200)} min solo de lectura)`);
-  if (l.formato === 10) { validarV10(l); continue; }
+  if (l.formato === 10 || l.formato === 11) { validarV10(l); continue; }
   if (!l.sesiones) { console.log('  (sin sesiones: formato anterior al v7, no se valida)'); continue; }
 
   // Texto que el alumno ha leído hasta cada punto, para detectar términos usados antes de explicarse
@@ -56,12 +56,20 @@ for (const l of lecciones) {
   });
 }
 
-// Formato v10: lecciones → pantallas (docs/guia-redaccion.md)
+// Formato v10 y v11: lecciones → pantallas (docs/guia-redaccion.md). v11 añade movimientos, taller, caso y escalera (docs/plan-estudios-v11.md)
 // ¿Aparece el término como palabra completa? (evita que «rama» case dentro de «programa»)
 function usado(txt, t) { return new RegExp(`(^|[^\\p{L}\\p{N}])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu').test(txt); }
 function validarV10(l) {
-  const EXPLICA = ['idea', 'animacion', 'desglose', 'captura', 'prompt', 'profesional', 'video', 'oficina'];
-  const CAMPOS = ['portada', 'lecciones', 'test', 'hazlo', 'profundizar', 'glosario', 'repaso', 'fuentes'];
+  const v11 = l.formato === 11;
+  const EXPLICA = ['idea', 'animacion', 'desglose', 'captura', 'prompt', 'profesional', 'video', 'oficina', 'taller', 'caso'];
+  const CAMPOS = ['portada', 'lecciones', 'test', ...(v11 ? [] : ['hazlo']), 'profundizar', 'glosario', 'repaso', 'fuentes'];
+  if (v11) {
+    const MOVS = ['mirar', 'dentro', 'hazlo', 'empresa'];
+    (l.lecciones || []).forEach((lc) => { if (!MOVS.includes(lc.mov)) aviso(lc.id, `movimiento «${lc.mov}» desconocido (usa: ${MOVS.join(', ')})`); if (['test', 'cierre', 'portada'].includes(lc.id)) aviso(lc.id, 'id reservado por el motor'); });
+    MOVS.forEach((m) => { if (!(l.lecciones || []).some((lc) => lc.mov === m)) aviso('tema', `falta el movimiento «${m}»`); });
+    const hazlo = (l.lecciones || []).filter((lc) => lc.mov === 'hazlo').flatMap((lc) => lc.pantallas || []);
+    if (!hazlo.some((P) => P.tipo === 'taller')) aviso('tema', '«Hazlo tú» sin pantalla de taller');
+  }
   CAMPOS.forEach((c) => { if (!l[c]) aviso('tema', `falta el campo «${c}»`); });
   let leido = JSON.stringify(l.portada || {});
   const yaDefinidos = new Set();
@@ -85,10 +93,14 @@ function validarV10(l) {
       if (P.tipo === 'animacion') (P.pasos || []).forEach(([de, a]) => { if (!P.nodos[de] || !P.nodos[a]) aviso(donde, `paso con nodo inexistente (${de} → ${a})`); });
       if (P.tipo === 'video' && (!/^[\w-]{11}$/.test(P.youtube || '') || !P.porque)) aviso(donde, 'vídeo sin id de YouTube válido (11 caracteres) o sin «porque» (qué mirar)');
       if (P.tipo === 'desglose' && (!P.partes || P.partes.length < 2)) aviso(donde, 'desglose con menos de 2 partes');
+      if (P.tipo === 'taller') { if (!(P.pasos || []).length) aviso(donde, 'taller sin pasos'); (P.pasos || []).forEach((S, j) => { if (!S.hacer) aviso(`${donde} paso ${j + 1}`, 'falta «hacer»'); if (!S.que && !S.experto) aviso(`${donde} paso ${j + 1}`, 'sin capas: añade «que» (qué está pasando) o «experto»'); }); (P.rubrica || []).forEach((f, j) => { if (f.length !== 4) aviso(`${donde} rúbrica fila ${j + 1}`, 'debe tener 4 columnas: criterio, insuficiente, competente y experto'); }); }
+      if (P.tipo === 'caso' && (!P.fuente || !P.fuente.url || !(P.mira || []).length)) aviso(donde, 'caso real sin fuente con url o sin «mira» (qué mirar)');
+      if (P.tipo === 'prompt' && P.resultados) { ['b', 'p', 'e'].forEach((n) => { if (!P.resultados[n]) aviso(donde, `escalera sin resultado del nivel «${n}»`); }); if (!P.piezas.some((p) => p[3] === 'b') || !P.piezas.some((p) => p[3] === 'e')) aviso(donde, 'escalera: necesita al menos una pieza de principiante (b) y una de experto (e)'); }
       leido += ' ' + JSON.stringify(P);
     });
     const ultima = (lc.pantallas || []).slice(-1)[0];
-    if (!ultima || ultima.tipo !== 'pregunta') aviso(lc.id, 'la lección no termina con una pregunta');
+    // v11: solo «Por dentro» debe acabar en pregunta; las demás acaban en práctica, caso o vídeo (el test es «Compruébalo»)
+    if ((!v11 || lc.mov === 'dentro') && (!ultima || ultima.tipo !== 'pregunta')) aviso(lc.id, 'la lección no termina con una pregunta');
     console.log(`  ${lc.id} «${lc.titulo}»: ${nPant} pantallas, ${palabras(JSON.stringify(lc))} palabras`);
   });
   // Posición de la respuesta correcta: si casi siempre es la misma, el alumno aprende el truco y no el tema

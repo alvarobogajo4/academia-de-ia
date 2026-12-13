@@ -33,7 +33,7 @@ campus/
 │   │   ├── estado.js        → Guarda tu progreso (local + nube) y las lecciones fusionadas
 │   │   └── contenido.js     → Descarga las lecciones protegidas desde Supabase
 │   ├── Cómo se ve una lección
-│   │   ├── leccion-v10.js   → Motor NUEVO (formato v10, estudiable): temas rehechos
+│   │   ├── leccion-v10.js   → Motor de temas: formato v10 y v11 (cinco movimientos, taller, caso real, escalera de prompts)
 │   │   ├── leccion-v7.js    → Motor anterior (v7/v8): temas aún sin rehacer
 │   │   ├── modulo-v7.js     → Página de cada módulo/bloque
 │   │   ├── leccion.js       → Motor v5 (lo reutiliza el manual en PDF)
@@ -57,22 +57,22 @@ campus/
 │       ├── competencias.js  → 12 competencias y familias de puesto A-F
 │       └── habitos.js       → Catálogo de hábitos
 └── lecciones/               → 🔒 CONTENIDO PROTEGIDO (nunca se publica en abierto)
-    ├── m01/ → Bloque 1  · Cómo funciona la IA generativa
-    ├── m13/ → Bloque 2  · El vocabulario técnico mínimo (piloto v10: web.js)
+    ├── m01/ → Bloque 1  · Cómo funciona la IA, por dentro       (numeración v11)
+    ├── m13/ → Bloque 2  · El vocabulario técnico, desde cero (piloto v10: web.js)
     ├── m03/ → Bloque 3  · Claude a fondo
     ├── m02/ → Bloque 4  · Prompts y contexto
     ├── m05/ → Bloque 5  · Claude Code
-    ├── m11/ → Bloque 6  · Tecnología para consultores          (por rehacer)
-    ├── m04/ → Bloque 10 · Herramientas e integración           (por rehacer)
+    ├── m11/ → Bloque 9  · Tecnología para consultores          (por rehacer)
+    ├── m04/ → Bloque 11 · Herramientas, integración y apps     (por rehacer)
     ├── m06/ + m10/ → Bloque 12 · Agentes y orquestación          (en curso)
-    ├── m07/ → Bloque 13 · Evaluación y producción              (por rehacer)
-    ├── m09/ → Bloque 14 · Automatización y arquitectura        (por rehacer)
+    ├── m09/ → Bloque 13 · Automatizar procesos de empresa      (por rehacer)
+    ├── m07/ → Bloque 14 · Evaluación y producción              (por rehacer)
     ├── m08/ → Bloque 15 · Proyectos, gobierno y negocio        (por rehacer)
     ├── m12/ → Proyecto final · Tu caso insignia
     └── personal/cv-roles.js → Tu perfil real para la guía de CV (privado, solo admin)
 ```
 
-**Ojo con la numeración:** las carpetas `mNN` conservan su número antiguo y **no se renombran**, porque el progreso guardado depende de esos id. El número de bloque que ves en la web (1, 2, 3…) viene de `temario.js`.
+**Ojo con la numeración:** las carpetas `mNN` conservan su número antiguo y **no se renombran**, porque el progreso guardado depende de esos id. El número de bloque que ves en la web (1, 2, 3…) viene de `temario.js` (numeración v11 desde el 2026-12-13). Bloques v11 sin carpeta todavía: 6 Skills, plugins y MCP · 7 Taller de webs · 8 Ciberseguridad · 10 API y datos · 16 Vender · 17 Carrera.
 
 Dentro de cada `mNN/` se repiten tres archivos:
 - `guia.js`: apertura y cierre del módulo.
@@ -115,7 +115,8 @@ docs/
 | Archivo | Para qué sirve |
 |---|---|
 | `validar-tema.js` | Comprueba que un tema cumple el formato: `node herramientas/validar-tema.js <archivo>` |
-| `probar-temas.js` | Recorre cada tema v10 en un navegador de pruebas (lecciones, test, práctica y cierre) y avisa de errores: `node herramientas/probar-temas.js [id…]` |
+| `probar-temas.js` | Recorre cada tema v10 y v11 en un navegador de pruebas (lecciones, test, práctica y cierre) y avisa de errores: `node herramientas/probar-temas.js [id…]`. Con `--motor` añade el tema de prueba del motor |
+| `fixtures/tema-v11-prueba.js` | Tema de PRUEBA del motor v11 (no es contenido del máster): un ejemplo de cada pantalla nueva |
 | `construir_web.py` | Genera `dist/` para publicar en Cloudflare Pages (sin lecciones ni claves) |
 | `publicar_artifact.py` | Genera `publicar/academia.html`: la versión antigua para claude.ai |
 | `sincronizar.bat` | Sube y baja tu progreso con GitHub (lo usan los `.bat` de la raíz) |

@@ -22,7 +22,7 @@ window.VistaLeccion = (function () {
 
   // Cuerpo completo de la lección. imprimir = true → todo desplegado y sin controles
   function cuerpo(L, imprimir = false) {
-    if (L.formato === 10) return window.VistaLeccionV10.cuerpo(L, imprimir);
+    if (L.formato >= 10) return window.VistaLeccionV10.cuerpo(L, imprimir);
     if (L.sesiones) return window.VistaLeccionV7.cuerpo(L, imprimir);
     const id = L.id;
     const hechos = imprimir ? [] : progreso.practica(id);
@@ -176,7 +176,7 @@ window.VistaLeccion = (function () {
   }
 
   function render(L, raiz, etapa) {
-    if (L.formato === 10) return window.VistaLeccionV10.render(L, raiz, etapa);
+    if (L.formato >= 10) return window.VistaLeccionV10.render(L, raiz, etapa);
     if (L.sesiones) return window.VistaLeccionV7.render(L, raiz, etapa);
     const M = window.C.modulo(L.modulo);
     const opcional = window.C.esOpcional(L.id);

@@ -3,6 +3,10 @@
 // Pantallas: idea, animacion (esquema paso a paso), desglose (anatomía de un texto), captura (imagen real con marcas),
 // prompt (prompt profesional anotado), pregunta (piezas de js/interactivos.js) y profesional («Así lo hacen los profesionales»).
 // Progreso: estado.sesiones 'LID:etapa' (portada no cuenta), nota del test en estado.pruebas['tema-LID'].
+// Formato 11 (docs/plan-estudios-v11.md, 2026-12-13): el mismo motor, pero el tema va en cinco movimientos.
+//   Cada lección lleva mov: 'mirar' | 'dentro' | 'hazlo' | 'empresa'. Orden: portada → mirar/dentro/hazlo → test («Compruébalo»)
+//   → empresa → cierre («Para ir más allá»). Sin etapa «practica»: el taller va dentro de «Hazlo tú».
+//   Pantallas nuevas: taller (paso a paso con capas), caso (caso real con fuente) y prompt con niveles (escalera).
 window.VistaLeccionV10 = (function () {
   const { esc } = window.C;
   const I = () => window.Interactivos;
@@ -12,9 +16,19 @@ window.VistaLeccionV10 = (function () {
   const resultados = {};                                // test en curso: 'LID' → { clave: acierto }
 
   // ---------- Utilidades ----------
-  const etapas = (L) => [['portada', 'Portada', 3], ...L.lecciones.map((l, i) => [l.id, `Lección ${i + 1}`, l.minutos, l.titulo]),
-    ['test', 'Test', 15, 'Test del tema'], ['practica', 'Hazlo tú', (L.hazlo || {}).minutos || 15, 'Hazlo tú con Claude'], ['cierre', 'Profundizar', 5, 'Para profundizar']];
+  const MOV = { mirar: 'Míralo hecho', dentro: 'Por dentro', hazlo: 'Hazlo tú', empresa: 'Llévalo a tu empresa' };
+  const v11 = (L) => L.formato === 11;
+  function etapas(L) {
+    if (!v11(L)) return [['portada', 'Portada', 3], ...L.lecciones.map((l, i) => [l.id, `Lección ${i + 1}`, l.minutos, l.titulo]),
+      ['test', 'Test', 15, 'Test del tema'], ['practica', 'Hazlo tú', (L.hazlo || {}).minutos || 15, 'Hazlo tú con Claude'], ['cierre', 'Profundizar', 5, 'Para profundizar']];
+    const antes = L.lecciones.filter((l) => l.mov !== 'empresa'), despues = L.lecciones.filter((l) => l.mov === 'empresa');
+    const et = (l, i) => [l.id, MOV[l.mov] || `Parte ${i + 1}`, l.minutos, l.titulo];
+    return [['portada', 'Portada', 3], ...antes.map(et), ['test', 'Compruébalo', 15, 'Compruébalo: test del tema'],
+      ...despues.map((l, i) => et(l, antes.length + i)), ['cierre', 'Más allá', 5, 'Para ir más allá']];
+  }
   const hecha = (L, e) => E().sesionHecha(L.id, e);
+  // El tema cuenta como completado cuando todas sus lecciones están hechas y el test aprobado (en v11 hay lecciones después del test)
+  const completar = (L) => { if (hecha(L, 'test') && L.lecciones.every((l) => hecha(L, l.id)) && !E().hecha(L.id)) E().alternarLeccion(L.id, 0); };
   const clavePos = (L, e) => `v10:${L.id}:${e}`;
   const leerPos = (L, e) => { const k = clavePos(L, e); if (posGuardada[k] != null) return posGuardada[k]; try { return +(sessionStorage.getItem(k) || 0); } catch (x) { return 0; } };
   const fijarPos = (L, e, n) => { const k = clavePos(L, e); posGuardada[k] = n; try { sessionStorage.setItem(k, String(n)); } catch (x) {} };
@@ -24,8 +38,8 @@ window.VistaLeccionV10 = (function () {
   const insignia = (oficial) => `<span class="print-color inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${oficial ? 'bg-ok/15 text-ok' : 'bg-ojo/15 text-ojo'}">${oficial ? 'Fuente oficial' : 'No oficial'}</span>`;
   const DONDE = { chat: 'En el chat', agente: 'En un agente (Claude Code)', sistema: 'Instrucciones de sistema', ambos: 'Chat o agente' };
   const TINTES = ['bg-brillo/30', 'bg-ok/15', 'bg-oro', 'bg-accion/15', 'bg-ojo/15'];
-  // Numeración v9 visible (docs/plan-estudios-v9.md): nivel según el bloque del tema
-  const nivel = (b) => (window.BLOQUES || []).find((B) => B.id === String(b))?.nivel || (b <= 4 ? 'I' : b <= 10 ? 'II' : b <= 14 ? 'III' : 'IV');
+  // Numeración v11 visible (docs/plan-estudios-v11.md): nivel según el bloque del tema
+  const nivel = (b) => (window.BLOQUES || []).find((B) => B.id === String(b))?.nivel || (b <= 4 ? 'I' : b <= 11 ? 'II' : b <= 14 ? 'III' : 'IV');
   const ruta = (L) => { const b = +String(L.etiqueta || '').split('.')[0]; const M = window.C.modulo(L.modulo); return L.etiqueta ? `Nivel ${nivel(b)} · Bloque ${b} · ${M.titulo}` : `Módulo ${M.id} · ${M.titulo}`; };
 
   // ---------- Pantallas ----------
@@ -170,22 +184,31 @@ window.VistaLeccionV10 = (function () {
   }
 
   // Prompt profesional anotado: cada trozo se abre para ver por qué está y qué pasa sin él
-  const textoPrompt = (P) => P.piezas.map(([t]) => t).join('\n');
+  // Escalera (v11): con P.resultados = { b, p, e } (cada uno [título, texto]) el prompt se ve en tres niveles.
+  // Cada pieza puede llevar un 4.º campo: 'b' (solo principiante), 'e' (lo que añade un experto); sin él, es del nivel profesional.
+  // Profesional = piezas base; experto = base + 'e'; principiante = solo 'b'.
+  const NIVELES = [['b', 'Principiante'], ['p', 'Profesional'], ['e', 'Experto']];
+  const verPieza = (niv, n) => (n === 'b' ? niv === 'b' : n === 'p' ? !niv || niv === 'p' : niv !== 'b');
+  const textoPrompt = (P, n = 'e') => P.piezas.filter((p) => verPieza(p[3], n)).map(([t]) => t).join('\n');
   function prompt(P, k) {
-    return `${kicker('Prompt profesional, pieza a pieza')}${h2(P.titulo)}
-    <p class="mt-2 flex flex-wrap items-center gap-2 text-sm"><span class="rounded-full bg-acento px-3 py-1 font-semibold text-sobre">${DONDE[P.donde] || 'Prompt'}</span><span class="text-tenue">Pulsa cada trozo para ver por qué está ahí.</span></p>
+    const esc_ = !!P.resultados; let num = 0;
+    return `${kicker(esc_ ? 'El mismo encargo, del nivel principiante al experto' : 'Prompt profesional, pieza a pieza')}${h2(P.titulo)}
+    <p class="mt-2 flex flex-wrap items-center gap-2 text-sm"><span class="rounded-full bg-acento px-3 py-1 font-semibold text-sobre">${DONDE[P.donde] || 'Prompt'}</span><span class="text-tenue">${esc_ ? 'Cambia de nivel y mira qué piezas aparecen. Pulsa cada trozo para ver por qué está ahí.' : 'Pulsa cada trozo para ver por qué está ahí.'}</span></p>
     ${P.situacion ? `<p class="lectura mt-4 rounded-xl bg-suave px-5 py-4 text-[17px] leading-relaxed text-tinta"><span class="font-sans text-sm font-semibold text-navy">La situación ·</span> ${P.situacion}</p>` : ''}
+    ${esc_ ? `<div role="group" aria-label="Nivel del prompt" class="mt-5 grid grid-cols-3 gap-1 rounded-2xl border border-linea bg-suave p-1" data-niveles>${NIVELES.map(([n, t]) =>
+      `<button data-nivel="${n}" aria-pressed="${n === 'e'}" class="min-h-[44px] rounded-xl text-sm font-semibold text-tenue transition hover:text-navy aria-pressed:bg-white aria-pressed:text-navy aria-pressed:shadow">${t}</button>`).join('')}</div>
+      <div data-resultado class="mt-3 rounded-xl border border-linea bg-white px-5 py-4" aria-live="polite"><p class="font-semibold text-navy">${P.resultados.e[0]}</p><p class="mt-1 text-[15px] leading-relaxed text-tinta/85">${P.resultados.e[1]}</p></div>` : ''}
     <div class="mt-5 overflow-hidden rounded-2xl border border-linea bg-white" data-prompt="${k}">
-      ${P.piezas.map(([t, por, sin], i) => `<div class="border-b border-linea last:border-0">
+      ${P.piezas.map(([t, por, sin, niv], i) => `<div class="border-b border-linea last:border-0 ${esc_ && !verPieza(niv, 'e') ? 'hidden' : ''}" data-pieza-nivel="${niv || 'p'}">
         <button data-pieza-p="${i}" aria-expanded="false" class="group flex w-full gap-4 px-5 py-3.5 text-left hover:bg-suave/60">
-          <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brillo/30 text-xs font-semibold text-navy">${i + 1}</span>
+          <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full ${niv === 'e' ? 'bg-brillo text-sobre' : niv === 'b' ? 'bg-ojo/20 text-navy' : 'bg-brillo/30 text-navy'} text-xs font-semibold">${niv === 'b' ? '·' : ++num}</span>
           <span class="min-w-0 flex-1 whitespace-pre-wrap font-mono text-[13.5px] leading-relaxed text-tinta">${esc(t)}</span>
           <span class="shrink-0 text-tenue transition group-aria-expanded:rotate-90" aria-hidden="true">›</span></button>
         <div class="explica-p hidden space-y-2 bg-suave/60 px-5 pb-4 pl-[60px] text-[15px] leading-relaxed">
-          <p><span class="font-semibold text-ok">Por qué está:</span> ${por}</p>${sin ? `<p><span class="font-semibold text-ojo">Si lo quitas:</span> ${sin}</p>` : ''}</div></div>`).join('')}
+          <p><span class="font-semibold text-ok">${niv === 'b' ? 'Qué falta:' : 'Por qué está:'}</span> ${por}</p>${sin ? `<p><span class="font-semibold text-ojo">Si lo quitas:</span> ${sin}</p>` : ''}${niv === 'e' ? '<p class="text-[13px] font-semibold text-brillo">Lo añade un experto</p>' : ''}</div></div>`).join('')}
     </div>
     <div class="mt-3 flex flex-wrap gap-3"><button data-prompt-todo class="rounded-full border border-linea px-4 py-2 text-sm font-medium text-tinta hover:border-navy">Explicar todos los trozos</button>
-      <button data-copiar-prompt class="rounded-full border border-acento px-4 py-2 text-sm font-semibold text-acento hover:bg-acento hover:text-sobre">Copiar el prompt completo</button></div>
+      <button data-copiar-prompt class="rounded-full border border-acento px-4 py-2 text-sm font-semibold text-acento hover:bg-acento hover:text-sobre">${esc_ ? 'Copiar el prompt de este nivel' : 'Copiar el prompt completo'}</button></div>
     ${(P.descartado || []).length || (P.verifica || []).length ? `<div class="mt-6 grid gap-4 sm:grid-cols-2">
       ${(P.descartado || []).length ? `<div class="rounded-2xl border border-linea bg-white p-5"><p class="font-semibold text-navy">Lo que descarté</p><ul class="mt-2 space-y-2 text-[15px] leading-relaxed">${P.descartado.map(([a, b]) => `<li><span class="font-medium text-navy">${a}:</span> <span class="text-tinta/80">${b}</span></li>`).join('')}</ul></div>` : ''}
       ${(P.verifica || []).length ? `<div class="rounded-2xl border border-linea bg-white p-5"><p class="font-semibold text-navy">Cómo compruebo el resultado</p><ul class="mt-2 space-y-2 text-[15px] leading-relaxed">${P.verifica.map((v) => `<li class="flex gap-2"><span class="text-ok">✓</span><span>${v}</span></li>`).join('')}</ul></div>` : ''}</div>` : ''}`;
@@ -198,6 +221,45 @@ window.VistaLeccionV10 = (function () {
       <div class="mt-4 space-y-3">${parrafos(P.texto, 'lectura text-[18px] leading-relaxed text-tinta')}</div>
       ${(P.aprende || []).length ? `<div class="mt-5 rounded-xl bg-suave px-5 py-4"><p class="font-semibold text-navy">Qué te llevas</p><ul class="mt-2 space-y-1.5 text-[15px] leading-relaxed">${P.aprende.map((a) => `<li class="flex gap-2"><span class="text-accion">→</span><span>${a}</span></li>`).join('')}</ul></div>` : ''}
     </div>`;
+
+  // Paso de taller (v11): pasos que se marcan al hacerlos (se guardan como práctica), cada uno con dos capas que se abren:
+  // «Qué está pasando» (entender) y «Nivel experto» (hacerlo como un profesional). Debajo, «Si te sale esto, haz esto» y una rúbrica.
+  // Campos: titulo, intro, pasos [{ hacer, detalle, que, experto }], problemas [[síntoma, remedio]], rubrica [[criterio, insuficiente, competente, experto]]
+  const claveTaller = (k, i) => `taller-${String(k).split(':').slice(1).join('-')}-${i}`;
+  function taller(P, k) {
+    const id = L_ACTUAL ? L_ACTUAL.id : '';
+    return `${kicker('Hazlo tú · paso a paso')}${h2(P.titulo)}${P.intro ? `<div class="mt-3 space-y-3">${parrafos(P.intro, 'lectura text-[18px] leading-relaxed text-tinta')}</div>` : ''}
+    <ol class="mt-6 space-y-3" data-taller="${k}">${(P.pasos || []).map((S, i) => `<li class="rounded-2xl border border-linea bg-white p-4 transition has-[:checked]:border-ok/50">
+      <div class="flex items-start gap-3">
+        <label class="flex min-h-[44px] flex-1 cursor-pointer items-start gap-3"><input type="checkbox" data-taller-paso="${claveTaller(k, i)}" ${E().practicaHecha(id, claveTaller(k, i)) ? 'checked' : ''} class="mt-1 h-5 w-5 shrink-0 accent-[rgb(var(--ok))]">
+          <span><span class="block font-semibold leading-snug text-navy">${S.hacer}</span>${S.detalle ? `<span class="mt-1 block text-[15px] leading-relaxed text-tinta/80">${S.detalle}</span>` : ''}</span></label>
+        ${S.que || S.experto ? '<button data-capas aria-expanded="false" class="min-h-[44px] shrink-0 rounded-full border border-linea px-3.5 text-[13px] font-semibold text-tenue transition hover:border-navy hover:text-navy aria-expanded:border-brillo aria-expanded:text-brillo">Ver por qué</button>' : ''}
+      </div>
+      ${S.que || S.experto ? `<div class="capas mt-3 hidden gap-3 sm:grid-cols-2">
+        ${S.que ? `<div class="rounded-xl bg-suave px-4 py-3 text-[15px] leading-relaxed"><p class="font-semibold text-navy">Qué está pasando</p><p class="mt-1 text-tinta">${S.que}</p></div>` : ''}
+        ${S.experto ? `<div class="rounded-xl border border-brillo/40 bg-brillo/10 px-4 py-3 text-[15px] leading-relaxed"><p class="font-semibold text-brillo">Nivel experto</p><p class="mt-1 text-tinta">${S.experto}</p></div>` : ''}</div>` : ''}
+    </li>`).join('')}</ol>
+    ${(P.problemas || []).length ? `<div class="mt-7"><p class="font-semibold text-navy">Si te sale esto, haz esto</p><div class="mt-3 space-y-2">${P.problemas.map(([s, r]) =>
+      `<div class="grid gap-1.5 rounded-xl border border-linea bg-white px-4 py-3 text-[15px] leading-relaxed sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:gap-4"><p class="font-medium text-ojo">${s}</p><p class="text-tinta">${r}</p></div>`).join('')}</div></div>` : ''}
+    ${(P.rubrica || []).length ? `<div class="mt-7"><p class="font-semibold text-navy">Puntúa tu resultado como lo haría un cliente</p><div class="mt-3 overflow-x-auto rounded-2xl border border-linea bg-white"><table class="w-full text-left text-[14.5px]"><thead class="bg-suave text-navy"><tr><th class="px-4 py-3">Criterio</th><th class="px-4 py-3">Insuficiente</th><th class="px-4 py-3">Competente</th><th class="px-4 py-3">Experto</th></tr></thead>
+      <tbody>${P.rubrica.map((f) => `<tr class="border-t border-linea">${f.map((c, j) => `<td class="px-4 py-3 align-top leading-relaxed ${j ? 'text-tinta/85' : 'font-medium text-navy'}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="mt-2 text-sm text-tenue">Tu nivel es el de tu criterio más bajo: un cliente juzga por lo más flojo.</p></div>` : ''}`;
+  }
+
+  // Caso real (v11): una web, un repositorio, un vídeo o una empresa reales para aprender mirando, con su fuente.
+  // Campos: titulo, clase ('web' | 'repositorio' | 'video' | 'empresa'), fuente { nombre, url, oficial }, contexto, mira [], aprende [], pruebalo
+  const CLASE = { web: 'Web real', repositorio: 'Repositorio abierto', video: 'Vídeo', empresa: 'Caso de empresa' };
+  const caso = (P) => { const F = P.fuente || {};
+    return `${kicker('Caso real · aprende mirando')}${h2(P.titulo)}
+    <div class="mt-5 rounded-2xl border border-linea bg-white p-6">
+      <div class="flex flex-wrap items-center gap-2">${insignia(F.oficial)}<span class="rounded-full border border-linea px-2.5 py-0.5 text-xs font-semibold text-tinta">${CLASE[P.clase] || 'Caso real'}</span>
+        ${F.url ? `<a href="${F.url}" target="_blank" rel="noopener" class="text-sm font-medium text-accion hover:underline">${F.nombre || F.url} ↗</a>` : ''}</div>
+      ${P.contexto ? `<div class="mt-4 space-y-3">${parrafos(P.contexto, 'lectura text-[18px] leading-relaxed text-tinta')}</div>` : ''}
+      ${(P.mira || []).length ? `<div class="mt-5"><p class="font-semibold text-navy">Qué mirar</p><ol class="mt-2 space-y-2">${P.mira.map((m, i) =>
+        `<li class="flex gap-3 text-[15px] leading-relaxed"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-suave text-xs font-semibold text-navy">${i + 1}</span><span>${m}</span></li>`).join('')}</ol></div>` : ''}
+      ${(P.aprende || []).length ? `<div class="mt-5 rounded-xl bg-suave px-5 py-4"><p class="font-semibold text-navy">Qué te llevas</p><ul class="mt-2 space-y-1.5 text-[15px] leading-relaxed">${P.aprende.map((a) => `<li class="flex gap-2"><span class="text-accion">›</span><span>${a}</span></li>`).join('')}</ul></div>` : ''}
+      ${P.pruebalo ? `<p class="mt-5 rounded-xl border border-brillo/40 bg-brillo/10 px-5 py-4 text-[15px] leading-relaxed text-tinta"><span class="font-semibold text-brillo">Pruébalo:</span> ${P.pruebalo}</p>` : ''}
+    </div>`; };
 
   // Vídeo de YouTube en su recuadro (2026-12-11): reproductor incrustado sin cookies, «por qué este vídeo» debajo
   // y, al lado, la lista de vídeos del tema (este + los de «Para profundizar»); pulsar uno lo cambia en el mismo reproductor.
@@ -236,6 +298,8 @@ window.VistaLeccionV10 = (function () {
     if (P.tipo === 'captura') return captura(P, k);
     if (P.tipo === 'prompt') return prompt(P, k);
     if (P.tipo === 'profesional') return profesional(P);
+    if (P.tipo === 'taller') return taller(P, k);
+    if (P.tipo === 'caso') return caso(P);
     if (P.tipo === 'pregunta') return `${kicker('Compruébalo · responde para seguir')}<div class="mt-3">${I().pintar(P.pieza, k)}</div>`;
     return '';
   }
@@ -248,7 +312,9 @@ window.VistaLeccionV10 = (function () {
       ${revisar ? '<p class="mb-6 rounded-xl border border-ojo/40 bg-ojo/10 px-5 py-3 text-[15px] text-tinta"><span class="font-semibold">Por revisar.</span> Completaste la versión anterior de este tema. Lo hemos rehecho: tu historial se guarda, pero vuelve a tu plan hasta que superes el test nuevo.</p>' : ''}
       <h1 class="text-[44px] font-semibold leading-[1.08] text-navy sm:text-[52px]">${L.titulo}</h1>
       <p class="lectura mt-4 max-w-[680px] text-[21px] leading-relaxed text-tinta/80">${L.subtitulo || ''}</p>
-      <ul class="mt-6 flex flex-wrap gap-2 text-sm">${[`${L.lecciones.length} lecciones`, `unos ${L.minutos} min`, `Test de ${(L.test || []).length} preguntas · aprobado ${APROBADO} %`, 'Práctica con Claude', 'Recursos para profundizar'].map((t) => `<li class="rounded-full border border-linea bg-white px-3.5 py-1.5 text-tinta">${t}</li>`).join('')}</ul>
+      <ul class="mt-6 flex flex-wrap gap-2 text-sm">${(v11(L)
+        ? ['5 movimientos: míralo, entiéndelo, hazlo, compruébalo y llévalo a tu empresa', `unos ${L.minutos} min`, `Test de ${(L.test || []).length} preguntas · aprobado ${APROBADO} %`, 'Taller práctico con capa experta']
+        : [`${L.lecciones.length} lecciones`, `unos ${L.minutos} min`, `Test de ${(L.test || []).length} preguntas · aprobado ${APROBADO} %`, 'Práctica con Claude', 'Recursos para profundizar']).map((t) => `<li class="rounded-full border border-linea bg-white px-3.5 py-1.5 text-tinta">${t}</li>`).join('')}</ul>
       <div class="mt-9 grid gap-5 lg:grid-cols-5">
         <div class="rounded-2xl border border-linea bg-white p-6 lg:col-span-3"><p class="font-semibold text-navy">Al terminar podrás</p>
           <ul class="mt-3 space-y-2.5">${(Po.podras || []).map((t, i) => `<li class="v10-entra flex gap-3 text-[16px] leading-relaxed" style="animation-delay:${0.2 + i * 0.1}s"><span class="mt-0.5 text-accion">›</span><span>${t}</span></li>`).join('')}</ul></div>
@@ -296,7 +362,8 @@ window.VistaLeccionV10 = (function () {
           <h2 class="mt-1 text-3xl font-semibold text-navy">${ok ? 'Lo sabes explicar y aplicar' : 'Repasa y vuelve a intentarlo'}</h2>
           <p class="lectura mt-3 text-[18px] leading-relaxed text-tinta">${ok ? 'El glosario y las preguntas de repaso de este tema pasan a tus Tarjetas, que vuelven a los 2, 7 y 21 días para que no se olviden.' : 'Revisa las lecciones donde fallaste (las respuestas explican cada opción) y repite el test cuando quieras: las preguntas son las mismas, lo que cuenta es entender el porqué.'}</p>
           <div class="mt-5 flex flex-wrap gap-3"><button data-repetir-test class="rounded-full border border-linea px-5 py-2.5 text-sm font-medium text-tinta hover:border-navy">↺ Repetir el test</button>
-            ${ok ? `<a href="#/leccion/${L.id}/practica" class="btn-pri rounded-full px-5 py-2.5 text-sm font-semibold">Siguiente: Hazlo tú con Claude →</a>` : ''}</div>
+            ${ok ? (() => { const Es = etapas(L), sig = Es[Es.findIndex(([e]) => e === 'test') + 1];
+              return `<a href="#/leccion/${L.id}/${sig[0]}" data-tras-test class="btn-pri rounded-full px-5 py-2.5 text-sm font-semibold">Siguiente: ${sig[3] || sig[1]} →</a>`; })() : ''}</div>
         </div>
       </div>
     </section>`;
@@ -317,7 +384,7 @@ window.VistaLeccionV10 = (function () {
 
   function cierre(L) {
     return `<section class="v10-entra space-y-8">
-      <div><p class="text-sm font-semibold text-accion">Para profundizar</p><h2 class="mt-1 text-3xl font-semibold text-navy">Documentación seleccionada</h2>
+      <div><p class="text-sm font-semibold text-accion">${v11(L) ? 'Para ir más allá' : 'Para profundizar'}</p><h2 class="mt-1 text-3xl font-semibold text-navy">${v11(L) ? 'Casos y documentación para seguir aprendiendo' : 'Documentación seleccionada'}</h2>
         <div class="mt-5 grid gap-4 sm:grid-cols-2">${(L.profundizar || []).map((R) => `<a href="${R.url || urlYT(R)}" target="_blank" rel="noopener" class="eleva block rounded-2xl border border-linea bg-white p-5 hover:border-navy">
           <div class="flex items-center justify-between gap-2">${insignia(R.oficial)}<span class="text-xs text-tenue">${R.minutos ? R.minutos + ' min' : ''}</span></div>
           ${R.youtube ? `<img src="https://i.ytimg.com/vi/${R.youtube}/mqdefault.jpg" alt="" loading="lazy" class="mt-3 aspect-video w-full rounded-lg object-cover">` : ''}<p class="mt-3 font-semibold text-navy">${R.youtube ? '▶ ' : ''}${R.titulo} <span aria-hidden="true">↗</span></p><p class="mt-1.5 text-[14.5px] leading-relaxed text-tinta/80"><span class="font-medium">Qué buscar:</span> ${R.busca || ''}</p></a>`).join('')}</div></div>
@@ -402,13 +469,13 @@ window.VistaLeccionV10 = (function () {
 
     if (seguir) seguir.onclick = () => {
       if (esLeccion && !ultima) { fijarPos(L, actual, pos + 1); return repintar(); }
-      if (esLeccion && ultima) { E().marcarSesion(L.id, actual, lc.minutos); fijarPos(L, actual, 0); return ir(sig[0]); }
+      if (esLeccion && ultima) { E().marcarSesion(L.id, actual, lc.minutos); fijarPos(L, actual, 0); completar(L); return ir(sig[0]); }
       if (actual === 'test') {
         fijarPos(L, 'test', pos + 1);
         if (pos + 1 >= L.test.length) {
           const res = resultados[L.id] || {}; const ac = L.test.filter((_, i) => res[`${L.id}:test:${i}`]).length; const pct = Math.round((ac / L.test.length) * 100);
           E().guardarPrueba(`tema-${L.id}`, pct);
-          if (pct >= APROBADO) { E().marcarSesion(L.id, 'test', 15); if (L.lecciones.every((l) => hecha(L, l.id)) && !E().hecha(L.id)) E().alternarLeccion(L.id, 0); }
+          if (pct >= APROBADO) { E().marcarSesion(L.id, 'test', 15); completar(L); }
         }
         return repintar();
       }
@@ -450,12 +517,30 @@ window.VistaLeccionV10 = (function () {
       const abrir = (btn, si) => { btn.setAttribute('aria-expanded', si); btn.nextElementSibling.classList.toggle('hidden', !si); if (si) btn.nextElementSibling.classList.add('v10-entra'); };
       pr.querySelectorAll('[data-pieza-p]').forEach((b) => (b.onclick = () => abrir(b, b.getAttribute('aria-expanded') !== 'true')));
       raiz.querySelector('[data-prompt-todo]').onclick = () => pr.querySelectorAll('[data-pieza-p]').forEach((b) => abrir(b, true));
-      raiz.querySelector('[data-copiar-prompt]').onclick = (ev) => { navigator.clipboard?.writeText(textoPrompt(P)); ev.target.textContent = 'Copiado ✓'; };
+      // Escalera: cambiar de nivel muestra sus piezas y su resultado; copiar copia el nivel que se ve
+      let nivelVisto = 'e';
+      raiz.querySelectorAll('[data-nivel]').forEach((b) => (b.onclick = () => {
+        nivelVisto = b.dataset.nivel;
+        raiz.querySelectorAll('[data-nivel]').forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+        pr.querySelectorAll('[data-pieza-nivel]').forEach((d) => d.classList.toggle('hidden', !verPieza(d.dataset.piezaNivel === 'p' ? '' : d.dataset.piezaNivel, nivelVisto)));
+        const [t, d] = P.resultados[nivelVisto]; const r = raiz.querySelector('[data-resultado]');
+        r.innerHTML = `<p class="v10-entra font-semibold text-navy">${t}</p><p class="v10-entra mt-1 text-[15px] leading-relaxed text-tinta/85">${d}</p>`;
+        raiz.querySelector('[data-copiar-prompt]').textContent = 'Copiar el prompt de este nivel';
+      }));
+      raiz.querySelector('[data-copiar-prompt]').onclick = (ev) => { navigator.clipboard?.writeText(textoPrompt(P, P.resultados ? nivelVisto : 'e')).catch(() => {}); ev.target.textContent = 'Copiado ✓'; };
     }
+    // Taller: cada paso marcado se guarda como práctica; «Ver por qué» abre sus dos capas
+    raiz.querySelectorAll('[data-taller-paso]').forEach((c) => (c.onchange = () => E().marcarPractica(L.id, c.dataset.tallerPaso, c.checked, 0)));
+    raiz.querySelectorAll('[data-capas]').forEach((b) => (b.onclick = () => {
+      const abrir = b.getAttribute('aria-expanded') !== 'true'; const capas = b.closest('li').querySelector('.capas');
+      b.setAttribute('aria-expanded', abrir); b.textContent = abrir ? 'Ocultar' : 'Ver por qué';
+      capas.classList.toggle('hidden', !abrir); capas.classList.toggle('grid', abrir); if (abrir) capas.classList.add('v10-entra');
+    }));
   }
 
   // ---------- Versión para imprimir (manual): todas las pantallas seguidas ----------
   function cuerpo(L) {
+    L_ACTUAL = L;
     return `<h1 class="text-4xl font-semibold text-navy">${L.titulo}</h1>${portada(L)}
       ${L.lecciones.map((lc) => `<h2 class="mt-10 text-2xl font-semibold text-navy">${lc.titulo}</h2>${lc.pantallas.map((P, i) => `<div class="sin-corte mt-6">${P.tipo === 'pregunta' ? I().pintar(P.pieza, `imp:${L.id}:${lc.id}:${i}`, true) : pantallaHtml(P, `imp:${L.id}:${lc.id}:${i}`)}</div>`).join('')}`).join('')}
       ${cierre(L)}`;
@@ -464,7 +549,7 @@ window.VistaLeccionV10 = (function () {
   // «Lo esencial» de un tema v10 (panel, Biblioteca, pack .md): se deriva de sus datos, no se copia.
   // Resumen = «Al terminar podrás»; plantillas = sus prompts profesionales (el primero, principal) y el de «Hazlo tú».
   function normalizar() {
-    Object.values(window.LECCIONES_V5 || {}).filter((L) => L.formato === 10 && !L.esencial).forEach((L) => {
+    Object.values(window.LECCIONES_V5 || {}).filter((L) => L.formato >= 10 && !L.esencial).forEach((L) => {
       const prompts = L.lecciones.flatMap((lc) => lc.pantallas.filter((P) => P.tipo === 'prompt'));
       const plantillas = prompts.map((P, i) => ({ tipo: 'Plantilla', donde: P.donde, nombre: P.titulo, uso: P.situacion || '', texto: textoPrompt(P), secundaria: i > 0 }));
       if (L.hazlo && L.hazlo.prompt) plantillas.push({ tipo: 'Plantilla', donde: L.hazlo.donde || 'chat', nombre: L.hazlo.titulo, uso: 'Práctica del tema', texto: L.hazlo.prompt, secundaria: true });

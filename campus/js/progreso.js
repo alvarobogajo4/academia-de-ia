@@ -99,7 +99,7 @@ window.VistaProgreso = (function () {
     const objs = E().objetivos().filter((o) => o.tipo === 'dia' && o.fecha === s);
     const ref = (a) => {
       if (a.tipo === 'leccion') { const L = window.LECCIONES_V5[a.ref]; return L ? `${L.modulo}.${L.orden} ${L.titulo}` : a.ref; }
-      if (a.tipo === 'practica') { const [id, i] = a.ref.split(':'); const L = window.LECCIONES_V5[id]; return L ? `${L.modulo}.${L.orden} · ${L.practica[+i]?.[0] || ''}` : a.ref; }
+      if (a.tipo === 'practica') { const [id, i] = a.ref.split(':'); const L = window.LECCIONES_V5[id]; return L ? `${L.etiqueta ? 'Tema ' + L.etiqueta : L.modulo + '.' + L.orden} · ${(L.practica || [])[+i]?.[0] || L.titulo}` : a.ref; }   // v10/v11 no tienen L.practica
       if (a.tipo === 'prueba') return window.C.nombreModulo(a.ref);
       if (a.tipo === 'sesion') { const [id, et] = a.ref.split(':'); const L = window.LECCIONES_V5[id]; const S = L?.sesiones?.find((x) => x.id === et); return L ? `${L.modulo}.${L.orden} · ${S ? S.titulo : et}` : a.ref; }
       return a.ref;

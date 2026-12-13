@@ -153,28 +153,28 @@ window.TEMARIO = [
     archivos: ['m13/guia.js', 'm13/capturas.js', 'm13/web.js', 'm13/formatos.js', 'm13/api.js', 'm13/sdk.js', 'm13/git.js', 'm13/donde-se-ejecuta.js', 'm13/anatomia-proyecto.js', 'm13/prueba.js'] },
 ];
 
-// Bloques del máster (v7.1): agrupan los módulos en el orden de estudio de la ruta (RUTA en js/plan.js).
-// Los pinta la barra lateral, el panel «Temario» y la portada. Los id de módulo no cambian.
-// Numeración v9 visible (docs/plan-estudios-v9.md): niveles → bloques → módulos.
-// id del bloque = número v9 (o 'PF', proyecto final). rehacer: el módulo aún no sigue el índice v9 y conserva su numeración antigua.
-// Los id de módulo y de lección no cambian: el progreso se guarda por id.
+// Bloques del máster: agrupan los módulos en el orden de estudio. Los pinta la barra lateral, el panel «Temario» y la portada.
+// Numeración v11 visible (docs/plan-estudios-v11.md, aprobada el 2026-12-13): de abajo arriba, entender → construir → automatizar → dirigir.
+// id del bloque = número v11 (o 'PF', proyecto final). rehacer: el módulo aún no sigue el índice v11.
+// Los id de módulo y de lección NO cambian: el progreso se guarda por id. Los bloques v11 sin módulo todavía
+// (6 Skills, plugins y MCP · 7 Taller de webs · 8 Ciberseguridad · 10 API y datos · 16 Vender · 17 Carrera) se añaden al crear su primer tema.
 window.NIVELES = [
-  { id: 'I', titulo: 'Usar Claude como un experto' },
+  { id: 'I', titulo: 'Entender y usar la IA' },
   { id: 'II', titulo: 'Construir con Claude' },
-  { id: 'III', titulo: 'Diseñar sistemas con IA' },
+  { id: 'III', titulo: 'Automatizar y orquestar' },
   { id: 'IV', titulo: 'Dirigir y liderar' },
 ];
 window.BLOQUES = [
-  { id: '1', nivel: 'I', titulo: 'Cómo funciona la IA generativa', lema: 'Cómo funciona por dentro para saber cuándo fiarte', modulos: ['01'] },
-  { id: '2', nivel: 'I', titulo: 'El vocabulario técnico mínimo', lema: 'Lo que el resto del máster da por sabido, desde cero', modulos: ['13'] },
+  { id: '1', nivel: 'I', titulo: 'Cómo funciona la IA, por dentro', lema: 'Cómo funciona por dentro para saber cuándo fiarte', modulos: ['01'] },
+  { id: '2', nivel: 'I', titulo: 'El vocabulario técnico, desde cero', lema: 'Lo que el resto del máster da por sabido, desde cero', modulos: ['13'] },
   { id: '3', nivel: 'I', titulo: 'Claude a fondo', lema: 'Cada pieza de Claude y cuándo usarla', modulos: ['03'] },
   { id: '4', nivel: 'I', titulo: 'Prompts y contexto', lema: 'Pedir bien a la primera y corregir con precisión', modulos: ['02'] },
   { id: '5', nivel: 'II', titulo: 'Claude Code', lema: 'De instalarlo a sostener un proyecto grande', modulos: ['05'] },
-  { id: '6', nivel: 'II', titulo: 'Tecnología para consultores', lema: 'Entender lo que encargas', modulos: ['11'], rehacer: true },
-  { id: '10', nivel: 'II', titulo: 'Herramientas e integración', lema: 'Claude conectado a tus datos y herramientas', modulos: ['04'], rehacer: true },
+  { id: '9', nivel: 'II', titulo: 'Tecnología para consultores', lema: 'Entender todo lo que hay detrás de lo que encargas', modulos: ['11'], rehacer: true },
+  { id: '11', nivel: 'II', titulo: 'Herramientas, integración y apps de IA', lema: 'Claude conectado a tus datos y herramientas', modulos: ['04'], rehacer: true },
   { id: '12', nivel: 'III', titulo: 'Agentes y orquestación', lema: 'Delegar con control', modulos: ['06', '10'], rehacer: true },
-  { id: '13', nivel: 'III', titulo: 'Evaluación y producción', lema: 'Medir, vigilar y mantener', modulos: ['07'], rehacer: true },
-  { id: '14', nivel: 'III', titulo: 'Automatización y arquitectura de soluciones', lema: 'Procesos de extremo a extremo en la empresa', modulos: ['09'], rehacer: true },
+  { id: '13', nivel: 'III', titulo: 'Automatizar procesos de empresa', lema: 'Procesos de extremo a extremo en la empresa', modulos: ['09'], rehacer: true },
+  { id: '14', nivel: 'III', titulo: 'Evaluación y producción', lema: 'Medir, vigilar y mantener', modulos: ['07'], rehacer: true },
   { id: '15', nivel: 'IV', titulo: 'Proyectos, gobierno y negocio', lema: 'Cartera, regulación, adopción y carrera', modulos: ['08'], rehacer: true },
   { id: 'PF', nivel: 'IV', titulo: 'Proyecto final', lema: 'Tu caso insignia de principio a fin', modulos: ['12'] },
 ];
