@@ -5,7 +5,7 @@
 window.VistaDiagnostico = (function () {
   const { esc } = window.C;
   const E = () => window.Estado;
-  const RUTA = ['01', '13', '02', '03', '05', '04', '06', '10', '11', '09', '07', '08', '12'];   // mismo orden que Mi plan
+  const RUTA = ['01', '13', '02', '03', '05', '14', '04', '06', '10', '11', '09', '07', '08', '12'];   // mismo orden que Mi plan
   let familia = null; let respuestas = {}; let corregido = false;
 
   const nombre = (f) => window.FAMILIAS_ROL[f] || f;

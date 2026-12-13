@@ -143,6 +143,73 @@ window.VistaLeccionV10 = (function () {
     fig.querySelector('[data-ofi-rep]').classList.toggle('hidden', !ultimo);
   }
 
+  // Consola (v11, 2026-12-13): la sala de control de un agente. Con cada paso avanzan a la vez el bucle (nodos), lo que verías
+  // en la terminal, los archivos de la carpeta y la memoria usada (contexto); debajo, «Qué está pasando» y «Nivel experto».
+  // Campos: titulo, intro?, barra (texto de la barra), limite (fichas del contexto, p. ej. 200000), nodos ['nombre'],
+  //   pasos [{ nodo, lineas: [[clase, texto]], fichas, archivos?: [[nombre, 'nuevo'|'cambiado'|'']], vuelta?, que, experto }]
+  //   clase de línea: 'tu' (lo que escribes), 'herr' (herramienta), 'ok', 'aviso', 'gris'. archivos sustituye la lista desde ese paso.
+  const LINEA = { tu: 'text-tinta before:content-[\'>_\'] before:text-brillo', herr: 'text-accion before:content-[\'●_\']', ok: 'text-ok', aviso: 'text-ojo', gris: 'text-tenue' };
+  const miles = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  function consola(P, k) {
+    if (String(k).startsWith('imp:')) return `${kicker('La sala de control')}${h2(P.titulo)}<ol class="mt-4 space-y-3 text-[16px] leading-relaxed">${P.pasos.map((S, j) =>
+      `<li><strong>${j + 1}. ${P.nodos[S.nodo]}.</strong> ${S.que}<br><span class="text-tenue">Nivel experto: ${S.experto}</span></li>`).join('')}</ol>`;
+    return `${kicker('Míralo por dentro · la sala de control')}${h2(P.titulo)}${P.intro ? `<div class="mt-3 space-y-3">${parrafos(P.intro, 'lectura text-[18px] leading-relaxed text-tinta')}</div>` : ''}
+    <figure class="mt-6 overflow-hidden rounded-2xl border border-linea bg-white shadow-[0_30px_70px_-45px_rgba(0,0,0,.6)]" data-consola="${k}" data-paso="-1">
+      <div class="flex flex-wrap items-center gap-3 bg-suave px-5 py-3 text-[14px] text-tinta"><span class="flex gap-1.5" aria-hidden="true"><i class="h-2.5 w-2.5 rounded-full bg-linea"></i><i class="h-2.5 w-2.5 rounded-full bg-linea"></i><i class="h-2.5 w-2.5 rounded-full bg-linea"></i></span>
+        <span class="font-medium">${P.barra || 'Terminal'}</span><span class="ml-auto text-[12px] text-tenue">Recreación simplificada</span></div>
+      <div class="grid gap-6 p-5 sm:grid-cols-[170px_minmax(0,1fr)]">
+        <div><p class="mb-3 text-[12px] font-semibold text-tenue">El bucle del agente</p>
+          <ol class="relative space-y-3" aria-label="Pasos del bucle">${P.nodos.map((n, i) => `<li data-con-nodo="${i}" class="flex items-center gap-3 text-[14px] text-tenue transition">
+            <span class="punto grid h-7 w-7 shrink-0 place-items-center rounded-full border border-linea text-[12px] font-semibold transition">${i + 1}</span><span>${n}</span></li>`).join('')}</ol>
+          <p class="vueltas mt-4 text-[12px] text-tenue">Vueltas del bucle: 0</p></div>
+        <div class="min-w-0"><p class="mb-3 text-[12px] font-semibold text-tenue">Lo que verías en la terminal</p>
+          <div class="terminal h-[260px] overflow-auto rounded-xl border border-linea bg-fondo p-4 font-mono text-[13px] leading-[1.7]" aria-live="polite"><p class="text-tenue">Pulsa «Siguiente paso» para empezar.</p></div></div>
+        <div class="grid content-start gap-6 border-t border-linea pt-5 sm:col-span-2 sm:grid-cols-2">
+          <div><p class="mb-3 text-[12px] font-semibold text-tenue">Archivos</p><ul class="archivos space-y-1.5 font-mono text-[13px] text-tinta"><li>${esc(P.carpeta || 'mi-carpeta/')}</li><li class="pl-4 text-tenue">(vacía)</li></ul></div>
+          <div><p class="text-[12px] font-semibold text-tenue">Memoria de trabajo usada</p><p class="mt-1"><span class="fichas font-mono text-[20px] text-navy">0</span> <span class="text-[12px] text-tenue">de ${miles(P.limite || 200000)} fichas</span></p>
+            <div class="mt-2 h-2 overflow-hidden rounded-full bg-linea" role="progressbar" aria-label="Contexto usado" aria-valuemin="0" aria-valuemax="${P.limite || 200000}" aria-valuenow="0"><span class="barra block h-full w-0 rounded-full bg-brillo transition-all duration-700"></span></div>
+            <p class="mt-2 text-[12px] leading-snug text-tenue">Cifras orientativas, no una medida real.</p></div>
+        </div>
+      </div>
+      <div class="grid gap-3 border-t border-linea p-5 sm:grid-cols-2" aria-live="polite">
+        <div class="rounded-xl bg-suave px-4 py-3 text-[15px] leading-relaxed"><p class="font-semibold text-navy">Qué está pasando</p><p class="que mt-1 text-tinta">${P.inicio || 'Avanza paso a paso y mira las cuatro cosas que cambian a la vez.'}</p></div>
+        <div class="rounded-xl border border-brillo/40 bg-brillo/10 px-4 py-3 text-[15px] leading-relaxed"><p class="font-semibold text-brillo">Nivel experto</p><p class="experto mt-1 text-tinta">Cada paso tiene un truco que usa la gente con experiencia. Aparecerá aquí.</p></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 px-5 pb-5"><button data-con-sig class="btn-pri min-h-[44px] rounded-full px-5 py-2.5 text-sm font-semibold">Siguiente paso →</button>
+        <button data-con-rep class="hidden min-h-[44px] rounded-full border border-linea px-5 py-2.5 text-sm font-medium text-tinta hover:border-navy">↺ Ver otra vez</button>
+        <span class="cuenta ml-auto text-sm text-tenue">Paso 0 de ${P.pasos.length}</span></div>
+    </figure>`;
+  }
+  function pasoConsola(fig, P, j) {
+    fig.dataset.paso = j;
+    const term = fig.querySelector('.terminal'), total = P.limite || 200000;
+    fig.querySelectorAll('[data-con-nodo]').forEach((li) => li.classList.remove('text-navy', 'font-semibold', 'text-tinta'));
+    fig.querySelectorAll('[data-con-nodo] .punto').forEach((p) => p.classList.remove('bg-brillo', 'border-brillo', 'text-sobre', 'border-ok', 'text-ok', 'v10-late'));
+    const S = j >= 0 ? P.pasos[j] : null;
+    // Nodos: los pasos anteriores quedan en verde, el actual en ámbar
+    P.pasos.slice(0, Math.max(j, 0)).forEach((A) => { const p = fig.querySelector(`[data-con-nodo="${A.nodo}"] .punto`); p.classList.add('border-ok', 'text-ok'); fig.querySelector(`[data-con-nodo="${A.nodo}"]`).classList.add('text-tinta'); });
+    if (S) { const li = fig.querySelector(`[data-con-nodo="${S.nodo}"]`); li.classList.add('text-navy', 'font-semibold'); li.querySelector('.punto').classList.remove('border-ok', 'text-ok'); li.querySelector('.punto').classList.add('bg-brillo', 'border-brillo', 'text-sobre', 'v10-late'); }
+    // Terminal: las líneas se acumulan hasta el paso actual
+    term.innerHTML = S ? P.pasos.slice(0, j + 1).flatMap((A, a) => A.lineas.map(([c, t]) => `<p class="${a === j ? 'v10-entra ' : ''}whitespace-pre-wrap break-words ${LINEA[c] || ''}">${esc(t)}</p>`)).join('') : '<p class="text-tenue">Pulsa «Siguiente paso» para empezar.</p>';
+    term.scrollTop = term.scrollHeight;
+    // Archivos: la última lista dada hasta este paso
+    const lista = S ? (P.pasos.slice(0, j + 1).filter((A) => A.archivos).pop() || {}).archivos : null;
+    fig.querySelector('.archivos').innerHTML = `<li>${esc(P.carpeta || 'mi-carpeta/')}</li>` + (lista && lista.length ? lista.map(([n, e]) => `<li class="flex flex-wrap items-center gap-2 pl-4 ${e === 'nuevo' ? 'text-ok' : e === 'cambiado' ? 'text-brillo' : ''}">${esc(n)}${e ? `<span class="rounded border border-current px-1 text-[11px]">${e}</span>` : ''}</li>`).join('') : '<li class="pl-4 text-tenue">(vacía)</li>');
+    // Memoria usada, a escala real
+    const f = S ? S.fichas : 0;
+    fig.querySelector('.fichas').textContent = miles(f);
+    fig.querySelector('.barra').style.width = Math.min(100, (f / total) * 100) + '%';
+    fig.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', f);
+    const vueltas = S ? 1 + P.pasos.slice(0, j + 1).filter((A) => A.vuelta).length : 0;
+    const v = fig.querySelector('.vueltas'); v.textContent = `Vueltas del bucle: ${vueltas}`; v.classList.toggle('text-ojo', vueltas > 1);
+    fig.querySelector('.que').textContent = S ? S.que : (P.inicio || 'Avanza paso a paso y mira las cuatro cosas que cambian a la vez.');
+    fig.querySelector('.experto').textContent = S ? S.experto : 'Cada paso tiene un truco que usa la gente con experiencia. Aparecerá aquí.';
+    fig.querySelector('.cuenta').textContent = `Paso ${j + 1} de ${P.pasos.length}`;
+    const ultimo = j === P.pasos.length - 1;
+    fig.querySelector('[data-con-sig]').classList.toggle('hidden', ultimo);
+    fig.querySelector('[data-con-rep]').classList.toggle('hidden', !ultimo);
+  }
+
   // Anatomía de un texto (URL, código, JSON…): cada trozo se ilumina y se explica
   function desglose(P, k) {
     return `${kicker('Anatomía')}${h2(P.titulo)}${P.intro ? parrafos(P.intro, 'lectura mt-3 text-[18px] leading-relaxed text-tinta') : ''}
@@ -299,6 +366,7 @@ window.VistaLeccionV10 = (function () {
     if (P.tipo === 'prompt') return prompt(P, k);
     if (P.tipo === 'profesional') return profesional(P);
     if (P.tipo === 'taller') return taller(P, k);
+    if (P.tipo === 'consola') return consola(P, k);
     if (P.tipo === 'caso') return caso(P);
     if (P.tipo === 'pregunta') return `${kicker('Compruébalo · responde para seguir')}<div class="mt-3">${I().pintar(P.pieza, k)}</div>`;
     return '';
@@ -498,6 +566,12 @@ window.VistaLeccionV10 = (function () {
       const sig = raiz.querySelector('[data-ofi-sig]'), rep = raiz.querySelector('[data-ofi-rep]');
       sig.onclick = () => pasoOficina(ofi, P, +ofi.dataset.paso + 1);
       rep.onclick = () => { pasoOficina(ofi, P, -1); sig.classList.remove('hidden'); rep.classList.add('hidden'); setTimeout(() => pasoOficina(ofi, P, 0), 250); };
+    }
+    const con = raiz.querySelector('[data-consola]');
+    if (con) {
+      const sig = con.querySelector('[data-con-sig]'), rep = con.querySelector('[data-con-rep]');
+      sig.onclick = () => pasoConsola(con, P, +con.dataset.paso + 1);
+      rep.onclick = () => { pasoConsola(con, P, -1); setTimeout(() => { pasoConsola(con, P, 0); sig.focus(); }, 250); };
     }
     const des = raiz.querySelector('[data-desglose]');
     if (des) {

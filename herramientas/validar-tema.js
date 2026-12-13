@@ -61,7 +61,7 @@ for (const l of lecciones) {
 function usado(txt, t) { return new RegExp(`(^|[^\\p{L}\\p{N}])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu').test(txt); }
 function validarV10(l) {
   const v11 = l.formato === 11;
-  const EXPLICA = ['idea', 'animacion', 'desglose', 'captura', 'prompt', 'profesional', 'video', 'oficina', 'taller', 'caso'];
+  const EXPLICA = ['idea', 'animacion', 'desglose', 'captura', 'prompt', 'profesional', 'video', 'oficina', 'taller', 'caso', 'consola'];
   const CAMPOS = ['portada', 'lecciones', 'test', ...(v11 ? [] : ['hazlo']), 'profundizar', 'glosario', 'repaso', 'fuentes'];
   if (v11) {
     const MOVS = ['mirar', 'dentro', 'hazlo', 'empresa'];
@@ -94,6 +94,7 @@ function validarV10(l) {
       if (P.tipo === 'video' && (!/^[\w-]{11}$/.test(P.youtube || '') || !P.porque)) aviso(donde, 'vídeo sin id de YouTube válido (11 caracteres) o sin «porque» (qué mirar)');
       if (P.tipo === 'desglose' && (!P.partes || P.partes.length < 2)) aviso(donde, 'desglose con menos de 2 partes');
       if (P.tipo === 'taller') { if (!(P.pasos || []).length) aviso(donde, 'taller sin pasos'); (P.pasos || []).forEach((S, j) => { if (!S.hacer) aviso(`${donde} paso ${j + 1}`, 'falta «hacer»'); if (!S.que && !S.experto) aviso(`${donde} paso ${j + 1}`, 'sin capas: añade «que» (qué está pasando) o «experto»'); }); (P.rubrica || []).forEach((f, j) => { if (f.length !== 4) aviso(`${donde} rúbrica fila ${j + 1}`, 'debe tener 4 columnas: criterio, insuficiente, competente y experto'); }); }
+      if (P.tipo === 'consola') { if (!(P.nodos || []).length || !(P.pasos || []).length) aviso(donde, 'consola sin nodos o sin pasos'); (P.pasos || []).forEach((S, j) => { if (!(P.nodos || [])[S.nodo]) aviso(`${donde} paso ${j + 1}`, `nodo inexistente (${S.nodo})`); if (!S.que || !S.experto) aviso(`${donde} paso ${j + 1}`, 'falta «que» o «experto»'); if (typeof S.fichas !== 'number') aviso(`${donde} paso ${j + 1}`, 'falta «fichas» (número)'); }); }
       if (P.tipo === 'caso' && (!P.fuente || !P.fuente.url || !(P.mira || []).length)) aviso(donde, 'caso real sin fuente con url o sin «mira» (qué mirar)');
       if (P.tipo === 'prompt' && P.resultados) { ['b', 'p', 'e'].forEach((n) => { if (!P.resultados[n]) aviso(donde, `escalera sin resultado del nivel «${n}»`); }); if (!P.piezas.some((p) => p[3] === 'b') || !P.piezas.some((p) => p[3] === 'e')) aviso(donde, 'escalera: necesita al menos una pieza de principiante (b) y una de experto (e)'); }
       leido += ' ' + JSON.stringify(P);

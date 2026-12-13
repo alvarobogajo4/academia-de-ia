@@ -96,6 +96,8 @@ function responder() {
   });
   // Recorre también las piezas animadas para ejercitar su código
   ['[data-anim-sig]', '[data-parte-sig]', '[data-marca-sig]', '[data-prompt-todo]', '[data-nivel="b"]', '[data-nivel="p"]', '[data-nivel="e"]'].forEach((s) => { const b = document.querySelector(s); if (b && !b.classList.contains('hidden')) b.click(); });
+  // Consola v11: recorre todos sus pasos
+  for (let i = 0; i < 30; i++) { const b = document.querySelector('#pantalla-v10 [data-con-sig]'); if (!b || b.classList.contains('hidden')) break; b.click(); }
   // Taller v11: marca cada paso y abre sus capas
   document.querySelectorAll('#pantalla-v10 [data-taller-paso]').forEach((c) => { if (!c.checked) c.click(); });
   document.querySelectorAll('#pantalla-v10 [data-capas][aria-expanded="false"]').forEach((b) => b.click());

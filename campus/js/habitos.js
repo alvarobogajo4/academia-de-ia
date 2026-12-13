@@ -4,7 +4,7 @@
 // - en la sesión: el recuadro «Lo que ya sabes»;  - en la apertura: «Lo que ya traes»;
 // - en la sesión de origen: «Vuelve en…»;  - en Tarjetas: 'u:LID:sid';  - en Mi progreso: hábitos practicados.
 window.Habitos = (function () {
-  const RUTA = ['01', '13', '02', '03', '05', '04', '06', '10', '11', '09', '07', '08', '12'];   // mismo orden que Mi plan
+  const RUTA = ['01', '13', '02', '03', '05', '14', '04', '06', '10', '11', '09', '07', '08', '12'];   // mismo orden que Mi plan
   const lista = () => window.HABITOS || [];
   const habito = (id) => lista().find((H) => H.id === id);
   const C = () => window.C;

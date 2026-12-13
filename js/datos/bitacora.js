@@ -1524,4 +1524,17 @@ const BITACORA = [
     porque: 'Cambiar el motor de un producto en uso es como cambiar el motor de un coche en marcha: se añade lo nuevo sin tocar lo que funciona y se prueba todo lo anterior (prueba de regresión) antes de guardar.',
     concepto: 'Prueba de regresión', pilar: null,
   },
+  {
+    fecha: '2026-12-13', titulo: 'Tema 7.5, piloto v11: construye tu web con Claude Code',
+    hecho: [
+      'Primer tema completo con el método «aprender haciendo»: vídeo, seis palabras clave, sala de control del bucle del agente, taller de 6 pasos, encargo en escalera, test de 10 preguntas y el paso a tu empresa.',
+      'Nueva pantalla «consola»: recrea paso a paso lo que hace Claude Code (terminal, archivos, memoria usada y vueltas del bucle).',
+      'Módulo 14 = Bloque 7 «Taller de webs», añadido al temario y a la ruta sin cambiar ningún id.',
+      'Datos comprobados en la documentación oficial. Corrección: el modo plan no es «solo lectura»; las ediciones esperan tu aprobación, pero un comando de terminal sí podría cambiar archivos.',
+      'Caso oficial de Anthropic («Ask the Company») en lugar de la antigua página de tutoriales de RR. HH., que ya no existe.',
+      'Pruebas: 37 de 37 temas sin errores. Las capturas mostraron la terminal demasiado estrecha en escritorio y se rehízo su rejilla. Fallo detectado por las pruebas: una fecha de revisión futura dejaba el tema «por revisar».',
+    ],
+    porque: 'Enseñar una herramienta con datos falsos crea malos hábitos difíciles de quitar. Por eso cada afirmación técnica del tema sale de la documentación oficial y está fechada.',
+    concepto: 'Fuente primaria', pilar: null,
+  },
 ];

@@ -82,7 +82,7 @@ Se mantienen los 4 niveles y 18 bloques. Los bloques 0 a 5 y el **12 (Agentes)**
 - 15 apps conectables en `docs/apps-ia-conectables.md`.
 
 **Nuevas, por verificar una a una al escribir cada tema:**
-- **Tutoriales oficiales de Anthropic para RR. HH.:** https://claude.com/resources/tutorials-category/hr. Ideales para el bloque 13.
+- **Casos oficiales de Anthropic aplicables a RR. HH.:** la antigua página de tutoriales de RR. HH. redirige ahora a https://academy.claude.com/tutorials, sin categoría de RR. HH. (comprobado el 2026-12-13). El más cercano: «Build an 'Ask the Company' agent» (https://academy.claude.com/use-cases/ask-the-company), que la propia página aplica a la incorporación de personas nuevas. Usado en el tema 7.5; ideal también para el bloque 13.
 - **Documentación oficial de plugins en castellano:** https://code.claude.com/docs/es/plugins.
 - **Rankings de skills más instaladas:** skills.sh y agregadores como skillselion o claudemarketplaces. Son **no oficiales**. Hoy encabezan `find-skills` (Vercel) y `frontend-design` (Anthropic).
 - **Analizar la seguridad de webs reales:** MDN HTTP Observatory (https://developer.mozilla.org/en-US/observatory, de Mozilla) y securityheaders.com (no oficial).
